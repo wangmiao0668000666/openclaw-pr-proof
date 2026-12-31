@@ -1,0 +1,37 @@
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps the daemon install native capability probe outside stateful bootstrap 102ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > retains config bootstrap for ordinary install 4ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > runs gateway pre-bootstrap before full-CLI gateway bootstrap 20ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > passes the gateway config recheck to the state migration boundary 5ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps onboard manifest-first 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps channels add manifest-first 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > skips startup bootstrap for parent default help actions 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > skips startup bootstrap for nested parent default help actions 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > skips help/version preaction 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > bootstraps when Commander consumed --help as a required option value 3ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > does not select JSON output when Commander consumed --json as an option value 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > resolves early JSON log routing for config set gateway.auth.mode local --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > resolves early JSON log routing for config set gateway.auth.mode local --dry-run --json 1ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > resolves early JSON log routing for agents list 1ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps plain model output clean throughout Commander startup 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > loads plugin recovery metadata only for an install 6111ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > uses parsed transport for [ '--prompt=--local', '--gateway' ] 3ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > uses parsed transport for [ '--prompt', 'hello', '--local' ] 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > defers config preparation for gateway --token secret call health --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > defers config preparation for gateway --port 19083 health --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > defers config preparation for message send --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > routes logs to stderr during plugin loading in --json mode and restores after 3443ms
+ ✓ |cli| src/cli/models-order-help.test.ts > models auth order help > prints help for models auth order  5ms
+ ✓ |cli| src/cli/models-order-help.test.ts > models auth order help > prints help for models auth order help 3ms
+ ✓ |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for bare 2ms
+ ✓ |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for models --agent before order 2ms
+ ✓ |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for global --log-level after order 3ms
+ ✓ |cli| src/cli/models-order-help.test.ts > models auth order help > distinguishes parser rejections from config-guard rejection via parseAsync 4ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  22:37:38
+   Duration  63.84s (transform 82%, tests 16%, worker 2%)
+
