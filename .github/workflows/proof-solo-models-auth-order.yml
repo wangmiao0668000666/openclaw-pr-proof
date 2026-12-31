@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: cc4f543bbe9eb01b95295f776587db2235852da1
+          ref: 770dd28d0b871613463fbdd1e7da789ceee54a9c
           fetch-depth: 1
           path: src
 
@@ -308,7 +308,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "cc4f543bbe9eb01b95295f776587db2235852da1"
+          test "$(git rev-parse HEAD)" = "770dd28d0b871613463fbdd1e7da789ceee54a9c"
           test -z "$(git status --porcelain)"
           echo "HEAD=$(git rev-parse HEAD)"
 
@@ -320,11 +320,11 @@ jobs:
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
-          export GIT_COMMIT="cc4f543bbe9eb01b95295f776587db2235852da1"
+          export GIT_COMMIT="770dd28d0b871613463fbdd1e7da789ceee54a9c"
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="cc4f543bbe9eb01b95295f776587db2235852da1") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="770dd28d0b871613463fbdd1e7da789ceee54a9c") throw new Error("build-info commit mismatch: "+b.commit)'
 
       - name: Run vitest on HEAD
         shell: bash
@@ -386,7 +386,7 @@ jobs:
           cd src
           export OPENCLAW_VITEST_RUNTIME=node
           export NO_COLOR=1
-          git checkout cc4f543bbe9eb01b95295f776587db2235852da1 -- src/cli/models-order-help.test.ts
+          git checkout 770dd28d0b871613463fbdd1e7da789ceee54a9c -- src/cli/models-order-help.test.ts
           node scripts/run-vitest.mjs run src/cli/models-order-help.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
           code=$?
           cat /tmp/vitest-base-overlay.log
