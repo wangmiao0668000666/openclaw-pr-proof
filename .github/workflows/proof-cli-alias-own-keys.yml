@@ -1,0 +1,242 @@
+name: Proof-cli-alias-own-keys
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: 7ce0bded95728ec27274466b883b4185de3d1ad1
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/cli-alias-proof
+          cat > /tmp/cli-alias-proof/cli-alias-own-keys-proof.mjs <<'PROOF_EOF'
+          #!/usr/bin/env node
+          // Runs the production CLI backend model-alias resolution (findCliModelAlias, normalizeCliModel,
+          // resolveCliModelSelection, buildCliArgs) on the checked-out source tree via tsx, for model ids
+          // that match inherited Object.prototype properties, and prints one JSON object of results.
+          // Usage: node --import ./scripts/tsx.mjs cli-alias-own-keys-proof.mjs <LABEL> <treeDir>
+
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir] = process.argv.slice(2);
+          if (!label || !treeDir) {
+            throw new Error("usage: cli-alias-own-keys-proof.mjs <LABEL> <treeDir>");
+          }
+
+          const helpers = await import(
+            pathToFileURL(path.join(treeDir, "src/agents/cli-runner/helpers.ts")).href
+          );
+          const native = await import(
+            pathToFileURL(path.join(treeDir, "src/agents/cli-runner/native-session-system-prompt.ts")).href
+          );
+
+          const INHERITED = ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__"];
+          const MODELS = [...INHERITED, "large", "LARGE", "other"];
+
+          function describe(value) {
+            if (typeof value === "string") {
+              return value;
+            }
+            if (value === undefined) {
+              return null;
+            }
+            if (value === null) {
+              return "null";
+            }
+            return { type: typeof value, ctor: value?.constructor?.name ?? null };
+          }
+
+          const backendConfig = {
+            command: "claude",
+            modelArg: "--model",
+            modelAliases: { large: "claude-opus-4-7" },
+          };
+          const claudeBackend = {
+            id: "claude-cli",
+            config: backendConfig,
+            resolveModelId: ({ modelId, contextWindow }) =>
+              contextWindow === "1m" ? `${modelId}[1m]` : modelId,
+          };
+          const customBackend = { id: "custom-cli", config: backendConfig };
+
+          function run(fn) {
+            try {
+              return { ok: fn() };
+            } catch (error) {
+              return { error: String(error?.message ?? error) };
+            }
+          }
+
+          function capture(fn) {
+            return run(() => {
+              const value = fn();
+              if (Array.isArray(value)) {
+                return value.map(describe);
+              }
+              if (value && typeof value === "object") {
+                return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, describe(item)]));
+              }
+              return describe(value);
+            });
+          }
+
+          const aliases = {};
+          for (const model of MODELS) {
+            aliases[model] = {
+              findCliModelAlias: capture(() => helpers.findCliModelAlias(model, backendConfig)),
+              normalizeCliModel: capture(() => helpers.normalizeCliModel(model, backendConfig)),
+              claudeSelection: capture(() => native.resolveCliModelSelection(model, claudeBackend)),
+              customSelection: capture(() => native.resolveCliModelSelection(model, customBackend)),
+              claudeArgs: capture(() =>
+                helpers.buildCliArgs({
+                  backend: backendConfig,
+                  baseArgs: [],
+                  modelId: helpers.normalizeCliModel(model, backendConfig),
+                  useResume: false,
+                }),
+              ),
+            };
+          }
+
+          const ownInheritedKeyConfig = {
+            command: "claude",
+            modelArg: "--model",
+            modelAliases: { constructor: "claude-opus-4-7", large: "claude-opus-4-7" },
+          };
+          const ownInheritedKey = capture(() =>
+            helpers.normalizeCliModel("constructor", ownInheritedKeyConfig),
+          );
+
+          const windowSuffix = {
+            aliasWithSuffix: capture(() => native.resolveCliModelSelection("large[1m]", claudeBackend)),
+            modelWithSuffix: capture(() =>
+              native.resolveCliModelSelection("claude-opus-4-7[1m]", claudeBackend),
+            ),
+            args: capture(() =>
+              helpers.buildCliArgs({
+                backend: backendConfig,
+                baseArgs: [],
+                modelId: helpers.normalizeCliModel("large", backendConfig),
+                useResume: false,
+              }),
+            ),
+          };
+
+          console.log(
+            JSON.stringify(
+              {
+                node: process.version,
+                label,
+                treeDir,
+                aliases,
+                ownInheritedKey,
+                windowSuffix,
+              },
+              null,
+              2,
+            ),
+          );
+          PROOF_EOF
+          node --check /tmp/cli-alias-proof/cli-alias-own-keys-proof.mjs
+
+      - name: Run proof on HEAD twice and vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "7ce0bded95728ec27274466b883b4185de3d1ad1"
+          test -z "$(git status --porcelain)"
+          echo "HEAD=$(git rev-parse HEAD)"
+          node --import ./scripts/tsx.mjs /tmp/cli-alias-proof/cli-alias-own-keys-proof.mjs HEAD . > /tmp/proof-head-run1.json
+          node --import ./scripts/tsx.mjs /tmp/cli-alias-proof/cli-alias-own-keys-proof.mjs HEAD . > /tmp/proof-head-run2.json
+          cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
+          cat /tmp/proof-head-run1.json
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/agents/cli-runner/helpers.system-prompt-resume.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+
+      - name: Checkout BASE cleanly
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin f4e31f9bcbb81ccac5ef914bc808611d5ceecae3
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "f4e31f9bcbb81ccac5ef914bc808611d5ceecae3"
+          test -z "$(git status --porcelain)"
+
+      - name: Run proof on BASE twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node --import ./scripts/tsx.mjs /tmp/cli-alias-proof/cli-alias-own-keys-proof.mjs BASE . > /tmp/proof-base-run1.json
+          node --import ./scripts/tsx.mjs /tmp/cli-alias-proof/cli-alias-own-keys-proof.mjs BASE . > /tmp/proof-base-run2.json
+          cmp /tmp/proof-base-run1.json /tmp/proof-base-run2.json
+          cat /tmp/proof-base-run1.json
+
+      - name: Run HEAD tests against BASE sources (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout 7ce0bded95728ec27274466b883b4185de3d1ad1 -- src/agents/cli-runner/helpers.ts src/agents/cli-runner/helpers.system-prompt-resume.test.ts
+          git checkout f4e31f9bcbb81ccac5ef914bc808611d5ceecae3 -- src/agents/cli-runner/helpers.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/agents/cli-runner/helpers.system-prompt-resume.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-base.log
+          echo "BASE_EXIT=$code" | tee -a /tmp/vitest-base.log
+          if [ "$code" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+
+      - name: Upload proof logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-cli-alias-own-keys
+          path: |
+            /tmp/proof-head-run1.json
+            /tmp/proof-head-run2.json
+            /tmp/proof-base-run1.json
+            /tmp/proof-base-run2.json
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
