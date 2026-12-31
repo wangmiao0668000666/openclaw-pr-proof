@@ -1,0 +1,202 @@
+[vitest] test runtime: Node 24.24.0
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m48 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m11 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m6 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m9 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m12 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+[vitest-workers] prepared 71ef644d1902 in 58849ms (17049 inputs, 28037 outputs)
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > declares and forwards --json as machine output 44ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > declares and forwards --status-json as machine output 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not apply the parent status alias to a child action 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > classifies models --status-json auth list --provider --json by its actual Commander role 50ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > classifies models auth list --json --provider --plain by its actual Commander role 12ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not declare plain after argv terminator as plain machine output 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not turn plain output into JSON failure envelope 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models --json auth order set --provider anthropic anthropic:first 10ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models auth order set --provider anthropic anthropic:first --json 9ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models --json auth order clear --provider anthropic 16ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models auth order clear --provider anthropic --json 11ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth --agent poe logout openai:manual --yes 12ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth --agent poe setup-token --provider anth… 12ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth --agent poe login-github-copilot --yes 13ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth order set --provider anthropic anthropi… 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth order clear --provider anthropic --agen… 9ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > maps --device-code and rejects a conflicting --method as an expected error 13ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-token --profile-id "" during option parsing 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-token --profile-id "   " during option parsing 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-api-key --profile-id "" during option parsing 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-api-key --profile-id "   " during option parsing 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent poe set anthropic/claude-sonnet-4-6 6ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent other-person accounts list 6ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent other-person fallbacks list 5ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent other-person image-fallbacks list 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > selects the field and output for models set-image fixture/tiny 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > selects the field and output for models --json set fixture/tiny 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > selects the field and output for models set-image fixture/tiny --json 3ms
+stderr | unknown test
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] src/cli/models-cli.test.ts: retiring openclaw.devicePairingPublications
+
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > shows help for models auth without error exit 14ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth add help 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth activate help 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth logout help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth login help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth setup-token help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth paste-token help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth paste-api-key help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth login-github-copilot help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth order set help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth order clear help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > resolves personal-account Gateway options for use personal-account 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > resolves personal-account Gateway options for clear-default anthropic 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > lets explicit leaf options override the account group and inherits models JSON 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not accept personal secret or identity option --token 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not accept personal secret or identity option --profile-id 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'add', …(3) ] 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'remove', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', '--json', 'aliases', …(3) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', '--json', 'aliases', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'add', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'remove', …(1) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'fallbacks', 'add', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'image-fallbacks', …(3) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'fallbacks', 'clear', …(1) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', '--json', …(2) ] 5ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', '--json', …(3) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'fallbacks', 'clear' ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models aliases  3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models aliases help 3ms
+ × |cli| src/cli/models-cli.test.ts > models cli > prints help for models fallbacks  3ms
+   → (outputHelp)
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models fallbacks help 2ms
+ × |cli| src/cli/models-cli.test.ts > models cli > prints help for models image-fallbacks  3ms
+   → (outputHelp)
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models image-fallbacks help 2ms
+ × |cli| src/cli/models-cli.test.ts > models cli > rejects --agent on bare models fallbacks without printing help 7ms
+   → expected CommanderError: (outputHelp) { …(3) } to match object { code: 1 }
+(3 matching properties omitted from actual)
+ × |cli| src/cli/models-cli.test.ts > models cli > rejects --agent on bare models image-fallbacks without printing help 4ms
+   → expected CommanderError: (outputHelp) { …(3) } to match object { code: 1 }
+(3 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |cli| src/cli/models-cli.test.ts > models cli > prints help for models fallbacks 
+ FAIL  |cli| src/cli/models-cli.test.ts > models cli > prints help for models image-fallbacks 
+CommanderError: (outputHelp)
+ ❯ Command._exit node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:536:26
+ ❯ Command.help node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:2647:10
+ ❯ Command._parseCommand node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1594:12
+ ❯ node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1379:27
+ ❯ Command._chainOrCall node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1500:12
+ ❯ Command._dispatchSubcommand node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1375:25
+ ❯ Command._parseCommand node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1571:19
+ ❯ node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1379:27
+ ❯ Command._chainOrCall node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1500:12
+ ❯ Command._dispatchSubcommand node_modules/.pnpm/commander@15.1.0/node_modules/commander/lib/command.js:1375:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'commander.help', exitCode: 1, nestedError: undefined }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |cli| src/cli/models-cli.test.ts > models cli > rejects --agent on bare models fallbacks without printing help
+ FAIL  |cli| src/cli/models-cli.test.ts > models cli > rejects --agent on bare models image-fallbacks without printing help
+AssertionError: expected CommanderError: (outputHelp) { …(3) } to match object { code: 1 }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": 1,
++ CommanderError {
++   "code": "commander.help",
+  }
+
+ ❯ src/cli/models-cli.test.ts:516:8
+    514|       await expect(
+    515|         program.parseAsync(["models", "--agent", "other-person", group…
+    516|       ).rejects.toMatchObject({ code: 1 });
+       |        ^
+    517|       expect(error).toHaveBeenCalledWith(
+    518|         expect.stringContaining(`openclaw models ${group} does not sup…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 60 passed (64)
+   Start at  16:57:21
+   Duration  68.98s (transform 95%, import 3%, worker 1%, tests 1%)
+
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/cli/models-cli.test.ts,title=[cli] src/cli/models-cli.test.ts > models cli > rejects --agent on bare models fallbacks without printing help,line=516,column=8::AssertionError: expected CommanderError: (outputHelp) { …(3) } to match object { code: 1 }%0A(3 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A- {%0A-   "code": 1,%0A+ CommanderError {%0A+   "code": "commander.help",%0A  }%0A%0A ❯ src/cli/models-cli.test.ts:516:8%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/cli/models-cli.test.ts,title=[cli] src/cli/models-cli.test.ts > models cli > rejects --agent on bare models image-fallbacks without printing help,line=516,column=8::AssertionError: expected CommanderError: (outputHelp) { …(3) } to match object { code: 1 }%0A(3 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A- {%0A-   "code": 1,%0A+ CommanderError {%0A+   "code": "commander.help",%0A  }%0A%0A ❯ src/cli/models-cli.test.ts:516:8%0A%0A
+[vitest-workers] verifying completed generation before cleanup
+[test] FAILED (exit 1)
+BASE_WITH_HEAD_TESTS_EXIT=1
