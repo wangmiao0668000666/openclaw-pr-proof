@@ -1,0 +1,199 @@
+Source: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53049449357/job/164267943504 (job `dist-base`, conclusion=success, run 53049449357)
+Step: Run proof matrix on BASE dist — full stdout verbatim (ISO timestamp prefixes stripped only).
+
+##### LABEL=BASE commit=9cd20687801d8ea6871bed1872a5aee79b5228bd buildId=2026.12.24-9cd20687801d-2026-12-31T22-38-21.815Z node=v24.24.0 #####
+##### OPENCLAW_HIDE_BANNER / NO_COLOR / CI UNSET (env -i / env object without them); invalid config = {"unknownTopLevelKeyForTest": true} #####
+CASE bare-fresh--piped | exit=1 | stderrRawB=437 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw."
+CASE bare-fresh--pty-split | exit=1 | stderrRawB=508 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068)"
+CASE bare-invalid--piped | exit=1 | stderrRawB=437 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw."
+CASE bare-invalid--pty-split | exit=1 | stderrRawB=508 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068)"
+CASE loglevel-after-invalid--piped | exit=1 | stderrRawB=437 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw."
+CASE loglevel-after-invalid--pty-split | exit=1 | stderrRawB=508 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068)"
+CASE agent-before-invalid--piped | exit=1 | stderrRawB=437 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw."
+CASE agent-before-invalid--pty-split | exit=1 | stderrRawB=508 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw 2026.12.24 (9cd2068)"
+CASE help-flag--piped | exit=0 | stderrRawB=0 | stdoutB=437 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw." | errFirst=""
+CASE help-flag--pty-split | exit=0 | stderrRawB=0 | stdoutB=738 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068)" | errFirst=""
+CASE help-sub--piped | exit=0 | stderrRawB=0 | stdoutB=437 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw." | errFirst=""
+CASE help-sub--pty-split | exit=0 | stderrRawB=0 | stdoutB=677 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068)" | errFirst=""
+CASE help-get--piped | exit=0 | stderrRawB=0 | stdoutB=379 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw." | errFirst=""
+CASE help-get--pty-split | exit=0 | stderrRawB=0 | stdoutB=575 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068)" | errFirst=""
+CASE unknown-invalid--piped | exit=1 | stderrRawB=124 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw models auth order has no command \"nope\"."
+CASE unknown-invalid--pty-split | exit=1 | stderrRawB=220 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw models auth order has no command \"nope\"."
+CASE excess-get-invalid--piped | exit=1 | stderrRawB=80 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="Too many arguments for this command."
+CASE excess-get-invalid--pty-split | exit=1 | stderrRawB=128 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="Too many arguments for this command."
+CASE leaf-get-invalid--piped | exit=1 | stderrRawB=259 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw config is invalid"
+CASE leaf-get-invalid--pty-split | exit=null | stderrRawB=322 | stdoutB=243 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (9cd2068)" | errFirst="OpenClaw config is invalid"
+CASE after-double-dash--piped | exit=1 | stderrRawB=179 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw models auth order has no command \"--help\"."
+CASE after-double-dash--pty-split | exit=1 | stderrRawB=275 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw models auth order has no command \"--help\"."
+
+##### BEGIN VERBATIM TRANSCRIPTS (BASE, OPENCLAW_HIDE_BANNER unset) #####
+
+----- VERBATIM bare-invalid--piped -----
+$ node dist/entry.js models auth order   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=437 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 437 raw bytes, ANSI/CR-stripped for display]
+
+OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.
+
+Usage: openclaw models auth order [options] [command]
+
+Manage per-agent auth profile order overrides
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  clear       Clear per-agent auth profile order override
+  get         Show per-agent auth profile order override
+  help        Display help for command
+  set         Set per-agent auth profile order override
+
+----- VERBATIM bare-invalid--pty-split -----
+$ node dist/entry.js models auth order   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=pty-split (stdin/stdout on PTY, stderr file read BEFORE cleanup) | exit=1 | stderrRawBytes=508 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 508 raw bytes, ANSI/CR-stripped for display]
+
+OpenClaw 2026.12.24 (9cd2068)
+All your chats, one OpenClaw.
+
+Usage: openclaw models auth order [options] [command]
+
+Manage per-agent auth profile order overrides
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  clear       Clear per-agent auth profile order override
+  get         Show per-agent auth profile order override
+  help        Display help for command
+  set         Set per-agent auth profile order override
+
+----- VERBATIM loglevel-after-invalid--piped -----
+$ node dist/entry.js models auth order --log-level debug   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=437 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 437 raw bytes, ANSI/CR-stripped for display]
+
+OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.
+
+Usage: openclaw models auth order [options] [command]
+
+Manage per-agent auth profile order overrides
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  clear       Clear per-agent auth profile order override
+  get         Show per-agent auth profile order override
+  help        Display help for command
+  set         Set per-agent auth profile order override
+
+----- VERBATIM loglevel-after-invalid--pty-split -----
+$ node dist/entry.js models auth order --log-level debug   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=pty-split (stdin/stdout on PTY, stderr file read BEFORE cleanup) | exit=1 | stderrRawBytes=508 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 508 raw bytes, ANSI/CR-stripped for display]
+
+OpenClaw 2026.12.24 (9cd2068)
+All your chats, one OpenClaw.
+
+Usage: openclaw models auth order [options] [command]
+
+Manage per-agent auth profile order overrides
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  clear       Clear per-agent auth profile order override
+  get         Show per-agent auth profile order override
+  help        Display help for command
+  set         Set per-agent auth profile order override
+
+----- VERBATIM agent-before-invalid--piped -----
+$ node dist/entry.js models --agent worker auth order   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=437 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 437 raw bytes, ANSI/CR-stripped for display]
+
+OpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.
+
+Usage: openclaw models auth order [options] [command]
+
+Manage per-agent auth profile order overrides
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  clear       Clear per-agent auth profile order override
+  get         Show per-agent auth profile order override
+  help        Display help for command
+  set         Set per-agent auth profile order override
+
+----- VERBATIM agent-before-invalid--pty-split -----
+$ node dist/entry.js models --agent worker auth order   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=pty-split (stdin/stdout on PTY, stderr file read BEFORE cleanup) | exit=1 | stderrRawBytes=508 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 508 raw bytes, ANSI/CR-stripped for display]
+
+OpenClaw 2026.12.24 (9cd2068)
+All your chats, one OpenClaw.
+
+Usage: openclaw models auth order [options] [command]
+
+Manage per-agent auth profile order overrides
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  clear       Clear per-agent auth profile order override
+  get         Show per-agent auth profile order override
+  help        Display help for command
+  set         Set per-agent auth profile order override
+
+----- VERBATIM unknown-invalid--piped -----
+$ node dist/entry.js models auth order nope   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=124 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 124 raw bytes, ANSI/CR-stripped for display]
+OpenClaw models auth order has no command "nope".
+Try: openclaw models auth order --help
+Docs: https://docs.openclaw.ai/cli
+
+----- VERBATIM excess-get-invalid--piped -----
+$ node dist/entry.js models auth order get --provider openai extra   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=80 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 80 raw bytes, ANSI/CR-stripped for display]
+Too many arguments for this command.
+Try: openclaw models auth order get --help
+
+----- VERBATIM leaf-get-invalid--piped -----
+$ node dist/entry.js models auth order get --provider openai   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=259 | stateFilesCreated=[]
+[stdout, ANSI/CR-stripped for display]
+
+[stderr, 259 raw bytes, ANSI/CR-stripped for display]
+OpenClaw config is invalid
+File: /tmp/oc-BASE-leaf-get-invalid--piped-work-LjJ4CL/invalid.json
+Problem:
+  - <root>: Unrecognized key: "unknownTopLevelKeyForTest"
+
+Inspect: openclaw config validate
+Run "openclaw doctor --fix" to repair the config, then retry.
+
+##### END VERBATIM TRANSCRIPTS #####
