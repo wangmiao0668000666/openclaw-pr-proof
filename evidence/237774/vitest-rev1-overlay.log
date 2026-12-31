@@ -1,0 +1,6 @@
+   → expected "vi.fn()" to not be called at all, but actually been called 1 times
+ FAIL  |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for global --log-level after order
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+REV1_WITH_HEAD_TESTS_EXIT=1
