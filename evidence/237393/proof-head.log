@@ -1,4 +1,4 @@
-Source: GitHub Actions job https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53000811455/job/164106252448 (job id 164106252448, run 53000811455)
-Extracted verbatim stdout from 'Run proof matrix on HEAD dist' step (timestamp prefixes stripped only).
+Source: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53000811455/job/164106252448 (job `dist-head`, conclusion=success, run 53000811455)
+Step: Run proof matrix on HEAD dist — full stdout verbatim (ISO timestamp prefixes stripped only).
 
 
