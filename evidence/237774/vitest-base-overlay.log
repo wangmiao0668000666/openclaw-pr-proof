@@ -1,0 +1,11 @@
+   → (outputHelp)
+   → (outputHelp)
+   → (outputHelp)
+   → (outputHelp)
+ FAIL  |cli| src/cli/models-order-help.test.ts > models auth order help > prints help for models auth order 
+ FAIL  |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for bare
+ FAIL  |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for models --agent before order
+ FAIL  |cli| src/cli/models-order-help.test.ts > models auth order help > skips invalid-config bootstrap via parseAsync for global --log-level after order
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+BASE_WITH_HEAD_TESTS_EXIT=1
