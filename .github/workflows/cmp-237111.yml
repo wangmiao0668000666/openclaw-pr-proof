@@ -118,7 +118,7 @@ jobs:
             // Point Gateway URL at our loopback TCP counter too (extra belt-and-suspenders).
             envPairs.push(`OPENCLAW_GATEWAY_URL=${shq(`ws://127.0.0.1:${port}`)}`);
 
-            const nodeArgs = ["--require", preloadPath, nodeBin, entry, ...args].map(shq).join(" ");
+            const nodeArgs = [nodeBin, "--require", preloadPath, entry, ...args].map(shq).join(" ");
             // mode:
             //  "all-pty": stdin/stdout/stderr all on the PTY (script default)
             //  "pty-out-err-pipe": stdin/stderr to files (non-TTY), stdout on PTY
