@@ -1,0 +1,456 @@
+{
+  "bare-fresh--piped": {
+    "id": "bare-fresh--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 437,
+    "stderrCleanBytes": 437,
+    "stateFilesCreated": []
+  },
+  "bare-fresh--pty-split": {
+    "id": "bare-fresh--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\n  -h, --help  Display help for command\n\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 508,
+    "stderrCleanBytes": 433,
+    "stateFilesCreated": []
+  },
+  "bare-invalid--piped": {
+    "id": "bare-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 437,
+    "stderrCleanBytes": 437,
+    "stateFilesCreated": []
+  },
+  "bare-invalid--pty-split": {
+    "id": "bare-invalid--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\n  -h, --help  Display help for command\n\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 508,
+    "stderrCleanBytes": 433,
+    "stateFilesCreated": []
+  },
+  "loglevel-after-invalid--piped": {
+    "id": "loglevel-after-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "--log-level",
+      "debug"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 437,
+    "stderrCleanBytes": 437,
+    "stateFilesCreated": []
+  },
+  "loglevel-after-invalid--pty-split": {
+    "id": "loglevel-after-invalid--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "--log-level",
+      "debug"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\n  -h, --help  Display help for command\n\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 508,
+    "stderrCleanBytes": 433,
+    "stateFilesCreated": []
+  },
+  "agent-before-invalid--piped": {
+    "id": "agent-before-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "auth",
+      "order"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 437,
+    "stderrCleanBytes": 437,
+    "stateFilesCreated": []
+  },
+  "agent-before-invalid--pty-split": {
+    "id": "agent-before-invalid--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "auth",
+      "order"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\n  -h, --help  Display help for command\n\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRawBytes": 508,
+    "stderrCleanBytes": 433,
+    "stateFilesCreated": []
+  },
+  "help-flag--piped": {
+    "id": "help-flag--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "--help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "help-flag--pty-split": {
+    "id": "help-flag--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "--help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(9cd2068)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order [options] [command]\r\n\r\nManage per-agent auth profile order overrides\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209mclear\u001b[39m       Clear per-agent auth profile order override\r\n  \u001b[38;5;209mget\u001b[39m         Show per-agent auth profile order override\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mset\u001b[39m         Set per-agent auth profile order override\r\n\u001b[0m\u001b[?25h\u001b[?1000l\u001b[?1002l\u001b[?1003l\u001b[?1006l\u001b[?2004l\u001b[<u\u001b[>4;0m",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n\u001b[<u\u001b[>4;0m",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "help-sub--piped": {
+    "id": "help-sub--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "help-sub--pty-split": {
+    "id": "help-sub--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(9cd2068)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order [options] [command]\r\n\r\nManage per-agent auth profile order overrides\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209mclear\u001b[39m       Clear per-agent auth profile order override\r\n  \u001b[38;5;209mget\u001b[39m         Show per-agent auth profile order override\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mset\u001b[39m         Set per-agent auth profile order override\r\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order [options] [command]\n\nManage per-agent auth profile order overrides\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  clear       Clear per-agent auth profile order override\n  get         Show per-agent auth profile order override\n  help        Display help for command\n  set         Set per-agent auth profile order override\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "help-get--piped": {
+    "id": "help-get--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "help",
+      "get"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order get [options]\n\nShow per-agent auth profile order override\n\nOptions:\n  --agent <id>       Agent id (default: configured system agent)\n  -h, --help         Display help for command\n  --json             Output JSON (default: false)\n  --provider <name>  Provider id (e.g. anthropic)\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068) — All your chats, one OpenClaw.\n\nUsage: openclaw models auth order get [options]\n\nShow per-agent auth profile order override\n\nOptions:\n  --agent <id>       Agent id (default: configured system agent)\n  -h, --help         Display help for command\n  --json             Output JSON (default: false)\n  --provider <name>  Provider id (e.g. anthropic)\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "help-get--pty-split": {
+    "id": "help-get--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "help",
+      "get"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(9cd2068)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models auth order get [options]\r\n\r\nShow per-agent auth profile order override\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m--agent <id>\u001b[39m       Agent id (default: configured system agent)\r\n  \u001b[38;5;215m-h, --help\u001b[39m         Display help for command\r\n  \u001b[38;5;215m--json\u001b[39m             Output JSON (default: false)\r\n  \u001b[38;5;215m--provider <name>\u001b[39m  Provider id (e.g. anthropic)\r\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models auth order get [options]\n\nShow per-agent auth profile order override\n\nOptions:\n  --agent <id>       Agent id (default: configured system agent)\n  -h, --help         Display help for command\n  --json             Output JSON (default: false)\n  --provider <name>  Provider id (e.g. anthropic)\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "unknown-invalid--piped": {
+    "id": "unknown-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "nope"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw models auth order has no command \"nope\".\nTry: openclaw models auth order --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrClean": "OpenClaw models auth order has no command \"nope\".\nTry: openclaw models auth order --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrRawBytes": 124,
+    "stderrCleanBytes": 124,
+    "stateFilesCreated": []
+  },
+  "unknown-invalid--pty-split": {
+    "id": "unknown-invalid--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "nope"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\u001b[38;5;167mOpenClaw models auth order has no command \"nope\".\u001b[39m\n\u001b[38;5;138mTry:\u001b[39m \u001b[38;5;209mopenclaw models auth order --help\u001b[39m\n\u001b[38;5;138mDocs:\u001b[39m \u001b]8;;https://docs.openclaw.ai/cli\u0007docs.openclaw.ai/cli\u001b]8;;\u0007\n",
+    "stderrClean": "OpenClaw models auth order has no command \"nope\".\nTry: openclaw models auth order --help\nDocs: docs.openclaw.ai/cli\n",
+    "stderrRawBytes": 220,
+    "stderrCleanBytes": 116,
+    "stateFilesCreated": []
+  },
+  "excess-get-invalid--piped": {
+    "id": "excess-get-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "get",
+      "--provider",
+      "openai",
+      "extra"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "Too many arguments for this command.\nTry: openclaw models auth order get --help\n",
+    "stderrClean": "Too many arguments for this command.\nTry: openclaw models auth order get --help\n",
+    "stderrRawBytes": 80,
+    "stderrCleanBytes": 80,
+    "stateFilesCreated": []
+  },
+  "excess-get-invalid--pty-split": {
+    "id": "excess-get-invalid--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "get",
+      "--provider",
+      "openai",
+      "extra"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\u001b[38;5;167mToo many arguments for this command.\u001b[39m\n\u001b[38;5;138mTry:\u001b[39m \u001b[38;5;209mopenclaw models auth order get --help\u001b[39m\n",
+    "stderrClean": "Too many arguments for this command.\nTry: openclaw models auth order get --help\n",
+    "stderrRawBytes": 128,
+    "stderrCleanBytes": 80,
+    "stateFilesCreated": []
+  },
+  "leaf-get-invalid--piped": {
+    "id": "leaf-get-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "get",
+      "--provider",
+      "openai"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw config is invalid\nFile: /tmp/oc-BASE-leaf-get-invalid--piped-work-LjJ4CL/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nInspect: openclaw config validate\nRun \"openclaw doctor --fix\" to repair the config, then retry.\n",
+    "stderrClean": "OpenClaw config is invalid\nFile: /tmp/oc-BASE-leaf-get-invalid--piped-work-LjJ4CL/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nInspect: openclaw config validate\nRun \"openclaw doctor --fix\" to repair the config, then retry.\n",
+    "stderrRawBytes": 259,
+    "stderrCleanBytes": 259,
+    "stateFilesCreated": []
+  },
+  "leaf-get-invalid--pty-split": {
+    "id": "leaf-get-invalid--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "get",
+      "--provider",
+      "openai"
+    ],
+    "exit": null,
+    "signal": "SIGPIPE",
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(9cd2068)\u001b[39m\r\n\u001b[38;5;167mIf you're lost, run doctor; if you're brave, run prod; if you're wise, run tests.\u001b[39m\r\n\r\n\u001b[1G\u001b[0JRun \"openclaw doctor --fix\" now? [Y/n] \u001b[40G",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (9cd2068)\nIf you're lost, run doctor; if you're brave, run prod; if you're wise, run tests.\n\nRun \"openclaw doctor --fix\" now? [Y/n] ",
+    "stderrRaw": "\u001b[1m\u001b[38;5;209mOpenClaw config is invalid\u001b[39m\u001b[22m\n\u001b[38;5;138mFile:\u001b[39m \u001b[38;5;138m/tmp/oc-BASE-leaf-get-invalid--pty-split-work-6o43Yp/invalid.json\u001b[39m\n\u001b[38;5;138mProblem:\u001b[39m\n  \u001b[38;5;167m- <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\u001b[39m\n\n\u001b[38;5;138mInspect:\u001b[39m \u001b[38;5;209mopenclaw config validate\u001b[39m\n",
+    "stderrClean": "OpenClaw config is invalid\nFile: /tmp/oc-BASE-leaf-get-invalid--pty-split-work-6o43Yp/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nInspect: openclaw config validate\n",
+    "stderrRawBytes": 322,
+    "stderrCleanBytes": 201,
+    "stateFilesCreated": []
+  },
+  "after-double-dash--piped": {
+    "id": "after-double-dash--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "--",
+      "--help"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw models auth order has no command \"--help\".\nDid you mean this?\n  openclaw models auth order help\nTry: openclaw models auth order --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrClean": "OpenClaw models auth order has no command \"--help\".\nDid you mean this?\n  openclaw models auth order help\nTry: openclaw models auth order --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrRawBytes": 179,
+    "stderrCleanBytes": 179,
+    "stateFilesCreated": []
+  },
+  "after-double-dash--pty-split": {
+    "id": "after-double-dash--pty-split",
+    "mode": "pty-split",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "auth",
+      "order",
+      "--",
+      "--help"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "\u001b[38;5;167mOpenClaw models auth order has no command \"--help\".\u001b[39m\nDid you mean this?\n  openclaw models auth order help\n\u001b[38;5;138mTry:\u001b[39m \u001b[38;5;209mopenclaw models auth order --help\u001b[39m\n\u001b[38;5;138mDocs:\u001b[39m \u001b]8;;https://docs.openclaw.ai/cli\u0007docs.openclaw.ai/cli\u001b]8;;\u0007\n",
+    "stderrClean": "OpenClaw models auth order has no command \"--help\".\nDid you mean this?\n  openclaw models auth order help\nTry: openclaw models auth order --help\nDocs: docs.openclaw.ai/cli\n",
+    "stderrRawBytes": 275,
+    "stderrCleanBytes": 171,
+    "stateFilesCreated": []
+  }
+}
