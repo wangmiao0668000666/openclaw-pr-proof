@@ -1,0 +1,406 @@
+name: Proof-237393-v2
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  dist-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: da8e89205bcdb8b384cb5af2def6ac9b637b7e65
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const [label, treeDir, nodeBin, outDir] = process.argv.slice(2);
+fs.mkdirSync(outDir, { recursive: true });
+const entry = path.join(treeDir, "dist", "entry.js");
+const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+
+const stripAnsi = (s) =>
+  s
+    .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+    .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+    .replace(/\x1b[()][A-Za-z0-9]/g, "")
+    .replace(/\r/g, "");
+
+function shq(value) {
+  return `'${String(value).replaceAll("'", "'\\''")}'`;
+}
+
+function listFiles(root) {
+  const out = [];
+  const walk = (dir) => {
+    for (const name of fs.readdirSync(dir).sort()) {
+      const full = path.join(dir, name);
+      const st = fs.lstatSync(full);
+      if (st.isDirectory()) walk(full);
+      else out.push(`${path.relative(root, full)} (${st.size}B)`);
+    }
+  };
+  walk(root);
+  return out;
+}
+
+function makeIsolated(invalidConfig, tag) {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), `oc-${label}-${tag}-home-`));
+  const state = path.join(home, "state");
+  fs.mkdirSync(state, { recursive: true });
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), `oc-${label}-${tag}-work-`));
+  const env = {
+    PATH: `${path.dirname(nodeBin)}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
+    LANG: "C.UTF-8",
+    TERM: "xterm-256color",
+    HOME: home,
+    OPENCLAW_STATE_DIR: state,
+  };
+  if (invalidConfig) {
+    const badCfg = path.join(workDir, "invalid.json");
+    fs.writeFileSync(badCfg, '{"unknownTopLevelKeyForTest": true}\n');
+    env.OPENCLAW_CONFIG_PATH = badCfg;
+  }
+  return { home, state, workDir, env };
+}
+
+function cleanup(iso) {
+  const stateFiles = listFiles(iso.state);
+  fs.rmSync(iso.home, { recursive: true, force: true });
+  fs.rmSync(iso.workDir, { recursive: true, force: true });
+  return stateFiles;
+}
+
+function runPty({ id, args, invalidConfig, merged }) {
+  const iso = makeIsolated(invalidConfig, id);
+  const errFile = path.join(iso.workDir, "stderr.bin");
+  const envPairs = Object.entries(iso.env).map(([k, v]) => `${k}=${shq(v)}`);
+  const innerArgs = [nodeBin, entry, ...args].map(shq).join(" ");
+  const redirect = merged ? "" : ` 2>${shq(errFile)}`;
+  const innerCmd = `env -i ${envPairs.join(" ")} ${innerArgs}${redirect}`;
+  const r = spawnSync("script", ["-qec", innerCmd, "/dev/null"], {
+    encoding: "utf8",
+    timeout: 90000,
+    env: { PATH: process.env.PATH || "/usr/local/bin:/usr/bin:/bin", LANG: "C.UTF-8" },
+    input: "",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  const stateFiles = cleanup(iso);
+  const stdoutClean = stripAnsi(r.stdout ?? "");
+  const stderrRaw = !merged && fs.existsSync(errFile) ? fs.readFileSync(errFile, "utf8") : "";
+  const stderrClean = stripAnsi(stderrRaw);
+  return {
+    id, mode: "pty", merged, invalidConfig, args,
+    exit: r.status, signal: r.signal,
+    stdoutRaw: r.stdout ?? "", stdoutClean,
+    stderrRaw: merged ? "" : stderrRaw, stderrClean,
+    stderrRawBytes: merged ? null : Buffer.byteLength(stderrRaw),
+    stderrCleanBytes: merged ? null : Buffer.byteLength(stderrClean),
+    stateFilesCreated: stateFiles,
+  };
+}
+
+function runPiped({ id, args, invalidConfig }) {
+  const iso = makeIsolated(invalidConfig, id);
+  const r = spawnSync(nodeBin, [entry, ...args], {
+    encoding: "utf8",
+    timeout: 90000,
+    env: iso.env,
+    input: "",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  const stateFiles = cleanup(iso);
+  return {
+    id, mode: "piped", invalidConfig, args,
+    exit: r.status, signal: r.signal,
+    stdoutRaw: r.stdout ?? "", stdoutClean: stripAnsi(r.stdout ?? ""),
+    stderrRaw: r.stderr ?? "", stderrClean: stripAnsi(r.stderr ?? ""),
+    stderrRawBytes: Buffer.byteLength(r.stderr ?? ""),
+    stderrCleanBytes: Buffer.byteLength(stripAnsi(r.stderr ?? "")),
+    stateFilesCreated: stateFiles,
+  };
+}
+
+const scenarios = [
+  { key: "bare-fresh", args: (g) => ["models", g], invalidConfig: false },
+  { key: "bare-invalid", args: (g) => ["models", g], invalidConfig: true },
+  { key: "help-flag", args: (g) => ["models", g, "--help"], invalidConfig: false },
+  { key: "help-sub", args: (g) => ["models", g, "help"], invalidConfig: false },
+  { key: "help-leaf", args: (g) => ["models", g, "help", "list"], invalidConfig: false },
+  { key: "agent-before", args: (g) => ["models", "--agent", "worker", g], invalidConfig: false },
+  { key: "agent-after", args: (g) => ["models", g, "--agent", "worker"], invalidConfig: false },
+  { key: "agent-before-invalid", args: (g) => ["models", "--agent", "worker", g], invalidConfig: true },
+  { key: "leaf-list-invalid", args: (g) => ["models", g, "list", "--plain"], invalidConfig: true },
+  { key: "unknown", args: (g) => ["models", g, "nope"], invalidConfig: false },
+  { key: "json-bare", args: (g) => ["models", g, "--json"], invalidConfig: false },
+];
+
+const groups = ["image-fallbacks", "fallbacks"];
+const results = {};
+console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+
+for (const group of groups) {
+  for (const sc of scenarios) {
+    for (const variant of ["pty-split", "pty-merged", "piped"]) {
+      // Keep runtime bounded: run all variants for primary 4 help scenarios + agent scenarios,
+      // and piped + pty-split for remaining controls.
+      const primary = ["bare-fresh", "bare-invalid", "agent-before", "agent-after", "agent-before-invalid"].includes(sc.key);
+      if (!primary && variant === "pty-merged") continue;
+      const id = `${group}--${sc.key}--${variant}`;
+      const args = sc.args(group);
+      const common = { id, args, invalidConfig: sc.invalidConfig };
+      const res = variant === "pty-merged"
+        ? runPty({ ...common, merged: true })
+        : variant === "pty-split"
+          ? runPty({ ...common, merged: false })
+          : runPiped(common);
+      results[id] = res;
+      const firstOut = (stripAnsi(res.stdoutClean).split("\n").find((l) => l.trim()) || "");
+      const firstErr = (res.stderrClean.split("\n").find((l) => l.trim()) || "");
+      console.log(`CASE ${id} | exit=${res.exit} | stderrRawB=${res.stderrRawBytes} | stderrCleanB=${res.stderrCleanBytes} | stdoutB=${Buffer.byteLength(res.stdoutRaw)} | stateFiles=${res.stateFilesCreated.length} | outFirst=${JSON.stringify(firstOut)} | errFirst=${JSON.stringify(firstErr)}`);
+    }
+  }
+}
+
+// Full raw transcript dump for image-fallbacks on HEAD so body can embed verbatim blocks.
+if (label === "HEAD") {
+  console.log("\n##### BEGIN VERBATIM TRANSCRIPTS (HEAD, image-fallbacks, OPENCLAW_HIDE_BANNER unset) #####");
+  const pick = [
+    "image-fallbacks--bare-fresh--pty-split",
+    "image-fallbacks--bare-fresh--pty-merged",
+    "image-fallbacks--bare-fresh--piped",
+    "image-fallbacks--bare-invalid--pty-split",
+    "image-fallbacks--bare-invalid--pty-merged",
+    "image-fallbacks--bare-invalid--piped",
+    "image-fallbacks--agent-before--piped",
+    "image-fallbacks--agent-after--piped",
+    "fallbacks--agent-before--piped",
+  ];
+  for (const id of pick) {
+    const r = results[id];
+    console.log(`\n----- VERBATIM ${id} -----`);
+    console.log(`$ node dist/entry.js ${r.args.join(" ")}${r.invalidConfig ? "   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)" : ""}`);
+    console.log(`mode=${r.mode}${r.merged ? " (stdin/stdout/stderr all on one PTY)" : r.mode === "pty" ? " (stdin/stdout on PTY, stderr captured separately)" : " (stdin/stdout/stderr pipes, captured separately)"} | exit=${r.exit} | stderrRawBytes=${r.stderrRawBytes} | stateFilesCreated=${JSON.stringify(r.stateFilesCreated)}`);
+    if (r.mode === "pty" && !r.merged) {
+      console.log("[stdout on PTY, ANSI/CR-stripped for display]");
+      process.stdout.write(r.stdoutClean);
+      if (!r.stdoutClean.endsWith("\n")) process.stdout.write("\n");
+      console.log("[stderr file, raw byte count=" + Buffer.byteLength(r.stderrRaw) + "]");
+      if (r.stderrRaw) process.stdout.write(stripAnsi(r.stderrRaw));
+    } else if (r.mode === "pty" && r.merged) {
+      console.log("[merged PTY transcript, ANSI/CR-stripped for display]");
+      process.stdout.write(r.stdoutClean);
+      if (!r.stdoutClean.endsWith("\n")) process.stdout.write("\n");
+    } else {
+      console.log(`[stdout pipe, ${Buffer.byteLength(r.stdoutRaw)} raw bytes, verbatim]`);
+      process.stdout.write(r.stdoutRaw);
+      if (!r.stdoutRaw.endsWith("\n")) process.stdout.write("\n");
+      console.log(`[stderr pipe, ${Buffer.byteLength(r.stderrRaw)} raw bytes, ANSI-stripped]`);
+      process.stdout.write(stripAnsi(r.stderrRaw));
+      if (r.stderrRaw && !stripAnsi(r.stderrRaw).endsWith("\n")) process.stdout.write("\n");
+    }
+  }
+  console.log("\n##### END VERBATIM TRANSCRIPTS #####");
+}
+
+fs.writeFileSync(path.join(outDir, `${label}.json`), JSON.stringify(results, null, 2));
+
+DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+
+      - name: Build HEAD dist at exact da8e89205b
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout --detach da8e89205bcdb8b384cb5af2def6ac9b637b7e65
+          test "$(git rev-parse HEAD)" = "da8e89205bcdb8b384cb5af2def6ac9b637b7e65"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="da8e89205bcdb8b384cb5af2def6ac9b637b7e65") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run proof matrix on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" /tmp/proof-out | tee /tmp/proof-head.log
+
+      - name: Build REV1 dist at exact 43f72d5d37
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout --detach 43f72d5d377448274c65a89fe17f7f4c7d786822
+          test "$(git rev-parse HEAD)" = "43f72d5d377448274c65a89fe17f7f4c7d786822"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="43f72d5d377448274c65a89fe17f7f4c7d786822") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run proof matrix on REV1 dist (previous reviewed head)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs REV1 . "$(command -v node)" /tmp/proof-out | tee /tmp/proof-rev1.log
+
+      - name: Build BASE dist at exact a20729eb98
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout --detach a20729eb98ea0fa045c374f628720d9c69791e13
+          test "$(git rev-parse HEAD)" = "a20729eb98ea0fa045c374f628720d9c69791e13"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="a20729eb98ea0fa045c374f628720d9c69791e13") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run proof matrix on BASE dist (clean main base)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" /tmp/proof-out | tee /tmp/proof-base.log
+
+      - name: Upload proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-237393-v2
+          path: |
+            /tmp/proof-out
+            /tmp/proof-head.log
+            /tmp/proof-rev1.log
+            /tmp/proof-base.log
+          retention-days: 30
+
+  vitest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: da8e89205bcdb8b384cb5af2def6ac9b637b7e65
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/models-cli.test.ts src/cli/program/preaction.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run vitest on BASE with only HEAD models-cli.test.ts overlaid
+        shell: bash
+        run: |
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin a20729eb98ea0fa045c374f628720d9c69791e13
+          git checkout --detach a20729eb98ea0fa045c374f628720d9c69791e13
+          test "$(git rev-parse HEAD)" = "a20729eb98ea0fa045c374f628720d9c69791e13"
+          git checkout da8e89205bcdb8b384cb5af2def6ac9b637b7e65 -- src/cli/models-cli.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/models-cli.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-base-overlay.log
+          echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base-overlay.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi
+      - name: Run vitest on REV1 with only HEAD models-cli.test.ts overlaid
+        shell: bash
+        run: |
+          cd src
+          git fetch --depth=1 origin 43f72d5d377448274c65a89fe17f7f4c7d786822
+          git checkout --detach 43f72d5d377448274c65a89fe17f7f4c7d786822
+          test "$(git rev-parse HEAD)" = "43f72d5d377448274c65a89fe17f7f4c7d786822"
+          git checkout da8e89205bcdb8b384cb5af2def6ac9b637b7e65 -- src/cli/models-cli.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/models-cli.test.ts --maxWorkers=1 > /tmp/vitest-rev1-overlay.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-rev1-overlay.log
+          echo "REV1_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-rev1-overlay.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected REV1 with HEAD tests to fail"; exit 1; fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-237393-v2
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base-overlay.log
+            /tmp/vitest-rev1-overlay.log
+          retention-days: 30
