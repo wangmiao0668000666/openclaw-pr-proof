@@ -1,0 +1,229 @@
+name: Proof-model-catalog-own-provider-keys
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: 3d29acfa2602586fc22174ecd18aa2cf07fe07ec
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/model-catalog-own-proof
+          cat > /tmp/model-catalog-own-proof/model-catalog-own-provider-keys-proof.mjs <<'PROOF_EOF'
+          #!/usr/bin/env node
+          // Runs production remote model catalog lookups (getRemoteModelCatalogProviderOverlay,
+          // getRemoteModelCatalogProviderRecommendations, readRemoteModelCatalogProviderRecommendations)
+          // and the model picker recommendation ranker on the checked-out source tree via tsx, for
+          // provider ids that match inherited Object.prototype properties, and prints one JSON object.
+          // Usage: node --import ./scripts/tsx.mjs model-catalog-own-provider-keys-proof.mjs <LABEL> <treeDir>
+
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir] = process.argv.slice(2);
+          if (!label || !treeDir) {
+            throw new Error("usage: model-catalog-own-provider-keys-proof.mjs <LABEL> <treeDir>");
+          }
+
+          const overlay = await import(
+            pathToFileURL(path.join(treeDir, "src/model-catalog/remote-overlay.ts")).href
+          );
+          const order = await import(
+            pathToFileURL(path.join(treeDir, "src/agents/model-catalog-order.ts")).href
+          );
+
+          const INHERITED = ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__"];
+          const PROVIDERS = [...INHERITED, "anthropic"];
+
+          function run(fn) {
+            try {
+              return { ok: fn() };
+            } catch (error) {
+              return { error: String(error?.message ?? error) };
+            }
+          }
+
+          function describe(value) {
+            if (value === undefined) {
+              return { type: "undefined" };
+            }
+            if (value === null) {
+              return { type: "null" };
+            }
+            if (typeof value === "string") {
+              return { type: "string", value };
+            }
+            if (Array.isArray(value)) {
+              return { type: "array", value };
+            }
+            if (typeof value === "function") {
+              return { type: "function", name: value.name };
+            }
+            if (typeof value === "object") {
+              return {
+                type: "object",
+                ctor: value.constructor?.name ?? null,
+                models: Array.isArray(value.models) ? value.models.length : null,
+              };
+            }
+            return { type: typeof value };
+          }
+
+          const snapshot = {
+            sourceUrl: "https://catalog.openclaw.ai/models/v3/catalog.json",
+            generatedAt: 200,
+            revision: "proof-revision",
+            providers: { anthropic: { models: [{ id: "new" }] } },
+            recommendations: { anthropic: ["new"] },
+            pricing: {},
+            upstreamPricing: {},
+          };
+          const cfg = {};
+
+          const inside = overlay.withRemoteModelCatalogSnapshot(snapshot, () =>
+            PROVIDERS.map((provider) => ({
+              provider,
+              overlay: run(() =>
+                describe(overlay.getRemoteModelCatalogProviderOverlay(cfg, provider)),
+              ),
+              recommendations: run(() =>
+                describe(overlay.getRemoteModelCatalogProviderRecommendations(cfg, provider)),
+              ),
+              rank: run(() => {
+                const rank = order.createModelPickerRecommendationRank(cfg);
+                return rank({ provider, id: "new" }) ?? null;
+              }),
+            })),
+          );
+
+          const inheritedFromEmpty = overlay.withRemoteModelCatalogSnapshot(
+            {
+              sourceUrl: snapshot.sourceUrl,
+              generatedAt: 300,
+              revision: "empty",
+              providers: {},
+              recommendations: {},
+              pricing: {},
+              upstreamPricing: {},
+            },
+            () =>
+              PROVIDERS.map((provider) => ({
+                provider,
+                overlay: run(() =>
+                  describe(overlay.getRemoteModelCatalogProviderOverlay(cfg, provider)),
+                ),
+                recommendations: run(() =>
+                  describe(overlay.getRemoteModelCatalogProviderRecommendations(cfg, provider)),
+                ),
+              })),
+          );
+
+          console.log(
+            JSON.stringify(
+              { node: process.version, label, treeDir, inside, inheritedFromEmpty },
+              null,
+              2,
+            ),
+          );
+          PROOF_EOF
+          node --check /tmp/model-catalog-own-proof/model-catalog-own-provider-keys-proof.mjs
+
+      - name: Run proof on HEAD twice and vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "3d29acfa2602586fc22174ecd18aa2cf07fe07ec"
+          test -z "$(git status --porcelain)"
+          echo "HEAD=$(git rev-parse HEAD)"
+          node --import ./scripts/tsx.mjs /tmp/model-catalog-own-proof/model-catalog-own-provider-keys-proof.mjs HEAD . > /tmp/proof-head-run1.json
+          node --import ./scripts/tsx.mjs /tmp/model-catalog-own-proof/model-catalog-own-provider-keys-proof.mjs HEAD . > /tmp/proof-head-run2.json
+          cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
+          cat /tmp/proof-head-run1.json
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/model-catalog/remote-overlay.test.ts --maxWorkers=1 | tee /tmp/vitest-head-overlay.log
+
+      - name: Checkout BASE cleanly
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 79ad57ceaf815cefae9f2a0dccb2902cdc63b9ec
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "79ad57ceaf815cefae9f2a0dccb2902cdc63b9ec"
+          test -z "$(git status --porcelain)"
+
+      - name: Run proof on BASE twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node --import ./scripts/tsx.mjs /tmp/model-catalog-own-proof/model-catalog-own-provider-keys-proof.mjs BASE . > /tmp/proof-base-run1.json
+          node --import ./scripts/tsx.mjs /tmp/model-catalog-own-proof/model-catalog-own-provider-keys-proof.mjs BASE . > /tmp/proof-base-run2.json
+          cmp /tmp/proof-base-run1.json /tmp/proof-base-run2.json
+          cat /tmp/proof-base-run1.json
+
+      - name: Run HEAD tests against BASE sources (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout 3d29acfa2602586fc22174ecd18aa2cf07fe07ec -- src/model-catalog/remote-overlay.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/model-catalog/remote-overlay.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
+          code1=$?
+          set -e
+          tail -60 /tmp/vitest-base-overlay.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base-overlay.log
+          if [ "$code1" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+
+      - name: Upload proof logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-model-catalog-own-provider-keys
+          path: |
+            /tmp/proof-head-run1.json
+            /tmp/proof-head-run2.json
+            /tmp/proof-base-run1.json
+            /tmp/proof-base-run2.json
+            /tmp/vitest-head-overlay.log
+            /tmp/vitest-base-overlay.log
+          retention-days: 30
