@@ -1,0 +1,64 @@
+name: Vitest-solo-directory-peers
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  vitest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: 4c1ad7b1649aad5e7ec3dc05a30656de82ee5ad4
+          fetch-depth: 50
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run vitest on HEAD (cli-process config)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli-process.config.ts src/cli/directory-cli.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run vitest on clean BASE with HEAD PR test file overlaid (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          git fetch --depth=1 origin a20729eb98ea0fa045c374f628720d9c69791e13
+          git checkout a20729eb98ea0fa045c374f628720d9c69791e13 -- src/cli/directory-cli.ts
+          git status --short
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli-process.config.ts src/cli/directory-cli.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-base-overlay.log
+          echo "BASE_WITH_HEAD_PR_TESTS_EXIT=$code" | tee -a /tmp/vitest-base-overlay.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE to fail"; exit 1; fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-solo-directory-peers
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base-overlay.log
+          retention-days: 30
