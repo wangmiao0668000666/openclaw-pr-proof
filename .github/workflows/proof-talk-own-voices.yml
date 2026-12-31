@@ -112,11 +112,13 @@ jobs:
 
           const ui = MODELS.map((model) => ({
             model,
-            result: run(() =>
-              typeof uiSchema.readOwnVoiceMapEntry === "function"
-                ? uiSchema.readOwnVoiceMapEntry(voicesByModel, model)
-                : { missingExport: "readOwnVoiceMapEntry" },
-            ),
+            result: run(() => {
+              if (typeof uiSchema.readOwnVoiceMapEntry !== "function") {
+                return { missingExport: "readOwnVoiceMapEntry" };
+              }
+              const entry = uiSchema.readOwnVoiceMapEntry(voicesByModel, model);
+              return { entry: entry === undefined ? null : entry };
+            }),
           }));
 
           console.log(
@@ -142,7 +144,7 @@ jobs:
           cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
           cat /tmp/proof-head-run1.json
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/plugin-sdk/realtime-voice.test.ts --maxWorkers=1 | tee /tmp/vitest-head-plugin-sdk.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.plugin-sdk.config.ts src/plugin-sdk/realtime-voice.test.ts --maxWorkers=1 | tee /tmp/vitest-head-plugin-sdk.log
           node scripts/run-vitest.mjs run --config test/vitest/vitest.gateway-database-workers.config.ts src/gateway/talk/handlers/client-create-authority.test.ts --maxWorkers=1 | tee /tmp/vitest-head-client-create.log
           node scripts/run-vitest.mjs run --config test/vitest/vitest.infra.config.ts src/gateway/talk/handlers/target.test.ts --maxWorkers=1 | tee /tmp/vitest-head-target.log
           node scripts/run-vitest.mjs run --config test/vitest/vitest.extension-discord.config.ts extensions/discord/src/voice/realtime-voice-selection.test.ts --maxWorkers=1 | tee /tmp/vitest-head-discord.log
@@ -179,7 +181,7 @@ jobs:
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/plugin-sdk/realtime-voice.test.ts --maxWorkers=1 > /tmp/vitest-base-plugin-sdk.log 2>&1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.plugin-sdk.config.ts src/plugin-sdk/realtime-voice.test.ts --maxWorkers=1 > /tmp/vitest-base-plugin-sdk.log 2>&1
           code1=$?
           node scripts/run-vitest.mjs run --config test/vitest/vitest.gateway-database-workers.config.ts src/gateway/talk/handlers/client-create-authority.test.ts --maxWorkers=1 > /tmp/vitest-base-client-create.log 2>&1
           code2=$?
