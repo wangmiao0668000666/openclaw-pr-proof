@@ -171,7 +171,7 @@ jobs:
           cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
           cat /tmp/proof-head-run1.json
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/model-catalog/remote-overlay.test.ts --maxWorkers=1 | tee /tmp/vitest-head-overlay.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-src.config.ts src/model-catalog/remote-overlay.test.ts --maxWorkers=1 | tee /tmp/vitest-head-overlay.log
 
       - name: Checkout BASE cleanly
         shell: bash
@@ -204,7 +204,7 @@ jobs:
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/model-catalog/remote-overlay.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-src.config.ts src/model-catalog/remote-overlay.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
           code1=$?
           set -e
           tail -60 /tmp/vitest-base-overlay.log
