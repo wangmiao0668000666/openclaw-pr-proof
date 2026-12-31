@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: b414523fb2cd287d6d051ca1a2a468e12ce37d8b
+          ref: bf7576ddf7323a77aba39f33cb3f73493e34b89c
           fetch-depth: 1
           path: src
 
@@ -308,7 +308,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "b414523fb2cd287d6d051ca1a2a468e12ce37d8b"
+          test "$(git rev-parse HEAD)" = "bf7576ddf7323a77aba39f33cb3f73493e34b89c"
           test -z "$(git status --porcelain)"
           echo "HEAD=$(git rev-parse HEAD)"
 
@@ -320,11 +320,11 @@ jobs:
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
-          export GIT_COMMIT="b414523fb2cd287d6d051ca1a2a468e12ce37d8b"
+          export GIT_COMMIT="bf7576ddf7323a77aba39f33cb3f73493e34b89c"
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="b414523fb2cd287d6d051ca1a2a468e12ce37d8b") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="bf7576ddf7323a77aba39f33cb3f73493e34b89c") throw new Error("build-info commit mismatch: "+b.commit)'
 
       - name: Run vitest on HEAD
         shell: bash
@@ -333,7 +333,7 @@ jobs:
           cd src
           export OPENCLAW_VITEST_RUNTIME=node
           export NO_COLOR=1
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/cli/models-order-help.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+          node scripts/run-vitest.mjs run src/cli/models-order-help.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
 
       - name: Run PTY and non-PTY proof on HEAD dist (banner unset, unfiltered stderr)
         shell: bash
@@ -341,6 +341,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/pty-proof-head
           cd src
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/program/preaction.test.ts --maxWorkers=1 | tee /tmp/vitest-preaction-head.log
           node /tmp/proof-driver/pty-bare-help-proof.mjs HEAD . "models" "auth" "order" "$(command -v node)" /tmp/pty-proof-head
 
       - name: Checkout BASE ad5e4b2a1162 cleanly
@@ -385,8 +386,8 @@ jobs:
           cd src
           export OPENCLAW_VITEST_RUNTIME=node
           export NO_COLOR=1
-          git checkout b414523fb2cd287d6d051ca1a2a468e12ce37d8b -- src/cli/models-order-help.test.ts
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/cli/models-order-help.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
+          git checkout bf7576ddf7323a77aba39f33cb3f73493e34b89c -- src/cli/models-order-help.test.ts
+          node scripts/run-vitest.mjs run src/cli/models-order-help.test.ts --maxWorkers=1 > /tmp/vitest-base-overlay.log 2>&1
           code=$?
           cat /tmp/vitest-base-overlay.log
           git checkout 9cd20687801d8ea6871bed1872a5aee79b5228bd -- .
