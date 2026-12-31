@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "aeec5bc24dcd3d649d621b4ab86f1d4f0661915b"
+          ref: "bd334ae5a8901746cf6ba9377f6c72ba3cba3ece"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          git fetch --no-tags origin aeec5bc24dcd3d649d621b4ab86f1d4f0661915b
+          git fetch --no-tags origin bd334ae5a8901746cf6ba9377f6c72ba3cba3ece
           git fetch --deepen=100 https://github.com/openclaw/openclaw.git main
           git update-ref refs/remotes/origin/main 9cd20687801d8ea6871bed1872a5aee79b5228bd
           pnpm check:source-comments --base 9cd20687801d8ea6871bed1872a5aee79b5228bd --no-merge-base
@@ -56,8 +56,8 @@ jobs:
           git fetch --depth=1 origin 9cd20687801d8ea6871bed1872a5aee79b5228bd
           git checkout -f --detach 9cd20687801d8ea6871bed1872a5aee79b5228bd
           test "$(git rev-parse HEAD)" = "9cd20687801d8ea6871bed1872a5aee79b5228bd"
-          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git aeec5bc24dcd3d649d621b4ab86f1d4f0661915b
-          git checkout aeec5bc24dcd3d649d621b4ab86f1d4f0661915b -- src/cli/models-order-help.test.ts
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git bd334ae5a8901746cf6ba9377f6c72ba3cba3ece
+          git checkout bd334ae5a8901746cf6ba9377f6c72ba3cba3ece -- src/cli/models-order-help.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
@@ -78,8 +78,8 @@ jobs:
           git fetch --depth=1 origin 770dd28d0b871613463fbdd1e7da789ceee54a9c
           git checkout -f --detach 770dd28d0b871613463fbdd1e7da789ceee54a9c
           test "$(git rev-parse HEAD)" = "770dd28d0b871613463fbdd1e7da789ceee54a9c"
-          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git aeec5bc24dcd3d649d621b4ab86f1d4f0661915b
-          git checkout aeec5bc24dcd3d649d621b4ab86f1d4f0661915b -- src/cli/models-order-help.test.ts
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git bd334ae5a8901746cf6ba9377f6c72ba3cba3ece
+          git checkout bd334ae5a8901746cf6ba9377f6c72ba3cba3ece -- src/cli/models-order-help.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
@@ -108,7 +108,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "aeec5bc24dcd3d649d621b4ab86f1d4f0661915b"
+          ref: "bd334ae5a8901746cf6ba9377f6c72ba3cba3ece"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -333,7 +333,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "aeec5bc24dcd3d649d621b4ab86f1d4f0661915b"
+          test "$(git rev-parse HEAD)" = "bd334ae5a8901746cf6ba9377f6c72ba3cba3ece"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
