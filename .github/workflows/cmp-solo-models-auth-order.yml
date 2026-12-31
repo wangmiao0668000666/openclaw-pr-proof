@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: c525ede881577ba97b32b830a46c4f4cd081e265
+          ref: cc4f543bbe9eb01b95295f776587db2235852da1
           fetch-depth: 1
           path: src
 
@@ -242,11 +242,11 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "c525ede881577ba97b32b830a46c4f4cd081e265"
+          test "$(git rev-parse HEAD)" = "cc4f543bbe9eb01b95295f776587db2235852da1"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
-          export GIT_COMMIT="c525ede881577ba97b32b830a46c4f4cd081e265"
+          export GIT_COMMIT="cc4f543bbe9eb01b95295f776587db2235852da1"
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
