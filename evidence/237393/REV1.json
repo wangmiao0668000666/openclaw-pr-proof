@@ -1,0 +1,1074 @@
+{
+  "image-fallbacks--bare-fresh--pty-split": {
+    "id": "image-fallbacks--bare-fresh--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--bare-fresh--pty-merged": {
+    "id": "image-fallbacks--bare-fresh--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--bare-fresh--piped": {
+    "id": "image-fallbacks--bare-fresh--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--bare-invalid--pty-split": {
+    "id": "image-fallbacks--bare-invalid--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--bare-invalid--pty-merged": {
+    "id": "image-fallbacks--bare-invalid--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--bare-invalid--piped": {
+    "id": "image-fallbacks--bare-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--help-flag--pty-split": {
+    "id": "image-fallbacks--help-flag--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(43f72d5)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n\u001b[0m\u001b[?25h\u001b[?1000l\u001b[?1002l\u001b[?1003l\u001b[?1006l\u001b[?2004l\u001b[<u\u001b[>4;0m",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n\u001b[<u\u001b[>4;0m",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--help-flag--piped": {
+    "id": "image-fallbacks--help-flag--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--help-sub--pty-split": {
+    "id": "image-fallbacks--help-sub--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(43f72d5)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--help-sub--piped": {
+    "id": "image-fallbacks--help-sub--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--help-leaf--pty-split": {
+    "id": "image-fallbacks--help-leaf--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "help",
+      "list"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(43f72d5)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks list [options]\r\n\r\nList image fallback models\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n  \u001b[38;5;215m--json\u001b[39m      Output JSON (default: false)\r\n  \u001b[38;5;215m--plain\u001b[39m     Plain output (default: false)\r\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks list [options]\n\nList image fallback models\n\nOptions:\n  -h, --help  Display help for command\n  --json      Output JSON (default: false)\n  --plain     Plain output (default: false)\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--help-leaf--piped": {
+    "id": "image-fallbacks--help-leaf--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "help",
+      "list"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks list [options]\n\nList image fallback models\n\nOptions:\n  -h, --help  Display help for command\n  --json      Output JSON (default: false)\n  --plain     Plain output (default: false)\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models image-fallbacks list [options]\n\nList image fallback models\n\nOptions:\n  -h, --help  Display help for command\n  --json      Output JSON (default: false)\n  --plain     Plain output (default: false)\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-before--pty-split": {
+    "id": "image-fallbacks--agent-before--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-before--pty-merged": {
+    "id": "image-fallbacks--agent-before--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-before--piped": {
+    "id": "image-fallbacks--agent-before--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-after--pty-split": {
+    "id": "image-fallbacks--agent-after--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--agent",
+      "worker"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-after--pty-merged": {
+    "id": "image-fallbacks--agent-after--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--agent",
+      "worker"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[38;5;167mOpenClaw does not recognize option \"--agent\".\u001b[39m\r\n\u001b[38;5;138mTry:\u001b[39m \u001b[38;5;209mopenclaw models image-fallbacks --help\u001b[39m\r\n",
+    "stdoutClean": "│\n◇  \nOpenClaw does not recognize option \"--agent\".\nTry: openclaw models image-fallbacks --help\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-after--piped": {
+    "id": "image-fallbacks--agent-after--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--agent",
+      "worker"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw does not recognize option \"--agent\".\nTry: openclaw models image-fallbacks --help\n",
+    "stderrClean": "OpenClaw does not recognize option \"--agent\".\nTry: openclaw models image-fallbacks --help\n",
+    "stderrRawBytes": 90,
+    "stderrCleanBytes": 90,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-before-invalid--pty-split": {
+    "id": "image-fallbacks--agent-before-invalid--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-before-invalid--pty-merged": {
+    "id": "image-fallbacks--agent-before-invalid--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models image-fallbacks [options] [command]\r\n\r\nManage image model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add an image fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all image fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List image fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove an image fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--agent-before-invalid--piped": {
+    "id": "image-fallbacks--agent-before-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "image-fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stdoutClean": "Usage: openclaw models image-fallbacks [options] [command]\n\nManage image model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add an image fallback model\n  clear       Clear all image fallback models\n  help        Display help for command\n  list        List image fallback models\n  remove      Remove an image fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--leaf-list-invalid--pty-split": {
+    "id": "image-fallbacks--leaf-list-invalid--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "list",
+      "--plain"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--leaf-list-invalid--piped": {
+    "id": "image-fallbacks--leaf-list-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "list",
+      "--plain"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw config is invalid\nFile: /tmp/oc-REV1-image-fallbacks--leaf-list-invalid--piped-work-JhMmUx/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nFix: openclaw doctor --fix\nInspect: openclaw config validate\n",
+    "stderrClean": "OpenClaw config is invalid\nFile: /tmp/oc-REV1-image-fallbacks--leaf-list-invalid--piped-work-JhMmUx/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nFix: openclaw doctor --fix\nInspect: openclaw config validate\n",
+    "stderrRawBytes": 242,
+    "stderrCleanBytes": 242,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--unknown--pty-split": {
+    "id": "image-fallbacks--unknown--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "nope"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--unknown--piped": {
+    "id": "image-fallbacks--unknown--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "nope"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw models image-fallbacks has no command \"nope\".\nTry: openclaw models image-fallbacks --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrClean": "OpenClaw models image-fallbacks has no command \"nope\".\nTry: openclaw models image-fallbacks --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrRawBytes": 134,
+    "stderrCleanBytes": 134,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--json-bare--pty-split": {
+    "id": "image-fallbacks--json-bare--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--json"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "{\r\n  \"ok\": false,\r\n  \"error\": {\r\n    \"type\": \"cli_error\",\r\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models image-fallbacks --help\"\r\n  }\r\n}\r\n",
+    "stdoutClean": "{\n  \"ok\": false,\n  \"error\": {\n    \"type\": \"cli_error\",\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models image-fallbacks --help\"\n  }\n}\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "image-fallbacks--json-bare--piped": {
+    "id": "image-fallbacks--json-bare--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "image-fallbacks",
+      "--json"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "{\n  \"ok\": false,\n  \"error\": {\n    \"type\": \"cli_error\",\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models image-fallbacks --help\"\n  }\n}\n",
+    "stdoutClean": "{\n  \"ok\": false,\n  \"error\": {\n    \"type\": \"cli_error\",\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models image-fallbacks --help\"\n  }\n}\n",
+    "stderrRaw": "OpenClaw does not recognize option \"--json\".\nTry: openclaw models image-fallbacks --help\n",
+    "stderrClean": "OpenClaw does not recognize option \"--json\".\nTry: openclaw models image-fallbacks --help\n",
+    "stderrRawBytes": 89,
+    "stderrCleanBytes": 89,
+    "stateFilesCreated": []
+  },
+  "fallbacks--bare-fresh--pty-split": {
+    "id": "fallbacks--bare-fresh--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--bare-fresh--pty-merged": {
+    "id": "fallbacks--bare-fresh--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "fallbacks--bare-fresh--piped": {
+    "id": "fallbacks--bare-fresh--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--bare-invalid--pty-split": {
+    "id": "fallbacks--bare-invalid--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--bare-invalid--pty-merged": {
+    "id": "fallbacks--bare-invalid--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "fallbacks--bare-invalid--piped": {
+    "id": "fallbacks--bare-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--help-flag--pty-split": {
+    "id": "fallbacks--help-flag--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(43f72d5)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n\u001b[0m\u001b[?25h\u001b[?1000l\u001b[?1002l\u001b[?1003l\u001b[?1006l\u001b[?2004l\u001b[<u\u001b[>4;0m",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n\u001b[<u\u001b[>4;0m",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--help-flag--piped": {
+    "id": "fallbacks--help-flag--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--help-sub--pty-split": {
+    "id": "fallbacks--help-sub--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(43f72d5)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--help-sub--piped": {
+    "id": "fallbacks--help-sub--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "help"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--help-leaf--pty-split": {
+    "id": "fallbacks--help-leaf--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "help",
+      "list"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\r\n\u001b[1m\u001b[38;5;209mOpenClaw\u001b[39m\u001b[22m \u001b[38;5;216m2026.12.24\u001b[39m \u001b[38;5;138m(43f72d5)\u001b[39m\r\n\u001b[38;5;167mAll your chats, one OpenClaw.\u001b[39m\r\n\r\n\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks list [options]\r\n\r\nList fallback models\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n  \u001b[38;5;215m--json\u001b[39m      Output JSON (default: false)\r\n  \u001b[38;5;215m--plain\u001b[39m     Plain output (default: false)\r\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5)\nAll your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks list [options]\n\nList fallback models\n\nOptions:\n  -h, --help  Display help for command\n  --json      Output JSON (default: false)\n  --plain     Plain output (default: false)\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--help-leaf--piped": {
+    "id": "fallbacks--help-leaf--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "help",
+      "list"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks list [options]\n\nList fallback models\n\nOptions:\n  -h, --help  Display help for command\n  --json      Output JSON (default: false)\n  --plain     Plain output (default: false)\n",
+    "stdoutClean": "\nOpenClaw 2026.12.24 (43f72d5) — All your chats, one OpenClaw.\n\nUsage: openclaw models fallbacks list [options]\n\nList fallback models\n\nOptions:\n  -h, --help  Display help for command\n  --json      Output JSON (default: false)\n  --plain     Plain output (default: false)\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-before--pty-split": {
+    "id": "fallbacks--agent-before--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-before--pty-merged": {
+    "id": "fallbacks--agent-before--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-before--piped": {
+    "id": "fallbacks--agent-before--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-after--pty-split": {
+    "id": "fallbacks--agent-after--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--agent",
+      "worker"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-after--pty-merged": {
+    "id": "fallbacks--agent-after--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--agent",
+      "worker"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[38;5;167mOpenClaw does not recognize option \"--agent\".\u001b[39m\r\n\u001b[38;5;138mTry:\u001b[39m \u001b[38;5;209mopenclaw models fallbacks --help\u001b[39m\r\n",
+    "stdoutClean": "│\n◇  \nOpenClaw does not recognize option \"--agent\".\nTry: openclaw models fallbacks --help\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-after--piped": {
+    "id": "fallbacks--agent-after--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--agent",
+      "worker"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw does not recognize option \"--agent\".\nTry: openclaw models fallbacks --help\n",
+    "stderrClean": "OpenClaw does not recognize option \"--agent\".\nTry: openclaw models fallbacks --help\n",
+    "stderrRawBytes": 84,
+    "stderrCleanBytes": 84,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-before-invalid--pty-split": {
+    "id": "fallbacks--agent-before-invalid--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-before-invalid--pty-merged": {
+    "id": "fallbacks--agent-before-invalid--pty-merged",
+    "mode": "pty",
+    "merged": true,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[?25h\u001b[32m◇\u001b[39m  \r\n\r\u001b[2K\u001b[1m\u001b[38;5;209mUsage:\u001b[39m\u001b[22m openclaw models fallbacks [options] [command]\r\n\r\nManage model fallback list\r\n\r\n\u001b[1m\u001b[38;5;209mOptions:\u001b[39m\u001b[22m\r\n  \u001b[38;5;215m-h, --help\u001b[39m  Display help for command\r\n\r\n\u001b[1m\u001b[38;5;209mCommands:\u001b[39m\u001b[22m\r\n  \u001b[38;5;209madd\u001b[39m         Add a fallback model\r\n  \u001b[38;5;209mclear\u001b[39m       Clear all fallback models\r\n  \u001b[38;5;209mhelp\u001b[39m        Display help for command\r\n  \u001b[38;5;209mlist\u001b[39m        List fallback models\r\n  \u001b[38;5;209mremove\u001b[39m      Remove a fallback model\r\n",
+    "stdoutClean": "│\n◇  \nUsage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": null,
+    "stderrCleanBytes": null,
+    "stateFilesCreated": []
+  },
+  "fallbacks--agent-before-invalid--piped": {
+    "id": "fallbacks--agent-before-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "--agent",
+      "worker",
+      "fallbacks"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdoutRaw": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stdoutClean": "Usage: openclaw models fallbacks [options] [command]\n\nManage model fallback list\n\nOptions:\n  -h, --help  Display help for command\n\nCommands:\n  add         Add a fallback model\n  clear       Clear all fallback models\n  help        Display help for command\n  list        List fallback models\n  remove      Remove a fallback model\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--leaf-list-invalid--pty-split": {
+    "id": "fallbacks--leaf-list-invalid--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "fallbacks",
+      "list",
+      "--plain"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--leaf-list-invalid--piped": {
+    "id": "fallbacks--leaf-list-invalid--piped",
+    "mode": "piped",
+    "invalidConfig": true,
+    "args": [
+      "models",
+      "fallbacks",
+      "list",
+      "--plain"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw config is invalid\nFile: /tmp/oc-REV1-fallbacks--leaf-list-invalid--piped-work-n8SdbX/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nFix: openclaw doctor --fix\nInspect: openclaw config validate\n",
+    "stderrClean": "OpenClaw config is invalid\nFile: /tmp/oc-REV1-fallbacks--leaf-list-invalid--piped-work-n8SdbX/invalid.json\nProblem:\n  - <root>: Unrecognized key: \"unknownTopLevelKeyForTest\"\n\nFix: openclaw doctor --fix\nInspect: openclaw config validate\n",
+    "stderrRawBytes": 236,
+    "stderrCleanBytes": 236,
+    "stateFilesCreated": []
+  },
+  "fallbacks--unknown--pty-split": {
+    "id": "fallbacks--unknown--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "nope"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--unknown--piped": {
+    "id": "fallbacks--unknown--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "nope"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "",
+    "stdoutClean": "",
+    "stderrRaw": "OpenClaw models fallbacks has no command \"nope\".\nTry: openclaw models fallbacks --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrClean": "OpenClaw models fallbacks has no command \"nope\".\nTry: openclaw models fallbacks --help\nDocs: https://docs.openclaw.ai/cli\n",
+    "stderrRawBytes": 122,
+    "stderrCleanBytes": 122,
+    "stateFilesCreated": []
+  },
+  "fallbacks--json-bare--pty-split": {
+    "id": "fallbacks--json-bare--pty-split",
+    "mode": "pty",
+    "merged": false,
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--json"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "{\r\n  \"ok\": false,\r\n  \"error\": {\r\n    \"type\": \"cli_error\",\r\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models fallbacks --help\"\r\n  }\r\n}\r\n",
+    "stdoutClean": "{\n  \"ok\": false,\n  \"error\": {\n    \"type\": \"cli_error\",\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models fallbacks --help\"\n  }\n}\n",
+    "stderrRaw": "",
+    "stderrClean": "",
+    "stderrRawBytes": 0,
+    "stderrCleanBytes": 0,
+    "stateFilesCreated": []
+  },
+  "fallbacks--json-bare--piped": {
+    "id": "fallbacks--json-bare--piped",
+    "mode": "piped",
+    "invalidConfig": false,
+    "args": [
+      "models",
+      "fallbacks",
+      "--json"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdoutRaw": "{\n  \"ok\": false,\n  \"error\": {\n    \"type\": \"cli_error\",\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models fallbacks --help\"\n  }\n}\n",
+    "stdoutClean": "{\n  \"ok\": false,\n  \"error\": {\n    \"type\": \"cli_error\",\n    \"message\": \"OpenClaw does not recognize option \\\"--json\\\".\\nTry: openclaw models fallbacks --help\"\n  }\n}\n",
+    "stderrRaw": "OpenClaw does not recognize option \"--json\".\nTry: openclaw models fallbacks --help\n",
+    "stderrClean": "OpenClaw does not recognize option \"--json\".\nTry: openclaw models fallbacks --help\n",
+    "stderrRawBytes": 83,
+    "stderrCleanBytes": 83,
+    "stateFilesCreated": []
+  }
+}
