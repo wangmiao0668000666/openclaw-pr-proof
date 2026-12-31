@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: da8e89205bcdb8b384cb5af2def6ac9b637b7e65
+          ref: a1fab244c551c1fd569a2b8293c0370a6d84a5e9
           fetch-depth: 1
           path: src
 
@@ -239,14 +239,14 @@ jobs:
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
 
-      - name: Build HEAD dist at exact da8e89205b
+      - name: Build HEAD dist at exact a1fab244c5
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          git checkout --detach da8e89205bcdb8b384cb5af2def6ac9b637b7e65
-          test "$(git rev-parse HEAD)" = "da8e89205bcdb8b384cb5af2def6ac9b637b7e65"
+          git checkout --detach a1fab244c551c1fd569a2b8293c0370a6d84a5e9
+          test "$(git rev-parse HEAD)" = "a1fab244c551c1fd569a2b8293c0370a6d84a5e9"
           test -z "$(git status --porcelain)"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
@@ -255,7 +255,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="da8e89205bcdb8b384cb5af2def6ac9b637b7e65") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="a1fab244c551c1fd569a2b8293c0370a6d84a5e9") throw new Error("build-info commit mismatch: "+b.commit)'
 
       - name: Run proof matrix on HEAD dist
         shell: bash
@@ -334,7 +334,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: da8e89205bcdb8b384cb5af2def6ac9b637b7e65
+          ref: a1fab244c551c1fd569a2b8293c0370a6d84a5e9
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -366,7 +366,7 @@ jobs:
           git fetch --depth=1 origin a20729eb98ea0fa045c374f628720d9c69791e13
           git checkout --detach a20729eb98ea0fa045c374f628720d9c69791e13
           test "$(git rev-parse HEAD)" = "a20729eb98ea0fa045c374f628720d9c69791e13"
-          git checkout da8e89205bcdb8b384cb5af2def6ac9b637b7e65 -- src/cli/models-cli.test.ts
+          git checkout a1fab244c551c1fd569a2b8293c0370a6d84a5e9 -- src/cli/models-cli.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
@@ -383,7 +383,7 @@ jobs:
           git fetch --depth=1 origin 43f72d5d377448274c65a89fe17f7f4c7d786822
           git checkout --detach 43f72d5d377448274c65a89fe17f7f4c7d786822
           test "$(git rev-parse HEAD)" = "43f72d5d377448274c65a89fe17f7f4c7d786822"
-          git checkout da8e89205bcdb8b384cb5af2def6ac9b637b7e65 -- src/cli/models-cli.test.ts
+          git checkout a1fab244c551c1fd569a2b8293c0370a6d84a5e9 -- src/cli/models-cli.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
