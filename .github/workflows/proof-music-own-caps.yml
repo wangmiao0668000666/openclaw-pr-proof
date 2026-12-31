@@ -1,0 +1,238 @@
+name: Proof-music-own-caps
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: 50a2095e02338e8949a0baa84ca88524e864291f
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/music-own-proof
+          cat > /tmp/music-own-proof/music-own-model-caps-proof.mjs <<'PROOF_EOF'
+          #!/usr/bin/env node
+          // Runs the production music-generation runtime (generateMusic) against an in-memory provider
+          // on the checked-out source tree via tsx, for model names that match inherited Object.prototype
+          // properties, and prints one JSON object of provider requests and errors.
+          // Usage: node --import ./scripts/tsx.mjs music-own-model-caps-proof.mjs <LABEL> <treeDir>
+
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir] = process.argv.slice(2);
+          if (!label || !treeDir) {
+            throw new Error("usage: music-own-model-caps-proof.mjs <LABEL> <treeDir>");
+          }
+
+          const { generateMusic } = await import(
+            pathToFileURL(path.join(treeDir, "src/music-generation/runtime.ts")).href
+          );
+
+          const INHERITED = ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__"];
+          const MODELS = [...INHERITED, "own", "song", "unknown-model"];
+
+          function makeProvider(received) {
+            return {
+              id: "music",
+              capabilities: {
+                generate: {
+                  supportsLyrics: false,
+                  supportsInstrumental: false,
+                  supportsLyricsByModel: { own: true },
+                  supportsInstrumentalByModel: { own: true },
+                  supportsDuration: true,
+                  maxDurationSeconds: 30,
+                  durationConstraintsByModel: { own: { minSeconds: 5, maxSeconds: 10 } },
+                  supportsFormat: true,
+                  supportedFormats: ["mp3"],
+                  supportedFormatsByModel: { own: ["wav"] },
+                },
+                edit: {
+                  enabled: true,
+                  maxInputImages: 1,
+                  maxInputImagesByModel: { song: 0 },
+                },
+              },
+              generateMusic: async (req) => {
+                received.push({
+                  lyrics: req.lyrics,
+                  instrumental: req.instrumental,
+                  durationSeconds: req.durationSeconds,
+                  format: req.format,
+                });
+                return {
+                  tracks: [{ buffer: Buffer.from("mp3-bytes"), mimeType: "audio/mpeg" }],
+                  model: req.model,
+                };
+              },
+            };
+          }
+
+          async function runCase(params) {
+            const received = [];
+            const provider = makeProvider(received);
+            try {
+              const result = await generateMusic(
+                { cfg: {}, prompt: "play a synth line", autoProviderFallback: false, ...params },
+                {
+                  getProvider: (id) => (id === "music" ? provider : undefined),
+                  listProviders: () => [provider],
+                },
+              );
+              return {
+                received,
+                ignoredOverrides: result.ignoredOverrides,
+                normalization: result.normalization ?? null,
+              };
+            } catch (error) {
+              return { received, error: String(error?.message ?? error) };
+            }
+          }
+
+          const overrides = {};
+          for (const model of MODELS) {
+            overrides[model] = await runCase({
+              modelOverride: `music/${model}`,
+              lyrics: "rise up",
+              instrumental: true,
+              durationSeconds: 45,
+              format: "wav",
+            });
+          }
+
+          const ownDuration = await runCase({
+            modelOverride: "music/own",
+            lyrics: "rise up",
+            instrumental: true,
+            durationSeconds: 7,
+            format: "wav",
+          });
+
+          const editLimit = {};
+          for (const model of MODELS) {
+            editLimit[model] = await runCase({
+              modelOverride: `music/${model}`,
+              inputImages: [
+                { url: "https://example.test/a.png" },
+                { url: "https://example.test/b.png" },
+              ],
+            });
+          }
+
+          console.log(
+            JSON.stringify(
+              { node: process.version, label, treeDir, overrides, ownDuration, editLimit },
+              null,
+              2,
+            ),
+          );
+          PROOF_EOF
+          node --check /tmp/music-own-proof/music-own-model-caps-proof.mjs
+
+      - name: Run proof on HEAD twice and vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "50a2095e02338e8949a0baa84ca88524e864291f"
+          test -z "$(git status --porcelain)"
+          echo "HEAD=$(git rev-parse HEAD)"
+          node --import ./scripts/tsx.mjs /tmp/music-own-proof/music-own-model-caps-proof.mjs HEAD . > /tmp/proof-head-run1.json
+          node --import ./scripts/tsx.mjs /tmp/music-own-proof/music-own-model-caps-proof.mjs HEAD . > /tmp/proof-head-run2.json
+          cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
+          cat /tmp/proof-head-run1.json
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-src.config.ts src/music-generation/runtime.test.ts --maxWorkers=1 | tee /tmp/vitest-head-runtime.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/music-generation/capabilities.test.ts --maxWorkers=1 | tee /tmp/vitest-head-capabilities.log
+
+      - name: Checkout BASE cleanly
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 964685d68f77c5734b312d6c3c5a65c729d0a556
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "964685d68f77c5734b312d6c3c5a65c729d0a556"
+          test -z "$(git status --porcelain)"
+
+      - name: Run proof on BASE twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node --import ./scripts/tsx.mjs /tmp/music-own-proof/music-own-model-caps-proof.mjs BASE . > /tmp/proof-base-run1.json
+          node --import ./scripts/tsx.mjs /tmp/music-own-proof/music-own-model-caps-proof.mjs BASE . > /tmp/proof-base-run2.json
+          cmp /tmp/proof-base-run1.json /tmp/proof-base-run2.json
+          cat /tmp/proof-base-run1.json
+
+      - name: Run HEAD tests against BASE sources (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout 50a2095e02338e8949a0baa84ca88524e864291f -- src/music-generation/capabilities.ts src/music-generation/runtime.ts src/music-generation/capabilities.test.ts src/music-generation/runtime.test.ts
+          git checkout 964685d68f77c5734b312d6c3c5a65c729d0a556 -- src/music-generation/capabilities.ts src/music-generation/runtime.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-src.config.ts src/music-generation/runtime.test.ts --maxWorkers=1 > /tmp/vitest-base-runtime.log 2>&1
+          runtime_code=$?
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/music-generation/capabilities.test.ts --maxWorkers=1 > /tmp/vitest-base-capabilities.log 2>&1
+          capabilities_code=$?
+          set -e
+          cat /tmp/vitest-base-runtime.log
+          cat /tmp/vitest-base-capabilities.log
+          echo "BASE_RUNTIME_EXIT=$runtime_code" | tee -a /tmp/vitest-base-runtime.log
+          echo "BASE_CAPABILITIES_EXIT=$capabilities_code" | tee -a /tmp/vitest-base-capabilities.log
+          if [ "$runtime_code" -eq 0 ] || [ "$capabilities_code" -eq 0 ]; then
+            echo "ERROR: expected both BASE test runs to fail"
+            exit 1
+          fi
+
+      - name: Upload proof logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-music-own-caps
+          path: |
+            /tmp/proof-head-run1.json
+            /tmp/proof-head-run2.json
+            /tmp/proof-base-run1.json
+            /tmp/proof-base-run2.json
+            /tmp/vitest-head-runtime.log
+            /tmp/vitest-head-capabilities.log
+            /tmp/vitest-base-runtime.log
+            /tmp/vitest-base-capabilities.log
+          retention-days: 30
