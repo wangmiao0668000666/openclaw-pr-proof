@@ -111,9 +111,10 @@ jobs:
             });
           }
 
-          const aliases = {};
+          const aliases = [];
           for (const model of MODELS) {
-            aliases[model] = {
+            aliases.push({
+              model,
               findCliModelAlias: capture(() => helpers.findCliModelAlias(model, backendConfig)),
               normalizeCliModel: capture(() => helpers.normalizeCliModel(model, backendConfig)),
               claudeSelection: capture(() => native.resolveCliModelSelection(model, claudeBackend)),
@@ -126,7 +127,7 @@ jobs:
                   useResume: false,
                 }),
               ),
-            };
+            });
           }
 
           const ownInheritedKeyConfig = {
