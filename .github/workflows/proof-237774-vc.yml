@@ -40,10 +40,11 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          git fetch --depth=1 https://github.com/openclaw/openclaw.git 9cd20687801d8ea6871bed1872a5aee79b5228bd
+          git fetch --no-tags origin aeec5bc24dcd3d649d621b4ab86f1d4f0661915b
+          git fetch --deepen=100 https://github.com/openclaw/openclaw.git main
           git update-ref refs/remotes/origin/main 9cd20687801d8ea6871bed1872a5aee79b5228bd
-          pnpm check:source-comments --base origin/main
-          pnpm check:test-mock-exports --base origin/main
+          pnpm check:source-comments --base 9cd20687801d8ea6871bed1872a5aee79b5228bd --no-merge-base
+          pnpm check:test-mock-exports --base 9cd20687801d8ea6871bed1872a5aee79b5228bd --no-merge-base
       - name: Run vitest on BASE with HEAD models-order-help.test.ts overlaid (expect failure)
         shell: bash
         run: |
