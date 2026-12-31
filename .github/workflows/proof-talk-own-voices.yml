@@ -1,0 +1,228 @@
+name: Proof-talk-own-voices
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: e0317a88fa9e29e37fba4b4e5139f91704b9e829
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/own-voices-proof
+          cat > /tmp/own-voices-proof/talk-own-voices-proof.mjs <<'PROOF_EOF'
+          #!/usr/bin/env node
+          // Runs production realtime-voice voice-catalog selection (resolveRealtimeVoiceVoices,
+          // resolveDiscordRealtimeSpeakerConfig, UI readOwnVoiceMapEntry) on the checked-out source
+          // tree via tsx, for model ids that match inherited Object.prototype properties, and prints
+          // one JSON object of results.
+          // Usage: node --import ./scripts/tsx.mjs talk-own-voices-proof.mjs <LABEL> <treeDir>
+
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir] = process.argv.slice(2);
+          if (!label || !treeDir) {
+            throw new Error("usage: talk-own-voices-proof.mjs <LABEL> <treeDir>");
+          }
+
+          const internal = await import(
+            pathToFileURL(path.join(treeDir, "src/talk/provider-internal.ts")).href
+          );
+          const discord = await import(
+            pathToFileURL(path.join(treeDir, "extensions/discord/src/voice/realtime-speaker-config.ts")).href
+          );
+          const uiSchema = await import(
+            pathToFileURL(path.join(treeDir, "ui/src/pages/config/talk-schema.ts")).href
+          );
+
+          const INHERITED = ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__"];
+          const MODELS = [...INHERITED, "gpt-live-1"];
+
+          function run(fn) {
+            try {
+              return { ok: fn() };
+            } catch (error) {
+              return { error: String(error?.message ?? error) };
+            }
+          }
+
+          const voicesByModel = { "gpt-live-1": ["cove"] };
+
+          const helper = MODELS.map((model) => ({
+            model,
+            result: run(() =>
+              typeof internal.resolveRealtimeVoiceVoices === "function"
+                ? internal.resolveRealtimeVoiceVoices({
+                    voicesByModel,
+                    model,
+                    providerVoices: ["marin", "cedar"],
+                  })
+                : { missingExport: "resolveRealtimeVoiceVoices" },
+            ),
+          }));
+
+          const discordSelection = MODELS.map((model) => ({
+            model,
+            result: run(() => {
+              const out = discord.resolveDiscordRealtimeSpeakerConfig({
+                accountId: "default",
+                agentId: "main",
+                cfg: {},
+                realtimeConfig: {},
+                isAgentProxy: true,
+                preparedProvider: {
+                  provider: { id: "openai", voices: ["marin", "cedar"] },
+                  providerConfig: { model, voice: "marin" },
+                  capabilities: { handlesAgentConsult: false, voicesByModel },
+                },
+              });
+              return out.selection;
+            }),
+          }));
+
+          const ui = MODELS.map((model) => ({
+            model,
+            result: run(() =>
+              typeof uiSchema.readOwnVoiceMapEntry === "function"
+                ? uiSchema.readOwnVoiceMapEntry(voicesByModel, model)
+                : { missingExport: "readOwnVoiceMapEntry" },
+            ),
+          }));
+
+          console.log(
+            JSON.stringify(
+              { node: process.version, label, treeDir, helper, discordSelection, ui },
+              null,
+              2,
+            ),
+          );
+          PROOF_EOF
+          node --check /tmp/own-voices-proof/talk-own-voices-proof.mjs
+
+      - name: Run proof on HEAD twice and vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "e0317a88fa9e29e37fba4b4e5139f91704b9e829"
+          test -z "$(git status --porcelain)"
+          echo "HEAD=$(git rev-parse HEAD)"
+          node --import ./scripts/tsx.mjs /tmp/own-voices-proof/talk-own-voices-proof.mjs HEAD . > /tmp/proof-head-run1.json
+          node --import ./scripts/tsx.mjs /tmp/own-voices-proof/talk-own-voices-proof.mjs HEAD . > /tmp/proof-head-run2.json
+          cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
+          cat /tmp/proof-head-run1.json
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/plugin-sdk/realtime-voice.test.ts --maxWorkers=1 | tee /tmp/vitest-head-plugin-sdk.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.gateway-database-workers.config.ts src/gateway/talk/handlers/client-create-authority.test.ts --maxWorkers=1 | tee /tmp/vitest-head-client-create.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.infra.config.ts src/gateway/talk/handlers/target.test.ts --maxWorkers=1 | tee /tmp/vitest-head-target.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.extension-discord.config.ts extensions/discord/src/voice/realtime-voice-selection.test.ts --maxWorkers=1 | tee /tmp/vitest-head-discord.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.ui.config.ts ui/src/pages/config/talk.test.ts --maxWorkers=1 | tee /tmp/vitest-head-ui.log
+
+      - name: Checkout BASE cleanly
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 6905521c4eaf64fb6f214c990fb25f7e87787573
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "6905521c4eaf64fb6f214c990fb25f7e87787573"
+          test -z "$(git status --porcelain)"
+
+      - name: Run proof on BASE twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node --import ./scripts/tsx.mjs /tmp/own-voices-proof/talk-own-voices-proof.mjs BASE . > /tmp/proof-base-run1.json
+          node --import ./scripts/tsx.mjs /tmp/own-voices-proof/talk-own-voices-proof.mjs BASE . > /tmp/proof-base-run2.json
+          cmp /tmp/proof-base-run1.json /tmp/proof-base-run2.json
+          cat /tmp/proof-base-run1.json
+
+      - name: Run HEAD tests against BASE sources (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout e0317a88fa9e29e37fba4b4e5139f91704b9e829 -- src/plugin-sdk/realtime-voice.test.ts src/gateway/talk/handlers/client-create-authority.test.ts src/gateway/talk/handlers/target.test.ts extensions/discord/src/voice/realtime-voice-selection.test.ts ui/src/pages/config/talk.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.unit-fast.config.ts src/plugin-sdk/realtime-voice.test.ts --maxWorkers=1 > /tmp/vitest-base-plugin-sdk.log 2>&1
+          code1=$?
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.gateway-database-workers.config.ts src/gateway/talk/handlers/client-create-authority.test.ts --maxWorkers=1 > /tmp/vitest-base-client-create.log 2>&1
+          code2=$?
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.infra.config.ts src/gateway/talk/handlers/target.test.ts --maxWorkers=1 > /tmp/vitest-base-target.log 2>&1
+          code3=$?
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.extension-discord.config.ts extensions/discord/src/voice/realtime-voice-selection.test.ts --maxWorkers=1 > /tmp/vitest-base-discord.log 2>&1
+          code4=$?
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.ui.config.ts ui/src/pages/config/talk.test.ts --maxWorkers=1 > /tmp/vitest-base-ui.log 2>&1
+          code5=$?
+          set -e
+          tail -40 /tmp/vitest-base-plugin-sdk.log
+          tail -40 /tmp/vitest-base-client-create.log
+          tail -40 /tmp/vitest-base-target.log
+          tail -40 /tmp/vitest-base-discord.log
+          tail -40 /tmp/vitest-base-ui.log
+          echo "BASE_PLUGIN_SDK_EXIT=$code1" | tee -a /tmp/vitest-base-plugin-sdk.log
+          echo "BASE_CLIENT_CREATE_EXIT=$code2" | tee -a /tmp/vitest-base-client-create.log
+          echo "BASE_TARGET_EXIT=$code3" | tee -a /tmp/vitest-base-target.log
+          echo "BASE_DISCORD_EXIT=$code4" | tee -a /tmp/vitest-base-discord.log
+          echo "BASE_UI_EXIT=$code5" | tee -a /tmp/vitest-base-ui.log
+          if [ "$code1" -eq 0 ] || [ "$code2" -eq 0 ] || [ "$code3" -eq 0 ] || [ "$code4" -eq 0 ] || [ "$code5" -eq 0 ]; then
+            echo "ERROR: expected all BASE test runs to fail"
+            exit 1
+          fi
+
+      - name: Upload proof logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-talk-own-voices
+          path: |
+            /tmp/proof-head-run1.json
+            /tmp/proof-head-run2.json
+            /tmp/proof-base-run1.json
+            /tmp/proof-base-run2.json
+            /tmp/vitest-head-plugin-sdk.log
+            /tmp/vitest-head-client-create.log
+            /tmp/vitest-head-target.log
+            /tmp/vitest-head-discord.log
+            /tmp/vitest-head-ui.log
+            /tmp/vitest-base-plugin-sdk.log
+            /tmp/vitest-base-client-create.log
+            /tmp/vitest-base-target.log
+            /tmp/vitest-base-discord.log
+            /tmp/vitest-base-ui.log
+          retention-days: 30
