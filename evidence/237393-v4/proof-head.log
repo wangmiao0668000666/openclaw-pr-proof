@@ -1,0 +1,275 @@
+Source: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53003431459/job/164115083721 (job `dist-head`, conclusion=success, run 53003431459, head commit verified)
+Step: Run proof matrix on HEAD dist — full stdout verbatim (ISO timestamp prefixes stripped only).
+
+##### LABEL=HEAD commit=fd3ebd5ef97e988080dbd36177370430ccef2a75 buildId=2026.12.24-fd3ebd5ef97e-2026-12-31T16-55-20.598Z node=v24.24.0 #####
+##### OPENCLAW_HIDE_BANNER / NO_COLOR / CI all UNSET (env -i); invalid config = {"unknownTopLevelKeyForTest": true} #####
+CASE image-fallbacks--bare-fresh--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=550 | stateFiles=[] | outFirst="Usage: openclaw models image-fallbacks [options] [command]" | errFirst=""
+CASE image-fallbacks--bare-fresh--pty-merged | exit=0 | stderrRawB=null | stderrCleanB=null | stdoutB=599 | stateFiles=[] | outFirst="│" | errFirst=""
+CASE image-fallbacks--bare-fresh--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=366 | stateFiles=[] | outFirst="Usage: openclaw models image-fallbacks [options] [command]" | errFirst=""
+CASE image-fallbacks--bare-invalid--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=550 | stateFiles=[] | outFirst="Usage: openclaw models image-fallbacks [options] [command]" | errFirst=""
+CASE image-fallbacks--bare-invalid--pty-merged | exit=0 | stderrRawB=null | stderrCleanB=null | stdoutB=599 | stateFiles=[] | outFirst="│" | errFirst=""
+CASE image-fallbacks--bare-invalid--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=366 | stateFiles=[] | outFirst="Usage: openclaw models image-fallbacks [options] [command]" | errFirst=""
+CASE image-fallbacks--help-flag--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=750 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5)" | errFirst=""
+CASE image-fallbacks--help-flag--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=432 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5) — All your chats, one OpenClaw." | errFirst=""
+CASE image-fallbacks--help-sub--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=689 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5)" | errFirst=""
+CASE image-fallbacks--help-sub--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=432 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5) — All your chats, one OpenClaw." | errFirst=""
+CASE image-fallbacks--help-leaf--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=463 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5)" | errFirst=""
+CASE image-fallbacks--help-leaf--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=284 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5) — All your chats, one OpenClaw." | errFirst=""
+CASE image-fallbacks--agent-before--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=122 | stateFiles=["logs/openclaw-2026-12-31.log (1001B)"] | outFirst="\u001b[<u\u001b[>4;0m\u001b[<u\u001b[>4;0m" | errFirst=""
+CASE image-fallbacks--agent-before--pty-merged | exit=1 | stderrRawB=null | stderrCleanB=null | stdoutB=356 | stateFiles=["logs/openclaw-2026-12-31.log (1001B)"] | outFirst="│" | errFirst=""
+CASE image-fallbacks--agent-before--piped | exit=1 | stderrRawB=184 | stderrCleanB=184 | stdoutB=0 | stateFiles=["logs/openclaw-2026-12-31.log (1001B)"] | outFirst="" | errFirst="openclaw models image-fallbacks does not support --agent; it is global and never agent-scoped. Remove --agent, or run openclaw agents list and set the per-agent model in agent config."
+CASE image-fallbacks--agent-after--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst=""
+CASE image-fallbacks--agent-after--pty-merged | exit=1 | stderrRawB=null | stderrCleanB=null | stdoutB=189 | stateFiles=[] | outFirst="│" | errFirst=""
+CASE image-fallbacks--agent-after--piped | exit=1 | stderrRawB=90 | stderrCleanB=90 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw does not recognize option \"--agent\"."
+CASE image-fallbacks--agent-before-invalid--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=122 | stateFiles=["logs/openclaw-2026-12-31.log (1001B)"] | outFirst="\u001b[<u\u001b[>4;0m\u001b[<u\u001b[>4;0m" | errFirst=""
+CASE image-fallbacks--agent-before-invalid--pty-merged | exit=1 | stderrRawB=null | stderrCleanB=null | stdoutB=356 | stateFiles=["logs/openclaw-2026-12-31.log (1001B)"] | outFirst="│" | errFirst=""
+CASE image-fallbacks--agent-before-invalid--piped | exit=1 | stderrRawB=184 | stderrCleanB=184 | stdoutB=0 | stateFiles=["logs/openclaw-2026-12-31.log (1001B)"] | outFirst="" | errFirst="openclaw models image-fallbacks does not support --agent; it is global and never agent-scoped. Remove --agent, or run openclaw agents list and set the per-agent model in agent config."
+CASE image-fallbacks--leaf-list-invalid--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst=""
+CASE image-fallbacks--leaf-list-invalid--piped | exit=1 | stderrRawB=242 | stderrCleanB=242 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw config is invalid"
+CASE image-fallbacks--unknown--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst=""
+CASE image-fallbacks--unknown--piped | exit=1 | stderrRawB=134 | stderrCleanB=134 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw models image-fallbacks has no command \"nope\"."
+CASE image-fallbacks--json-bare--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=177 | stateFiles=[] | outFirst="{" | errFirst=""
+CASE image-fallbacks--json-bare--piped | exit=1 | stderrRawB=89 | stderrCleanB=89 | stdoutB=170 | stateFiles=[] | outFirst="{" | errFirst="OpenClaw does not recognize option \"--json\"."
+CASE fallbacks--bare-fresh--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=512 | stateFiles=[] | outFirst="Usage: openclaw models fallbacks [options] [command]" | errFirst=""
+CASE fallbacks--bare-fresh--pty-merged | exit=0 | stderrRawB=null | stderrCleanB=null | stdoutB=561 | stateFiles=[] | outFirst="│" | errFirst=""
+CASE fallbacks--bare-fresh--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=328 | stateFiles=[] | outFirst="Usage: openclaw models fallbacks [options] [command]" | errFirst=""
+CASE fallbacks--bare-invalid--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=512 | stateFiles=[] | outFirst="Usage: openclaw models fallbacks [options] [command]" | errFirst=""
+CASE fallbacks--bare-invalid--pty-merged | exit=0 | stderrRawB=null | stderrCleanB=null | stdoutB=561 | stateFiles=[] | outFirst="│" | errFirst=""
+CASE fallbacks--bare-invalid--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=328 | stateFiles=[] | outFirst="Usage: openclaw models fallbacks [options] [command]" | errFirst=""
+CASE fallbacks--help-flag--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=712 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5)" | errFirst=""
+CASE fallbacks--help-flag--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=394 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5) — All your chats, one OpenClaw." | errFirst=""
+CASE fallbacks--help-sub--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=651 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5)" | errFirst=""
+CASE fallbacks--help-sub--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=394 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5) — All your chats, one OpenClaw." | errFirst=""
+CASE fallbacks--help-leaf--pty-split | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=451 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5)" | errFirst=""
+CASE fallbacks--help-leaf--piped | exit=0 | stderrRawB=0 | stderrCleanB=0 | stdoutB=272 | stateFiles=[] | outFirst="OpenClaw 2026.12.24 (fd3ebd5) — All your chats, one OpenClaw." | errFirst=""
+CASE fallbacks--agent-before--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=122 | stateFiles=["logs/openclaw-2026-12-31.log (989B)"] | outFirst="\u001b[<u\u001b[>4;0m\u001b[<u\u001b[>4;0m" | errFirst=""
+CASE fallbacks--agent-before--pty-merged | exit=1 | stderrRawB=null | stderrCleanB=null | stdoutB=350 | stateFiles=["logs/openclaw-2026-12-31.log (989B)"] | outFirst="│" | errFirst=""
+CASE fallbacks--agent-before--piped | exit=1 | stderrRawB=178 | stderrCleanB=178 | stdoutB=0 | stateFiles=["logs/openclaw-2026-12-31.log (989B)"] | outFirst="" | errFirst="openclaw models fallbacks does not support --agent; it is global and never agent-scoped. Remove --agent, or run openclaw agents list and set the per-agent model in agent config."
+CASE fallbacks--agent-after--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst=""
+CASE fallbacks--agent-after--pty-merged | exit=1 | stderrRawB=null | stderrCleanB=null | stdoutB=183 | stateFiles=[] | outFirst="│" | errFirst=""
+CASE fallbacks--agent-after--piped | exit=1 | stderrRawB=84 | stderrCleanB=84 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw does not recognize option \"--agent\"."
+CASE fallbacks--agent-before-invalid--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=122 | stateFiles=["logs/openclaw-2026-12-31.log (989B)"] | outFirst="\u001b[<u\u001b[>4;0m\u001b[<u\u001b[>4;0m" | errFirst=""
+CASE fallbacks--agent-before-invalid--pty-merged | exit=1 | stderrRawB=null | stderrCleanB=null | stdoutB=350 | stateFiles=["logs/openclaw-2026-12-31.log (989B)"] | outFirst="│" | errFirst=""
+CASE fallbacks--agent-before-invalid--piped | exit=1 | stderrRawB=178 | stderrCleanB=178 | stdoutB=0 | stateFiles=["logs/openclaw-2026-12-31.log (989B)"] | outFirst="" | errFirst="openclaw models fallbacks does not support --agent; it is global and never agent-scoped. Remove --agent, or run openclaw agents list and set the per-agent model in agent config."
+CASE fallbacks--leaf-list-invalid--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst=""
+CASE fallbacks--leaf-list-invalid--piped | exit=1 | stderrRawB=236 | stderrCleanB=236 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw config is invalid"
+CASE fallbacks--unknown--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst=""
+CASE fallbacks--unknown--piped | exit=1 | stderrRawB=122 | stderrCleanB=122 | stdoutB=0 | stateFiles=[] | outFirst="" | errFirst="OpenClaw models fallbacks has no command \"nope\"."
+CASE fallbacks--json-bare--pty-split | exit=1 | stderrRawB=0 | stderrCleanB=0 | stdoutB=171 | stateFiles=[] | outFirst="{" | errFirst=""
+CASE fallbacks--json-bare--piped | exit=1 | stderrRawB=83 | stderrCleanB=83 | stdoutB=164 | stateFiles=[] | outFirst="{" | errFirst="OpenClaw does not recognize option \"--json\"."
+
+##### BEGIN VERBATIM TRANSCRIPTS (HEAD, OPENCLAW_HIDE_BANNER unset) #####
+
+----- VERBATIM image-fallbacks--bare-fresh--pty-split -----
+$ node dist/entry.js models image-fallbacks
+mode=pty (stdin/stdout on PTY, stderr captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout on PTY, ANSI/CR-stripped for display]
+Usage: openclaw models image-fallbacks [options] [command]
+
+Manage image model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add an image fallback model
+  clear       Clear all image fallback models
+  help        Display help for command
+  list        List image fallback models
+  remove      Remove an image fallback model
+[stderr file, raw byte count=0]
+
+----- VERBATIM image-fallbacks--bare-fresh--pty-merged -----
+$ node dist/entry.js models image-fallbacks
+mode=pty (stdin/stdout/stderr all on one PTY) | exit=0 | stderrRawBytes=null | stateFilesCreated=[]
+[merged PTY transcript, ANSI/CR-stripped for display]
+│
+◇  
+Usage: openclaw models image-fallbacks [options] [command]
+
+Manage image model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add an image fallback model
+  clear       Clear all image fallback models
+  help        Display help for command
+  list        List image fallback models
+  remove      Remove an image fallback model
+
+----- VERBATIM image-fallbacks--bare-fresh--piped -----
+$ node dist/entry.js models image-fallbacks
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout pipe, 366 raw bytes, verbatim]
+Usage: openclaw models image-fallbacks [options] [command]
+
+Manage image model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add an image fallback model
+  clear       Clear all image fallback models
+  help        Display help for command
+  list        List image fallback models
+  remove      Remove an image fallback model
+[stderr pipe, 0 raw bytes, ANSI-stripped]
+
+----- VERBATIM image-fallbacks--bare-invalid--pty-split -----
+$ node dist/entry.js models image-fallbacks   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=pty (stdin/stdout on PTY, stderr captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout on PTY, ANSI/CR-stripped for display]
+Usage: openclaw models image-fallbacks [options] [command]
+
+Manage image model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add an image fallback model
+  clear       Clear all image fallback models
+  help        Display help for command
+  list        List image fallback models
+  remove      Remove an image fallback model
+[stderr file, raw byte count=0]
+
+----- VERBATIM image-fallbacks--bare-invalid--pty-merged -----
+$ node dist/entry.js models image-fallbacks   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=pty (stdin/stdout/stderr all on one PTY) | exit=0 | stderrRawBytes=null | stateFilesCreated=[]
+[merged PTY transcript, ANSI/CR-stripped for display]
+│
+◇  
+Usage: openclaw models image-fallbacks [options] [command]
+
+Manage image model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add an image fallback model
+  clear       Clear all image fallback models
+  help        Display help for command
+  list        List image fallback models
+  remove      Remove an image fallback model
+
+----- VERBATIM image-fallbacks--bare-invalid--piped -----
+$ node dist/entry.js models image-fallbacks   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout pipe, 366 raw bytes, verbatim]
+Usage: openclaw models image-fallbacks [options] [command]
+
+Manage image model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add an image fallback model
+  clear       Clear all image fallback models
+  help        Display help for command
+  list        List image fallback models
+  remove      Remove an image fallback model
+[stderr pipe, 0 raw bytes, ANSI-stripped]
+
+----- VERBATIM image-fallbacks--agent-before--piped -----
+$ node dist/entry.js models --agent worker image-fallbacks
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=184 | stateFilesCreated=["logs/openclaw-2026-12-31.log (1001B)"]
+[stdout pipe, 0 raw bytes, verbatim]
+
+[stderr pipe, 184 raw bytes, ANSI-stripped]
+openclaw models image-fallbacks does not support --agent; it is global and never agent-scoped. Remove --agent, or run openclaw agents list and set the per-agent model in agent config.
+
+----- VERBATIM image-fallbacks--agent-after--piped -----
+$ node dist/entry.js models image-fallbacks --agent worker
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=90 | stateFilesCreated=[]
+[stdout pipe, 0 raw bytes, verbatim]
+
+[stderr pipe, 90 raw bytes, ANSI-stripped]
+OpenClaw does not recognize option "--agent".
+Try: openclaw models image-fallbacks --help
+
+----- VERBATIM image-fallbacks--leaf-list-invalid--piped -----
+$ node dist/entry.js models image-fallbacks list --plain   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=242 | stateFilesCreated=[]
+[stdout pipe, 0 raw bytes, verbatim]
+
+[stderr pipe, 242 raw bytes, ANSI-stripped]
+OpenClaw config is invalid
+File: /tmp/oc-HEAD-image-fallbacks--leaf-list-invalid--piped-work-V7tvV8/invalid.json
+Problem:
+  - <root>: Unrecognized key: "unknownTopLevelKeyForTest"
+
+Fix: openclaw doctor --fix
+Inspect: openclaw config validate
+
+----- VERBATIM fallbacks--bare-fresh--pty-split -----
+$ node dist/entry.js models fallbacks
+mode=pty (stdin/stdout on PTY, stderr captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout on PTY, ANSI/CR-stripped for display]
+Usage: openclaw models fallbacks [options] [command]
+
+Manage model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add a fallback model
+  clear       Clear all fallback models
+  help        Display help for command
+  list        List fallback models
+  remove      Remove a fallback model
+[stderr file, raw byte count=0]
+
+----- VERBATIM fallbacks--bare-fresh--piped -----
+$ node dist/entry.js models fallbacks
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout pipe, 328 raw bytes, verbatim]
+Usage: openclaw models fallbacks [options] [command]
+
+Manage model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add a fallback model
+  clear       Clear all fallback models
+  help        Display help for command
+  list        List fallback models
+  remove      Remove a fallback model
+[stderr pipe, 0 raw bytes, ANSI-stripped]
+
+----- VERBATIM fallbacks--bare-invalid--piped -----
+$ node dist/entry.js models fallbacks   (OPENCLAW_CONFIG_PATH=<isolated>/invalid.json)
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=0 | stderrRawBytes=0 | stateFilesCreated=[]
+[stdout pipe, 328 raw bytes, verbatim]
+Usage: openclaw models fallbacks [options] [command]
+
+Manage model fallback list
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add a fallback model
+  clear       Clear all fallback models
+  help        Display help for command
+  list        List fallback models
+  remove      Remove a fallback model
+[stderr pipe, 0 raw bytes, ANSI-stripped]
+
+----- VERBATIM fallbacks--agent-before--piped -----
+$ node dist/entry.js models --agent worker fallbacks
+mode=piped (stdin/stdout/stderr pipes, captured separately) | exit=1 | stderrRawBytes=178 | stateFilesCreated=["logs/openclaw-2026-12-31.log (989B)"]
+[stdout pipe, 0 raw bytes, verbatim]
+
+[stderr pipe, 178 raw bytes, ANSI-stripped]
+openclaw models fallbacks does not support --agent; it is global and never agent-scoped. Remove --agent, or run openclaw agents list and set the per-agent model in agent config.
+
+##### END VERBATIM TRANSCRIPTS #####
