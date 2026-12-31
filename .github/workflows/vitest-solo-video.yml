@@ -13,9 +13,9 @@ jobs:
       - name: Checkout PR HEAD
         uses: actions/checkout@v4
         with:
-          repository: wangmiao0668000666/openclaw/openclaw
+          repository: wangmiao0668000666/openclaw
           ref: ba6bfb654321a66d1c3f7898ea735486ce5c2472
-          fetch-depth: 2
+          fetch-depth: 50
           path: src
       - name: Setup Node 24.24.0
         uses: actions/setup-node@v4
@@ -43,6 +43,7 @@ jobs:
           set -euo pipefail
           cd src
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          git fetch --depth=1 origin f3ac06b5e1d942ba5746561df58cc8813c3b47cb
           git checkout f3ac06b5e1d942ba5746561df58cc8813c3b47cb -- src/cli/capability-cli/video.ts
           git status --short
           set +e
