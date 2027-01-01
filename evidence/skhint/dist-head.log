@@ -1,0 +1,20 @@
+##### LABEL=HEAD commit=4b0ea1f39cbb36264e90fba3da842eb62ecac3b8 buildId=2026.12.25-4b0ea1f39cbb-2027-01-01T09-14-12.057Z node=v24.24.0 #####
+
+----- DOCTOR PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --non-interactive --no-color
+exit=0 signal=null
+[stdout lines mentioning skills / doctor --fix]
+│  Run "openclaw doctor --fix" to apply these changes.  │
+│  Run `openclaw --profile default doctor --fix --generate-gateway-token`  │
+◇  Skills ─────────────────────────────────────────────────────────────────╮
+│  29 allowed skills are not usable in this environment (missing           │
+│    demo-missing-skill, eightctl, gemini, gifgrep, gog, goplaces,         │
+│  Missing local binaries may exist on paired nodes; these skills remain   │
+│  Disable unused skills: openclaw --profile default doctor --fix          │
+│  Inspect details: openclaw skills check --agent <id> or openclaw skills  │
+ASSERTIONS: hasScopedHint=true (expected true) hasBareHint=false (expected false)
+
+----- REPLAY RESULT (HEAD) -----
+$ (OPENCLAW_PROFILE=work) openclaw --profile default doctor --fix --non-interactive --no-color
+replayExit=0 defaultSkillEnabledAfterFix=false workConfigBytesUnchanged=true
+ALL ASSERTIONS PASSED
