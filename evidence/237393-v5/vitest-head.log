@@ -1,0 +1,95 @@
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > declares and forwards --json as machine output 58ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > declares and forwards --status-json as machine output 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not apply the parent status alias to a child action 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > classifies models --status-json auth list --provider --json by its actual Commander role 80ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > classifies models auth list --json --provider --plain by its actual Commander role 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not declare plain after argv terminator as plain machine output 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not turn plain output into JSON failure envelope 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models --json auth order set --provider anthropic anthropic:first 7ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models auth order set --provider anthropic anthropic:first --json 7ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models --json auth order clear --provider anthropic 7ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > honors JSON mode for models auth order clear --provider anthropic --json 7ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth --agent poe logout openai:manual --yes 11ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth --agent poe setup-token --provider anth… 11ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth --agent poe login-github-copilot --yes 7ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth order set --provider anthropic anthropi… 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > passes parent or leaf --agent to models auth order clear --provider anthropic --agen… 7ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > maps --device-code and rejects a conflicting --method as an expected error 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-token --profile-id "" during option parsing 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-token --profile-id "   " during option parsing 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-api-key --profile-id "" during option parsing 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects blank paste-api-key --profile-id "   " during option parsing 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent poe set anthropic/claude-sonnet-4-6 5ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent other-person accounts list 5ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent other-person fallbacks list 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects unsupported agent scope: models --agent other-person image-fallbacks list 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > selects the field and output for models set-image fixture/tiny 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > selects the field and output for models --json set fixture/tiny 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > selects the field and output for models set-image fixture/tiny --json 8ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > shows help for models auth without error exit 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth add help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth activate help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth logout help 4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth login help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth setup-token help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth paste-token help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth paste-api-key help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth login-github-copilot help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth order set help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > describes agent selection in auth order clear help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > resolves personal-account Gateway options for use personal-account 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > resolves personal-account Gateway options for clear-default anthropic 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > lets explicit leaf options override the account group and inherits models JSON 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not accept personal secret or identity option --token 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > does not accept personal secret or identity option --profile-id 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'add', …(3) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'remove', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', '--json', 'aliases', …(3) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', '--json', 'aliases', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'add', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for [ 'models', 'aliases', 'remove', …(1) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'fallbacks', 'add', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'image-fallbacks', …(3) ] 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'fallbacks', 'clear', …(1) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', '--json', …(2) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', '--json', …(3) ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > forwards JSON mode for fallback write [ 'models', 'fallbacks', 'clear' ] 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models aliases  4ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models aliases help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models fallbacks  3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models fallbacks help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models image-fallbacks  2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > prints help for models image-fallbacks help 2ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects --agent on bare models fallbacks without printing help 3ms
+ ✓ |cli| src/cli/models-cli.test.ts > models cli > rejects --agent on bare models image-fallbacks without printing help 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps the daemon install native capability probe outside stateful bootstrap 3ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > retains config bootstrap for ordinary install 3ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > runs gateway pre-bootstrap before full-CLI gateway bootstrap 4ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > passes the gateway config recheck to the state migration boundary 3ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps onboard manifest-first 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps channels add manifest-first 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > skips startup bootstrap for parent default help actions 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > skips startup bootstrap for nested parent default help actions 1ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > skips help/version preaction 1ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > bootstraps when Commander consumed --help as a required option value 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > does not select JSON output when Commander consumed --json as an option value 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > resolves early JSON log routing for config set gateway.auth.mode local --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > resolves early JSON log routing for config set gateway.auth.mode local --dry-run --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > resolves early JSON log routing for agents list 1ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > keeps plain model output clean throughout Commander startup 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > loads plugin recovery metadata only for an install 261ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > uses parsed transport for [ '--prompt=--local', '--gateway' ] 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > uses parsed transport for [ '--prompt', 'hello', '--local' ] 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > defers config preparation for gateway --token secret call health --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > defers config preparation for gateway --port 19083 health --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > defers config preparation for message send --json 2ms
+ ✓ |cli| src/cli/program/preaction.test.ts > registerPreActionHooks > routes logs to stderr during plugin loading in --json mode and restores after 87ms
+
+ Test Files  2 passed (2)
+      Tests  86 passed (86)
+   Start at  21:56:33
+   Duration  59.44s (transform 93%, import 3%, worker 2%, tests 1%)
+
