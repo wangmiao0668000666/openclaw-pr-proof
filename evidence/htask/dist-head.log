@@ -1,0 +1,23 @@
+##### LABEL=HEAD commit=82531a60ca9a3902d436553f22fdaac71d2b4de3 buildId=2026.12.25-82531a60ca9a-2027-01-01T02-38-10.577Z node=v24.24.0 #####
+
+----- LINT JSON RESULT (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration --json
+exit=1 signal=null
+[stdout verbatim]
+{"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"<ISOLATED_HOME>/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile default doctor --fix to convert heartbeat tasks into automations."}],"recoveryCopies":{"scope":"local","measurement":"logical","incomplete":false,"incompleteReasons":[],"total":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"byKind":{"updateCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"doctorCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"migrationOriginals":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}}}}}
+Extracted fixHints (1): ["Run openclaw --profile default doctor --fix to convert heartbeat tasks into automations."]
+ASSERTIONS: allFixHintsScoped=true (expected true) hasBareFix=false (expected false)
+
+----- LINT TEXT RESULT (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration
+exit=1
+{"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"<ISOLATED_HOME>/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile default doctor --fix to convert heartbeat tasks into automations."}],"recoveryCopies":{"scope":"local","measurement":"logical","incomplete":false,"incompleteReasons":[],"total":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"byKind":{"updateCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"doctorCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"migrationOriginals":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}}}}}
+
+----- REPLAY RESULT (HEAD) -----
+$ (OPENCLAW_PROFILE=work, OPENCLAW_SERVICE_REPAIR_POLICY=external) openclaw --profile default doctor --fix --non-interactive
+replayExit=1 signal=null workProfileFilesChangedAfterReplay=false
+[replay stdout heartbeat/task lines]
+
+After replay default lint task findings count=1 (expected 0 or only non-task)
+After replay lint task finding details: {"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"/tmp/oc-htask-HEAD-replay-vGGXjK/home-mw3mIA/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile d
+ALL ASSERTIONS PASSED
