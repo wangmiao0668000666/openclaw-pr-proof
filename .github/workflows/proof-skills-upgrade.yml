@@ -222,6 +222,8 @@ jobs:
           print(f"POST-UPGRADE ASSERTIONS: hasScopedHint={has_scoped} hasBareHint={has_bare}")
           assert has_scoped and not has_bare
 
+          stop_svc = subprocess.run(["systemctl", "--user", "stop", "openclaw-gateway.service"], env={**os.environ, "XDG_RUNTIME_DIR": os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")}, capture_output=True, text=True)
+          print("Stopped default gateway service before maintenance replay, rc=", stop_svc.returncode, stop_svc.stderr[-200:])
           replay = subprocess.run(
               cand_cli + ["--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"],
               env=base_env, capture_output=True, text=True, timeout=180
@@ -232,9 +234,20 @@ jobs:
           print("=== POST-UPGRADE REPLAY RESULT ===")
           print(f"replayExit={replay.returncode} defaultSkillEnabled={def_after['skills']['entries']['demo-missing-skill']['enabled']} workSkillEnabled={work_after['skills']['entries']['demo-missing-skill']['enabled']} workConfigBytesUnchanged={work_sha_before == work_sha_after}")
           assert work_sha_before == work_sha_after
+          if def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is not False:
+              print("REPLAY STDERR TAIL:", replay.stderr[-1500:])
+              print("REPLAY STDOUT TAIL:", replay.stdout[-1500:])
           assert def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is False
           print("UPGRADE PROOF ALL ASSERTIONS PASSED")
           PY
+
+      - name: Upload candidate tarball for reuse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-tgz-4b0ea1f3
+          path: /tmp/candidate-pack/openclaw-candidate.tgz
+          retention-days: 14
 
       - name: Upload upgrade receipts
         if: always()
