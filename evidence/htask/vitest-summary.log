@@ -1,60 +1,499 @@
+
  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs pending task definitions after runs without changing edits 5049ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs complete task definitions after runs without changing edits 3797ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > translates quiet replies for new and stored heartbeat tasks 3650ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps migrated secondary-agent tasks editable as ordinary jobs 4193ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps shared global task timestamps with the enrolled secondary owner 5640ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=true) 1828ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=false) 1898ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for system owner (enabled=true) 1814ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=true) 1888ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=false) 2050ms
+
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────────────────────────╮
+│                                                     │
+│  Updated migrated heartbeat task quiet replies: 1.  │
+│                                                     │
+├─────────────────────────────────────────────────────╯
+│
+◇  Heartbeat delivery changed ──────────────────────────────────────────╮
+│                                                                       │
+│  Migrated heartbeats now use standard Automations delivery.           │
+│  Heartbeat-specific duplicate suppression and no-route skipping were  │
+│  removed: repeated updates can be delivered, and a missing route no   │
+│  longer skips the run before execution. Delivery failures follow      │
+│  ordinary automation handling. Review the migrated jobs' delivery     │
+│  settings if you relied on either behavior.                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs pending task definitions after runs without changing edits 6062ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+│
+◇  Heartbeat delivery changed ──────────────────────────────────────────╮
+│                                                                       │
+│  Migrated heartbeats now use standard Automations delivery.           │
+│  Heartbeat-specific duplicate suppression and no-route skipping were  │
+│  removed: repeated updates can be delivered, and a missing route no   │
+│  longer skips the run before execution. Delivery failures follow      │
+│  ordinary automation handling. Review the migrated jobs' delivery     │
+│  settings if you relied on either behavior.                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────────────────────────╮
+│                                                     │
+│  Updated migrated heartbeat task quiet replies: 1.  │
+│                                                     │
+├─────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs complete task definitions after runs without changing edits 4227ms
+│
+◇  Doctor changes ──────────────────────────────────────────────╮
+│                                                               │
+│  Converted 1 heartbeat task into cron jobs for agent "main".  │
+│                                                               │
+├───────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > translates quiet replies for new and stored heartbeat tasks 4026ms
+│
+◇  Doctor changes ───────────────────────────────────────────────────╮
+│                                                                    │
+│  Converted 2 heartbeat tasks into cron jobs for agent "research".  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps migrated secondary-agent tasks editable as ordinary jobs 4530ms
+│
+◇  Doctor changes ───────────────────────────────────────────────────╮
+│                                                                    │
+│  Converted 2 heartbeat tasks into cron jobs for agent "research".  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps shared global task timestamps with the enrolled secondary owner 6228ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=true) 2016ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=false) 2057ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for system owner (enabled=true) 2042ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=true) 2024ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=false) 2015ms
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not create shared state while detecting heartbeat tasks 4ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate older shared state while detecting heartbeat tasks 2931ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > converts disabled owners without enabling their monitor or task jobs 3688ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently 3550ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task edits while adopting its monitor execution policy 3792ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > leaves cron jobs and legacy timestamps untouched when the scratch revision changes 3541ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > serializes two plans pinned to one scratch revision and converges the loser on rerun 3869ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > tolerates a crash after the state transaction and before legacy timestamp cleanup 3458ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate older shared state while detecting heartbeat tasks 3378ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > converts disabled owners without enabling their monitor or task jobs 4258ms
+│
+◇  Heartbeat task migration preview ──────────────────────────────────────────╮
+│                                                                             │
+│  2 tasks in                                                                 │
+│  /tmp/oc-vt-BKJ9HP/openclaw-heartbeat-task-migration-nHtULt/cron/jobs.json  │
+│  will become independently scheduled cron jobs for agent "main".            │
+│                                                                             │
+├─────────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently 4017ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task edits while adopting its monitor execution policy 3998ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" scratch changed during task migration; no changes were  │
+│  committed.                                                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > leaves cron jobs and legacy timestamps untouched when the scratch revision changes 3916ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" scratch changed during task migration; no changes were  │
+│  committed.                                                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > serializes two plans pinned to one scratch revision and converges the loser on rerun 4374ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor warnings ────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Agent "main" legacy task timestamps could not be cleared after          │
+│  migration: simulated post-commit crash. Cron jobs remain authoritative  │
+│  and a rerun is safe.                                                    │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > tolerates a crash after the state transaction and before legacy timestamp cleanup 3984ms
+│
+◇  Doctor warnings ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  Agent "main" heartbeat tasks were not migrated: tasks: block contains  │
+│  an incomplete name/interval/prompt entry.                              │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: # Operations
+tasks:
+  interval: 15m
+  prompt: Orphaned work must not disappear
+  - name: inbox
+    interval: 1h
+    prompt: Check urgent inbox items
+# Keep alerts concise
+ 3956ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" heartbeat tasks were not migrated: tasks: block has no  │
+│  complete name/interval/prompt entries.                               │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
+- name: inbox
+  interval: 1h
+ 3918ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" heartbeat tasks were not migrated: tasks: block has no  │
+│  complete name/interval/prompt entries.                               │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate a task block hidden by a mid-line HTML comment opener 3716ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps a multiline comment closed when its opener shares a migrated task line 3609ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps the selected CLI context in the heartbeat task repair hint 2649ms
+- check the queue
+  interval: 1h
+  prompt: Preserve this schedule
+ 3994ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate a task block hidden by a mid-line HTML comment opener 3939ms
+│
+◇  Doctor changes ──────────────────────────────────────────────╮
+│                                                               │
+│  Converted 1 heartbeat task into cron jobs for agent "main".  │
+│                                                               │
+├───────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps a multiline comment closed when its opener shares a migrated task line 3961ms
+
  Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  02:38:27
-   Duration  160.92s (transform 49%, tests 48%, import 2%, worker 1%)
+      Tests  23 passed (23)
+   Start at  13:07:32
+   Duration  170.75s (tests 49%, transform 48%, import 2%, worker 1%)
+
+[test] starting test/vitest/vitest.commands.config.ts
+[vitest] test runtime: Node 24.24.0
+
  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs pending task definitions after runs without changing edits 5093ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs complete task definitions after runs without changing edits 3714ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > translates quiet replies for new and stored heartbeat tasks 3871ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps migrated secondary-agent tasks editable as ordinary jobs 4126ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps shared global task timestamps with the enrolled secondary owner 5697ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=true) 1840ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=false) 2175ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for system owner (enabled=true) 1848ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=true) 1835ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=false) 1851ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not create shared state while detecting heartbeat tasks 5ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate older shared state while detecting heartbeat tasks 2858ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > converts disabled owners without enabling their monitor or task jobs 3660ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently 3669ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task edits while adopting its monitor execution policy 3770ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > leaves cron jobs and legacy timestamps untouched when the scratch revision changes 3667ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > serializes two plans pinned to one scratch revision and converges the loser on rerun 3943ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > tolerates a crash after the state transaction and before legacy timestamp cleanup 3559ms
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m48 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m11 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m6 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m9 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m12 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+[vitest-workers] prepared 6c1303c51d6d in 58282ms (17064 inputs, 28060 outputs)
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────────────────────────╮
+│                                                     │
+│  Updated migrated heartbeat task quiet replies: 1.  │
+│                                                     │
+├─────────────────────────────────────────────────────╯
+│
+◇  Heartbeat delivery changed ──────────────────────────────────────────╮
+│                                                                       │
+│  Migrated heartbeats now use standard Automations delivery.           │
+│  Heartbeat-specific duplicate suppression and no-route skipping were  │
+│  removed: repeated updates can be delivered, and a missing route no   │
+│  longer skips the run before execution. Delivery failures follow      │
+│  ordinary automation handling. Review the migrated jobs' delivery     │
+│  settings if you relied on either behavior.                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs pending task definitions after runs without changing edits 5708ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+│
+◇  Heartbeat delivery changed ──────────────────────────────────────────╮
+│                                                                       │
+│  Migrated heartbeats now use standard Automations delivery.           │
+│  Heartbeat-specific duplicate suppression and no-route skipping were  │
+│  removed: repeated updates can be delivered, and a missing route no   │
+│  longer skips the run before execution. Delivery failures follow      │
+│  ordinary automation handling. Review the migrated jobs' delivery     │
+│  settings if you relied on either behavior.                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────────────────────────╮
+│                                                     │
+│  Updated migrated heartbeat task quiet replies: 1.  │
+│                                                     │
+├─────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs complete task definitions after runs without changing edits 4137ms
+│
+◇  Doctor changes ──────────────────────────────────────────────╮
+│                                                               │
+│  Converted 1 heartbeat task into cron jobs for agent "main".  │
+│                                                               │
+├───────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > translates quiet replies for new and stored heartbeat tasks 4084ms
+│
+◇  Doctor changes ───────────────────────────────────────────────────╮
+│                                                                    │
+│  Converted 2 heartbeat tasks into cron jobs for agent "research".  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps migrated secondary-agent tasks editable as ordinary jobs 4506ms
+│
+◇  Doctor changes ───────────────────────────────────────────────────╮
+│                                                                    │
+│  Converted 2 heartbeat tasks into cron jobs for agent "research".  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps shared global task timestamps with the enrolled secondary owner 6521ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=true) 1991ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=false) 2083ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for system owner (enabled=true) 1997ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=true) 1998ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=false) 2006ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not create shared state while detecting heartbeat tasks 4ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate older shared state while detecting heartbeat tasks 3303ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > converts disabled owners without enabling their monitor or task jobs 4109ms
+ × |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently 2915ms
+   → expected [ { …(7) } ] to deeply equal [ ObjectContaining{…} ]
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task edits while adopting its monitor execution policy 4053ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" scratch changed during task migration; no changes were  │
+│  committed.                                                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > leaves cron jobs and legacy timestamps untouched when the scratch revision changes 3956ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" scratch changed during task migration; no changes were  │
+│  committed.                                                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > serializes two plans pinned to one scratch revision and converges the loser on rerun 4357ms
+│
+◇  Doctor changes ───────────────────────────────────────────────╮
+│                                                                │
+│  Converted 2 heartbeat tasks into cron jobs for agent "main".  │
+│                                                                │
+├────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor warnings ────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Agent "main" legacy task timestamps could not be cleared after          │
+│  migration: simulated post-commit crash. Cron jobs remain authoritative  │
+│  and a rerun is safe.                                                    │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > tolerates a crash after the state transaction and before legacy timestamp cleanup 3935ms
+│
+◇  Doctor warnings ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  Agent "main" heartbeat tasks were not migrated: tasks: block contains  │
+│  an incomplete name/interval/prompt entry.                              │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: # Operations
+tasks:
+  interval: 15m
+  prompt: Orphaned work must not disappear
+  - name: inbox
+    interval: 1h
+    prompt: Check urgent inbox items
+# Keep alerts concise
+ 3874ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" heartbeat tasks were not migrated: tasks: block has no  │
+│  complete name/interval/prompt entries.                               │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
+- name: inbox
+  interval: 1h
+ 3932ms
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────╮
+│                                                                       │
+│  Agent "main" heartbeat tasks were not migrated: tasks: block has no  │
+│  complete name/interval/prompt entries.                               │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
  ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate a task block hidden by a mid-line HTML comment opener 3577ms
- ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps a multiline comment closed when its opener shares a migrated task line 3516ms
- × |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps the selected CLI context in the heartbeat task repair hint 2680ms
- FAIL  |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps the selected CLI context in the heartbeat task repair hint
+- check the queue
+  interval: 1h
+  prompt: Preserve this schedule
+ 4058ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate a task block hidden by a mid-line HTML comment opener 3951ms
+│
+◇  Doctor changes ──────────────────────────────────────────────╮
+│                                                               │
+│  Converted 1 heartbeat task into cron jobs for agent "main".  │
+│                                                               │
+├───────────────────────────────────────────────────────────────╯
+stderr | unknown test
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateReadWorkers
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.sqliteWorkerBroker
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.sharedStateWorkerOwner
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] src/commands/doctor-heartbeat-task-migration.test.ts: retiring openclaw.sessionStateNotices
+
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps a multiline comment closed when its opener shares a migrated task line 4011ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently
+AssertionError: expected [ { …(7) } ] to deeply equal [ ObjectContaining{…} ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    {
+      "checkId": "core/doctor/heartbeat-task-cron-migration",
+-     "fixHint": StringContaining "openclaw --profile work doctor --fix",
++     "fixHint": "Run openclaw doctor --fix to convert heartbeat tasks into automations.",
+      "message": "Agent \"main\" has 2 heartbeat tasks that must become cron jobs.",
+      "path": "/tmp/oc-vt-z85zow/openclaw-heartbeat-task-migration-9jbyOg/cron/jobs.json",
+      "requirement": "heartbeat-tasks-in-scratch",
+      "severity": "warning",
+      "target": "main",
+
+ ❯ src/commands/doctor-heartbeat-task-migration.test.ts:473:8
+    471|       await expect(
+    472|         collectHeartbeatTaskMigrationFindings(fixture.cfg, { ...baseEn…
+    473|       ).resolves.toEqual([
+       |        ^
+    474|         expect.objectContaining({
+    475|           checkId: "core/doctor/heartbeat-task-cron-migration",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
  Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  02:42:59
-   Duration  144.45s (tests 54%, transform 43%, import 2%)
+      Tests  1 failed | 22 passed (23)
+   Start at  13:12:06
+   Duration  152.09s (tests 54%, transform 44%, import 2%)
+
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-heartbeat-task-migration.test.ts,title=[commands] src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews%2C preserves cadence%2C clears the block%2C and reruns idempotently,line=473,column=8::AssertionError: expected [ { …(7) } ] to deeply equal [ ObjectContaining{…} ]%0A%0A- Expected%0A+ Received%0A%0A@@ -1,9 +1,9 @@%0A  [%0A    {%0A      "checkId": "core/doctor/heartbeat-task-cron-migration",%0A-     "fixHint": StringContaining "openclaw --profile work doctor --fix",%0A+     "fixHint": "Run openclaw doctor --fix to convert heartbeat tasks into automations.",%0A      "message": "Agent \"main\" has 2 heartbeat tasks that must become cron jobs.",%0A      "path": "/tmp/oc-vt-z85zow/openclaw-heartbeat-task-migration-9jbyOg/cron/jobs.json",%0A      "requirement": "heartbeat-tasks-in-scratch",%0A      "severity": "warning",%0A      "target": "main",%0A%0A ❯ src/commands/doctor-heartbeat-task-migration.test.ts:473:8%0A%0A
+[vitest-workers] verifying completed generation before cleanup
+[test] failed 1 Vitest shard in 157.32s
+[test] FAILED (exit 1)
 BASE_WITH_HEAD_TESTS_EXIT=1

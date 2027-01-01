@@ -1,4 +1,4 @@
-##### LABEL=BASE commit=71d44c4eabeb1127462cec20e4a8d43f6975c73e buildId=2026.12.25-71d44c4eabeb-2027-01-01T02-38-22.947Z node=v24.24.0 #####
+##### LABEL=BASE commit=71d44c4eabeb1127462cec20e4a8d43f6975c73e buildId=2026.12.25-71d44c4eabeb-2027-01-01T13-07-48.788Z node=v24.24.0 #####
 
 ----- LINT JSON RESULT (BASE) -----
 $ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration --json

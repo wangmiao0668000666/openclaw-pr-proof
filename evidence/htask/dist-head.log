@@ -1,4 +1,4 @@
-##### LABEL=HEAD commit=82531a60ca9a3902d436553f22fdaac71d2b4de3 buildId=2026.12.25-82531a60ca9a-2027-01-01T02-38-10.577Z node=v24.24.0 #####
+##### LABEL=HEAD commit=76d7f929840951289dcee7b72f1d93e624f1cdb5 buildId=2026.12.25-76d7f9298409-2027-01-01T13-07-29.851Z node=v24.24.0 #####
 
 ----- LINT JSON RESULT (HEAD) -----
 $ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration --json
@@ -19,5 +19,5 @@ replayExit=1 signal=null workProfileFilesChangedAfterReplay=false
 [replay stdout heartbeat/task lines]
 
 After replay default lint task findings count=1 (expected 0 or only non-task)
-After replay lint task finding details: {"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"/tmp/oc-htask-HEAD-replay-vGGXjK/home-mw3mIA/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile d
+After replay lint task finding details: {"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"/tmp/oc-htask-HEAD-replay-FMLw1F/home-ERKfRn/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile d
 ALL ASSERTIONS PASSED
