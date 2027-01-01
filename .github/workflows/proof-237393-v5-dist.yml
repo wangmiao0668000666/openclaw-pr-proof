@@ -233,7 +233,7 @@ jobs:
           fs.writeFileSync(path.join(outDir, `${label}.json`), JSON.stringify(results, null, 2));
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact fd3ebd5ef97e
+      - name: Build HEAD dist at exact b20297aa38f6
         shell: bash
         run: |
           set -euo pipefail
