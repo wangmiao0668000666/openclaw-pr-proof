@@ -1,0 +1,586 @@
+name: Proof-237287-journal
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "c5002e812ba35da18478491d5743bb59b329bd5c"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write seed and proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/homes
+          cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          import { DatabaseSync } from "node:sqlite";
+          
+          const checkout = process.env.CHECKOUT_DIR!;
+          const targetHome = process.env.TARGET_HOME!;
+          
+          async function seedProfile(profile: string, homeDir: string) {
+            // Compute canonical state dir for profile under isolated home
+            const stateDir = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), `seed-${profile}-`)));
+            const workspace = path.join(stateDir, "workspace");
+            fs.mkdirSync(workspace, { recursive: true });
+          
+            const env: NodeJS.ProcessEnv = {
+              ...process.env,
+              OPENCLAW_STATE_DIR: stateDir,
+              OPENCLAW_PROFILE: undefined,
+              OPENCLAW_CONTAINER_HINT: undefined,
+            };
+            delete env.OPENCLAW_PROFILE;
+            delete env.OPENCLAW_CONFIG_PATH;
+            delete env.OPENCLAW_CONTAINER_HINT;
+            env.OPENCLAW_STATE_DIR = stateDir;
+          
+            const { openOpenClawStateDatabase, closeOpenClawStateDatabaseForTest } = await import(path.join(checkout, "src/state/openclaw-state-db.ts"));
+            const { resolveOpenClawStateSqlitePath } = await import(path.join(checkout, "src/state/openclaw-state-db.paths.ts"));
+            const { createLegacyDatabaseFixture } = await import(path.join(checkout, "src/infra/state-migrations.media-persistence.test-support.ts"));
+            const { closeOpenClawAgentDatabasesForTest } = await import(path.join(checkout, "src/state/openclaw-agent-db.ts"));
+          
+            openOpenClawStateDatabase({ env });
+            createLegacyDatabaseFixture({ agentId: "main", env, eventsBySession: {}, schemaVersion: 19 });
+            createLegacyDatabaseFixture({ agentId: "retired", env, eventsBySession: {}, schemaVersion: 19 });
+            closeOpenClawStateDatabaseForTest();
+            closeOpenClawAgentDatabasesForTest();
+          
+            const statePath = resolveOpenClawStateSqlitePath(env);
+            const db = new DatabaseSync(statePath);
+            db.exec("DROP TABLE agent_deletion_journal");
+            db.close();
+          
+            const configPath = path.join(stateDir, "openclaw.json");
+            fs.writeFileSync(configPath, JSON.stringify({ agents: { entries: { main: { workspace } } } }, null, 2) + "\n");
+          
+            // Place into the canonical profile directory under homeDir
+            const destState = profile === "default" ? path.join(homeDir, ".openclaw") : path.join(homeDir, `.openclaw-${profile}`);
+            fs.mkdirSync(destState, { recursive: true });
+            // Copy state db and agent dirs preserving relative layout
+            function copyDir(src: string, dst: string) {
+              fs.mkdirSync(dst, { recursive: true });
+              for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+                const s = path.join(src, entry.name);
+                const d = path.join(dst, entry.name);
+                if (entry.isDirectory()) copyDir(s, d);
+                else if (!entry.name.endsWith("-wal") && !entry.name.endsWith("-shm")) fs.copyFileSync(s, d);
+              }
+            }
+            copyDir(stateDir, destState);
+            fs.rmSync(stateDir, { recursive: true, force: true });
+            return destState;
+          }
+          
+          const home = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, "home-")));
+          const defaultDir = await seedProfile("default", home);
+          const workDir = await seedProfile("work", home);
+          console.log(JSON.stringify({ home, defaultDir, workDir }));
+          SEED_EOF
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import crypto from "node:crypto";
+          
+          const [label, treeDir, nodeBin, seedScript, checkoutDir] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+          
+          function dirHash(dir) {
+            const out = [];
+            function walk(d) {
+              for (const name of fs.readdirSync(d).sort()) {
+                const p = path.join(d, name);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else {
+                  const h = crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex").slice(0, 16);
+                  out.push(`${path.relative(dir, p)}:${h}`);
+                }
+              }
+            }
+            walk(dir);
+            return out.join("\n");
+          }
+          
+          function seedIsolatedHome(tag) {
+            const tmpRoot = fs.mkdtempSync(path.join("/tmp", `oc-237287-${label}-${tag}-`));
+            const r = spawnSync(nodeBin, ["--import", path.join(checkoutDir, "scripts/tsx.mjs"), seedScript], {
+              encoding: "utf8",
+              env: { ...process.env, CHECKOUT_DIR: checkoutDir, TARGET_HOME: tmpRoot },
+              timeout: 120000,
+            });
+            if (r.status !== 0) {
+              console.error("SEED FAILED:", r.stderr, r.stdout);
+              process.exit(1);
+            }
+            const info = JSON.parse(r.stdout.trim().split("\n").pop());
+            return info;
+          }
+          
+          function runCli(home, extraArgs, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              OPENCLAW_PROFILE: "work",
+              ...extraEnv,
+            };
+            const args = extraArgs[0] === "__ROOT__" ? extraArgs.slice(1) : [...extraArgs];
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+          
+          const scenarios = [
+            { id: "explicit-default-ambient-work", args: ["__ROOT__", "--profile", "default", "doctor", "--non-interactive"] },
+            { id: "explicit-work-control", args: ["__ROOT__", "--profile", "work", "doctor", "--non-interactive"] },
+          ];
+          
+          const summary = [];
+          for (const sc of scenarios) {
+            const iso = seedIsolatedHome(sc.id);
+            const beforeWork = dirHash(path.join(iso.home, ".openclaw-work"));
+            const r = runCli(iso.home, sc.args);
+            const afterWork = dirHash(path.join(iso.home, ".openclaw-work"));
+          
+            console.log(`\n----- RESULT ${label} ${sc.id} -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal} workProfileFilesChanged=${beforeWork !== afterWork}`);
+            const out = r.stdout || "";
+            const err = r.stderr || "";
+            // Print full stdout/stderr verbatim (redacting the isolated tmp path only for readability)
+            const cleanOut = out.replaceAll(iso.home, "<ISOLATED_HOME>");
+            const cleanErr = err.replaceAll(iso.home, "<ISOLATED_HOME>");
+            console.log("[stdout verbatim, isolated home path replaced]");
+            process.stdout.write(cleanOut.endsWith("\n") || !cleanOut ? cleanOut : cleanOut + "\n");
+            console.log(`[stderr verbatim, ${Buffer.byteLength(err)} raw bytes, isolated home path replaced]`);
+            process.stdout.write(cleanErr.endsWith("\n") || !cleanErr ? cleanErr : cleanErr + "\n");
+          
+            const combined = cleanOut + "\n" + cleanErr;
+            const hasScopedFix = combined.includes("openclaw --profile default doctor --fix to reconstruct the journal");
+            const hasBareFix = combined.includes("Run openclaw doctor --fix to reconstruct the journal");
+            console.log(`ASSERTIONS: hasScopedFix(${label === "HEAD" ? "expected" : "expected absent"})=${hasScopedFix} hasBareFix(${label === "HEAD" ? "expected absent" : "expected"})=${hasBareFix}`);
+          
+            if (label === "HEAD" && sc.id === "explicit-default-ambient-work") {
+              if (!hasScopedFix) {
+                console.error("FAIL: HEAD missing scoped reconstruction hint!");
+                process.exit(1);
+              }
+              // Replay the printed command verbatim in the same shell (with OPENCLAW_PROFILE=work) via CLI
+              const defaultBeforeFix = fs.existsSync(path.join(iso.defaultDir, "state", "openclaw.sqlite"));
+              const workBeforeReplay = dirHash(path.join(iso.home, ".openclaw-work"));
+              const replay = runCli(iso.home, ["__ROOT__", "--profile", "default", "doctor", "--fix", "--non-interactive"]);
+              const afterWorkReplay = dirHash(path.join(iso.home, ".openclaw-work"));
+              const defaultDb = new (await import("node:sqlite")).DatabaseSync(path.join(iso.defaultDir, "state", "openclaw.sqlite"), { readOnly: true });
+              const tables = defaultDb.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='agent_deletion_journal'").all();
+              defaultDb.close();
+              console.log(`\n----- REPLAY RESULT (${label}) -----`);
+              console.log(`$ (OPENCLAW_PROFILE=work) openclaw --profile default doctor --fix --non-interactive`);
+              console.log(`replayExit=${replay.status} defaultStateDbExists=${defaultBeforeFix} defaultJournalTablePresentAfterFix=${tables.length === 1} workProfileFilesChangedAfterReplay=${workBeforeReplay !== afterWorkReplay}`);
+              if (tables.length !== 1 || workBeforeReplay !== afterWorkReplay) {
+                console.error("FAIL: replay did not restore default journal or modified work!");
+                process.exit(1);
+              }
+              fs.rmSync(iso.home, { recursive: true, force: true });
+            } else {
+              if (!hasBareFix && label === "BASE" && sc.id === "explicit-default-ambient-work") {
+                console.error("FAIL: BASE did not reproduce bare openclaw doctor --fix hint!");
+                process.exit(1);
+              }
+              fs.rmSync(iso.home, { recursive: true, force: true });
+            }
+            summary.push({ id: sc.id, exit: r.status, hasScopedFix, hasBareFix });
+          }
+          console.log("SUMMARY " + JSON.stringify(summary));
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact c5002e812ba3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach c5002e812ba35da18478491d5743bb59b329bd5c
+          test "$(git rev-parse HEAD)" = "c5002e812ba35da18478491d5743bb59b329bd5c"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="c5002e812ba35da18478491d5743bb59b329bd5c") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run doctor non-interactive proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-head.log
+      - name: Upload HEAD proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-237287
+          path: /tmp/proof-head.log
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "a93812697bb0771f0f5b1c5e789dcbcd92633f4c"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write seed and proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/homes
+          cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          import { DatabaseSync } from "node:sqlite";
+          
+          const checkout = process.env.CHECKOUT_DIR!;
+          const targetHome = process.env.TARGET_HOME!;
+          
+          async function seedProfile(profile: string, homeDir: string) {
+            // Compute canonical state dir for profile under isolated home
+            const stateDir = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), `seed-${profile}-`)));
+            const workspace = path.join(stateDir, "workspace");
+            fs.mkdirSync(workspace, { recursive: true });
+          
+            const env: NodeJS.ProcessEnv = {
+              ...process.env,
+              OPENCLAW_STATE_DIR: stateDir,
+              OPENCLAW_PROFILE: undefined,
+              OPENCLAW_CONTAINER_HINT: undefined,
+            };
+            delete env.OPENCLAW_PROFILE;
+            delete env.OPENCLAW_CONFIG_PATH;
+            delete env.OPENCLAW_CONTAINER_HINT;
+            env.OPENCLAW_STATE_DIR = stateDir;
+          
+            const { openOpenClawStateDatabase, closeOpenClawStateDatabaseForTest } = await import(path.join(checkout, "src/state/openclaw-state-db.ts"));
+            const { resolveOpenClawStateSqlitePath } = await import(path.join(checkout, "src/state/openclaw-state-db.paths.ts"));
+            const { createLegacyDatabaseFixture } = await import(path.join(checkout, "src/infra/state-migrations.media-persistence.test-support.ts"));
+            const { closeOpenClawAgentDatabasesForTest } = await import(path.join(checkout, "src/state/openclaw-agent-db.ts"));
+          
+            openOpenClawStateDatabase({ env });
+            createLegacyDatabaseFixture({ agentId: "main", env, eventsBySession: {}, schemaVersion: 19 });
+            createLegacyDatabaseFixture({ agentId: "retired", env, eventsBySession: {}, schemaVersion: 19 });
+            closeOpenClawStateDatabaseForTest();
+            closeOpenClawAgentDatabasesForTest();
+          
+            const statePath = resolveOpenClawStateSqlitePath(env);
+            const db = new DatabaseSync(statePath);
+            db.exec("DROP TABLE agent_deletion_journal");
+            db.close();
+          
+            const configPath = path.join(stateDir, "openclaw.json");
+            fs.writeFileSync(configPath, JSON.stringify({ agents: { entries: { main: { workspace } } } }, null, 2) + "\n");
+          
+            // Place into the canonical profile directory under homeDir
+            const destState = profile === "default" ? path.join(homeDir, ".openclaw") : path.join(homeDir, `.openclaw-${profile}`);
+            fs.mkdirSync(destState, { recursive: true });
+            // Copy state db and agent dirs preserving relative layout
+            function copyDir(src: string, dst: string) {
+              fs.mkdirSync(dst, { recursive: true });
+              for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+                const s = path.join(src, entry.name);
+                const d = path.join(dst, entry.name);
+                if (entry.isDirectory()) copyDir(s, d);
+                else if (!entry.name.endsWith("-wal") && !entry.name.endsWith("-shm")) fs.copyFileSync(s, d);
+              }
+            }
+            copyDir(stateDir, destState);
+            fs.rmSync(stateDir, { recursive: true, force: true });
+            return destState;
+          }
+          
+          const home = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, "home-")));
+          const defaultDir = await seedProfile("default", home);
+          const workDir = await seedProfile("work", home);
+          console.log(JSON.stringify({ home, defaultDir, workDir }));
+          SEED_EOF
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import crypto from "node:crypto";
+          
+          const [label, treeDir, nodeBin, seedScript, checkoutDir] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+          
+          function dirHash(dir) {
+            const out = [];
+            function walk(d) {
+              for (const name of fs.readdirSync(d).sort()) {
+                const p = path.join(d, name);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else {
+                  const h = crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex").slice(0, 16);
+                  out.push(`${path.relative(dir, p)}:${h}`);
+                }
+              }
+            }
+            walk(dir);
+            return out.join("\n");
+          }
+          
+          function seedIsolatedHome(tag) {
+            const tmpRoot = fs.mkdtempSync(path.join("/tmp", `oc-237287-${label}-${tag}-`));
+            const r = spawnSync(nodeBin, ["--import", path.join(checkoutDir, "scripts/tsx.mjs"), seedScript], {
+              encoding: "utf8",
+              env: { ...process.env, CHECKOUT_DIR: checkoutDir, TARGET_HOME: tmpRoot },
+              timeout: 120000,
+            });
+            if (r.status !== 0) {
+              console.error("SEED FAILED:", r.stderr, r.stdout);
+              process.exit(1);
+            }
+            const info = JSON.parse(r.stdout.trim().split("\n").pop());
+            return info;
+          }
+          
+          function runCli(home, extraArgs, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              OPENCLAW_PROFILE: "work",
+              ...extraEnv,
+            };
+            const args = extraArgs[0] === "__ROOT__" ? extraArgs.slice(1) : [...extraArgs];
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+          
+          const scenarios = [
+            { id: "explicit-default-ambient-work", args: ["__ROOT__", "--profile", "default", "doctor", "--non-interactive"] },
+            { id: "explicit-work-control", args: ["__ROOT__", "--profile", "work", "doctor", "--non-interactive"] },
+          ];
+          
+          const summary = [];
+          for (const sc of scenarios) {
+            const iso = seedIsolatedHome(sc.id);
+            const beforeWork = dirHash(path.join(iso.home, ".openclaw-work"));
+            const r = runCli(iso.home, sc.args);
+            const afterWork = dirHash(path.join(iso.home, ".openclaw-work"));
+          
+            console.log(`\n----- RESULT ${label} ${sc.id} -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal} workProfileFilesChanged=${beforeWork !== afterWork}`);
+            const out = r.stdout || "";
+            const err = r.stderr || "";
+            // Print full stdout/stderr verbatim (redacting the isolated tmp path only for readability)
+            const cleanOut = out.replaceAll(iso.home, "<ISOLATED_HOME>");
+            const cleanErr = err.replaceAll(iso.home, "<ISOLATED_HOME>");
+            console.log("[stdout verbatim, isolated home path replaced]");
+            process.stdout.write(cleanOut.endsWith("\n") || !cleanOut ? cleanOut : cleanOut + "\n");
+            console.log(`[stderr verbatim, ${Buffer.byteLength(err)} raw bytes, isolated home path replaced]`);
+            process.stdout.write(cleanErr.endsWith("\n") || !cleanErr ? cleanErr : cleanErr + "\n");
+          
+            const combined = cleanOut + "\n" + cleanErr;
+            const hasScopedFix = combined.includes("openclaw --profile default doctor --fix to reconstruct the journal");
+            const hasBareFix = combined.includes("Run openclaw doctor --fix to reconstruct the journal");
+            console.log(`ASSERTIONS: hasScopedFix(${label === "HEAD" ? "expected" : "expected absent"})=${hasScopedFix} hasBareFix(${label === "HEAD" ? "expected absent" : "expected"})=${hasBareFix}`);
+          
+            if (label === "HEAD" && sc.id === "explicit-default-ambient-work") {
+              if (!hasScopedFix) {
+                console.error("FAIL: HEAD missing scoped reconstruction hint!");
+                process.exit(1);
+              }
+              // Replay the printed command verbatim in the same shell (with OPENCLAW_PROFILE=work) via CLI
+              const defaultBeforeFix = fs.existsSync(path.join(iso.defaultDir, "state", "openclaw.sqlite"));
+              const workBeforeReplay = dirHash(path.join(iso.home, ".openclaw-work"));
+              const replay = runCli(iso.home, ["__ROOT__", "--profile", "default", "doctor", "--fix", "--non-interactive"]);
+              const afterWorkReplay = dirHash(path.join(iso.home, ".openclaw-work"));
+              const defaultDb = new (await import("node:sqlite")).DatabaseSync(path.join(iso.defaultDir, "state", "openclaw.sqlite"), { readOnly: true });
+              const tables = defaultDb.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='agent_deletion_journal'").all();
+              defaultDb.close();
+              console.log(`\n----- REPLAY RESULT (${label}) -----`);
+              console.log(`$ (OPENCLAW_PROFILE=work) openclaw --profile default doctor --fix --non-interactive`);
+              console.log(`replayExit=${replay.status} defaultStateDbExists=${defaultBeforeFix} defaultJournalTablePresentAfterFix=${tables.length === 1} workProfileFilesChangedAfterReplay=${workBeforeReplay !== afterWorkReplay}`);
+              if (tables.length !== 1 || workBeforeReplay !== afterWorkReplay) {
+                console.error("FAIL: replay did not restore default journal or modified work!");
+                process.exit(1);
+              }
+              fs.rmSync(iso.home, { recursive: true, force: true });
+            } else {
+              if (!hasBareFix && label === "BASE" && sc.id === "explicit-default-ambient-work") {
+                console.error("FAIL: BASE did not reproduce bare openclaw doctor --fix hint!");
+                process.exit(1);
+              }
+              fs.rmSync(iso.home, { recursive: true, force: true });
+            }
+            summary.push({ id: sc.id, exit: r.status, hasScopedFix, hasBareFix });
+          }
+          console.log("SUMMARY " + JSON.stringify(summary));
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact a93812697bb0
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach a93812697bb0771f0f5b1c5e789dcbcd92633f4c
+          test "$(git rev-parse HEAD)" = "a93812697bb0771f0f5b1c5e789dcbcd92633f4c"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="a93812697bb0771f0f5b1c5e789dcbcd92633f4c") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run doctor non-interactive proof on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-base.log
+      - name: Upload BASE proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-237287
+          path: /tmp/proof-base.log
+          retention-days: 30
+
+  vitest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "c5002e812ba35da18478491d5743bb59b329bd5c"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.commands.config.ts src/commands/doctor-agent-deletion-journal.test.ts --maxWorkers=1 > /tmp/vitest-head.log 2>&1 || {
+            echo "Retrying with default root vitest config..."
+            node scripts/run-vitest.mjs run src/commands/doctor-agent-deletion-journal.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+            exit 0
+          }
+          cat /tmp/vitest-head.log
+      - name: Upload vitest HEAD log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-head-237287
+          path: /tmp/vitest-head.log
+          retention-days: 30
+      - name: Run vitest on BASE with HEAD test overlaid (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git reset --hard
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin a93812697bb0771f0f5b1c5e789dcbcd92633f4c
+          git checkout -f --detach a93812697bb0771f0f5b1c5e789dcbcd92633f4c
+          test "$(git rev-parse HEAD)" = "a93812697bb0771f0f5b1c5e789dcbcd92633f4c"
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git c5002e812ba35da18478491d5743bb59b329bd5c
+          git checkout c5002e812ba35da18478491d5743bb59b329bd5c -- src/commands/doctor-agent-deletion-journal.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run src/commands/doctor-agent-deletion-journal.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-base.log
+          echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi
+      - name: Upload BASE vitest log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-base-237287
+          path: /tmp/vitest-base.log
+          retention-days: 30
