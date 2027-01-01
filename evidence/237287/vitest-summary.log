@@ -1,0 +1,57 @@
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired database_paths_json history ([, complete=false, archiveBlocked=false) without touching stores 1314ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired cleanup_paths_json history ([, complete=false, archiveBlocked=false) without touching stores 1805ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired database_paths_json history ([1], complete=true, archiveBlocked=false) without touching stores 1681ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable openclaw database_paths_json history ([], complete=false, archiveBlocked=false) without touching stores 1552ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable crestodian database_paths_json history ([], complete=true, archiveBlocked=false) without touching stores 1552ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired database_paths_json history ([, complete=false, archiveBlocked=true) without touching stores 626ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps default stores held on the next Doctor pass 1372ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps external-registered stores held on the next Doctor pass 990ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps configured-custom-lost-state stores held on the next Doctor pass 1120ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps incognito-lost-state stores held on the next Doctor pass 1062ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps malformed-config stores held on the next Doctor pass 2232ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps deletion history unavailable when only canonical SQLite sidecars survive 224ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves default credential artifacts after journal reconstruction without main state 2129ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves unregistered credential artifacts after journal reconstruction without main state 2225ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves renamed-canonical credential artifacts after journal reconstruction without main state 1920ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves configured-new-owner credential artifacts after journal reconstruction without main state 1680ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves env-selected credential artifacts after journal reconstruction without main state 1651ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves hardlinked-owner credential artifacts after journal reconstruction without main state 2222ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {} in the missing journal repair warning 438ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"work"} in the missing journal repair warning 573ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"default"} in the missing journal repair warning 397ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_CONTAINER_HINT":"demo"} in the missing journal repair warning 405ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  01:26:51
+   Duration  83.73s (transform 61%, tests 35%, import 2%, worker 1%)
+echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired database_paths_json history ([, complete=false, archiveBlocked=false) without touching stores 1205ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired cleanup_paths_json history ([, complete=false, archiveBlocked=false) without touching stores 1862ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired database_paths_json history ([1], complete=true, archiveBlocked=false) without touching stores 1111ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable openclaw database_paths_json history ([], complete=false, archiveBlocked=false) without touching stores 1610ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable crestodian database_paths_json history ([], complete=true, archiveBlocked=false) without touching stores 1557ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > quarantines unusable retired database_paths_json history ([, complete=false, archiveBlocked=true) without touching stores 729ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps default stores held on the next Doctor pass 1355ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps external-registered stores held on the next Doctor pass 932ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps configured-custom-lost-state stores held on the next Doctor pass 1092ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps incognito-lost-state stores held on the next Doctor pass 727ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > reconstructs with a receipt and keeps malformed-config stores held on the next Doctor pass 1557ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps deletion history unavailable when only canonical SQLite sidecars survive 242ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves default credential artifacts after journal reconstruction without main state 2216ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves unregistered credential artifacts after journal reconstruction without main state 1945ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves renamed-canonical credential artifacts after journal reconstruction without main state 1829ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves configured-new-owner credential artifacts after journal reconstruction without main state 1912ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves env-selected credential artifacts after journal reconstruction without main state 1768ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > preserves hardlinked-owner credential artifacts after journal reconstruction without main state 2735ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {} in the missing journal repair warning 466ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"work"} in the missing journal repair warning 522ms
+ × |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"default"} in the missing journal repair warning 686ms
+ ✓ |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_CONTAINER_HINT":"demo"} in the missing journal repair warning 405ms
+ FAIL  |commands| src/commands/doctor-agent-deletion-journal.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"default"} in the missing journal repair warning
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  01:29:25
+   Duration  74.27s (transform 58%, tests 39%, import 3%, worker 1%)
+BASE_WITH_HEAD_TESTS_EXIT=1
