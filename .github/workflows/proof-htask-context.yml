@@ -1,0 +1,591 @@
+name: Proof-htask-journal-context
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "82531a60ca9a3902d436553f22fdaac71d2b4de3"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write seed and proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver
+          cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          
+          const checkout = process.env.CHECKOUT_DIR!;
+          const targetHome = process.env.TARGET_HOME!;
+          
+          async function seedProfile(profile: string, homeDir: string, scratchContent: string) {
+            const stateDir = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, `seed-${profile}-`)));
+            const workspace = path.join(stateDir, "workspace");
+            fs.mkdirSync(workspace, { recursive: true });
+            const cfg: Record<string, unknown> = {
+              agents: {
+                ownership: "explicit",
+                defaults: { heartbeat: { every: "30m" }, systemAgent: { agentId: "main" } },
+                entries: { main: { workspace } },
+              },
+            };
+          
+            const env: NodeJS.ProcessEnv = {
+              HOME: homeDir,
+              LANG: "C.UTF-8",
+              PATH: process.env.PATH,
+            };
+            const envWithState: NodeJS.ProcessEnv = { ...env, OPENCLAW_STATE_DIR: stateDir };
+          
+            const { ensureHeartbeatMonitorJobs } = await import(path.join(checkout, "src/commands/doctor-heartbeat-cadence-migration.ts"));
+            const { writeCronJobScratchForMaintenance } = await import(path.join(checkout, "test/helpers/cron/scratch-store.ts"));
+            const { closeOpenClawStateDatabaseForTest } = await import(path.join(checkout, "src/state/openclaw-state-db.ts"));
+            const { resolveCronJobsStorePathFromConfig } = await import(path.join(checkout, "src/cron/store.ts"));
+          
+            const storePath = resolveCronJobsStorePathFromConfig(cfg as never, envWithState);
+            const monitor = (await ensureHeartbeatMonitorJobs(cfg as never, storePath, envWithState)).get("main")!;
+            writeCronJobScratchForMaintenance({
+              storePath,
+              jobId: monitor.id,
+              content: scratchContent,
+              expectedRevision: 0,
+              options: { env: envWithState },
+            });
+            closeOpenClawStateDatabaseForTest();
+          
+            const destState = profile === "default" ? path.join(homeDir, ".openclaw") : path.join(homeDir, `.openclaw-${profile}`);
+            fs.mkdirSync(destState, { recursive: true });
+            function copyDir(src: string, dst: string) {
+              fs.mkdirSync(dst, { recursive: true });
+              for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+                const s = path.join(src, entry.name);
+                const d = path.join(dst, entry.name);
+                if (entry.isDirectory()) copyDir(s, d);
+                else if (!entry.name.endsWith("-wal") && !entry.name.endsWith("-shm")) fs.copyFileSync(s, d);
+              }
+            }
+            copyDir(stateDir, destState);
+            fs.writeFileSync(path.join(destState, "openclaw.json"), JSON.stringify(cfg, null, 2) + "\n");
+            fs.rmSync(stateDir, { recursive: true, force: true });
+            return { destState, storePath: path.join(destState, path.basename(storePath)) };
+          }
+          
+          const home = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, "home-")));
+          const tasksBlock = `tasks:\n  - name: inbox\n    interval: 1h\n    prompt: Check urgent inbox items\n\n# Keep alerts concise\n`;
+          const def = await seedProfile("default", home, tasksBlock);
+          const work = await seedProfile("work", home, "scratch for work only\n");
+          console.log(JSON.stringify({ home, defaultDir: def.destState, workDir: work.destState }));
+          SEED_EOF
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import crypto from "node:crypto";
+          
+          const [label, treeDir, nodeBin, seedScript, checkoutDir] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+          
+          function dirHash(dir) {
+            const out = [];
+            function walk(d) {
+              if (!fs.existsSync(d)) return;
+              for (const name of fs.readdirSync(d).sort()) {
+                const p = path.join(d, name);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else {
+                  const h = crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex").slice(0, 16);
+                  out.push(`${path.relative(dir, p)}:${h}`);
+                }
+              }
+            }
+            walk(dir);
+            return out.join("\n");
+          }
+          
+          function seedIsolatedHome(tag) {
+            const tmpRoot = fs.mkdtempSync(path.join("/tmp", `oc-htask-${label}-${tag}-`));
+            const r = spawnSync(nodeBin, ["--import", path.join(checkoutDir, "scripts/tsx.mjs"), seedScript], {
+              encoding: "utf8",
+              env: { ...process.env, CHECKOUT_DIR: checkoutDir, TARGET_HOME: tmpRoot },
+              timeout: 120000,
+            });
+            if (r.status !== 0) {
+              console.error("SEED FAILED:", r.stderr, r.stdout);
+              process.exit(1);
+            }
+            const info = JSON.parse(r.stdout.trim().split("\n").pop());
+            return info;
+          }
+          
+          function runCli(home, args, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              OPENCLAW_PROFILE: "work",
+              ...extraEnv,
+            };
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+          
+          const lintArgs = ["--profile", "default", "doctor", "--lint", "--only", "core/doctor/heartbeat-task-cron-migration", "--json"];
+          
+          // 1. Lint JSON proof
+          {
+            const iso = seedIsolatedHome("lint");
+            const r = runCli(iso.home, lintArgs);
+            console.log(`\n----- LINT JSON RESULT (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = (r.stdout || "").replaceAll(iso.home, "<ISOLATED_HOME>");
+            console.log("[stdout verbatim]");
+            process.stdout.write(out.endsWith("\n") ? out : out + "\n");
+            // Parse findings JSON to assert fixHint
+            let findings = [];
+            try {
+              const parsed = JSON.parse(r.stdout || "{}");
+              findings = parsed.findings || parsed.checks || [];
+              // Fallback: regex scan all "fixHint" occurrences
+            } catch {}
+            const fixHints = [...(r.stdout || "").matchAll(/"fixHint"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+            console.log(`Extracted fixHints (${fixHints.length}): ${JSON.stringify(fixHints)}`);
+            const allScoped = fixHints.length > 0 && fixHints.every((h) => h.includes("openclaw --profile default doctor --fix"));
+            const anyBare = fixHints.some((h) => h.includes("Run openclaw doctor --fix") || h.includes("openclaw doctor --fix to convert"));
+            console.log(`ASSERTIONS: allFixHintsScoped=${allScoped} (expected ${label === "HEAD"}) hasBareFix=${anyBare} (expected ${label === "BASE"})`);
+            fs.rmSync(iso.home, { recursive: true, force: true });
+            if (label === "HEAD" && !allScoped) process.exit(1);
+            if (label === "BASE" && !anyBare) process.exit(1);
+          }
+          
+          // 2. Text lint output + verbatim replay of printed fix command
+          {
+            const iso = seedIsolatedHome("replay");
+            const textLint = runCli(iso.home, ["--profile", "default", "doctor", "--lint", "--only", "core/doctor/heartbeat-task-cron-migration"]);
+            console.log(`\n----- LINT TEXT RESULT (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration`);
+            console.log(`exit=${textLint.status}`);
+            const textOut = (textLint.stdout || "").replaceAll(iso.home, "<ISOLATED_HOME>").replace(/\/tmp\/seed-[a-z]+-[A-Za-z0-9]+/g, "<seed-workspace>");
+            process.stdout.write(textOut.endsWith("\n") ? textOut : textOut + "\n");
+          
+            if (label === "HEAD") {
+              const workBefore = dirHash(iso.workDir);
+              const beforeScratchFiles = fs.readdirSync(iso.defaultDir);
+              // Run the exact repair target named by the hint (openclaw --profile default doctor --fix) in non-interactive mode so it cannot hang on prompts
+              const replay = runCli(iso.home, ["--profile", "default", "doctor", "--fix", "--non-interactive"], {
+                OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+              });
+              const workAfter = dirHash(iso.workDir);
+              console.log(`\n----- REPLAY RESULT (HEAD) -----`);
+              console.log(`$ (OPENCLAW_PROFILE=work, OPENCLAW_SERVICE_REPAIR_POLICY=external) openclaw --profile default doctor --fix --non-interactive`);
+              console.log(`replayExit=${replay.status} signal=${replay.signal} workProfileFilesChangedAfterReplay=${workBefore !== workAfter}`);
+              const repOut = (replay.stdout || "").replaceAll(iso.home, "<ISOLATED_HOME>").replace(/\/tmp\/seed-[a-z]+-[A-Za-z0-9]+/g, "<seed-workspace>");
+              const lines = repOut.split("\n").filter((l) => /heartbeat|task|convert|cron/i.test(l));
+              console.log("[replay stdout heartbeat/task lines]");
+              process.stdout.write(lines.join("\n") + "\n");
+          
+              // Re-run lint to confirm default findings cleared
+              const afterLint = runCli(iso.home, lintArgs);
+              const afterHints = [...(afterLint.stdout || "").matchAll(/"fixHint"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+              console.log(`After replay default lint task findings count=${afterHints.length} (expected 0 or only non-task)`);
+              console.log(`After replay lint task finding details: ${(afterLint.stdout || "").slice(0, 400)}`);
+              if (workBefore !== workAfter) {
+                console.error("FAIL: work profile was modified!");
+                process.exit(1);
+              }
+            }
+            fs.rmSync(iso.home, { recursive: true, force: true });
+          }
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 82531a60ca9a
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 82531a60ca9a3902d436553f22fdaac71d2b4de3
+          test "$(git rev-parse HEAD)" = "82531a60ca9a3902d436553f22fdaac71d2b4de3"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="82531a60ca9a3902d436553f22fdaac71d2b4de3") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run lint proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-head.log
+      - name: Upload HEAD proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-htask
+          path: /tmp/proof-head.log
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write seed and proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver
+          cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          
+          const checkout = process.env.CHECKOUT_DIR!;
+          const targetHome = process.env.TARGET_HOME!;
+          
+          async function seedProfile(profile: string, homeDir: string, scratchContent: string) {
+            const stateDir = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, `seed-${profile}-`)));
+            const workspace = path.join(stateDir, "workspace");
+            fs.mkdirSync(workspace, { recursive: true });
+            const cfg: Record<string, unknown> = {
+              agents: {
+                ownership: "explicit",
+                defaults: { heartbeat: { every: "30m" }, systemAgent: { agentId: "main" } },
+                entries: { main: { workspace } },
+              },
+            };
+          
+            const env: NodeJS.ProcessEnv = {
+              HOME: homeDir,
+              LANG: "C.UTF-8",
+              PATH: process.env.PATH,
+            };
+            const envWithState: NodeJS.ProcessEnv = { ...env, OPENCLAW_STATE_DIR: stateDir };
+          
+            const { ensureHeartbeatMonitorJobs } = await import(path.join(checkout, "src/commands/doctor-heartbeat-cadence-migration.ts"));
+            const { writeCronJobScratchForMaintenance } = await import(path.join(checkout, "test/helpers/cron/scratch-store.ts"));
+            const { closeOpenClawStateDatabaseForTest } = await import(path.join(checkout, "src/state/openclaw-state-db.ts"));
+            const { resolveCronJobsStorePathFromConfig } = await import(path.join(checkout, "src/cron/store.ts"));
+          
+            const storePath = resolveCronJobsStorePathFromConfig(cfg as never, envWithState);
+            const monitor = (await ensureHeartbeatMonitorJobs(cfg as never, storePath, envWithState)).get("main")!;
+            writeCronJobScratchForMaintenance({
+              storePath,
+              jobId: monitor.id,
+              content: scratchContent,
+              expectedRevision: 0,
+              options: { env: envWithState },
+            });
+            closeOpenClawStateDatabaseForTest();
+          
+            const destState = profile === "default" ? path.join(homeDir, ".openclaw") : path.join(homeDir, `.openclaw-${profile}`);
+            fs.mkdirSync(destState, { recursive: true });
+            function copyDir(src: string, dst: string) {
+              fs.mkdirSync(dst, { recursive: true });
+              for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+                const s = path.join(src, entry.name);
+                const d = path.join(dst, entry.name);
+                if (entry.isDirectory()) copyDir(s, d);
+                else if (!entry.name.endsWith("-wal") && !entry.name.endsWith("-shm")) fs.copyFileSync(s, d);
+              }
+            }
+            copyDir(stateDir, destState);
+            fs.writeFileSync(path.join(destState, "openclaw.json"), JSON.stringify(cfg, null, 2) + "\n");
+            fs.rmSync(stateDir, { recursive: true, force: true });
+            return { destState, storePath: path.join(destState, path.basename(storePath)) };
+          }
+          
+          const home = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, "home-")));
+          const tasksBlock = `tasks:\n  - name: inbox\n    interval: 1h\n    prompt: Check urgent inbox items\n\n# Keep alerts concise\n`;
+          const def = await seedProfile("default", home, tasksBlock);
+          const work = await seedProfile("work", home, "scratch for work only\n");
+          console.log(JSON.stringify({ home, defaultDir: def.destState, workDir: work.destState }));
+          SEED_EOF
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import crypto from "node:crypto";
+          
+          const [label, treeDir, nodeBin, seedScript, checkoutDir] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+          
+          function dirHash(dir) {
+            const out = [];
+            function walk(d) {
+              if (!fs.existsSync(d)) return;
+              for (const name of fs.readdirSync(d).sort()) {
+                const p = path.join(d, name);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else {
+                  const h = crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex").slice(0, 16);
+                  out.push(`${path.relative(dir, p)}:${h}`);
+                }
+              }
+            }
+            walk(dir);
+            return out.join("\n");
+          }
+          
+          function seedIsolatedHome(tag) {
+            const tmpRoot = fs.mkdtempSync(path.join("/tmp", `oc-htask-${label}-${tag}-`));
+            const r = spawnSync(nodeBin, ["--import", path.join(checkoutDir, "scripts/tsx.mjs"), seedScript], {
+              encoding: "utf8",
+              env: { ...process.env, CHECKOUT_DIR: checkoutDir, TARGET_HOME: tmpRoot },
+              timeout: 120000,
+            });
+            if (r.status !== 0) {
+              console.error("SEED FAILED:", r.stderr, r.stdout);
+              process.exit(1);
+            }
+            const info = JSON.parse(r.stdout.trim().split("\n").pop());
+            return info;
+          }
+          
+          function runCli(home, args, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              OPENCLAW_PROFILE: "work",
+              ...extraEnv,
+            };
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+          
+          const lintArgs = ["--profile", "default", "doctor", "--lint", "--only", "core/doctor/heartbeat-task-cron-migration", "--json"];
+          
+          // 1. Lint JSON proof
+          {
+            const iso = seedIsolatedHome("lint");
+            const r = runCli(iso.home, lintArgs);
+            console.log(`\n----- LINT JSON RESULT (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = (r.stdout || "").replaceAll(iso.home, "<ISOLATED_HOME>");
+            console.log("[stdout verbatim]");
+            process.stdout.write(out.endsWith("\n") ? out : out + "\n");
+            // Parse findings JSON to assert fixHint
+            let findings = [];
+            try {
+              const parsed = JSON.parse(r.stdout || "{}");
+              findings = parsed.findings || parsed.checks || [];
+              // Fallback: regex scan all "fixHint" occurrences
+            } catch {}
+            const fixHints = [...(r.stdout || "").matchAll(/"fixHint"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+            console.log(`Extracted fixHints (${fixHints.length}): ${JSON.stringify(fixHints)}`);
+            const allScoped = fixHints.length > 0 && fixHints.every((h) => h.includes("openclaw --profile default doctor --fix"));
+            const anyBare = fixHints.some((h) => h.includes("Run openclaw doctor --fix") || h.includes("openclaw doctor --fix to convert"));
+            console.log(`ASSERTIONS: allFixHintsScoped=${allScoped} (expected ${label === "HEAD"}) hasBareFix=${anyBare} (expected ${label === "BASE"})`);
+            fs.rmSync(iso.home, { recursive: true, force: true });
+            if (label === "HEAD" && !allScoped) process.exit(1);
+            if (label === "BASE" && !anyBare) process.exit(1);
+          }
+          
+          // 2. Text lint output + verbatim replay of printed fix command
+          {
+            const iso = seedIsolatedHome("replay");
+            const textLint = runCli(iso.home, ["--profile", "default", "doctor", "--lint", "--only", "core/doctor/heartbeat-task-cron-migration"]);
+            console.log(`\n----- LINT TEXT RESULT (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration`);
+            console.log(`exit=${textLint.status}`);
+            const textOut = (textLint.stdout || "").replaceAll(iso.home, "<ISOLATED_HOME>").replace(/\/tmp\/seed-[a-z]+-[A-Za-z0-9]+/g, "<seed-workspace>");
+            process.stdout.write(textOut.endsWith("\n") ? textOut : textOut + "\n");
+          
+            if (label === "HEAD") {
+              const workBefore = dirHash(iso.workDir);
+              const beforeScratchFiles = fs.readdirSync(iso.defaultDir);
+              // Run the exact repair target named by the hint (openclaw --profile default doctor --fix) in non-interactive mode so it cannot hang on prompts
+              const replay = runCli(iso.home, ["--profile", "default", "doctor", "--fix", "--non-interactive"], {
+                OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+              });
+              const workAfter = dirHash(iso.workDir);
+              console.log(`\n----- REPLAY RESULT (HEAD) -----`);
+              console.log(`$ (OPENCLAW_PROFILE=work, OPENCLAW_SERVICE_REPAIR_POLICY=external) openclaw --profile default doctor --fix --non-interactive`);
+              console.log(`replayExit=${replay.status} signal=${replay.signal} workProfileFilesChangedAfterReplay=${workBefore !== workAfter}`);
+              const repOut = (replay.stdout || "").replaceAll(iso.home, "<ISOLATED_HOME>").replace(/\/tmp\/seed-[a-z]+-[A-Za-z0-9]+/g, "<seed-workspace>");
+              const lines = repOut.split("\n").filter((l) => /heartbeat|task|convert|cron/i.test(l));
+              console.log("[replay stdout heartbeat/task lines]");
+              process.stdout.write(lines.join("\n") + "\n");
+          
+              // Re-run lint to confirm default findings cleared
+              const afterLint = runCli(iso.home, lintArgs);
+              const afterHints = [...(afterLint.stdout || "").matchAll(/"fixHint"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+              console.log(`After replay default lint task findings count=${afterHints.length} (expected 0 or only non-task)`);
+              console.log(`After replay lint task finding details: ${(afterLint.stdout || "").slice(0, 400)}`);
+              if (workBefore !== workAfter) {
+                console.error("FAIL: work profile was modified!");
+                process.exit(1);
+              }
+            }
+            fs.rmSync(iso.home, { recursive: true, force: true });
+          }
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact 71d44c4eabeb
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          test "$(git rev-parse HEAD)" = "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="71d44c4eabeb1127462cec20e4a8d43f6975c73e") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run lint proof on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-base.log
+      - name: Upload BASE proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-htask
+          path: /tmp/proof-base.log
+          retention-days: 30
+
+  vitest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "82531a60ca9a3902d436553f22fdaac71d2b4de3"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run src/commands/doctor-heartbeat-task-migration.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run source-comments check on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git fetch --depth=1 origin 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          pnpm check:source-comments --base 71d44c4eabeb1127462cec20e4a8d43f6975c73e --no-merge-base
+      - name: Run vitest on BASE with HEAD test overlaid (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git reset --hard
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          git checkout -f --detach 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          test "$(git rev-parse HEAD)" = "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 82531a60ca9a3902d436553f22fdaac71d2b4de3
+          git checkout 82531a60ca9a3902d436553f22fdaac71d2b4de3 -- src/commands/doctor-heartbeat-task-migration.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run src/commands/doctor-heartbeat-task-migration.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-base.log
+          echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-htask
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
