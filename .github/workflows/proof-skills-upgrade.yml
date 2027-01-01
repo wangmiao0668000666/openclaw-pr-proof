@@ -39,13 +39,9 @@ jobs:
           set -euo pipefail
           cd src
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
-          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
-          unset GIT_COMMIT
-          node --import ./scripts/tsx.mjs scripts/build-all.mts runtime
-          node scripts/copy-bundled-plugin-metadata.mjs
           mkdir -p /tmp/candidate-pack
-          node scripts/package-openclaw-for-docker.mjs --source-dir "$PWD" --skip-build --allow-unreleased-changelog --output-dir /tmp/candidate-pack --output-name openclaw-candidate.tgz
+          node scripts/package-openclaw-for-docker.mjs --source-dir "$PWD" --allow-unreleased-changelog --output-dir /tmp/candidate-pack --output-name openclaw-candidate.tgz
           ls -la /tmp/candidate-pack
           cat dist/build-info.json
           node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="4b0ea1f39cbb36264e90fba3da842eb62ecac3b8") throw new Error("build-info mismatch: "+b.commit)'
