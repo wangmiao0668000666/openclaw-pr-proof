@@ -1,23 +1,24 @@
-##### LABEL=HEAD commit=76d7f929840951289dcee7b72f1d93e624f1cdb5 buildId=2026.12.25-76d7f9298409-2027-01-01T13-07-29.851Z node=v24.24.0 #####
+##### LABEL=HEAD commit=8192887d1cc0234301b2f62d94b7ebd7e77f1ec3 buildId=2026.12.26-8192887d1cc0-2027-01-01T13-53-51.238Z node=v24.24.0 #####
 
------ LINT JSON RESULT (HEAD) -----
+----- SCENARIO A: EXPLICIT --profile default (OPENCLAW_PROFILE=work exported) (HEAD) -----
 $ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration --json
 exit=1 signal=null
-[stdout verbatim]
-{"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"<ISOLATED_HOME>/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile default doctor --fix to convert heartbeat tasks into automations."}],"recoveryCopies":{"scope":"local","measurement":"logical","incomplete":false,"incompleteReasons":[],"total":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"byKind":{"updateCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"doctorCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"migrationOriginals":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}}}}}
+storePath=<ISOLATED_HOME>/.openclaw/cron/jobs.json
 Extracted fixHints (1): ["Run openclaw --profile default doctor --fix to convert heartbeat tasks into automations."]
-ASSERTIONS: allFixHintsScoped=true (expected true) hasBareFix=false (expected false)
+[explicit-HEAD] scoped=true bare=false expectedScoped=true
 
------ LINT TEXT RESULT (HEAD) -----
-$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/heartbeat-task-cron-migration
-exit=1
-{"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"<ISOLATED_HOME>/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile default doctor --fix to convert heartbeat tasks into automations."}],"recoveryCopies":{"scope":"local","measurement":"logical","incomplete":false,"incompleteReasons":[],"total":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"byKind":{"updateCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"doctorCaptures":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}},"migrationOriginals":{"count":0,"logicalBytes":0,"retirable":{"count":0,"logicalBytes":0},"protected":{"count":0,"logicalBytes":0},"unmanifestedOrOrphan":{"count":0,"logicalBytes":0}}}}}
+----- SCENARIO B: INHERITED OPENCLAW_PROFILE=default + ~/.openclaw/.env redirect (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=default node dist/entry.js doctor --lint --only core/doctor/heartbeat-task-cron-migration --json
+exit=1 signal=null
+storePath=/tmp/oc-htask-HEAD-env-HPeya2/envstore-h9d8cK/state/cron/jobs.json
+Extracted fixHints (1): ["Run openclaw doctor --fix to convert heartbeat tasks into automations."]
+lintInspectedEnvStore=true
+[inherited-env-HEAD] scoped=false bare=true expectedScoped=false
 
------ REPLAY RESULT (HEAD) -----
-$ (OPENCLAW_PROFILE=work, OPENCLAW_SERVICE_REPAIR_POLICY=external) openclaw --profile default doctor --fix --non-interactive
-replayExit=1 signal=null workProfileFilesChangedAfterReplay=false
+----- REPLAY BARE REPAIR (HEAD) -----
+$ (OPENCLAW_PROFILE=default, OPENCLAW_SERVICE_REPAIR_POLICY=external) openclaw doctor --fix --non-interactive
+replayExit=1 signal=null defaultStateFilesChanged=false envStoreFilesChanged=true
 [replay stdout heartbeat/task lines]
-
-After replay default lint task findings count=1 (expected 0 or only non-task)
-After replay lint task finding details: {"schemaVersion":1,"ok":false,"checksRun":1,"checksSkipped":76,"findings":[{"checkId":"core/doctor/heartbeat-task-cron-migration","severity":"warning","message":"Agent \"main\" has 1 heartbeat task that must become cron jobs.","path":"/tmp/oc-htask-HEAD-replay-FMLw1F/home-ERKfRn/.openclaw/cron/jobs.json","target":"main","requirement":"heartbeat-tasks-in-scratch","fixHint":"Run openclaw --profile d
+Saved pre-migration SQLite backup: /tmp/oc-htask-HEAD-env-HPeya2/envstore-h9d8cK/state/state/openclaw.sqlite.pre-startup-migration-42dab3dc-9dff-8610-8d88-4a530b88861d.bak
+│    /tmp/oc-htask-HEAD-env-HPeya2/envstore-h9d8cK/state/state/openclaw.sqlite  │
 ALL ASSERTIONS PASSED
