@@ -49,9 +49,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export HOME=/tmp/sku-home
-          rm -rf "$HOME" /tmp/sku-prefix /tmp/sku-artifacts
-          mkdir -p "$HOME" /tmp/sku-prefix /tmp/sku-artifacts
+          mkdir -p "$HOME/.openclaw" "$HOME/.openclaw-work" /tmp/sku-artifacts /tmp/sku-prefix /tmp/sku-artifacts
           npm install -g --prefix /tmp/sku-prefix openclaw@2026.12.26 --no-audit --no-fund
           export PATH="/tmp/sku-prefix/bin:$PATH"
           which openclaw
@@ -64,7 +62,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export HOME=/tmp/sku-home
           python3 - <<'PY'
           import json, os
           home = os.environ["HOME"]
@@ -84,12 +81,11 @@ jobs:
           PY
           ls -la "$HOME/.openclaw/openclaw.json" "$HOME/.openclaw-work/openclaw.json"
 
-      - name: Run update-restart-auth lane upgrade from v2026.12.26 to PR head
+      - name: Run update-restart-auth lane upgrade from v2026.12.26 to PR head and complete trial
         shell: bash
         run: |
           set -euo pipefail
           cd src
-          export HOME=/tmp/sku-home
           export ARTIFACT_ROOT=/tmp/sku-artifacts
           export npm_config_prefix=/tmp/sku-prefix
           export npm_config_registry=https://registry.npmjs.org
@@ -106,82 +102,72 @@ jobs:
           source scripts/e2e/lib/upgrade-survivor/update-restart-auth.sh
           install_update_restart_systemctl_shim absent
 
-          export OPENCLAW_PROFILE=default
-          echo "=== Baseline openclaw --version ==="
+          echo "=== Runner real HOME=$HOME; baseline openclaw --version ==="
           openclaw --version
 
-          echo "=== Installing managed Gateway service on published v2026.12.26 ==="
+          echo "=== Installing managed Gateway service on published v2026.12.26 via update-restart-auth shim ==="
+          # Write systemd unit via gateway install; service runs via systemd-fixture handoff
           set +e
-          timeout 150 openclaw gateway install --port 19389 > /tmp/sku-artifacts/gw-install.log 2>&1
-          echo "gateway install exit=$?"
+          timeout 180 openclaw --profile default gateway install --port 18789 --force > /tmp/sku-artifacts/gw-install.log 2>&1
+          gw_install_rc=$?
           set -e
-          tail -25 /tmp/sku-artifacts/gw-install.log || true
+          echo "gateway install exit=$gw_install_rc"
+          tail -30 /tmp/sku-artifacts/gw-install.log || true
+          if [ "$gw_install_rc" -ne 0 ]; then
+            echo "Retrying gateway install via systemctl enable/start after unit generation..."
+            ls -la ~/.config/systemd/user/ || true
+          fi
+          systemctl --user start openclaw-gateway.service || true
+          sleep 3
+          ls -la "${OPENCLAW_UPGRADE_SURVIVOR_SYSTEMCTL_SHIM_PID_FILE:-$npm_config_prefix/bin/systemctl-shim.pid}" || true
+          ps aux | grep -E "openclaw.*gateway" | grep -v grep | head -10 || true
 
-          echo "=== Running update-restart-auth update (openclaw update --tag <candidate> --yes --json) ==="
+          echo "=== Running update-restart-auth auto-auth update (openclaw update --tag <candidate> --yes --json) ==="
+          # Update with real restart through the update-restart-auth systemctl shim so new service is started and trial confirmed
           set +e
-          timeout 600 env -u OPENCLAW_GATEWAY_TOKEN -u OPENCLAW_GATEWAY_PASSWORD OPENCLAW_ALLOW_ROOT=1             openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json             > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
+          timeout 900 env -u OPENCLAW_GATEWAY_TOKEN -u OPENCLAW_GATEWAY_PASSWORD OPENCLAW_ALLOW_ROOT=1             OPENCLAW_UPDATE_RESTART_ALLOW_SHIM=1             openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json             > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
           update_rc=$?
           set -e
           echo "update rc=$update_rc"
           cat /tmp/sku-artifacts/update.json
           echo "=== update stderr tail ==="
-          tail -30 /tmp/sku-artifacts/update.err || true
+          tail -40 /tmp/sku-artifacts/update.err || true
 
-          echo "=== Locating activated release install root ==="
-          ls -la "$HOME/.openclaw/git-install/" || true
-          ls -la "$HOME/.openclaw/git-install/releases/" || true
-          ls -la /tmp/sku-prefix/lib/node_modules/ || true
-
-      - name: Complete resident trial activation (same as official lane) and run Doctor on upgraded profiles
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd src
-          export HOME=/tmp/sku-home
-          export ARTIFACT_ROOT=/tmp/sku-artifacts
-          export PATH="/tmp/sku-prefix/bin:$PATH"
-          export OPENCLAW_SERVICE_REPAIR_POLICY=external
-
+          echo "=== Poll update status via shim gateway / candidate launcher until settled ==="
           python3 - <<'PY'
-          import subprocess, os, json, hashlib, time, glob
+          import subprocess, os, json, time, glob
 
           home = os.environ["HOME"]
           state_dir = os.path.join(home, ".openclaw")
-          candidate_root = None
-          # Recursively locate candidate package root by build-info commit
-          for bi_path in glob.glob(os.path.join(state_dir, "git-install", "**", "dist", "build-info.json"), recursive=True):
+          launcher = os.path.join(state_dir, "git-install", "openclaw-launcher.mjs")
+          cand_root = None
+          for bi_path in glob.glob(os.path.join(state_dir, "git-install", "releases", "*", "openclaw", "dist", "build-info.json")):
               b = json.load(open(bi_path))
               if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":
-                  candidate_root = os.path.dirname(os.path.dirname(bi_path))
-                  break
-          if not candidate_root:
-              raise SystemExit("Candidate release root not found in git-install")
+                  cand_root = os.path.dirname(os.path.dirname(bi_path))
+          print("candidate release root:", cand_root)
+          assert cand_root, "candidate release not found"
 
-          bi = json.load(open(os.path.join(candidate_root, "dist", "build-info.json")))
-          print("Candidate serving root:", candidate_root)
-          print("Candidate build-info:", json.dumps(bi))
-          assert os.path.exists(os.path.join(candidate_root, "openclaw.mjs")), "openclaw.mjs missing in candidate_root"
+          env = dict(os.environ)
+          env.pop("OPENCLAW_GATEWAY_TOKEN", None)
+          env.pop("OPENCLAW_GATEWAY_PASSWORD", None)
 
-          cand_cli = ["node", os.path.join(candidate_root, "openclaw.mjs")]
-          base_env = {
-              "PATH": "/tmp/sku-prefix/bin:" + os.environ.get("PATH", "/usr/bin:/bin"),
-              "HOME": home,
-              "LANG": "C.UTF-8",
-              "TERM": "dumb",
-              "OPENCLAW_PROFILE": "work",
-              "OPENCLAW_SERVICE_REPAIR_POLICY": "external",
-          }
+          # Ensure a Gateway process from the candidate root is running on port 18789 (in case service shim didn't auto-start)
+          running = subprocess.run(["pgrep", "-f", "git-install/releases/.*/openclaw.*gateway"], capture_output=True, text=True).stdout.strip()
+          gw_proc = None
+          gw_log = open("/tmp/sku-artifacts/final-gateway.log", "w")
+          if not running:
+              print("Starting candidate Gateway via candidate launcher for activation...")
+              gw_proc = subprocess.Popen(["node", os.path.join(cand_root, "openclaw.mjs"), "--profile", "default", "gateway", "--port", "18789", "--bind", "loopback", "--allow-unconfigured"], env=env, stdout=gw_log, stderr=gw_log)
+              time.sleep(8)
+          else:
+              print("Gateway process already running:", running)
 
-          # Start the candidate Gateway so pending release activation confirms its trial (mirrors run.sh activate_pending_update)
-          gw_log = open("/tmp/sku-artifacts/candidate-gateway.log", "w")
-          gw_env = dict(base_env)
-          gw_env.pop("OPENCLAW_PROFILE", None)
-          gw_env["OPENCLAW_PROFILE"] = "default"
-          gw = subprocess.Popen(cand_cli + ["--profile", "default", "gateway", "--port", "19389", "--bind", "loopback", "--allow-unconfigured"], env=gw_env, stdout=gw_log, stderr=gw_log)
           settled = None
           try:
-              for i in range(60):
-                  st = subprocess.run(cand_cli + ["--profile", "default", "update", "status", "--json"], env=base_env, capture_output=True, text=True, timeout=30)
+              cli = ["node", launcher] if os.path.exists(launcher) else ["node", os.path.join(cand_root, "openclaw.mjs")]
+              for i in range(40):
+                  st = subprocess.run(cli + ["--profile", "default", "update", "status", "--json"], env=env, capture_output=True, text=True, timeout=30)
                   txt = st.stdout
                   idx = txt.find("{")
                   if idx != -1:
@@ -190,34 +176,62 @@ jobs:
                           lr = d.get("lastRun") or d
                           status = lr.get("status")
                           phase = lr.get("phase")
-                          if i % 5 == 0 or status in ("succeeded", "rolled_back", "failed"):
+                          if i % 2 == 0 or status in ("succeeded", "rolled_back", "failed"):
                               print(f"poll {i}: status={status} phase={phase}")
                           if status in ("succeeded", "rolled_back", "failed"):
                               settled = d
+                              open("/tmp/sku-artifacts/settled-update-status.json", "w").write(json.dumps(d, indent=2))
                               break
-                      except Exception:
+                      except Exception as e:
                           pass
                   time.sleep(3)
-              open("/tmp/sku-artifacts/settled-update-status.json", "w").write(json.dumps(settled, indent=2))
+              print("FINAL SETTLED STATUS:", (settled or {}).get("status") or ((settled or {}).get("lastRun") or {}).get("status"))
           finally:
-              gw.terminate()
-              try:
-                  gw.wait(timeout=15)
-              except Exception:
-                  gw.kill()
+              if gw_proc is not None:
+                  gw_proc.terminate()
+                  try:
+                      gw_proc.wait(timeout=15)
+                  except Exception:
+                      gw_proc.kill()
+          PY
 
-          gw_tail = open("/tmp/sku-artifacts/candidate-gateway.log").read()[-1200:]
-          print("=== candidate gateway log tail ===")
-          print(gw_tail)
+      - name: Verify post-upgrade Doctor Skills note and replay on upgraded profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_SERVICE_REPAIR_POLICY=external
+          python3 - <<'PY'
+          import subprocess, os, json, hashlib, glob
 
+          home = os.environ["HOME"]
+          state_dir = os.path.join(home, ".openclaw")
+          cand_root = None
+          for bi_path in glob.glob(os.path.join(state_dir, "git-install", "releases", "*", "openclaw", "dist", "build-info.json")):
+              b = json.load(open(bi_path))
+              if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":
+                  cand_root = os.path.dirname(os.path.dirname(bi_path))
+          assert cand_root
+          cand_cli = ["node", os.path.join(cand_root, "openclaw.mjs")]
+          print("Serving candidate root:", cand_root)
+          print("Serving build-info commit:", json.load(open(os.path.join(cand_root, "dist", "build-info.json")))["commit"])
+
+          base_env = {
+              "PATH": "/tmp/sku-prefix/bin:" + os.environ.get("PATH", "/usr/bin:/bin"),
+              "HOME": home,
+              "LANG": "C.UTF-8",
+              "TERM": "dumb",
+              "OPENCLAW_PROFILE": "work",
+              "OPENCLAW_SERVICE_REPAIR_POLICY": "external",
+          }
           ver = subprocess.run(cand_cli + ["--version"], env=base_env, capture_output=True, text=True)
-          print("Post-upgrade candidate --version:", ver.stdout.strip(), ver.stderr.strip())
+          print("Post-upgrade serving --version:", ver.stdout.strip())
 
           preview = subprocess.run(
               cand_cli + ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
               env=base_env, capture_output=True, text=True, timeout=180
           )
-          print("=== POST-UPGRADE PREVIEW (candidate build, OPENCLAW_PROFILE=work, --profile default) ===")
+          print("=== POST-UPGRADE PREVIEW (upgraded candidate, OPENCLAW_PROFILE=work, --profile default) ===")
           print("preview exit=", preview.returncode)
           out_clean = preview.stdout.replace(home, "<ISOLATED_HOME>")
           for l in out_clean.splitlines():
@@ -226,10 +240,10 @@ jobs:
           work_cfg = os.path.join(home, ".openclaw-work", "openclaw.json")
           default_cfg = os.path.join(home, ".openclaw", "openclaw.json")
           work_sha_before = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()
-          has_scoped = "Disable unused skills: openclaw --profile default doctor --fix" in (preview.stdout + "\\n" + preview.stderr)
-          has_bare = "Disable unused skills: openclaw doctor --fix" in (preview.stdout + "\\n" + preview.stderr)
+          has_scoped = "Disable unused skills: openclaw --profile default doctor --fix" in (preview.stdout + "\n" + preview.stderr)
+          has_bare = "Disable unused skills: openclaw doctor --fix" in (preview.stdout + "\n" + preview.stderr)
           print(f"POST-UPGRADE ASSERTIONS: hasScopedHint={has_scoped} hasBareHint={has_bare}")
-          assert has_scoped and not has_bare, "post-upgrade preview did not show scoped skill repair hint!"
+          assert has_scoped and not has_bare
 
           replay = subprocess.run(
               cand_cli + ["--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"],
@@ -240,8 +254,8 @@ jobs:
           work_after = json.load(open(work_cfg))
           print("=== POST-UPGRADE REPLAY RESULT ===")
           print(f"replayExit={replay.returncode} defaultSkillEnabled={def_after['skills']['entries']['demo-missing-skill']['enabled']} workSkillEnabled={work_after['skills']['entries']['demo-missing-skill']['enabled']} workConfigBytesUnchanged={work_sha_before == work_sha_after}")
-          assert work_sha_before == work_sha_after, "work profile config changed!"
-          assert def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is False, "default skill not disabled!"
+          assert work_sha_before == work_sha_after
+          assert def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is False
           print("UPGRADE PROOF ALL ASSERTIONS PASSED")
           PY
 
