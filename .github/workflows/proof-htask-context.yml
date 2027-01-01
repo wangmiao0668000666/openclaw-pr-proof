@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "82531a60ca9a3902d436553f22fdaac71d2b4de3"
+          ref: "76d7f929840951289dcee7b72f1d93e624f1cdb5"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -230,14 +230,14 @@ jobs:
           console.log("ALL ASSERTIONS PASSED");
           PROOF_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact 82531a60ca9a
+      - name: Build HEAD dist at exact 76d7f9298409
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          git checkout -f --detach 82531a60ca9a3902d436553f22fdaac71d2b4de3
-          test "$(git rev-parse HEAD)" = "82531a60ca9a3902d436553f22fdaac71d2b4de3"
+          git checkout -f --detach 76d7f929840951289dcee7b72f1d93e624f1cdb5
+          test "$(git rev-parse HEAD)" = "76d7f929840951289dcee7b72f1d93e624f1cdb5"
           test -z "$(git status --porcelain)"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
@@ -246,7 +246,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="82531a60ca9a3902d436553f22fdaac71d2b4de3") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="76d7f929840951289dcee7b72f1d93e624f1cdb5") throw new Error("build-info commit mismatch: "+b.commit)'
 
       - name: Run lint proof on HEAD dist
         shell: bash
@@ -528,7 +528,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "82531a60ca9a3902d436553f22fdaac71d2b4de3"
+          ref: "76d7f929840951289dcee7b72f1d93e624f1cdb5"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -569,8 +569,8 @@ jobs:
           git fetch --depth=1 origin 71d44c4eabeb1127462cec20e4a8d43f6975c73e
           git checkout -f --detach 71d44c4eabeb1127462cec20e4a8d43f6975c73e
           test "$(git rev-parse HEAD)" = "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
-          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 82531a60ca9a3902d436553f22fdaac71d2b4de3
-          git checkout 82531a60ca9a3902d436553f22fdaac71d2b4de3 -- src/commands/doctor-heartbeat-task-migration.test.ts
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 76d7f929840951289dcee7b72f1d93e624f1cdb5
+          git checkout 76d7f929840951289dcee7b72f1d93e624f1cdb5 -- src/commands/doctor-heartbeat-task-migration.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
