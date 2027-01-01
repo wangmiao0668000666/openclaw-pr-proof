@@ -1,0 +1,189 @@
+name: Proof-session-reset-own-channel-keys
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: 84bee63c8ae2240ac006f942e9c344cc557e2685
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/reset-own-proof
+          cat > /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs <<'PROOF_EOF'
+          #!/usr/bin/env node
+          // Runs production session reset lookups (resolveChannelResetConfig +
+          // resolveSessionResetPolicy) on the checked-out source tree via tsx for channel ids
+          // that match inherited Object.prototype properties, and prints one JSON object.
+          // Usage: node --import ./scripts/tsx.mjs session-reset-own-channel-keys-proof.mjs <LABEL> <treeDir>
+
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir] = process.argv.slice(2);
+          if (!label || !treeDir) {
+            throw new Error("usage: session-reset-own-channel-keys-proof.mjs <LABEL> <treeDir>");
+          }
+
+          const reset = await import(
+            pathToFileURL(path.join(treeDir, "src/config/sessions/reset.ts")).href
+          );
+
+          const CHANNELS = [
+            "constructor",
+            "toString",
+            "valueOf",
+            "hasOwnProperty",
+            "__proto__",
+            " CONSTRUCTOR ",
+            "discord",
+          ];
+
+          function describe(value) {
+            if (value === undefined) {
+              return { type: "undefined" };
+            }
+            if (value === null) {
+              return { type: "null" };
+            }
+            if (typeof value === "function") {
+              return { type: "function", name: value.name };
+            }
+            if (typeof value === "object") {
+              return {
+                type: "object",
+                ctor: value.constructor?.name ?? null,
+                keys: Object.keys(value).slice(0, 6),
+              };
+            }
+            return { type: typeof value, value: String(value) };
+          }
+
+          function run(fn) {
+            try {
+              return { ok: fn() };
+            } catch (error) {
+              return { error: String(error?.message ?? error) };
+            }
+          }
+
+          const sessionCfg = {
+            reset: { mode: "idle", idleMinutes: 30 },
+            resetByChannel: { discord: { mode: "daily", atHour: 6 } },
+          };
+
+          const results = CHANNELS.map((channel) => {
+            const override = run(() => describe(reset.resolveChannelResetConfig({ sessionCfg, channel })));
+            const policy = run(() => {
+              const p = reset.resolveSessionResetPolicy({
+                sessionCfg,
+                resetType: "direct",
+                resetOverride: reset.resolveChannelResetConfig({ sessionCfg, channel }),
+              });
+              return { mode: p.mode, atHour: p.atHour, idleMinutes: p.idleMinutes ?? null, configured: p.configured ?? null };
+            });
+            return { channel, override, policy };
+          });
+
+          console.log(JSON.stringify({ node: process.version, label, treeDir, results }, null, 2));
+          PROOF_EOF
+          node --check /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs
+
+      - name: Run proof on HEAD twice and vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "84bee63c8ae2240ac006f942e9c344cc557e2685"
+          test -z "$(git status --porcelain)"
+          echo "HEAD=$(git rev-parse HEAD)"
+          node --import ./scripts/tsx.mjs /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs HEAD . > /tmp/proof-head-run1.json
+          node --import ./scripts/tsx.mjs /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs HEAD . > /tmp/proof-head-run2.json
+          cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
+          cat /tmp/proof-head-run1.json
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.runtime-config.config.ts src/config/sessions/reset-policy.test.ts --maxWorkers=1 | tee /tmp/vitest-head-reset-policy.log
+
+      - name: Checkout BASE cleanly
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin c4e0df6b92418e9ed5fbf4aeec138d11509b5067
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "c4e0df6b92418e9ed5fbf4aeec138d11509b5067"
+          test -z "$(git status --porcelain)"
+
+      - name: Run proof on BASE twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node --import ./scripts/tsx.mjs /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs BASE . > /tmp/proof-base-run1.json
+          node --import ./scripts/tsx.mjs /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs BASE . > /tmp/proof-base-run2.json
+          cmp /tmp/proof-base-run1.json /tmp/proof-base-run2.json
+          cat /tmp/proof-base-run1.json
+
+      - name: Run HEAD tests against BASE sources (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout 84bee63c8ae2240ac006f942e9c344cc557e2685 -- src/config/sessions/reset-policy.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.runtime-config.config.ts src/config/sessions/reset-policy.test.ts --maxWorkers=1 > /tmp/vitest-base-reset-policy.log 2>&1
+          code1=$?
+          set -e
+          tail -60 /tmp/vitest-base-reset-policy.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base-reset-policy.log
+          if [ "$code1" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+
+      - name: Upload proof logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-session-reset-own-channel-keys
+          path: |
+            /tmp/proof-head-run1.json
+            /tmp/proof-head-run2.json
+            /tmp/proof-base-run1.json
+            /tmp/proof-base-run2.json
+            /tmp/vitest-head-reset-policy.log
+            /tmp/vitest-base-reset-policy.log
+          retention-days: 30
