@@ -536,18 +536,13 @@ jobs:
           corepack enable
           corepack prepare pnpm@12.15.0 --activate
           pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
-      - name: Run vitest on HEAD
+      - name: Run vitest on HEAD (repository default runner)
         shell: bash
         run: |
           set -euo pipefail
           cd src
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.commands.config.ts src/commands/doctor-agent-deletion-journal.test.ts --maxWorkers=1 > /tmp/vitest-head.log 2>&1 || {
-            echo "Retrying with default root vitest config..."
-            node scripts/run-vitest.mjs run src/commands/doctor-agent-deletion-journal.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
-            exit 0
-          }
-          cat /tmp/vitest-head.log
+          node scripts/run-vitest.mjs run src/commands/doctor-agent-deletion-journal.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
       - name: Upload vitest HEAD log
         if: always()
         uses: actions/upload-artifact@v4
