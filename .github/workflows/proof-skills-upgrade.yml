@@ -81,7 +81,7 @@ jobs:
           PY
           ls -la "$HOME/.openclaw/openclaw.json" "$HOME/.openclaw-work/openclaw.json"
 
-      - name: Run update-restart-auth lane upgrade from v2026.12.26 to PR head and complete trial
+      - name: Run update-restart-auth lane upgrade with real systemd user service from v2026.12.26 to PR head
         shell: bash
         run: |
           set -euo pipefail
@@ -91,41 +91,35 @@ jobs:
           export npm_config_registry=https://registry.npmjs.org
           export NPM_CONFIG_REGISTRY=https://registry.npmjs.org
           export PATH="/tmp/sku-prefix/bin:$PATH"
-          export XDG_RUNTIME_DIR=/tmp/sku-prefix/bin/runtime
-          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
           export OPENCLAW_NO_ONBOARD=1
           export OPENCLAW_NO_PROMPT=1
           export OPENCLAW_SKIP_PROVIDERS=1
           export OPENCLAW_SKIP_CHANNELS=1
           export OPENCLAW_DISABLE_BONJOUR=1
 
-          source scripts/e2e/lib/upgrade-survivor/update-restart-auth.sh
-          install_update_restart_systemctl_shim absent
+          # Use real user systemd session on ubuntu-24.04 hosted runner
+          sudo loginctl enable-linger "$(whoami)" || true
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          unset DBUS_SESSION_BUS_ADDRESS
+          systemctl --user status | head -5
 
           echo "=== Runner real HOME=$HOME; baseline openclaw --version ==="
           openclaw --version
 
-          echo "=== Installing managed Gateway service on published v2026.12.26 via update-restart-auth shim ==="
-          # Write systemd unit via gateway install; service runs via systemd-fixture handoff
-          set +e
+          echo "=== Installing managed Gateway service on published v2026.12.26 ==="
           timeout 180 openclaw --profile default gateway install --port 18789 --force > /tmp/sku-artifacts/gw-install.log 2>&1
-          gw_install_rc=$?
-          set -e
-          echo "gateway install exit=$gw_install_rc"
+          echo "gateway install exit=$?"
           tail -30 /tmp/sku-artifacts/gw-install.log || true
-          if [ "$gw_install_rc" -ne 0 ]; then
-            echo "Retrying gateway install via systemctl enable/start after unit generation..."
-            ls -la ~/.config/systemd/user/ || true
-          fi
-          systemctl --user start openclaw-gateway.service || true
-          sleep 3
-          ls -la "${OPENCLAW_UPGRADE_SURVIVOR_SYSTEMCTL_SHIM_PID_FILE:-$npm_config_prefix/bin/systemctl-shim.pid}" || true
-          ps aux | grep -E "openclaw.*gateway" | grep -v grep | head -10 || true
+          systemctl --user is-active openclaw-gateway.service
 
-          echo "=== Running update-restart-auth auto-auth update (openclaw update --tag <candidate> --yes --json) ==="
-          # Update with real restart through the update-restart-auth systemctl shim so new service is started and trial confirmed
+          # Source update-restart-auth.sh and run official probe preparation (includes install_update_restart_systemctl_shim when native)
+          source scripts/e2e/lib/upgrade-survivor/update-restart-auth.sh
+          export OPENCLAW_UPGRADE_SURVIVOR_SYSTEMCTL_SHIM_PID_FILE=/tmp/sku-artifacts/systemctl-shim.pid
+          export OPENCLAW_UPGRADE_SURVIVOR_SYSTEMCTL_SHIM_DAEMON_LOG=/tmp/sku-artifacts/systemctl-shim-gateway.log
+          # Keep real systemd: run update via official lane update_candidate sequence (update --tag <tgz> --yes --json)
+          echo "=== Running openclaw update --tag <candidate> --yes --json (with service restart) ==="
           set +e
-          timeout 900 env -u OPENCLAW_GATEWAY_TOKEN -u OPENCLAW_GATEWAY_PASSWORD OPENCLAW_ALLOW_ROOT=1             OPENCLAW_UPDATE_RESTART_ALLOW_SHIM=1             openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json             > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
+          timeout 900 env -u OPENCLAW_GATEWAY_TOKEN -u OPENCLAW_GATEWAY_PASSWORD             openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json             > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
           update_rc=$?
           set -e
           echo "update rc=$update_rc"
@@ -133,73 +127,48 @@ jobs:
           echo "=== update stderr tail ==="
           tail -40 /tmp/sku-artifacts/update.err || true
 
-          echo "=== Poll update status via shim gateway / candidate launcher until settled ==="
+          # Poll until terminal update status
           python3 - <<'PY'
           import subprocess, os, json, time, glob
-
-          home = os.environ["HOME"]
-          state_dir = os.path.join(home, ".openclaw")
-          launcher = os.path.join(state_dir, "git-install", "openclaw-launcher.mjs")
-          cand_root = None
-          for bi_path in glob.glob(os.path.join(state_dir, "git-install", "releases", "*", "openclaw", "dist", "build-info.json")):
-              b = json.load(open(bi_path))
-              if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":
-                  cand_root = os.path.dirname(os.path.dirname(bi_path))
-          print("candidate release root:", cand_root)
-          assert cand_root, "candidate release not found"
-
           env = dict(os.environ)
           env.pop("OPENCLAW_GATEWAY_TOKEN", None)
           env.pop("OPENCLAW_GATEWAY_PASSWORD", None)
-
-          # Ensure a Gateway process from the candidate root is running on port 18789 (in case service shim didn't auto-start)
-          running = subprocess.run(["pgrep", "-f", "git-install/releases/.*/openclaw.*gateway"], capture_output=True, text=True).stdout.strip()
-          gw_proc = None
-          gw_log = open("/tmp/sku-artifacts/final-gateway.log", "w")
-          if not running:
-              print("Starting candidate Gateway via candidate launcher for activation...")
-              gw_proc = subprocess.Popen(["node", os.path.join(cand_root, "openclaw.mjs"), "--profile", "default", "gateway", "--port", "18789", "--bind", "loopback", "--allow-unconfigured"], env=env, stdout=gw_log, stderr=gw_log)
-              time.sleep(8)
-          else:
-              print("Gateway process already running:", running)
-
+          home = os.environ["HOME"]
+          state_dir = os.path.join(home, ".openclaw")
+          launcher = os.path.join(state_dir, "git-install", "openclaw-launcher.mjs")
+          cli = ["node", launcher] if os.path.exists(launcher) else ["openclaw"]
           settled = None
-          try:
-              cli = ["node", launcher] if os.path.exists(launcher) else ["node", os.path.join(cand_root, "openclaw.mjs")]
-              for i in range(40):
-                  st = subprocess.run(cli + ["--profile", "default", "update", "status", "--json"], env=env, capture_output=True, text=True, timeout=30)
-                  txt = st.stdout
-                  idx = txt.find("{")
-                  if idx != -1:
-                      try:
-                          d = json.loads(txt[idx:])
-                          lr = d.get("lastRun") or d
-                          status = lr.get("status")
-                          phase = lr.get("phase")
-                          if i % 2 == 0 or status in ("succeeded", "rolled_back", "failed"):
-                              print(f"poll {i}: status={status} phase={phase}")
-                          if status in ("succeeded", "rolled_back", "failed"):
-                              settled = d
-                              open("/tmp/sku-artifacts/settled-update-status.json", "w").write(json.dumps(d, indent=2))
-                              break
-                      except Exception as e:
-                          pass
-                  time.sleep(3)
-              print("FINAL SETTLED STATUS:", (settled or {}).get("status") or ((settled or {}).get("lastRun") or {}).get("status"))
-          finally:
-              if gw_proc is not None:
-                  gw_proc.terminate()
+          for i in range(60):
+              st = subprocess.run(cli + ["--profile", "default", "update", "status", "--json"], env=env, capture_output=True, text=True, timeout=30)
+              txt = st.stdout
+              idx = txt.find("{")
+              if idx != -1:
                   try:
-                      gw_proc.wait(timeout=15)
+                      d = json.loads(txt[idx:])
+                      lr = d.get("lastRun") or d
+                      status = lr.get("status")
+                      phase = lr.get("phase")
+                      if i % 3 == 0 or status in ("succeeded", "rolled_back", "failed"):
+                          print(f"poll {i}: status={status} phase={phase}")
+                      if status in ("succeeded", "rolled_back", "failed"):
+                          settled = d
+                          open("/tmp/sku-artifacts/settled-update-status.json", "w").write(json.dumps(d, indent=2))
+                          break
                   except Exception:
-                      gw_proc.kill()
+                      pass
+              time.sleep(3)
+          if settled is None:
+              print("WARNING: update status did not reach terminal; printing journal for diagnosis")
           PY
+          journalctl --user -u openclaw-gateway.service --no-pager -n 60 > /tmp/sku-artifacts/gateway-journal.log 2>&1 || true
+          tail -40 /tmp/sku-artifacts/gateway-journal.log
 
       - name: Verify post-upgrade Doctor Skills note and replay on upgraded profiles
         shell: bash
         run: |
           set -euo pipefail
           cd src
+          export PATH="/tmp/sku-prefix/bin:$PATH"
           export OPENCLAW_SERVICE_REPAIR_POLICY=external
           python3 - <<'PY'
           import subprocess, os, json, hashlib, glob
@@ -216,6 +185,13 @@ jobs:
           print("Serving candidate root:", cand_root)
           print("Serving build-info commit:", json.load(open(os.path.join(cand_root, "dist", "build-info.json")))["commit"])
 
+          # Check settled status from step above
+          sp = "/tmp/sku-artifacts/settled-update-status.json"
+          if os.path.exists(sp):
+              sd = json.load(open(sp))
+              lr = sd.get("lastRun") or sd
+              print("Upgraded receipt status:", lr.get("status"), "phase:", lr.get("phase"), "after:", json.dumps(lr.get("after")))
+
           base_env = {
               "PATH": "/tmp/sku-prefix/bin:" + os.environ.get("PATH", "/usr/bin:/bin"),
               "HOME": home,
@@ -223,6 +199,7 @@ jobs:
               "TERM": "dumb",
               "OPENCLAW_PROFILE": "work",
               "OPENCLAW_SERVICE_REPAIR_POLICY": "external",
+              "XDG_RUNTIME_DIR": os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"),
           }
           ver = subprocess.run(cand_cli + ["--version"], env=base_env, capture_output=True, text=True)
           print("Post-upgrade serving --version:", ver.stdout.strip())
