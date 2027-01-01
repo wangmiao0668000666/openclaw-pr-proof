@@ -1,0 +1,1068 @@
+##### LABEL=HEAD commit=c5002e812ba35da18478491d5743bb59b329bd5c buildId=2026.12.24-c5002e812ba3-2027-01-01T01-26-49.314Z node=v24.24.0 #####
+
+----- RESULT HEAD explicit-default-ambient-work -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --non-interactive
+exit=0 signal=null workProfileFilesChanged=false
+[stdout verbatim, isolated home path replaced]
+┌  OpenClaw doctor
+Warning: Agent deletion journal missing; 2 stores held back. Updates can continue; held stores remain untouched.
+<ISOLATED_HOME>/.openclaw/agents/main/agent/openclaw-agent.sqlite: verify the workspace, then run openclaw agents add main --workspace /tmp/seed-default-xEm3aH/workspace --agent-dir <ISOLATED_HOME>/.openclaw/agents/main/agent --non-interactive to abort deletion and restore; after restoration, run openclaw agents delete main --force to confirm deletion instead.
+<ISOLATED_HOME>/.openclaw/agents/retired/agent/openclaw-agent.sqlite: verify the workspace, then run openclaw agents add retired --workspace <ISOLATED_HOME>/.openclaw/workspace-retired --agent-dir <ISOLATED_HOME>/.openclaw/agents/retired/agent --non-interactive to abort deletion and restore; after restoration, run openclaw agents delete retired --force to confirm deletion instead.
+Run openclaw --profile default doctor --fix to reconstruct the journal and restore verified configured stores automatically after verified backups. Other stores remain held.
+│
+◇  UI ───────────────────────────────────────────────────────────────────╮
+│                                                                        │
+│  - Control UI assets are missing or incomplete.                        │
+│  - Run: pnpm --dir                                                     │
+│    /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src ui:build  │
+│                                                                        │
+├────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor warnings ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                               │
+│  - Held agent main database                                                                                                   │
+│    <ISOLATED_HOME>/.openclaw/agents/main/agent/openclaw-agent.sqlite     │
+│    (deletion journal unavailable); run openclaw doctor --fix to inspect                                                       │
+│    restoration.                                                                                                               │
+│  - Held agent retired database                                                                                                │
+│    <ISOLATED_HOME>/.openclaw/agents/retired/agent/openclaw-agent.sqlite  │
+│    (deletion journal unavailable); run openclaw doctor --fix to inspect                                                       │
+│    restoration.                                                                                                               │
+│  - Agent deletion journal missing; 2 stores held back. Run openclaw                                                           │
+│    doctor --fix to record recovery, then restore or delete each held                                                          │
+│    agent explicitly.                                                                                                          │
+│                                                                                                                               │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│
+◇  Recovery copies (read-only) ────────────────────────────────────────────╮
+│                                                                          │
+│  0 logical bytes in 0 copies; 0 retirable, 0 protected, 0                │
+│  unmanifested/orphan                                                     │
+│  updateCaptures: 0 logical bytes in 0 copies; 0 retirable, 0 protected,  │
+│  0 unmanifested/orphan                                                   │
+│  doctorCaptures: 0 logical bytes in 0 copies; 0 retirable, 0 protected,  │
+│  0 unmanifested/orphan                                                   │
+│  migrationOriginals: 0 logical bytes in 0 copies; 0 retirable, 0         │
+│  protected, 0 unmanifested/orphan                                        │
+│  Inspect: openclaw update cleanup --dry-run. Logical bytes are not       │
+│  physical space reclaimed.                                               │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes preview ────────────────────────────────────────╮
+│                                                                 │
+│  Recorded webhook listener decisions; removed pins will not be  │
+│  recreated.                                                     │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor ──────────────────────────────────────────────╮
+│                                                       │
+│  Run "openclaw doctor --fix" to apply these changes.  │
+│                                                       │
+├───────────────────────────────────────────────────────╯
+│
+◇  Runtime capabilities (Doctor process) ──────────────────────────────────╮
+│                                                                          │
+│  Runtime: node 24.24.0; flavor=jit; linux/x64                            │
+│  Execution profile: dynamic-execution; dynamic code=runtime-default      │
+│  executableMemory: unknown. No generated-native-code probe was run;      │
+│  such a probe can terminate a hardened process. External children have   │
+│  their own policy; self-reexec workers use this image again.             │
+│  codeGenerationFromStrings: available. Ordinary runtime default; no      │
+│  disabling flag was observed.                                            │
+│  interpreter: available. Ordinary Node/Bun runtime includes an           │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  execution.                                                              │
+│  debugger: unknown. Use the runtime inspector to attach; no debugger     │
+│  port was opened by diagnostics.                                         │
+│  cpuProfiling: unknown. Local CPU profiling is independent of debugger   │
+│  breakpoints. Not yet requested in this process; use                     │
+│  diagnostics.cpuProfile.                                                 │
+│  heapSampling: unknown. Requires HeapProfiler sampling methods. Not yet  │
+│  requested in this process; use diagnostics.heapProfile.                 │
+│  heapSnapshot: unknown. Native snapshots and allocation sampling are     │
+│  separate capabilities. Not yet requested in this process; use           │
+│  diagnostics.heapSnapshot explicitly.                                    │
+│  Executable-memory policy: JIT may require executable memory; host       │
+│  signing and sandbox policy still apply.                                 │
+│  Packaged native binaries are a target inventory, not workload           │
+│  qualification. Verify the selected backend, libc, signature and native  │
+│  operations on this exact artifact. Installed plugins and external       │
+│  child runtimes require their own evidence.                              │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Database engines ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                           │
+│  Shared state: default=sqlite, override=inherit, effective=sqlite                                                                         │
+│  (configured); observed=sqlite                                                                                                            │
+│  Agent data: default=sqlite, override=inherit, effective=sqlite                                                                           │
+│  (configured); observed=sqlite                                                                                                            │
+│  Workboard: default=sqlite, override=inherit, effective=sqlite                                                                            │
+│  (configured)                                                                                                                             │
+│  Logbook: default=sqlite, override=inherit, effective=sqlite                                                                              │
+│  (configured)                                                                                                                             │
+│  Team Reports: default=sqlite, override=inherit, effective=sqlite                                                                         │
+│  (configured)                                                                                                                             │
+│  Database quarantine: default=sqlite, override=fixed local,                                                                               │
+│  effective=sqlite (configured)                                                                                                            │
+│  Managed update handoffs: default=sqlite, override=fixed local,                                                                           │
+│  effective=sqlite (configured)                                                                                                            │
+│  Package activation journal: default=sqlite, override=fixed local,                                                                        │
+│  effective=sqlite (configured)                                                                                                            │
+│  Shared state root:                                                                                                                       │
+│  <ISOLATED_HOME>/.openclaw/state/openclaw.sqlite                                     │
+│  (physical=sqlite)                                                                                                                        │
+│  state                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw/state/openclaw.sqlite);                                  │
+│  default=sqlite, override=inherit, effective=sqlite; observed=sqlite;                                                                     │
+│  schema=42, expected=42, pending=0; connectivity=local; namespace=not                                                                     │
+│  applicable; storeId=not applicable; database=local file;                                                                                 │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                                                                           │
+│  custody=none, lease=none; backup=unknown; legacy=none                                                                                    │
+│  state                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw/voice-calls/state/openclaw.sqlite);                      │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=42, pending=unknown;                                                                        │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  agent                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw/agents/main/agent/openclaw-agent.sqlite);                │
+│  default=sqlite, override=inherit, effective=sqlite; observed=sqlite;                                                                     │
+│  schema=19, expected=50, pending=31; connectivity=local; namespace=not                                                                    │
+│  applicable; storeId=not applicable; database=local file;                                                                                 │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                                                                           │
+│  custody=unverifiable, lease=unverifiable; backup=unknown; legacy=none;                                                                   │
+│  Schema migrations pending: version 19, expected 50.; Next: Run                                                                           │
+│  openclaw doctor --fix with the matching OpenClaw version.                                                                                │
+│  agent                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw/agents/retired/agent/openclaw-agent.sqlite);             │
+│  default=sqlite, override=inherit, effective=sqlite; observed=sqlite;                                                                     │
+│  schema=19, expected=50, pending=31; connectivity=local; namespace=not                                                                    │
+│  applicable; storeId=not applicable; database=local file;                                                                                 │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                                                                           │
+│  custody=unverifiable, lease=unverifiable; backup=unknown; legacy=none;                                                                   │
+│  Schema migrations pending: version 19, expected 50.; Next: Run                                                                           │
+│  openclaw doctor --fix with the matching OpenClaw version.                                                                                │
+│  workboard                                                                                                                                │
+│  (<ISOLATED_HOME>/.openclaw/plugins/workboard/workboard.sqlite);                     │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                   │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  logbook                                                                                                                                  │
+│  (<ISOLATED_HOME>/.openclaw/logbook/logbook.sqlite);                                 │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                   │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  team-reports                                                                                                                             │
+│  (<ISOLATED_HOME>/.openclaw/plugins/team-reports/team-reports.sqlite);               │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                   │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  quarantine                                                                                                                               │
+│  (<ISOLATED_HOME>/.openclaw/state/openclaw-quarantine.sqlite);                       │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=unknown (mismatch unknown); schema=unknown,                                                                   │
+│  expected=2, pending=unknown; connectivity=unknown; namespace=unknown;                                                                    │
+│  storeId=unknown; database=unknown; extensions=unknown;                                                                                   │
+│  admittedExtensions=unknown; degraded=unknown; custody=unverifiable,                                                                      │
+│  lease=unverifiable; backup=unknown; legacy=none; Next: Store is not                                                                      │
+│  present. Initialize it through its owning feature, then rerun openclaw                                                                   │
+│  doctor.                                                                                                                                  │
+│  managed-update (/tmp/openclaw-1001/managed-update-handoffs.sqlite);                                                                      │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=unknown (mismatch unknown);                                                                                   │
+│  schema=unversioned, expected=not applicable, pending=unknown;                                                                            │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  package-activation                                                                                                                       │
+│  (/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/.openclaw.package-activation-6c7700aa877ccd911bc9e433.control/operation.sqlite);  │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=unknown (mismatch unknown);                                                                                   │
+│  schema=unversioned, expected=not applicable, pending=unknown;                                                                            │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  credentials                                                                                                                              │
+│  (<ISOLATED_HOME>/.openclaw/client/credentials.sqlite);                              │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=sqlite; schema=1, expected=1, pending=0;                                                                      │
+│  connectivity=local; namespace=not applicable; storeId=not applicable;                                                                    │
+│  database=local file; extensions=none; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none                                                                                                              │
+│                                                                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│
+◇  Gateway auth ───────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Gateway auth is off or missing a token.                                 │
+│  Run `openclaw --profile default doctor --fix --generate-gateway-token`  │
+│  to generate a token, then restart the Gateway.                          │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Command owner ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  No channel command owner is configured.                                 │
+│  A command owner is your trusted human operator account, allowed to      │
+│  update OpenClaw with /update, restart the Gateway, change               │
+│  configuration, and approve commands. Chat allowlists do not grant this  │
+│  authority.                                                              │
+│  Local Control UI/WebChat clients with operator.admin already have       │
+│  owner authority; no channel is required. Run openclaw --profile         │
+│  default dashboard on the Gateway host and open its link in your         │
+│  browser (use openclaw --profile default dashboard --json                │
+│  --browser-only on a headless host).                                     │
+│  If this browser needs administrator access, open Settings > Profile >   │
+│  Your access > Request admin, then run its displayed openclaw --profile  │
+│  default devices approve <requestId> command on the Gateway host.        │
+│  For external channels, run openclaw --profile default channels add and  │
+│  complete a channel's setup to choose your operator account, including   │
+│  servers and groups without DM pairing.                                  │
+│  For CLI channel pairing, run openclaw --profile default pairing         │
+│  approve <channel> <code> --owner to set the first owner, only when no   │
+│  command owner is configured.                                            │
+│  Without --owner, approval grants DM access only. Control UI             │
+│  channel-sender approval has a separate owner checkbox.                  │
+│  For an existing channel sender, set commands.ownerAllowFrom to your     │
+│  channel user id, for example openclaw --profile default config set      │
+│  commands.ownerAllowFrom '["telegram:123456789"]'                        │
+│  Restart the Gateway after changing commands.ownerAllowFrom if it is     │
+│  already running.                                                        │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  State integrity ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  - State directory permissions are too open (~/.openclaw). Recommend    │
+│    chmod 700.                                                           │
+│  - Config file is group/world readable (~/.openclaw/openclaw.json).     │
+│    Recommend chmod 600.                                                 │
+│  - OAuth dir not present (~/.openclaw/credentials). Skipping create     │
+│    because no WhatsApp/pairing channel config is active.                │
+│  - Found 1 agent directory on disk without a matching agents.entries    │
+│    entry.                                                               │
+│    These agents can still have sessions/auth state on disk, but         │
+│    config-driven routing, identity, and model selection will ignore     │
+│    them.                                                                │
+│    Examples: retired                                                    │
+│    Restore the missing agents.entries entries, or retire an agent that  │
+│    is no longer needed with openclaw agents delete retired, which also  │
+│    removes its database registration. If that reports the agent not     │
+│    found, it has no registration and its directory can be removed by    │
+│    hand from ~/.openclaw/agents.                                        │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Backups ─────────────────────────────────────────────────────────────╮
+│                                                                       │
+│  No successful backup is recorded.                                    │
+│  Create one now with openclaw backup create.                          │
+│  Schedule versioned backups with openclaw backup enable --repository  │
+│  <dir>.                                                               │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+│
+◇  Gateway ──────────────────────────────────────────────────────────╮
+│                                                                    │
+│  service management skipped: non-default state dir or config path  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+│
+◇  Host desktop ────────────────────────────────────────────────────╮
+│                                                                   │
+│  disabled; enable the Desktop lab with desktop.host.enabled=true  │
+│                                                                   │
+├───────────────────────────────────────────────────────────────────╯
+│
+◇  GitHub projects ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  Set gateway.controlUi.github.token with gateway.controlUi.github.host  │
+│  matching gateway.github.host for private project access. Public        │
+│  github.com can also use GH_TOKEN/GITHUB_TOKEN; otherwise search is     │
+│  public-only.                                                           │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Skills ─────────────────────────────────────────────────────────────────╮
+│                                                                          │
+│  28 allowed skills are not usable in this environment (missing           │
+│  binaries, env vars, or config).                                         │
+│  - 1password, blogwatcher, blucli, camsnap, coding-agent, eightctl,      │
+│    gemini, gifgrep, gog, goplaces, himalaya, mcporter, model-usage,      │
+│    nano-pdf, obsidian, openai-whisper, openai-whisper-api, openhue,      │
+│    oracle, ordercli, sag, sherpa-onnx-tts, songsee, sonoscli,            │
+│    spotify-player, summarize, trello, xurl                               │
+│  Missing local binaries may exist on paired nodes; these skills remain   │
+│  enabled.                                                                │
+│  Disable unused skills: openclaw doctor --fix                            │
+│  Inspect details: openclaw skills check --agent <id> or openclaw skills  │
+│  info <name> --agent <id>                                                │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Remember across conversations is effectively enabled for agent "main",  │
+│  but the Active Memory plugin is disabled. Set                           │
+│  plugins.entries.active-memory.enabled=true, or set                      │
+│  memory.search.rememberAcrossConversations to false.                     │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Memory search provider is set to "openai" but no API key was found.     │
+│  Without working primary or fallback embeddings, memory sync stops for   │
+│  explicitly configured providers or existing vector indexes; new and     │
+│  changed memory files are not indexed.                                   │
+│                                                                          │
+│                                                                          │
+│  Fix (pick one):                                                         │
+│  - Set OPENAI_API_KEY in your environment                                │
+│  - Configure credentials: openclaw --profile default configure           │
+│    --section model                                                       │
+│  - For keyword-only recall without a key, set memory.search.provider to  │
+│    "none" for this agent (including any agent override), then run        │
+│    openclaw --profile default memory index --force --agent main          │
+│                                                                          │
+│  Then rerun: openclaw --profile default doctor                           │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+Fix now:
+- gateway.mode is unset; gateway start will be blocked.
+  Location: gateway.mode
+  Next step: Run `openclaw --profile default configure` and set Gateway mode (local/remote), or `openclaw --profile default config set gateway.mode local`.
+  Docs: https://docs.openclaw.ai/gateway/configuration
+- Doctor could not complete Auth profile migration: OpenClaw agent database uses schema version 19; stop active agents and run openclaw doctor --fix to upgrade it to schema version 50 before using it. Database: <ISOLATED_HOME>/.openclaw/agents/main/age...
+  Next step: Resolve the reported inspection failure, then rerun openclaw doctor. This check could not establish its health.
+  Docs: https://docs.openclaw.ai/cli/doctor/running#understanding-findings
+- Agent "main": agents.entries.main.workspace points at /tmp/seed-default-xEm3aH/workspace, which does not exist. A restored backup or moved OPENCLAW_STATE_DIR can leave configured paths dangling.
+  Location: agents.entries.main.workspace
+  Next step: Re-point the config at the restored location after verifying the copied folders. For a backup, check manifest.json.
+  Docs: https://docs.openclaw.ai/install/backups#restore-a-full-archive
+- Gateway health check failed: Health check failed: Error: Cannot load device identity. Check access to your OpenClaw state directory and run "openclaw doctor --fix", then retry.
+  Next step: Run openclaw gateway status --deep using the same profile and account, inspect the reported startup errors, then rerun Doctor.
+  Docs: https://docs.openclaw.ai/cli/doctor/checks#gateway-and-service-repairs
+- Could not read the local device identity, so local device token scopes were not checked: Client credential directory is unsafe.
+  Location: identity.device-auth
+  Next step: Keep the client credential store and correct the reported access or corruption error, then rerun openclaw --profile default doctor and inspect the device with openclaw --profile default devices list.
+  Docs: https://docs.openclaw.ai/cli/devices
+│
+└  Doctor complete.
+
+[stderr verbatim, 4821 raw bytes, isolated home path replaced]
+Doctor: startup
+Doctor: maintenance begin
+Doctor: state preflight
+Doctor: database preflight
+Doctor: schema admission
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+Doctor: config flow
+Doctor: state write admission
+Doctor: stale update runs
+Doctor: state migrations import
+Doctor: state dir migrations
+Doctor: legacy config migration
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+Doctor: session entry state
+Doctor: plugin plan import
+Doctor: plugin plan
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+Doctor: cron repair import
+Doctor: cron repair
+Doctor: legacy state migrations
+[state-migrations] Legacy state migration warnings:
+- Held agent main database <ISOLATED_HOME>/.openclaw/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); run openclaw doctor --fix to inspect restoration.
+- Held agent retired database <ISOLATED_HOME>/.openclaw/agents/retired/agent/openclaw-agent.sqlite (deletion journal unavailable); run openclaw doctor --fix to inspect restoration.
+- Agent deletion journal missing; 2 stores held back. Run openclaw doctor --fix to record recovery, then restore or delete each held agent explicitly.
+Doctor: contributions
+Doctor: Write config migrations
+Doctor: Agent database admission
+Doctor: core/doctor/agent-database-admission: check
+Doctor: Native helpers and child pipes
+Doctor: core/doctor/appcontainer-spawn: check
+Doctor: core/doctor/native-status: check
+Doctor: Node runtime
+Doctor: Runtime capabilities
+Doctor: Gateway config
+Doctor: Database engines
+Doctor: Auth profile migration
+Doctor: Auth profiles
+Doctor: Claude CLI
+Doctor: Gmail Gog
+Doctor: core/doctor/gmail-gog: check
+Doctor: Gateway auth
+Doctor: Node hosting preconditions
+Doctor: core/doctor/node-hosting-preconditions: check
+Doctor: Command owner
+Doctor: Plugin health inspection and repair
+Doctor: Legacy state
+Doctor: core/doctor/removed-workspaces-state: check
+Doctor: core/doctor/session-archive-read-cache: check
+Doctor: Chat history
+Doctor: Agent memory schema
+Doctor: Legacy plugin manifests
+Doctor: Legacy plugin dependencies
+Doctor: Stale plugin runtime symlinks
+Doctor: Configured plugin repair
+Doctor: Plugin registry
+Doctor: Legacy plugin captures
+Doctor: Updater runtimes
+Doctor: Retained update database snapshots
+Doctor: core/doctor/update-snapshots: check
+Doctor: UI protocol freshness
+Doctor: Stale runtime build
+Doctor: core/doctor/stale-runtime-build: check
+Doctor: Agent configured paths
+Doctor: core/doctor/agent-configured-paths: check
+Doctor: Disk space
+Doctor: Project clones
+Doctor: Session maintenance limits
+Doctor: core/doctor/session-maintenance-limits: check
+Doctor: SQLite database size
+Doctor: Channel ingress dead letters
+Doctor: State integrity
+Doctor: Codex session routes
+Doctor: Telegram General-topic conversations
+Doctor: core/doctor/telegram-general-topic-conversations: check
+Doctor: Chat history headers
+Doctor: Chat history labels
+Doctor: Session snapshots
+Doctor: Config audit
+Doctor: Legacy cron
+Doctor: Sandbox
+Doctor: Codex bwrap sandbox
+Doctor: Gateway services
+Doctor: Host desktop
+Doctor: Default account routing
+Doctor: core/doctor/default-account-routing: check
+Doctor: Channel package-state capabilities
+Doctor: core/doctor/channel-package-state-capabilities: check
+Doctor: Startup channel maintenance
+Doctor: Security
+Doctor: Web fetch proxy
+Doctor: Bundle LSP environment
+Doctor: GitHub projects
+Doctor: Browser
+Doctor: OAuth TLS
+Doctor: Hooks model
+Doctor: Saved model output caps
+Doctor: Model references
+Doctor: ACP agent model
+Doctor: Provider catalog projection
+Doctor: Local audio acceleration
+Doctor: Runtime tool schemas
+Doctor: Skill Workshop tool policy
+Doctor: systemd linger
+Doctor: Workspace status
+Doctor: Workspace alias
+Doctor: Skills
+Doctor: Model allowlist
+Doctor: Bootstrap size
+Doctor: Memory quarantine
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Shell completion
+Doctor: Gateway health
+Doctor: WhatsApp responsiveness
+Doctor: Memory search
+Doctor: contributions (10s elapsed)
+Doctor: Device pairing
+Doctor: Gateway daemon
+Doctor: Write config
+Doctor: Workspace suggestions
+Doctor: Final config validation
+Doctor: maintenance release
+ASSERTIONS: hasScopedFix(expected)=true hasBareFix(expected absent)=false
+
+----- REPLAY RESULT (HEAD) -----
+$ (OPENCLAW_PROFILE=work) openclaw --profile default doctor --fix --non-interactive
+replayExit=1 defaultStateDbExists=true defaultJournalTablePresentAfterFix=true workProfileFilesChangedAfterReplay=false
+
+----- RESULT HEAD explicit-work-control -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile work doctor --non-interactive
+exit=0 signal=null workProfileFilesChanged=true
+[stdout verbatim, isolated home path replaced]
+┌  OpenClaw doctor
+Warning: Agent deletion journal missing; 2 stores held back. Updates can continue; held stores remain untouched.
+<ISOLATED_HOME>/.openclaw-work/agents/main/agent/openclaw-agent.sqlite: verify the workspace, then run openclaw --profile work agents add main --workspace /tmp/seed-work-upFTAC/workspace --agent-dir <ISOLATED_HOME>/.openclaw-work/agents/main/agent --non-interactive to abort deletion and restore; after restoration, run openclaw --profile work agents delete main --force to confirm deletion instead.
+<ISOLATED_HOME>/.openclaw-work/agents/retired/agent/openclaw-agent.sqlite: verify the workspace, then run openclaw --profile work agents add retired --workspace <ISOLATED_HOME>/.openclaw-work/workspace-retired --agent-dir <ISOLATED_HOME>/.openclaw-work/agents/retired/agent --non-interactive to abort deletion and restore; after restoration, run openclaw --profile work agents delete retired --force to confirm deletion instead.
+Run openclaw --profile work doctor --fix to reconstruct the journal and restore verified configured stores automatically after verified backups. Other stores remain held.
+│
+◇  UI ───────────────────────────────────────────────────────────────────╮
+│                                                                        │
+│  - Control UI assets are missing or incomplete.                        │
+│  - Run: pnpm --dir                                                     │
+│    /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src ui:build  │
+│                                                                        │
+├────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor warnings ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  - Held agent main database                                                                                                │
+│    <ISOLATED_HOME>/.openclaw-work/agents/main/agent/openclaw-agent.sqlite     │
+│    (deletion journal unavailable); run openclaw --profile work doctor                                                      │
+│    --fix to inspect restoration.                                                                                           │
+│  - Held agent retired database                                                                                             │
+│    <ISOLATED_HOME>/.openclaw-work/agents/retired/agent/openclaw-agent.sqlite  │
+│    (deletion journal unavailable); run openclaw --profile work doctor                                                      │
+│    --fix to inspect restoration.                                                                                           │
+│  - Agent deletion journal missing; 2 stores held back. Run openclaw                                                        │
+│    --profile work doctor --fix to record recovery, then restore or                                                         │
+│    delete each held agent explicitly.                                                                                      │
+│                                                                                                                            │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│
+◇  Recovery copies (read-only) ────────────────────────────────────────────╮
+│                                                                          │
+│  0 logical bytes in 0 copies; 0 retirable, 0 protected, 0                │
+│  unmanifested/orphan                                                     │
+│  updateCaptures: 0 logical bytes in 0 copies; 0 retirable, 0 protected,  │
+│  0 unmanifested/orphan                                                   │
+│  doctorCaptures: 0 logical bytes in 0 copies; 0 retirable, 0 protected,  │
+│  0 unmanifested/orphan                                                   │
+│  migrationOriginals: 0 logical bytes in 0 copies; 0 retirable, 0         │
+│  protected, 0 unmanifested/orphan                                        │
+│  Inspect: openclaw update cleanup --dry-run. Logical bytes are not       │
+│  physical space reclaimed.                                               │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes preview ────────────────────────────────────────╮
+│                                                                 │
+│  Recorded webhook listener decisions; removed pins will not be  │
+│  recreated.                                                     │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor ─────────────────────────────────────────────────────────────╮
+│                                                                      │
+│  Run "openclaw --profile work doctor --fix" to apply these changes.  │
+│                                                                      │
+├──────────────────────────────────────────────────────────────────────╯
+│
+◇  Runtime capabilities (Doctor process) ──────────────────────────────────╮
+│                                                                          │
+│  Runtime: node 24.24.0; flavor=jit; linux/x64                            │
+│  Execution profile: dynamic-execution; dynamic code=runtime-default      │
+│  executableMemory: unknown. No generated-native-code probe was run;      │
+│  such a probe can terminate a hardened process. External children have   │
+│  their own policy; self-reexec workers use this image again.             │
+│  codeGenerationFromStrings: available. Ordinary runtime default; no      │
+│  disabling flag was observed.                                            │
+│  interpreter: available. Ordinary Node/Bun runtime includes an           │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  execution.                                                              │
+│  debugger: unknown. Use the runtime inspector to attach; no debugger     │
+│  port was opened by diagnostics.                                         │
+│  cpuProfiling: unknown. Local CPU profiling is independent of debugger   │
+│  breakpoints. Not yet requested in this process; use                     │
+│  diagnostics.cpuProfile.                                                 │
+│  heapSampling: unknown. Requires HeapProfiler sampling methods. Not yet  │
+│  requested in this process; use diagnostics.heapProfile.                 │
+│  heapSnapshot: unknown. Native snapshots and allocation sampling are     │
+│  separate capabilities. Not yet requested in this process; use           │
+│  diagnostics.heapSnapshot explicitly.                                    │
+│  Executable-memory policy: JIT may require executable memory; host       │
+│  signing and sandbox policy still apply.                                 │
+│  Packaged native binaries are a target inventory, not workload           │
+│  qualification. Verify the selected backend, libc, signature and native  │
+│  operations on this exact artifact. Installed plugins and external       │
+│  child runtimes require their own evidence.                              │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Database engines ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                           │
+│  Shared state: default=sqlite, override=inherit, effective=sqlite                                                                         │
+│  (configured); observed=sqlite                                                                                                            │
+│  Agent data: default=sqlite, override=inherit, effective=sqlite                                                                           │
+│  (configured); observed=sqlite                                                                                                            │
+│  Workboard: default=sqlite, override=inherit, effective=sqlite                                                                            │
+│  (configured)                                                                                                                             │
+│  Logbook: default=sqlite, override=inherit, effective=sqlite                                                                              │
+│  (configured)                                                                                                                             │
+│  Team Reports: default=sqlite, override=inherit, effective=sqlite                                                                         │
+│  (configured)                                                                                                                             │
+│  Database quarantine: default=sqlite, override=fixed local,                                                                               │
+│  effective=sqlite (configured)                                                                                                            │
+│  Managed update handoffs: default=sqlite, override=fixed local,                                                                           │
+│  effective=sqlite (configured)                                                                                                            │
+│  Package activation journal: default=sqlite, override=fixed local,                                                                        │
+│  effective=sqlite (configured)                                                                                                            │
+│  Shared state root:                                                                                                                       │
+│  <ISOLATED_HOME>/.openclaw-work/state/openclaw.sqlite                                        │
+│  (physical=sqlite)                                                                                                                        │
+│  state                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw-work/state/openclaw.sqlite);                                     │
+│  default=sqlite, override=inherit, effective=sqlite; observed=sqlite;                                                                     │
+│  schema=42, expected=42, pending=0; connectivity=local; namespace=not                                                                     │
+│  applicable; storeId=not applicable; database=local file;                                                                                 │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                                                                           │
+│  custody=none, lease=none; backup=unknown; legacy=none                                                                                    │
+│  state                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw-work/voice-calls/state/openclaw.sqlite);                         │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=42, pending=unknown;                                                                        │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  agent                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw-work/agents/main/agent/openclaw-agent.sqlite);                   │
+│  default=sqlite, override=inherit, effective=sqlite; observed=sqlite;                                                                     │
+│  schema=19, expected=50, pending=31; connectivity=local; namespace=not                                                                    │
+│  applicable; storeId=not applicable; database=local file;                                                                                 │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                                                                           │
+│  custody=unverifiable, lease=unverifiable; backup=unknown; legacy=none;                                                                   │
+│  Schema migrations pending: version 19, expected 50.; Next: Run                                                                           │
+│  openclaw doctor --fix with the matching OpenClaw version.                                                                                │
+│  agent                                                                                                                                    │
+│  (<ISOLATED_HOME>/.openclaw-work/agents/retired/agent/openclaw-agent.sqlite);                │
+│  default=sqlite, override=inherit, effective=sqlite; observed=sqlite;                                                                     │
+│  schema=19, expected=50, pending=31; connectivity=local; namespace=not                                                                    │
+│  applicable; storeId=not applicable; database=local file;                                                                                 │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                                                                           │
+│  custody=unverifiable, lease=unverifiable; backup=unknown; legacy=none;                                                                   │
+│  Schema migrations pending: version 19, expected 50.; Next: Run                                                                           │
+│  openclaw doctor --fix with the matching OpenClaw version.                                                                                │
+│  workboard                                                                                                                                │
+│  (<ISOLATED_HOME>/.openclaw-work/plugins/workboard/workboard.sqlite);                        │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                   │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  logbook                                                                                                                                  │
+│  (<ISOLATED_HOME>/.openclaw-work/logbook/logbook.sqlite);                                    │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                   │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  team-reports                                                                                                                             │
+│  (<ISOLATED_HOME>/.openclaw-work/plugins/team-reports/team-reports.sqlite);                  │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                                                                     │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;                                                                   │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  quarantine                                                                                                                               │
+│  (<ISOLATED_HOME>/.openclaw-work/state/openclaw-quarantine.sqlite);                          │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=unknown (mismatch unknown); schema=unknown,                                                                   │
+│  expected=2, pending=unknown; connectivity=unknown; namespace=unknown;                                                                    │
+│  storeId=unknown; database=unknown; extensions=unknown;                                                                                   │
+│  admittedExtensions=unknown; degraded=unknown; custody=unverifiable,                                                                      │
+│  lease=unverifiable; backup=unknown; legacy=none; Next: Store is not                                                                      │
+│  present. Initialize it through its owning feature, then rerun openclaw                                                                   │
+│  doctor.                                                                                                                                  │
+│  managed-update (/tmp/openclaw-1001/managed-update-handoffs.sqlite);                                                                      │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=unknown (mismatch unknown);                                                                                   │
+│  schema=unversioned, expected=not applicable, pending=unknown;                                                                            │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  package-activation                                                                                                                       │
+│  (/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/.openclaw.package-activation-6c7700aa877ccd911bc9e433.control/operation.sqlite);  │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=unknown (mismatch unknown);                                                                                   │
+│  schema=unversioned, expected=not applicable, pending=unknown;                                                                            │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                                                                                │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it                                                                   │
+│  through its owning feature, then rerun openclaw doctor.                                                                                  │
+│  credentials                                                                                                                              │
+│  (<ISOLATED_HOME>/.openclaw-work/client/credentials.sqlite);                                 │
+│  default=sqlite, override=fixed local (local by design),                                                                                  │
+│  effective=sqlite; observed=sqlite; schema=1, expected=1, pending=0;                                                                      │
+│  connectivity=local; namespace=not applicable; storeId=not applicable;                                                                    │
+│  database=local file; extensions=none; admittedExtensions=unknown;                                                                        │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                                                                              │
+│  backup=unknown; legacy=none                                                                                                              │
+│                                                                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│
+◇  Gateway auth ───────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Gateway auth is off or missing a token.                                 │
+│  Run `openclaw --profile work doctor --fix --generate-gateway-token` to  │
+│  generate a token, then restart the Gateway.                             │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Command owner ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  No channel command owner is configured.                                 │
+│  A command owner is your trusted human operator account, allowed to      │
+│  update OpenClaw with /update, restart the Gateway, change               │
+│  configuration, and approve commands. Chat allowlists do not grant this  │
+│  authority.                                                              │
+│  Local Control UI/WebChat clients with operator.admin already have       │
+│  owner authority; no channel is required. Run openclaw --profile work    │
+│  dashboard on the Gateway host and open its link in your browser (use    │
+│  openclaw --profile work dashboard --json --browser-only on a headless   │
+│  host).                                                                  │
+│  If this browser needs administrator access, open Settings > Profile >   │
+│  Your access > Request admin, then run its displayed openclaw --profile  │
+│  work devices approve <requestId> command on the Gateway host.           │
+│  For external channels, run openclaw --profile work channels add and     │
+│  complete a channel's setup to choose your operator account, including   │
+│  servers and groups without DM pairing.                                  │
+│  For CLI channel pairing, run openclaw --profile work pairing approve    │
+│  <channel> <code> --owner to set the first owner, only when no command   │
+│  owner is configured.                                                    │
+│  Without --owner, approval grants DM access only. Control UI             │
+│  channel-sender approval has a separate owner checkbox.                  │
+│  For an existing channel sender, set commands.ownerAllowFrom to your     │
+│  channel user id, for example openclaw --profile work config set         │
+│  commands.ownerAllowFrom '["telegram:123456789"]'                        │
+│  Restart the Gateway after changing commands.ownerAllowFrom if it is     │
+│  already running.                                                        │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  State integrity ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  - State directory permissions are too open (~/.openclaw-work).         │
+│    Recommend chmod 700.                                                 │
+│  - Config file is group/world readable                                  │
+│    (~/.openclaw-work/openclaw.json). Recommend chmod 600.               │
+│  - OAuth dir not present (~/.openclaw-work/credentials). Skipping       │
+│    create because no WhatsApp/pairing channel config is active.         │
+│  - Found 1 agent directory on disk without a matching agents.entries    │
+│    entry.                                                               │
+│    These agents can still have sessions/auth state on disk, but         │
+│    config-driven routing, identity, and model selection will ignore     │
+│    them.                                                                │
+│    Examples: retired                                                    │
+│    Restore the missing agents.entries entries, or retire an agent that  │
+│    is no longer needed with openclaw --profile work agents delete       │
+│    retired, which also removes its database registration. If that       │
+│    reports the agent not found, it has no registration and its          │
+│    directory can be removed by hand from ~/.openclaw-work/agents.       │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Backups ───────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  No successful backup is recorded.                                      │
+│  Create one now with openclaw --profile work backup create.             │
+│  Schedule versioned backups with openclaw --profile work backup enable  │
+│  --repository <dir>.                                                    │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Gateway ──────────────────────────────────────────────────────────╮
+│                                                                    │
+│  service management skipped: non-default state dir or config path  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+│
+◇  Host desktop ────────────────────────────────────────────────────╮
+│                                                                   │
+│  disabled; enable the Desktop lab with desktop.host.enabled=true  │
+│                                                                   │
+├───────────────────────────────────────────────────────────────────╯
+│
+◇  GitHub projects ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  Set gateway.controlUi.github.token with gateway.controlUi.github.host  │
+│  matching gateway.github.host for private project access. Public        │
+│  github.com can also use GH_TOKEN/GITHUB_TOKEN; otherwise search is     │
+│  public-only.                                                           │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Skills ────────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  28 allowed skills are not usable in this environment (missing          │
+│  binaries, env vars, or config).                                        │
+│  - 1password, blogwatcher, blucli, camsnap, coding-agent, eightctl,     │
+│    gemini, gifgrep, gog, goplaces, himalaya, mcporter, model-usage,     │
+│    nano-pdf, obsidian, openai-whisper, openai-whisper-api, openhue,     │
+│    oracle, ordercli, sag, sherpa-onnx-tts, songsee, sonoscli,           │
+│    spotify-player, summarize, trello, xurl                              │
+│  Missing local binaries may exist on paired nodes; these skills remain  │
+│  enabled.                                                               │
+│  Disable unused skills: openclaw --profile work doctor --fix            │
+│  Inspect details: openclaw --profile work skills check --agent <id> or  │
+│  openclaw --profile work skills info <name> --agent <id>                │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Remember across conversations is effectively enabled for agent "main",  │
+│  but the Active Memory plugin is disabled. Set                           │
+│  plugins.entries.active-memory.enabled=true, or set                      │
+│  memory.search.rememberAcrossConversations to false.                     │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Memory search provider is set to "openai" but no API key was found.     │
+│  Without working primary or fallback embeddings, memory sync stops for   │
+│  explicitly configured providers or existing vector indexes; new and     │
+│  changed memory files are not indexed.                                   │
+│                                                                          │
+│                                                                          │
+│  Fix (pick one):                                                         │
+│  - Set OPENAI_API_KEY in your environment                                │
+│  - Configure credentials: openclaw --profile work configure --section    │
+│    model                                                                 │
+│  - For keyword-only recall without a key, set memory.search.provider to  │
+│    "none" for this agent (including any agent override), then run        │
+│    openclaw --profile work memory index --force --agent main             │
+│                                                                          │
+│  Then rerun: openclaw --profile work doctor                              │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+Fix now:
+- gateway.mode is unset; gateway start will be blocked.
+  Location: gateway.mode
+  Next step: Run `openclaw --profile work configure` and set Gateway mode (local/remote), or `openclaw --profile work config set gateway.mode local`.
+  Docs: https://docs.openclaw.ai/gateway/configuration
+- Doctor could not complete Auth profile migration: OpenClaw agent database uses schema version 19; stop active agents and run openclaw doctor --fix to upgrade it to schema version 50 before using it. Database: <ISOLATED_HOME>/.openclaw-work/agents/main/agent/...
+  Next step: Resolve the reported inspection failure, then rerun openclaw doctor. This check could not establish its health.
+  Docs: https://docs.openclaw.ai/cli/doctor/running#understanding-findings
+- Agent "main": agents.entries.main.workspace points at /tmp/seed-work-upFTAC/workspace, which does not exist. A restored backup or moved OPENCLAW_STATE_DIR can leave configured paths dangling.
+  Location: agents.entries.main.workspace
+  Next step: Re-point the config at the restored location after verifying the copied folders. For a backup, check manifest.json.
+  Docs: https://docs.openclaw.ai/install/backups#restore-a-full-archive
+- Gateway health check failed: Health check failed: Error: Cannot load device identity. Check access to your OpenClaw state directory and run "openclaw doctor --fix", then retry.
+  Next step: Run openclaw gateway status --deep using the same profile and account, inspect the reported startup errors, then rerun Doctor.
+  Docs: https://docs.openclaw.ai/cli/doctor/checks#gateway-and-service-repairs
+- Could not read the local device identity, so local device token scopes were not checked: Client credential directory is unsafe.
+  Location: identity.device-auth
+  Next step: Keep the client credential store and correct the reported access or corruption error, then rerun openclaw --profile work doctor and inspect the device with openclaw --profile work devices list.
+  Docs: https://docs.openclaw.ai/cli/devices
+│
+└  Doctor complete.
+
+[stderr verbatim, 4860 raw bytes, isolated home path replaced]
+Doctor: startup
+Doctor: maintenance begin
+Doctor: state preflight
+Doctor: database preflight
+Doctor: schema admission
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+Doctor: config flow
+Doctor: state write admission
+Doctor: stale update runs
+Doctor: state migrations import
+Doctor: state dir migrations
+Doctor: legacy config migration
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+Doctor: session entry state
+Doctor: plugin plan import
+Doctor: plugin plan
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+Doctor: cron repair import
+Doctor: cron repair
+Doctor: legacy state migrations
+[state-migrations] Legacy state migration warnings:
+- Held agent main database <ISOLATED_HOME>/.openclaw-work/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); run openclaw --profile work doctor --fix to inspect restoration.
+- Held agent retired database <ISOLATED_HOME>/.openclaw-work/agents/retired/agent/openclaw-agent.sqlite (deletion journal unavailable); run openclaw --profile work doctor --fix to inspect restoration.
+- Agent deletion journal missing; 2 stores held back. Run openclaw --profile work doctor --fix to record recovery, then restore or delete each held agent explicitly.
+Doctor: contributions
+Doctor: Write config migrations
+Doctor: Agent database admission
+Doctor: core/doctor/agent-database-admission: check
+Doctor: Native helpers and child pipes
+Doctor: core/doctor/appcontainer-spawn: check
+Doctor: core/doctor/native-status: check
+Doctor: Node runtime
+Doctor: Runtime capabilities
+Doctor: Gateway config
+Doctor: Database engines
+Doctor: Auth profile migration
+Doctor: Auth profiles
+Doctor: Claude CLI
+Doctor: Gmail Gog
+Doctor: core/doctor/gmail-gog: check
+Doctor: Gateway auth
+Doctor: Node hosting preconditions
+Doctor: core/doctor/node-hosting-preconditions: check
+Doctor: Command owner
+Doctor: Plugin health inspection and repair
+Doctor: Legacy state
+Doctor: core/doctor/removed-workspaces-state: check
+Doctor: core/doctor/session-archive-read-cache: check
+Doctor: Chat history
+Doctor: Agent memory schema
+Doctor: Legacy plugin manifests
+Doctor: Legacy plugin dependencies
+Doctor: Stale plugin runtime symlinks
+Doctor: Configured plugin repair
+Doctor: Plugin registry
+Doctor: Legacy plugin captures
+Doctor: Updater runtimes
+Doctor: Retained update database snapshots
+Doctor: core/doctor/update-snapshots: check
+Doctor: UI protocol freshness
+Doctor: Stale runtime build
+Doctor: core/doctor/stale-runtime-build: check
+Doctor: Agent configured paths
+Doctor: core/doctor/agent-configured-paths: check
+Doctor: Disk space
+Doctor: Project clones
+Doctor: Session maintenance limits
+Doctor: core/doctor/session-maintenance-limits: check
+Doctor: SQLite database size
+Doctor: Channel ingress dead letters
+Doctor: State integrity
+Doctor: Codex session routes
+Doctor: Telegram General-topic conversations
+Doctor: core/doctor/telegram-general-topic-conversations: check
+Doctor: Chat history headers
+Doctor: Chat history labels
+Doctor: Session snapshots
+Doctor: Config audit
+Doctor: Legacy cron
+Doctor: Sandbox
+Doctor: Codex bwrap sandbox
+Doctor: Gateway services
+Doctor: Host desktop
+Doctor: Default account routing
+Doctor: core/doctor/default-account-routing: check
+Doctor: Channel package-state capabilities
+Doctor: core/doctor/channel-package-state-capabilities: check
+Doctor: Startup channel maintenance
+Doctor: Security
+Doctor: Web fetch proxy
+Doctor: Bundle LSP environment
+Doctor: GitHub projects
+Doctor: Browser
+Doctor: OAuth TLS
+Doctor: Hooks model
+Doctor: Saved model output caps
+Doctor: Model references
+Doctor: ACP agent model
+Doctor: Provider catalog projection
+Doctor: Local audio acceleration
+Doctor: Runtime tool schemas
+Doctor: Skill Workshop tool policy
+Doctor: systemd linger
+Doctor: Workspace status
+Doctor: Workspace alias
+Doctor: Skills
+Doctor: Model allowlist
+Doctor: Bootstrap size
+Doctor: Memory quarantine
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Shell completion
+Doctor: Gateway health
+Doctor: WhatsApp responsiveness
+Doctor: Memory search
+Doctor: contributions (10s elapsed)
+Doctor: Device pairing
+Doctor: Gateway daemon
+Doctor: Write config
+Doctor: Workspace suggestions
+Doctor: Final config validation
+Doctor: maintenance release
+ASSERTIONS: hasScopedFix(expected)=false hasBareFix(expected absent)=false
+SUMMARY [{"id":"explicit-default-ambient-work","exit":0,"hasScopedFix":true,"hasBareFix":false},{"id":"explicit-work-control","exit":0,"hasScopedFix":false,"hasBareFix":false}]
