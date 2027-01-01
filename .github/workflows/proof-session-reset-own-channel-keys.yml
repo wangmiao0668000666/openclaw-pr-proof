@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: 84bee63c8ae2240ac006f942e9c344cc557e2685
+          ref: 513f8a3dddaa5937b49233bfd3962c034f952175
           fetch-depth: 1
           path: src
 
@@ -123,7 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "84bee63c8ae2240ac006f942e9c344cc557e2685"
+          test "$(git rev-parse HEAD)" = "513f8a3dddaa5937b49233bfd3962c034f952175"
           test -z "$(git status --porcelain)"
           echo "HEAD=$(git rev-parse HEAD)"
           node --import ./scripts/tsx.mjs /tmp/reset-own-proof/session-reset-own-channel-keys-proof.mjs HEAD . > /tmp/proof-head-run1.json
@@ -131,7 +131,7 @@ jobs:
           cmp /tmp/proof-head-run1.json /tmp/proof-head-run2.json
           cat /tmp/proof-head-run1.json
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.runtime-config.config.ts src/config/sessions/reset-policy.test.ts --maxWorkers=1 | tee /tmp/vitest-head-reset-policy.log
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.runtime-config.config.ts src/config/sessions/reset.test.ts --maxWorkers=1 | tee /tmp/vitest-head-reset.log
 
       - name: Checkout BASE cleanly
         shell: bash
@@ -160,15 +160,15 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          git checkout 84bee63c8ae2240ac006f942e9c344cc557e2685 -- src/config/sessions/reset-policy.test.ts
+          git checkout 513f8a3dddaa5937b49233bfd3962c034f952175 -- src/config/sessions/reset.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           set +e
-          node scripts/run-vitest.mjs run --config test/vitest/vitest.runtime-config.config.ts src/config/sessions/reset-policy.test.ts --maxWorkers=1 > /tmp/vitest-base-reset-policy.log 2>&1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.runtime-config.config.ts src/config/sessions/reset.test.ts --maxWorkers=1 > /tmp/vitest-base-reset.log 2>&1
           code1=$?
           set -e
-          tail -60 /tmp/vitest-base-reset-policy.log
-          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base-reset-policy.log
+          tail -60 /tmp/vitest-base-reset.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base-reset.log
           if [ "$code1" -eq 0 ]; then
             echo "ERROR: expected BASE test run to fail"
             exit 1
@@ -184,6 +184,6 @@ jobs:
             /tmp/proof-head-run2.json
             /tmp/proof-base-run1.json
             /tmp/proof-base-run2.json
-            /tmp/vitest-head-reset-policy.log
-            /tmp/vitest-base-reset-policy.log
+            /tmp/vitest-head-reset.log
+            /tmp/vitest-base-reset.log
           retention-days: 30
