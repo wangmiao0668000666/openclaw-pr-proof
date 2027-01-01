@@ -1,0 +1,267 @@
+=== Runner real HOME=/home/runner; baseline openclaw --version ===
+OpenClaw 2026.12.26 (2272609)
+=== Installing managed Gateway service on published v2026.12.26 ===
+gateway install exit=0
+No gateway token found. Auto-generated one and saving to config.
+
+Installed systemd service: /home/runner/.config/systemd/user/openclaw-gateway.service
+Terminal default unchanged: another profile is configured; this Gateway: /opt/hostedtoolcache/node/24.24.0/x64/bin/node --max-old-space-size=7991 /tmp/sku-prefix/lib/node_modules/openclaw/dist/index.js --profile default
+Gateway service installed. Runtime readiness has not been checked; startup may still be in progress. Run openclaw gateway start to wait until it is ready.
+active
+=== Running openclaw update --tag <candidate> --yes --json (with service restart) ===
+update rc=0
+{
+  "runId": "808639e1-c7d2-4fe6-8bac-8dd6cd2f3066",
+  "createdAtMs": 1798802022807,
+  "updatedAtMs": 1798802075029,
+  "trigger": "cli",
+  "phase": "finished",
+  "status": "succeeded",
+  "reason": null,
+  "origin": {
+    "cause": "none",
+    "releaseAdmission": {
+      "owner": "candidate",
+      "candidateVersion": "2026.12.25",
+      "verdict": "admit",
+      "warnings": []
+    }
+  },
+  "target": {
+    "kind": "package",
+    "version": "2026.12.25"
+  },
+  "before": {
+    "version": "2026.12.26"
+  },
+  "after": {
+    "version": "2026.12.25",
+    "buildId": "2026.12.25-4b0ea1f39cbb-2027-01-01T11-02-32.566Z"
+  },
+  "steps": [
+    {
+      "step": "requested",
+      "status": "completed",
+      "startedAtMs": 1798802022807,
+      "endedAtMs": 1798802026168
+    },
+    {
+      "step": "staging",
+      "status": "completed",
+      "startedAtMs": 1798802026168,
+      "endedAtMs": 1798802049613
+    },
+    {
+      "step": "prepare:databases",
+      "status": "completed",
+      "startedAtMs": 1798802026211,
+      "endedAtMs": 1798802026853
+    },
+    {
+      "step": "prepare:pack",
+      "status": "completed",
+      "startedAtMs": 1798802026866,
+      "endedAtMs": 1798802030440
+    },
+    {
+      "step": "prepare:install",
+      "status": "completed",
+      "startedAtMs": 1798802030573,
+      "endedAtMs": 1798802049584
+    },
+    {
+      "step": "validating",
+      "status": "completed",
+      "startedAtMs": 1798802049613,
+      "endedAtMs": 1798802053943
+    },
+    {
+      "step": "candidate-release-check",
+      "status": "completed",
+      "startedAtMs": 1798802049643,
+      "endedAtMs": 1798802052110
+    },
+    {
+      "step": "service-definition",
+      "status": "completed",
+      "detail": "Refreshed Gateway service definition. Backup: ~/.config/systemd/user/openclaw-gateway.service.reconcile-7d0548f0-56ca-419e-a611-aaccb796de79.bak, ~/.config/systemd/user/openclaw-gateway.service.reconcile-7d0548f0-56ca-419e-a611-aaccb796de79.receipt.bak"
+    },
+    {
+      "step": "activating",
+      "status": "completed",
+      "startedAtMs": 1798802053943,
+      "endedAtMs": 1798802054078
+    },
+    {
+      "step": "waiting-for-active-work",
+      "status": "completed",
+      "endedAtMs": 1798802054078
+    },
+    {
+      "step": "notice:activating",
+      "status": "skipped",
+      "endedAtMs": 1798802074196,
+      "detail": "no delivery target"
+    },
+    {
+      "step": "restarting",
+      "status": "completed",
+      "startedAtMs": 1798802054078,
+      "endedAtMs": 1798802074951
+    }
+  ],
+  "verification": {
+    "booted": true,
+    "runningVersion": "2026.12.25",
+    "runningBuildId": "2026.12.25-4b0ea1f39cbb-2027-01-01T11-02-32.566Z",
+    "serviceRunning": true,
+    "versionMatch": true,
+    "coreReady": true
+  },
+  "repair": [],
+  "confirmedAtMs": 1798802074951,
+  "finishedAtMs": 1798802075029,
+  "downtimeMs": 20873
+}
+=== update stderr tail ===
+staging
+staging: Checking database compatibility
+staging: prepare:pack
+staging: prepare:install
+validating
+validating: candidate-release-check
+validating: service-definition
+activating
+activating: waiting-for-active-work
+finished: restarting
+poll 0: status=succeeded phase=finished
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.413+00:00 [gateway] startup phase: sidecars.worker-environments.active starting total=13040.4ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.415+00:00 [gateway] startup phase: sidecars.worker-environments 103.4ms total=13043.2ms rssMb=1112.3 heapUsedMb=364.2 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.416+00:00 [gateway] starting channels and sidecars...
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.417+00:00 [gateway] startup phase: sidecars.internal-hooks starting total=13044.6ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.418+00:00 [gateway] startup phase: sidecars.model-runtime starting total=13045.9ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.437+00:00 [gateway] startup phase: sidecars.internal-hooks 20.2ms total=13064.8ms rssMb=1112.5 heapUsedMb=379.2 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.449+00:00 [gateway] startup phase: sidecars.worker-environments.active 35.8ms total=13076.1ms rssMb=1112.6 heapUsedMb=380.0 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.452+00:00 [gateway] startup phase: sidecars.worker-environments.publications starting total=13080.3ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.480+00:00 [gateway] startup phase: sidecars.worker-environments.publications 27.9ms total=13108.2ms rssMb=1113.4 heapUsedMb=381.9 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.566+00:00 [gateway] startup phase: sidecars.model-runtime 147.5ms total=13193.4ms rssMb=1115.6 heapUsedMb=403.7 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.567+00:00 [gateway] startup phase: sidecars.chat-metadata starting total=13195.3ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.569+00:00 [gateway] startup phase: sidecars.chat-metadata 1.0ms total=13196.2ms rssMb=1115.6 heapUsedMb=404.0 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.569+00:00 [gateway] startup phase: sidecars.plugin-services starting total=13196.7ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.572+00:00 [gateway] startup phase: sidecars.channels starting total=13199.4ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.576+00:00 [gateway] startup phase: sidecars.channels 3.8ms total=13203.3ms rssMb=1115.7 heapUsedMb=408.1 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.679+00:00 [gateway] startup phase: sidecars.plugin-services 109.6ms total=13306.3ms rssMb=1125.9 heapUsedMb=385.5 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.682+00:00 [gateway] startup outcomes: internal-hooks=skipped (not-configured); internal-startup-hook=skipped (no-handlers-loaded); gateway-start-hooks=scheduled; gmail-watcher=skipped (hooks-disabled); gmail-model=skipped (not-configured)
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.687+00:00 [gateway] startup phase: runtime.post-attach 1199.7ms total=13314.4ms rssMb=1126.0 heapUsedMb=387.2 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.688+00:00 [gateway] startup phase: runtime.worker-pool-metrics starting total=13315.4ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.699+00:00 [gateway] startup phase: runtime.worker-pool-metrics 11.1ms total=13326.5ms rssMb=1126.0 heapUsedMb=394.7 workers=11 workerHeapSamples=9/11 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.850+00:00 [gateway] startup phase: post-attach.durable-processes starting total=13477.6ms
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.896+00:00 [gateway] startup phase: post-attach.durable-processes 45.6ms total=13523.2ms rssMb=1141.8 heapUsedMb=420.2 workers=12 workerHeapSamples=9/12 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:33 runnervmdxvd2 node[6007]: 2027-01-01T11:14:33.896+00:00 [gateway] startup phase: post-attach.agent-deletions starting total=13523.9ms
+Jan 01 11:14:34 runnervmdxvd2 node[6007]: 2027-01-01T11:14:34.012+00:00 [gateway] startup phase: post-attach.agent-deletions 116.0ms total=13639.9ms rssMb=1184.4 heapUsedMb=407.4 workers=12 workerHeapSamples=9/12 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:34 runnervmdxvd2 node[6007]: 2027-01-01T11:14:34.013+00:00 [gateway] startup phase: post-attach.subagent-registry starting total=13641.1ms
+Jan 01 11:14:34 runnervmdxvd2 node[6007]: 2027-01-01T11:14:34.015+00:00 [gateway] startup phase: post-attach.subagent-registry 1.2ms total=13642.4ms rssMb=1184.8 heapUsedMb=407.5 workers=12 workerHeapSamples=9/12 workerHeapMb=346.3 workerHeapSource=cached
+Jan 01 11:14:34 runnervmdxvd2 node[6007]: 2027-01-01T11:14:34.015+00:00 [gateway] startup phase: post-attach.restart-discovery starting total=13643.1ms
+Jan 01 11:14:34 runnervmdxvd2 node[6007]: 2027-01-01T11:14:34.911+00:00 [gateway] startup phase: post-attach.restart-discovery 895.0ms total=14538.1ms rssMb=1363.0 heapUsedMb=426.5 workers=15 workerHeapSamples=11/15 workerHeapMb=388.6 workerHeapSource=cached
+Jan 01 11:14:35 runnervmdxvd2 node[6007]: 2027-01-01T11:14:35.177+00:00 [gateway] startup phase: ready 266.7ms total=14804.7ms rssMb=1326.0 heapUsedMb=440.0 workers=15 workerHeapSamples=11/15 workerHeapMb=388.6 workerHeapSource=cached
+Jan 01 11:14:35 runnervmdxvd2 node[6007]: 2027-01-01T11:14:35.178+00:00 [gateway] ready
+Jan 01 11:14:35 runnervmdxvd2 node[6007]: 2027-01-01T11:14:35.180+00:00 [restart-resume] startup restart resume: []
+Jan 01 11:14:35 runnervmdxvd2 node[6007]: 2027-01-01T11:14:35.233+00:00 [ws] client connected conn=0bbf0910-7c6d-42d6-b5e1-58dd048d53b0 client=gateway-client name=gateway:update.runs.get mode=backend role=operator auth=token version=2026.12.26 platform=linux build=legacy remote=127.0.0.1
+Jan 01 11:14:36 runnervmdxvd2 node[6007]: 2027-01-01T11:14:36.280+00:00 [gateway] update available (latest): v2026.12.26 (current v2026.12.25). Run: openclaw update
+Jan 01 11:14:36 runnervmdxvd2 node[6007]: 2027-01-01T11:14:36.512+00:00 [gateway] session: transcript facts backfill discovered 0 active session(s)
+Jan 01 11:14:36 runnervmdxvd2 node[6000]: 2027-01-01T11:14:36.517+00:00 [event-loop] main-thread stall: elapsedMs=314 task="scheduler:update.remote-model-catalog" taskMs=314 stallStartMs=1798802075472 stallEndMs=1798802075786 reportedAtMs=1798802076517
+Jan 01 11:14:36 runnervmdxvd2 node[6000]: 2027-01-01T11:14:36.518+00:00 [event-loop] main-thread stall: elapsedMs=436 task="scheduler:maintenance:transcript-facts:/home/runner/.openclaw/agents/main/agent/openclaw-agent.sqlite" taskMs=436 stallStartMs=1798802075793 stallEndMs=1798802076229 reportedAtMs=1798802076517
+Jan 01 11:14:36 runnervmdxvd2 node[6000]: 2027-01-01T11:14:36.524+00:00 [event-loop] main-thread stall profile: windowMs=436 windowStartMs=1798802075793 windowEndMs=1798802076229 reportedAtMs=1798802076520 samples=1 sampleMode=interrupt truncated=true inclusive=[["followCompositeSignal@node:internal/abort_controller:166",1],["any@node:internal/abort_controller:388",1],["(anonymous)@openclaw:dist/server-idle-task-DjwylSGQ.mjs:3",1],["(anonymous)@openclaw:dist/gateway-work-admission-BHHMXPo2.mjs:5",1],["enterAsyncStore@openclaw:dist/async-store-Bl4w05El.mjs:3",1],["runInAsyncScope@node:async_hooks:227",1],["runWithAsyncStore@openclaw:dist/async-store-Bl4w05El.mjs:3",1],["run@openclaw:dist/gateway-work-admission-BHHMXPo2.mjs:5",1]] reportTruncated=false self=[["followCompositeSignal@node:internal/abort_controller:166",1,null,"(anonymous)@openclaw:dist/server-idle-task-DjwylSGQ.mjs:3"]] deepest=[[1,["enterAsyncStore@openclaw:dist/async-store-Bl4w05El.mjs:3","(anonymous)@openclaw:dist/gateway-work-admission-BHHMXPo2.mjs:5","(anonymous)@openclaw:dist/server-idle-task-DjwylSGQ.mjs:3","any@node:internal/abort_controller:388","followCompositeSignal@node:internal/abort_controller:166"]]]
+Jan 01 11:14:38 runnervmdxvd2 node[6007]: 2027-01-01T11:14:38.200+00:00 [cron/maintenance] Session registry maintenance completed
+Jan 01 11:14:38 runnervmdxvd2 node[6007]: 2027-01-01T11:14:38.554+00:00 [health] Managed worktree cleanup completed: removed 0; deleted 0 orphans; retired 0 orphan records; pruned 0 snapshots; scratch (24 h) and saved output (30 days): removed 0 entries / 0 bytes, skipped-live 0, deferred 0; eligible 0; deferred 0; failed 0; protected 0; limits satisfied.
+Jan 01 11:14:39 runnervmdxvd2 node[6007]: 2027-01-01T11:14:39.504+00:00 [ws] client connected conn=13d9ec7a-1783-47fc-ab4d-5d5bb81b1b13 client=cli name=cli mode=cli role=operator auth=token version=2026.12.25 platform=linux build=legacy remote=127.0.0.1
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mcd src[0m
+[36;1mexport PATH="/tmp/sku-prefix/bin:$PATH"[0m
+[36;1mexport OPENCLAW_SERVICE_REPAIR_POLICY=external[0m
+[36;1mpython3 - <<'PY'[0m
+[36;1mimport subprocess, os, json, hashlib, glob[0m
+[36;1m[0m
+[36;1mhome = os.environ["HOME"][0m
+[36;1mstate_dir = os.path.join(home, ".openclaw")[0m
+[36;1mcand_root = None[0m
+[36;1mfor bi_path in glob.glob(os.path.join(state_dir, "git-install", "releases", "*", "openclaw", "dist", "build-info.json")):[0m
+[36;1m    b = json.load(open(bi_path))[0m
+[36;1m    if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":[0m
+[36;1m        cand_root = os.path.dirname(os.path.dirname(bi_path))[0m
+[36;1massert cand_root[0m
+[36;1mcand_cli = ["node", os.path.join(cand_root, "openclaw.mjs")][0m
+[36;1mprint("Serving candidate root:", cand_root)[0m
+[36;1mprint("Serving build-info commit:", json.load(open(os.path.join(cand_root, "dist", "build-info.json")))["commit"])[0m
+[36;1m[0m
+[36;1m# Check settled status from step above[0m
+[36;1msp = "/tmp/sku-artifacts/settled-update-status.json"[0m
+[36;1mif os.path.exists(sp):[0m
+[36;1m    sd = json.load(open(sp))[0m
+[36;1m    lr = sd.get("lastRun") or sd[0m
+[36;1m    print("Upgraded receipt status:", lr.get("status"), "phase:", lr.get("phase"), "after:", json.dumps(lr.get("after")))[0m
+[36;1m[0m
+[36;1mbase_env = {[0m
+[36;1m    "PATH": "/tmp/sku-prefix/bin:" + os.environ.get("PATH", "/usr/bin:/bin"),[0m
+[36;1m    "HOME": home,[0m
+[36;1m    "LANG": "C.UTF-8",[0m
+[36;1m    "TERM": "dumb",[0m
+[36;1m    "OPENCLAW_PROFILE": "work",[0m
+[36;1m    "OPENCLAW_SERVICE_REPAIR_POLICY": "external",[0m
+[36;1m    "XDG_RUNTIME_DIR": os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"),[0m
+[36;1m}[0m
+[36;1mver = subprocess.run(cand_cli + ["--version"], env=base_env, capture_output=True, text=True)[0m
+[36;1mprint("Post-upgrade serving --version:", ver.stdout.strip())[0m
+[36;1m[0m
+[36;1mpreview = subprocess.run([0m
+[36;1m    cand_cli + ["--profile", "default", "doctor", "--non-interactive", "--no-color"],[0m
+[36;1m    env=base_env, capture_output=True, text=True, timeout=180[0m
+[36;1m)[0m
+[36;1mprint("=== POST-UPGRADE PREVIEW (upgraded candidate, OPENCLAW_PROFILE=work, --profile default) ===")[0m
+[36;1mprint("preview exit=", preview.returncode)[0m
+[36;1mout_clean = preview.stdout.replace(home, "<ISOLATED_HOME>")[0m
+[36;1mfor l in out_clean.splitlines():[0m
+[36;1m    if "Skills" in l or "Disable unused" in l:[0m
+[36;1m        print(l)[0m
+[36;1mwork_cfg = os.path.join(home, ".openclaw-work", "openclaw.json")[0m
+[36;1mdefault_cfg = os.path.join(home, ".openclaw", "openclaw.json")[0m
+[36;1mwork_sha_before = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()[0m
+[36;1mhas_scoped = "Disable unused skills: openclaw --profile default doctor --fix" in (preview.stdout + "\n" + preview.stderr)[0m
+[36;1mhas_bare = "Disable unused skills: openclaw doctor --fix" in (preview.stdout + "\n" + preview.stderr)[0m
+[36;1mprint(f"POST-UPGRADE ASSERTIONS: hasScopedHint={has_scoped} hasBareHint={has_bare}")[0m
+[36;1massert has_scoped and not has_bare[0m
+[36;1m[0m
+[36;1mstop_svc = subprocess.run(["systemctl", "--user", "stop", "openclaw-gateway.service"], env={**os.environ, "XDG_RUNTIME_DIR": os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")}, capture_output=True, text=True)[0m
+[36;1mprint("Stopped default gateway service before maintenance replay, rc=", stop_svc.returncode, stop_svc.stderr[-200:])[0m
+[36;1mreplay = subprocess.run([0m
+[36;1m    cand_cli + ["--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"],[0m
+[36;1m    env=base_env, capture_output=True, text=True, timeout=180[0m
+[36;1m)[0m
+[36;1mwork_sha_after = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()[0m
+[36;1mdef_after = json.load(open(default_cfg))[0m
+[36;1mwork_after = json.load(open(work_cfg))[0m
+[36;1mprint("=== POST-UPGRADE REPLAY RESULT ===")[0m
+[36;1mprint(f"replayExit={replay.returncode} defaultSkillEnabled={def_after['skills']['entries']['demo-missing-skill']['enabled']} workSkillEnabled={work_after['skills']['entries']['demo-missing-skill']['enabled']} workConfigBytesUnchanged={work_sha_before == work_sha_after}")[0m
+[36;1massert work_sha_before == work_sha_after[0m
+[36;1mif def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is not False:[0m
+[36;1m    print("REPLAY STDERR TAIL:", replay.stderr[-1500:])[0m
+[36;1m    print("REPLAY STDOUT TAIL:", replay.stdout[-1500:])[0m
+[36;1massert def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is False[0m
+[36;1mprint("UPGRADE PROOF ALL ASSERTIONS PASSED")[0m
+[36;1mPY[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+Serving candidate root: /home/runner/.openclaw/git-install/releases/56946c50-e426-4ab9-9134-bb0f327be1f6/openclaw
+Serving build-info commit: 4b0ea1f39cbb36264e90fba3da842eb62ecac3b8
+Upgraded receipt status: succeeded phase: finished after: {"version": "2026.12.25", "buildId": "2026.12.25-4b0ea1f39cbb-2027-01-01T11-02-32.566Z"}
+Post-upgrade serving --version: OpenClaw 2026.12.25 (4b0ea1f)
+=== POST-UPGRADE PREVIEW (upgraded candidate, OPENCLAW_PROFILE=work, --profile default) ===
+preview exit= 0
+◇  Skills ─────────────────────────────────────────────────────────────────╮
+│  Disable unused skills: openclaw --profile default doctor --fix          │
+POST-UPGRADE ASSERTIONS: hasScopedHint=True hasBareHint=False
+Stopped default gateway service before maintenance replay, rc= 0 
+=== POST-UPGRADE REPLAY RESULT ===
+replayExit=0 defaultSkillEnabled=False workSkillEnabled=True workConfigBytesUnchanged=True
+UPGRADE PROOF ALL ASSERTIONS PASSED
