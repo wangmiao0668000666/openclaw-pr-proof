@@ -1,0 +1,60 @@
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs pending task definitions after runs without changing edits 5049ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs complete task definitions after runs without changing edits 3797ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > translates quiet replies for new and stored heartbeat tasks 3650ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps migrated secondary-agent tasks editable as ordinary jobs 4193ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps shared global task timestamps with the enrolled secondary owner 5640ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=true) 1828ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=false) 1898ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for system owner (enabled=true) 1814ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=true) 1888ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=false) 2050ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not create shared state while detecting heartbeat tasks 4ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate older shared state while detecting heartbeat tasks 2931ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > converts disabled owners without enabling their monitor or task jobs 3688ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently 3550ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task edits while adopting its monitor execution policy 3792ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > leaves cron jobs and legacy timestamps untouched when the scratch revision changes 3541ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > serializes two plans pinned to one scratch revision and converges the loser on rerun 3869ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > tolerates a crash after the state transaction and before legacy timestamp cleanup 3458ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: # Operations
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate a task block hidden by a mid-line HTML comment opener 3716ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps a multiline comment closed when its opener shares a migrated task line 3609ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps the selected CLI context in the heartbeat task repair hint 2649ms
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  02:38:27
+   Duration  160.92s (transform 49%, tests 48%, import 2%, worker 1%)
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs pending task definitions after runs without changing edits 5093ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > repairs complete task definitions after runs without changing edits 3714ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > translates quiet replies for new and stored heartbeat tasks 3871ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps migrated secondary-agent tasks editable as ordinary jobs 4126ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps shared global task timestamps with the enrolled secondary owner 5697ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=true) 1840ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for sole owner (enabled=false) 2175ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for system owner (enabled=true) 1848ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=true) 1835ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task enablement for none owner (enabled=false) 1851ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not create shared state while detecting heartbeat tasks 5ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate older shared state while detecting heartbeat tasks 2858ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > converts disabled owners without enabling their monitor or task jobs 3660ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > previews, preserves cadence, clears the block, and reruns idempotently 3669ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > preserves stored task edits while adopting its monitor execution policy 3770ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > leaves cron jobs and legacy timestamps untouched when the scratch revision changes 3667ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > serializes two plans pinned to one scratch revision and converges the loser on rerun 3943ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > tolerates a crash after the state transaction and before legacy timestamp cleanup 3559ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: # Operations
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > retains incomplete task declarations without changing scratch: tasks:
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > does not migrate a task block hidden by a mid-line HTML comment opener 3577ms
+ ✓ |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps a multiline comment closed when its opener shares a migrated task line 3516ms
+ × |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps the selected CLI context in the heartbeat task repair hint 2680ms
+ FAIL  |commands| src/commands/doctor-heartbeat-task-migration.test.ts > heartbeat scratch task cron migration > keeps the selected CLI context in the heartbeat task repair hint
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  02:42:59
+   Duration  144.45s (tests 54%, transform 43%, import 2%)
+BASE_WITH_HEAD_TESTS_EXIT=1
