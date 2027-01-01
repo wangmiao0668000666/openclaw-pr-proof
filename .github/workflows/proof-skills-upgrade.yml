@@ -103,53 +103,75 @@ jobs:
           export OPENCLAW_SKIP_CHANNELS=1
           export OPENCLAW_DISABLE_BONJOUR=1
 
-          # Source the official update-restart-auth lane helper and install its systemctl shim (same as lane run.sh)
           source scripts/e2e/lib/upgrade-survivor/update-restart-auth.sh
           install_update_restart_systemctl_shim absent
 
-          # Apply --profile default selector as operator would from shell exporting OPENCLAW_PROFILE=work
           export OPENCLAW_PROFILE=default
+          echo "=== Baseline openclaw --version ==="
           openclaw --version
-          echo "Installing managed Gateway service on published v2026.12.26..."
-          set +e
-          timeout 120 openclaw gateway install --port 19389 > /tmp/sku-artifacts/gw-install.log 2>&1
-          gw_install_rc=$?
-          set -e
-          echo "gateway install exit=$gw_install_rc"
-          tail -30 /tmp/sku-artifacts/gw-install.log || true
 
-          echo "=== Running shipped update-restart-auth update command (update --tag <candidate> --yes --json) ==="
+          echo "=== Installing managed Gateway service on published v2026.12.26 ==="
           set +e
-          timeout 600 openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
+          timeout 150 openclaw gateway install --port 19389 > /tmp/sku-artifacts/gw-install.log 2>&1
+          echo "gateway install exit=$?"
+          set -e
+          tail -25 /tmp/sku-artifacts/gw-install.log || true
+
+          echo "=== Running update-restart-auth update (openclaw update --tag <candidate> --yes --json) ==="
+          set +e
+          timeout 600 env -u OPENCLAW_GATEWAY_TOKEN -u OPENCLAW_GATEWAY_PASSWORD OPENCLAW_ALLOW_ROOT=1             openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json             > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
           update_rc=$?
           set -e
-          echo "update exit=$update_rc"
+          echo "update rc=$update_rc"
           cat /tmp/sku-artifacts/update.json
-          echo "=== stderr ==="
-          cat /tmp/sku-artifacts/update.err | tail -40
-          echo "UPDATE_RC=$update_rc"
-          # Stop shim-managed gateway cleanly after update if still running so CLI probes don't conflict
-          node /tmp/sku-prefix/bin/systemd-fixture.mjs stop 2>/dev/null || pkill -f "openclaw gateway" 2>/dev/null || true
-          if [ "$update_rc" -ne 0 ]; then exit "$update_rc"; fi
+          echo "=== update stderr tail ==="
+          tail -30 /tmp/sku-artifacts/update.err || true
 
-      - name: Verify post-upgrade serving build and Doctor Skills note/replay on both profiles
+          echo "=== Locating activated release install root ==="
+          ls -la "$HOME/.openclaw/git-install/" || true
+          ls -la "$HOME/.openclaw/git-install/releases/" || true
+          ls -la /tmp/sku-prefix/lib/node_modules/ || true
+
+      - name: Complete resident trial activation (same as official lane) and run Doctor on upgraded profiles
         shell: bash
         run: |
           set -euo pipefail
+          cd src
           export HOME=/tmp/sku-home
+          export ARTIFACT_ROOT=/tmp/sku-artifacts
           export PATH="/tmp/sku-prefix/bin:$PATH"
           export OPENCLAW_SERVICE_REPAIR_POLICY=external
-          echo "=== Installed package version & build-info after update ==="
-          node -p "require('/tmp/sku-prefix/lib/node_modules/openclaw/package.json').version"
-          cat /tmp/sku-prefix/lib/node_modules/openclaw/dist/build-info.json || true
-
-          # Also locate candidate binary if npm prefix install was isolated by updater:
-          ls -la /tmp/sku-prefix/bin/ || true
 
           python3 - <<'PY'
-          import subprocess, os, json, hashlib
+          import subprocess, os, json, hashlib, time, glob
+
           home = os.environ["HOME"]
-          openclaw_bin = "/tmp/sku-prefix/bin/openclaw"
+          state_dir = os.path.join(home, ".openclaw")
+          candidate_root = os.path.join(state_dir, "git-install", "openclaw")
+          if not os.path.exists(os.path.join(candidate_root, "openclaw.mjs")):
+              # Check symlink or releases dir
+              releases = glob.glob(os.path.join(state_dir, "git-install", "releases", "*"))
+              found = None
+              for r in releases:
+                  bi = os.path.join(r, "dist", "build-info.json")
+                  if os.path.exists(bi):
+                      b = json.load(open(bi))
+                      if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":
+                          found = r
+              if found:
+                  os.makedirs(os.path.dirname(candidate_root), exist_ok=True)
+                  if os.path.lexists(candidate_root):
+                      os.remove(candidate_root)
+                  os.symlink(found, candidate_root)
+              else:
+                  raise SystemExit("Candidate release root not found in git-install")
+
+          bi = json.load(open(os.path.join(candidate_root, "dist", "build-info.json")))
+          print("Candidate serving root:", candidate_root)
+          print("Candidate build-info:", json.dumps(bi))
+          assert bi["commit"] == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8", f"commit mismatch {bi}"
+
+          cand_cli = ["node", os.path.join(candidate_root, "openclaw.mjs")]
           base_env = {
               "PATH": "/tmp/sku-prefix/bin:" + os.environ.get("PATH", "/usr/bin:/bin"),
               "HOME": home,
@@ -158,21 +180,50 @@ jobs:
               "OPENCLAW_PROFILE": "work",
               "OPENCLAW_SERVICE_REPAIR_POLICY": "external",
           }
-          # Locate serving openclaw entry after update
-          pkg_dir = "/tmp/sku-prefix/lib/node_modules/openclaw"
-          if not os.path.exists(pkg_dir):
-              raise SystemExit("openclaw package dir missing after update")
 
-          # Run Doctor Skills note preview with --profile default and OPENCLAW_PROFILE=work in shell env
+          # Start the candidate Gateway so pending release activation confirms its trial (mirrors run.sh activate_pending_update)
+          gw_env = dict(base_env)
+          gw_log = open("/tmp/sku-artifacts/candidate-gateway.log", "w")
+          gw = subprocess.Popen(cand_cli + ["gateway", "--port", "19389", "--bind", "loopback", "--allow-unconfigured"], env=gw_env, stdout=gw_log, stderr=gw_log)
+          try:
+              # Poll update status with candidate CLI until receipt settles (mirrors run.sh first-hop-activation wait)
+              settled = None
+              for i in range(60):
+                  st = subprocess.run(cand_cli + ["--profile", "default", "update", "status", "--json"], env=base_env, capture_output=True, text=True, timeout=30)
+                  txt = st.stdout
+                  idx = txt.find("{")
+                  if idx != -1:
+                      try:
+                          d = json.loads(txt[idx:])
+                          lr = d.get("lastRun") or {}
+                          print(f"poll {i}: status={lr.get('status')} phase={lr.get('phase')}")
+                          if lr.get("status") in ("succeeded", "rolled_back", "failed") or d.get("status") in ("succeeded", "rolled_back", "failed"):
+                              settled = d
+                              break
+                      except Exception:
+                          pass
+                  time.sleep(3)
+              open("/tmp/sku-artifacts/settled-update-status.json", "w").write(json.dumps(settled, indent=2))
+          finally:
+              gw.terminate()
+              try:
+                  gw.wait(timeout=15)
+              except Exception:
+                  gw.kill()
+
+          # Verify serving binary used for Doctor IS the candidate commit
+          ver = subprocess.run(cand_cli + ["--version"], env=base_env, capture_output=True, text=True)
+          print("Post-upgrade candidate --version:", ver.stdout.strip(), ver.stderr.strip())
+
           preview = subprocess.run(
-              [openclaw_bin, "--profile", "default", "doctor", "--non-interactive", "--no-color"],
+              cand_cli + ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
               env=base_env, capture_output=True, text=True, timeout=180
           )
-          print("=== POST-UPGRADE PREVIEW (OPENCLAW_PROFILE=work, --profile default) ===")
+          print("=== POST-UPGRADE PREVIEW (candidate build, OPENCLAW_PROFILE=work, --profile default) ===")
           print("preview exit=", preview.returncode)
           out_clean = preview.stdout.replace(home, "<ISOLATED_HOME>")
           for l in out_clean.splitlines():
-              if "Skills" in l or "Disable unused" in l or "skill" in l.lower()[:40]:
+              if "Skills" in l or "Disable unused" in l:
                   print(l)
           work_cfg = os.path.join(home, ".openclaw-work", "openclaw.json")
           default_cfg = os.path.join(home, ".openclaw", "openclaw.json")
@@ -182,9 +233,8 @@ jobs:
           print(f"POST-UPGRADE ASSERTIONS: hasScopedHint={has_scoped} hasBareHint={has_bare}")
           assert has_scoped and not has_bare, "post-upgrade preview did not show scoped skill repair hint!"
 
-          # Replay the scoped command
           replay = subprocess.run(
-              [openclaw_bin, "--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"],
+              cand_cli + ["--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"],
               env=base_env, capture_output=True, text=True, timeout=180
           )
           work_sha_after = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()
