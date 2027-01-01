@@ -400,7 +400,9 @@ jobs:
           const tasksBlock = `tasks:\n  - name: inbox\n    interval: 1h\n    prompt: Check urgent inbox items\n\n# Keep alerts concise\n`;
           const def = await seedProfile("default", home, tasksBlock);
           const work = await seedProfile("work", home, "scratch for work only\n");
-          console.log(JSON.stringify({ home, defaultDir: def.destState, workDir: work.destState }));
+          const envStoreRoot = fs.realpathSync.native(fs.mkdtempSync(path.join(targetHome, "envstore-")));
+          const envStore = await seedProfile("envstore", envStoreRoot, tasksBlock);
+          console.log(JSON.stringify({ home, defaultDir: def.destState, workDir: work.destState, envStoreDir: envStore.destState }));
           SEED_EOF
           cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
           import { spawnSync } from "node:child_process";
