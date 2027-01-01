@@ -1,0 +1,211 @@
+name: Proof-skills-upgrade-from-stable
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  update-restart-auth-upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8"
+          fetch-depth: 1
+          path: src
+
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+
+      - name: Build dist and pack candidate tarball via official packager
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts runtime
+          node scripts/copy-bundled-plugin-metadata.mjs
+          mkdir -p /tmp/candidate-pack
+          node scripts/package-openclaw-for-docker.mjs --source-dir "$PWD" --skip-build --allow-unreleased-changelog --output-dir /tmp/candidate-pack --output-name openclaw-candidate.tgz
+          ls -la /tmp/candidate-pack
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="4b0ea1f39cbb36264e90fba3da842eb62ecac3b8") throw new Error("build-info mismatch: "+b.commit)'
+      - name: Install published openclaw@2026.12.26 baseline and set up profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME=/tmp/sku-home
+          rm -rf "$HOME" /tmp/sku-prefix /tmp/sku-artifacts
+          mkdir -p "$HOME" /tmp/sku-prefix /tmp/sku-artifacts
+          npm install -g --prefix /tmp/sku-prefix openclaw@2026.12.26 --no-audit --no-fund
+          export PATH="/tmp/sku-prefix/bin:$PATH"
+          which openclaw
+          openclaw --version
+          node -e 'const p=require("/tmp/sku-prefix/lib/node_modules/openclaw/package.json"); if(p.version!=="2026.12.26") throw new Error("baseline version mismatch "+p.version)'
+          # Verify installed baseline lacks the fix before upgrade:
+          grep -n "Disable unused skills:" /tmp/sku-prefix/lib/node_modules/openclaw/dist/entry.js | head -3 || true
+
+      - name: Seed existing default and work profiles on installed stable
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME=/tmp/sku-home
+          python3 - <<'PY'
+          import json, os
+          home = os.environ["HOME"]
+          for prof, sub in [("default", ".openclaw"), ("work", ".openclaw-work")]:
+              d = os.path.join(home, sub)
+              ws = os.path.join(d, "workspace")
+              os.makedirs(os.path.join(ws, "skills", "demo-missing-skill"), exist_ok=True)
+              skill_md = "---\nname: demo-missing-skill\ndescription: Upgrade fixture skill requiring missing env\nmetadata: {\"openclaw\":{\"requires\":{\"env\":[\"OPENCLAW_UPGRADE_MISSING_ENV_7B31\"]}}}\n---\n# Demo\n"
+              open(os.path.join(ws, "skills", "demo-missing-skill", "SKILL.md"), "w").write(skill_md)
+              cfg = {
+                  "agents": {"ownership": "explicit", "defaults": {"systemAgent": {"agentId": "main"}}, "entries": {"main": {"workspace": ws}}},
+                  "skills": {"entries": {"demo-missing-skill": {"enabled": True}}},
+                  "gateway": {"mode": "local"},
+              }
+              open(os.path.join(d, "openclaw.json"), "w").write(json.dumps(cfg, indent=2) + "\n")
+          print("Seeded default and work profiles")
+          PY
+          ls -la "$HOME/.openclaw/openclaw.json" "$HOME/.openclaw-work/openclaw.json"
+
+      - name: Run update-restart-auth lane upgrade from v2026.12.26 to PR head
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export HOME=/tmp/sku-home
+          export ARTIFACT_ROOT=/tmp/sku-artifacts
+          export npm_config_prefix=/tmp/sku-prefix
+          export npm_config_registry=https://registry.npmjs.org
+          export NPM_CONFIG_REGISTRY=https://registry.npmjs.org
+          export PATH="/tmp/sku-prefix/bin:$PATH"
+          export XDG_RUNTIME_DIR=/tmp/sku-prefix/bin/runtime
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          export OPENCLAW_NO_ONBOARD=1
+          export OPENCLAW_NO_PROMPT=1
+          export OPENCLAW_SKIP_PROVIDERS=1
+          export OPENCLAW_SKIP_CHANNELS=1
+          export OPENCLAW_DISABLE_BONJOUR=1
+
+          # Source the official update-restart-auth lane helper and install its systemctl shim (same as lane run.sh)
+          source scripts/e2e/lib/upgrade-survivor/update-restart-auth.sh
+          install_update_restart_systemctl_shim absent
+
+          # Apply --profile default selector as operator would from shell exporting OPENCLAW_PROFILE=work
+          export OPENCLAW_PROFILE=default
+          openclaw --version
+          echo "Installing managed Gateway service on published v2026.12.26..."
+          set +e
+          timeout 120 openclaw gateway install --port 19389 > /tmp/sku-artifacts/gw-install.log 2>&1
+          gw_install_rc=$?
+          set -e
+          echo "gateway install exit=$gw_install_rc"
+          tail -30 /tmp/sku-artifacts/gw-install.log || true
+
+          echo "=== Running shipped update-restart-auth update command (update --tag <candidate> --yes --json) ==="
+          set +e
+          timeout 600 openclaw --profile default update --tag /tmp/candidate-pack/openclaw-candidate.tgz --yes --json > /tmp/sku-artifacts/update.json 2> /tmp/sku-artifacts/update.err
+          update_rc=$?
+          set -e
+          echo "update exit=$update_rc"
+          cat /tmp/sku-artifacts/update.json
+          echo "=== stderr ==="
+          cat /tmp/sku-artifacts/update.err | tail -40
+          echo "UPDATE_RC=$update_rc"
+          # Stop shim-managed gateway cleanly after update if still running so CLI probes don't conflict
+          node /tmp/sku-prefix/bin/systemd-fixture.mjs stop 2>/dev/null || pkill -f "openclaw gateway" 2>/dev/null || true
+          if [ "$update_rc" -ne 0 ]; then exit "$update_rc"; fi
+
+      - name: Verify post-upgrade serving build and Doctor Skills note/replay on both profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME=/tmp/sku-home
+          export PATH="/tmp/sku-prefix/bin:$PATH"
+          export OPENCLAW_SERVICE_REPAIR_POLICY=external
+          echo "=== Installed package version & build-info after update ==="
+          node -p "require('/tmp/sku-prefix/lib/node_modules/openclaw/package.json').version"
+          cat /tmp/sku-prefix/lib/node_modules/openclaw/dist/build-info.json || true
+
+          # Also locate candidate binary if npm prefix install was isolated by updater:
+          ls -la /tmp/sku-prefix/bin/ || true
+
+          python3 - <<'PY'
+          import subprocess, os, json, hashlib
+          home = os.environ["HOME"]
+          openclaw_bin = "/tmp/sku-prefix/bin/openclaw"
+          base_env = {
+              "PATH": "/tmp/sku-prefix/bin:" + os.environ.get("PATH", "/usr/bin:/bin"),
+              "HOME": home,
+              "LANG": "C.UTF-8",
+              "TERM": "dumb",
+              "OPENCLAW_PROFILE": "work",
+              "OPENCLAW_SERVICE_REPAIR_POLICY": "external",
+          }
+          # Locate serving openclaw entry after update
+          pkg_dir = "/tmp/sku-prefix/lib/node_modules/openclaw"
+          if not os.path.exists(pkg_dir):
+              raise SystemExit("openclaw package dir missing after update")
+
+          # Run Doctor Skills note preview with --profile default and OPENCLAW_PROFILE=work in shell env
+          preview = subprocess.run(
+              [openclaw_bin, "--profile", "default", "doctor", "--non-interactive", "--no-color"],
+              env=base_env, capture_output=True, text=True, timeout=180
+          )
+          print("=== POST-UPGRADE PREVIEW (OPENCLAW_PROFILE=work, --profile default) ===")
+          print("preview exit=", preview.returncode)
+          out_clean = preview.stdout.replace(home, "<ISOLATED_HOME>")
+          for l in out_clean.splitlines():
+              if "Skills" in l or "Disable unused" in l or "skill" in l.lower()[:40]:
+                  print(l)
+          work_cfg = os.path.join(home, ".openclaw-work", "openclaw.json")
+          default_cfg = os.path.join(home, ".openclaw", "openclaw.json")
+          work_sha_before = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()
+          has_scoped = "Disable unused skills: openclaw --profile default doctor --fix" in (preview.stdout + "\n" + preview.stderr)
+          has_bare = "Disable unused skills: openclaw doctor --fix" in (preview.stdout + "\n" + preview.stderr)
+          print(f"POST-UPGRADE ASSERTIONS: hasScopedHint={has_scoped} hasBareHint={has_bare}")
+          assert has_scoped and not has_bare, "post-upgrade preview did not show scoped skill repair hint!"
+
+          # Replay the scoped command
+          replay = subprocess.run(
+              [openclaw_bin, "--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"],
+              env=base_env, capture_output=True, text=True, timeout=180
+          )
+          work_sha_after = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()
+          def_after = json.load(open(default_cfg))
+          work_after = json.load(open(work_cfg))
+          print("=== POST-UPGRADE REPLAY RESULT ===")
+          print(f"replayExit={replay.returncode} defaultSkillEnabled={def_after['skills']['entries']['demo-missing-skill']['enabled']} workSkillEnabled={work_after['skills']['entries']['demo-missing-skill']['enabled']} workConfigBytesUnchanged={work_sha_before == work_sha_after}")
+          assert work_sha_before == work_sha_after, "work profile config changed!"
+          assert def_after["skills"]["entries"]["demo-missing-skill"]["enabled"] is False, "default skill not disabled!"
+          print("UPGRADE PROOF ALL ASSERTIONS PASSED")
+          PY
+
+      - name: Upload upgrade receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-skills-upgrade
+          path: |
+            /tmp/sku-artifacts
+          retention-days: 30
