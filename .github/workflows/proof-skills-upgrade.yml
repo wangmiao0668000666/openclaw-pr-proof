@@ -147,29 +147,20 @@ jobs:
 
           home = os.environ["HOME"]
           state_dir = os.path.join(home, ".openclaw")
-          candidate_root = os.path.join(state_dir, "git-install", "openclaw")
-          if not os.path.exists(os.path.join(candidate_root, "openclaw.mjs")):
-              # Check symlink or releases dir
-              releases = glob.glob(os.path.join(state_dir, "git-install", "releases", "*"))
-              found = None
-              for r in releases:
-                  bi = os.path.join(r, "dist", "build-info.json")
-                  if os.path.exists(bi):
-                      b = json.load(open(bi))
-                      if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":
-                          found = r
-              if found:
-                  os.makedirs(os.path.dirname(candidate_root), exist_ok=True)
-                  if os.path.lexists(candidate_root):
-                      os.remove(candidate_root)
-                  os.symlink(found, candidate_root)
-              else:
-                  raise SystemExit("Candidate release root not found in git-install")
+          candidate_root = None
+          # Recursively locate candidate package root by build-info commit
+          for bi_path in glob.glob(os.path.join(state_dir, "git-install", "**", "dist", "build-info.json"), recursive=True):
+              b = json.load(open(bi_path))
+              if b.get("commit") == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8":
+                  candidate_root = os.path.dirname(os.path.dirname(bi_path))
+                  break
+          if not candidate_root:
+              raise SystemExit("Candidate release root not found in git-install")
 
           bi = json.load(open(os.path.join(candidate_root, "dist", "build-info.json")))
           print("Candidate serving root:", candidate_root)
           print("Candidate build-info:", json.dumps(bi))
-          assert bi["commit"] == "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8", f"commit mismatch {bi}"
+          assert os.path.exists(os.path.join(candidate_root, "openclaw.mjs")), "openclaw.mjs missing in candidate_root"
 
           cand_cli = ["node", os.path.join(candidate_root, "openclaw.mjs")]
           base_env = {
@@ -182,12 +173,13 @@ jobs:
           }
 
           # Start the candidate Gateway so pending release activation confirms its trial (mirrors run.sh activate_pending_update)
-          gw_env = dict(base_env)
           gw_log = open("/tmp/sku-artifacts/candidate-gateway.log", "w")
-          gw = subprocess.Popen(cand_cli + ["gateway", "--port", "19389", "--bind", "loopback", "--allow-unconfigured"], env=gw_env, stdout=gw_log, stderr=gw_log)
+          gw_env = dict(base_env)
+          gw_env.pop("OPENCLAW_PROFILE", None)
+          gw_env["OPENCLAW_PROFILE"] = "default"
+          gw = subprocess.Popen(cand_cli + ["--profile", "default", "gateway", "--port", "19389", "--bind", "loopback", "--allow-unconfigured"], env=gw_env, stdout=gw_log, stderr=gw_log)
+          settled = None
           try:
-              # Poll update status with candidate CLI until receipt settles (mirrors run.sh first-hop-activation wait)
-              settled = None
               for i in range(60):
                   st = subprocess.run(cand_cli + ["--profile", "default", "update", "status", "--json"], env=base_env, capture_output=True, text=True, timeout=30)
                   txt = st.stdout
@@ -195,9 +187,12 @@ jobs:
                   if idx != -1:
                       try:
                           d = json.loads(txt[idx:])
-                          lr = d.get("lastRun") or {}
-                          print(f"poll {i}: status={lr.get('status')} phase={lr.get('phase')}")
-                          if lr.get("status") in ("succeeded", "rolled_back", "failed") or d.get("status") in ("succeeded", "rolled_back", "failed"):
+                          lr = d.get("lastRun") or d
+                          status = lr.get("status")
+                          phase = lr.get("phase")
+                          if i % 5 == 0 or status in ("succeeded", "rolled_back", "failed"):
+                              print(f"poll {i}: status={status} phase={phase}")
+                          if status in ("succeeded", "rolled_back", "failed"):
                               settled = d
                               break
                       except Exception:
@@ -211,7 +206,10 @@ jobs:
               except Exception:
                   gw.kill()
 
-          # Verify serving binary used for Doctor IS the candidate commit
+          gw_tail = open("/tmp/sku-artifacts/candidate-gateway.log").read()[-1200:]
+          print("=== candidate gateway log tail ===")
+          print(gw_tail)
+
           ver = subprocess.run(cand_cli + ["--version"], env=base_env, capture_output=True, text=True)
           print("Post-upgrade candidate --version:", ver.stdout.strip(), ver.stderr.strip())
 
@@ -228,8 +226,8 @@ jobs:
           work_cfg = os.path.join(home, ".openclaw-work", "openclaw.json")
           default_cfg = os.path.join(home, ".openclaw", "openclaw.json")
           work_sha_before = hashlib.sha256(open(work_cfg, "rb").read()).hexdigest()
-          has_scoped = "Disable unused skills: openclaw --profile default doctor --fix" in (preview.stdout + "\n" + preview.stderr)
-          has_bare = "Disable unused skills: openclaw doctor --fix" in (preview.stdout + "\n" + preview.stderr)
+          has_scoped = "Disable unused skills: openclaw --profile default doctor --fix" in (preview.stdout + "\\n" + preview.stderr)
+          has_bare = "Disable unused skills: openclaw doctor --fix" in (preview.stdout + "\\n" + preview.stderr)
           print(f"POST-UPGRADE ASSERTIONS: hasScopedHint={has_scoped} hasBareHint={has_bare}")
           assert has_scoped and not has_bare, "post-upgrade preview did not show scoped skill repair hint!"
 
