@@ -235,7 +235,7 @@ jobs:
           PROOF_EOF
           node --check /tmp/cmp-driver/terminal-compare-proof.mjs
 
-      - name: Build HEAD dist at exact a1fab244c551
+      - name: Build HEAD dist at exact b20297aa38f6
         shell: bash
         run: |
           set -euo pipefail
