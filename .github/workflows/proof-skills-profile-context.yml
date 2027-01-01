@@ -1,0 +1,423 @@
+name: Proof-skills-profile-context
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof script outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import crypto from "node:crypto";
+          
+          const [label, treeDir, nodeBin] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+          
+          const sha = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+          
+          function runCli(home, args, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              OPENCLAW_PROFILE: "work",
+              ...extraEnv,
+            };
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+          
+          const root = fs.realpathSync.native(fs.mkdtempSync(path.join("/tmp", `oc-skhint-${label}-`)));
+          const home = path.join(root, "home");
+          const defaultDir = path.join(home, ".openclaw");
+          const workDir = path.join(home, ".openclaw-work");
+          fs.mkdirSync(path.join(defaultDir, "workspace", "skills", "demo-missing-skill"), { recursive: true });
+          fs.mkdirSync(workDir, { recursive: true });
+          
+          // Real SKILL.md declaring a binary that does not exist on the runner -> unavailable skill
+          fs.writeFileSync(path.join(defaultDir, "workspace", "skills", "demo-missing-skill", "SKILL.md"),
+          `---
+          name: demo-missing-skill
+          description: Fixture skill requiring an unavailable binary
+          metadata: {"openclaw":{"requires":{"bins":["openclaw-fixture-missing-bin-9f3e2d"]}}}
+          ---
+          # Demo
+          `);
+          
+          const defaultCfg = {
+            agents: {
+              ownership: "explicit",
+              defaults: { systemAgent: { agentId: "main" } },
+              entries: { main: { workspace: path.join(defaultDir, "workspace") } },
+            },
+            skills: { entries: { "demo-missing-skill": { enabled: true } } },
+          };
+          const workCfg = {
+            agents: { defaults: { systemAgent: { agentId: "main" } }, entries: { main: {} } },
+            skills: { entries: { "demo-missing-skill": { enabled: true } } },
+          };
+          fs.writeFileSync(path.join(defaultDir, "openclaw.json"), JSON.stringify(defaultCfg, null, 2) + "\n");
+          fs.writeFileSync(path.join(workDir, "openclaw.json"), JSON.stringify(workCfg, null, 2) + "\n");
+          const workCfgShaBefore = sha(path.join(workDir, "openclaw.json"));
+          
+          // Run non-interactive doctor preview (no --fix) for default profile with OPENCLAW_PROFILE=work in shell env
+          const args = ["--profile", "default", "doctor", "--non-interactive", "--no-color"];
+          const r = runCli(home, args);
+          console.log(`\n----- DOCTOR PREVIEW (${label}) -----`);
+          console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+          console.log(`exit=${r.status} signal=${r.signal}`);
+          const out = (r.stdout || "").replaceAll(home, "<ISOLATED_HOME>");
+          const err = (r.stderr || "").replaceAll(home, "<ISOLATED_HOME>");
+          console.log("[stdout lines mentioning skills / doctor --fix]");
+          for (const l of out.split("\n")) {
+            if (/skill|doctor --fix|Disable unused/i.test(l)) console.log(l);
+          }
+          const cleanCombined = out + "\n" + err;
+          const scopedHint = "Disable unused skills: openclaw --profile default doctor --fix";
+          const bareHint = "Disable unused skills: openclaw doctor --fix";
+          const hasScoped = cleanCombined.includes(scopedHint);
+          const hasBare = cleanCombined.includes(bareHint);
+          console.log(`ASSERTIONS: hasScopedHint=${hasScoped} (expected ${label === "HEAD"}) hasBareHint=${hasBare} (expected ${label === "BASE"})`);
+          
+          if (label === "HEAD") {
+            if (!hasScoped || hasBare) process.exit(1);
+            // Replay the printed command verbatim in the same shell (OPENCLAW_PROFILE=work)
+            const replay = runCli(home, ["--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"], {
+              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+            });
+            const workCfgShaAfter = sha(path.join(workDir, "openclaw.json"));
+            const defCfgAfter = JSON.parse(fs.readFileSync(path.join(defaultDir, "openclaw.json"), "utf8"));
+            console.log(`\n----- REPLAY RESULT (HEAD) -----`);
+            console.log(`$ (OPENCLAW_PROFILE=work) openclaw --profile default doctor --fix --non-interactive --no-color`);
+            console.log(`replayExit=${replay.status} defaultSkillEnabledAfterFix=${JSON.stringify(defCfgAfter.skills?.entries?.["demo-missing-skill"]?.enabled)} workConfigBytesUnchanged=${workCfgShaBefore === workCfgShaAfter}`);
+            if (workCfgShaBefore !== workCfgShaAfter) {
+              console.error("FAIL: work profile config was modified!");
+              process.exit(1);
+            }
+            if (defCfgAfter.skills?.entries?.["demo-missing-skill"]?.enabled !== false) {
+              console.error("FAIL: default profile skill was not disabled!");
+              console.error("default config after fix:", JSON.stringify(defCfgAfter.skills));
+              console.error("replay stdout tail:", (replay.stdout || "").slice(-1500));
+              process.exit(1);
+            }
+          } else {
+            if (!hasBare) process.exit(1);
+          }
+          
+          fs.rmSync(root, { recursive: true, force: true });
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 4b0ea1f39cbb
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 4b0ea1f39cbb36264e90fba3da842eb62ecac3b8
+          test "$(git rev-parse HEAD)" = "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="4b0ea1f39cbb36264e90fba3da842eb62ecac3b8") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run doctor skill preview/replay proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" | tee /tmp/proof-head.log
+      - name: Upload HEAD proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-skhint
+          path: /tmp/proof-head.log
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof script outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import crypto from "node:crypto";
+          
+          const [label, treeDir, nodeBin] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+          
+          const sha = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+          
+          function runCli(home, args, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              OPENCLAW_PROFILE: "work",
+              ...extraEnv,
+            };
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+          
+          const root = fs.realpathSync.native(fs.mkdtempSync(path.join("/tmp", `oc-skhint-${label}-`)));
+          const home = path.join(root, "home");
+          const defaultDir = path.join(home, ".openclaw");
+          const workDir = path.join(home, ".openclaw-work");
+          fs.mkdirSync(path.join(defaultDir, "workspace", "skills", "demo-missing-skill"), { recursive: true });
+          fs.mkdirSync(workDir, { recursive: true });
+          
+          // Real SKILL.md declaring a binary that does not exist on the runner -> unavailable skill
+          fs.writeFileSync(path.join(defaultDir, "workspace", "skills", "demo-missing-skill", "SKILL.md"),
+          `---
+          name: demo-missing-skill
+          description: Fixture skill requiring an unavailable binary
+          metadata: {"openclaw":{"requires":{"bins":["openclaw-fixture-missing-bin-9f3e2d"]}}}
+          ---
+          # Demo
+          `);
+          
+          const defaultCfg = {
+            agents: {
+              ownership: "explicit",
+              defaults: { systemAgent: { agentId: "main" } },
+              entries: { main: { workspace: path.join(defaultDir, "workspace") } },
+            },
+            skills: { entries: { "demo-missing-skill": { enabled: true } } },
+          };
+          const workCfg = {
+            agents: { defaults: { systemAgent: { agentId: "main" } }, entries: { main: {} } },
+            skills: { entries: { "demo-missing-skill": { enabled: true } } },
+          };
+          fs.writeFileSync(path.join(defaultDir, "openclaw.json"), JSON.stringify(defaultCfg, null, 2) + "\n");
+          fs.writeFileSync(path.join(workDir, "openclaw.json"), JSON.stringify(workCfg, null, 2) + "\n");
+          const workCfgShaBefore = sha(path.join(workDir, "openclaw.json"));
+          
+          // Run non-interactive doctor preview (no --fix) for default profile with OPENCLAW_PROFILE=work in shell env
+          const args = ["--profile", "default", "doctor", "--non-interactive", "--no-color"];
+          const r = runCli(home, args);
+          console.log(`\n----- DOCTOR PREVIEW (${label}) -----`);
+          console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+          console.log(`exit=${r.status} signal=${r.signal}`);
+          const out = (r.stdout || "").replaceAll(home, "<ISOLATED_HOME>");
+          const err = (r.stderr || "").replaceAll(home, "<ISOLATED_HOME>");
+          console.log("[stdout lines mentioning skills / doctor --fix]");
+          for (const l of out.split("\n")) {
+            if (/skill|doctor --fix|Disable unused/i.test(l)) console.log(l);
+          }
+          const cleanCombined = out + "\n" + err;
+          const scopedHint = "Disable unused skills: openclaw --profile default doctor --fix";
+          const bareHint = "Disable unused skills: openclaw doctor --fix";
+          const hasScoped = cleanCombined.includes(scopedHint);
+          const hasBare = cleanCombined.includes(bareHint);
+          console.log(`ASSERTIONS: hasScopedHint=${hasScoped} (expected ${label === "HEAD"}) hasBareHint=${hasBare} (expected ${label === "BASE"})`);
+          
+          if (label === "HEAD") {
+            if (!hasScoped || hasBare) process.exit(1);
+            // Replay the printed command verbatim in the same shell (OPENCLAW_PROFILE=work)
+            const replay = runCli(home, ["--profile", "default", "doctor", "--fix", "--non-interactive", "--no-color"], {
+              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+            });
+            const workCfgShaAfter = sha(path.join(workDir, "openclaw.json"));
+            const defCfgAfter = JSON.parse(fs.readFileSync(path.join(defaultDir, "openclaw.json"), "utf8"));
+            console.log(`\n----- REPLAY RESULT (HEAD) -----`);
+            console.log(`$ (OPENCLAW_PROFILE=work) openclaw --profile default doctor --fix --non-interactive --no-color`);
+            console.log(`replayExit=${replay.status} defaultSkillEnabledAfterFix=${JSON.stringify(defCfgAfter.skills?.entries?.["demo-missing-skill"]?.enabled)} workConfigBytesUnchanged=${workCfgShaBefore === workCfgShaAfter}`);
+            if (workCfgShaBefore !== workCfgShaAfter) {
+              console.error("FAIL: work profile config was modified!");
+              process.exit(1);
+            }
+            if (defCfgAfter.skills?.entries?.["demo-missing-skill"]?.enabled !== false) {
+              console.error("FAIL: default profile skill was not disabled!");
+              console.error("default config after fix:", JSON.stringify(defCfgAfter.skills));
+              console.error("replay stdout tail:", (replay.stdout || "").slice(-1500));
+              process.exit(1);
+            }
+          } else {
+            if (!hasBare) process.exit(1);
+          }
+          
+          fs.rmSync(root, { recursive: true, force: true });
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact 71d44c4eabeb
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          test "$(git rev-parse HEAD)" = "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="71d44c4eabeb1127462cec20e4a8d43f6975c73e") throw new Error("build-info commit mismatch: "+b.commit)'
+
+      - name: Run doctor skill preview/replay proof on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" | tee /tmp/proof-base.log
+      - name: Upload BASE proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-skhint
+          path: /tmp/proof-base.log
+          retention-days: 30
+
+  vitest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "4b0ea1f39cbb36264e90fba3da842eb62ecac3b8"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run src/commands/doctor-skills.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run source-comments check on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git fetch --depth=1 origin 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          pnpm check:source-comments --base 71d44c4eabeb1127462cec20e4a8d43f6975c73e --no-merge-base
+      - name: Run vitest on BASE with HEAD test overlaid (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git reset --hard
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          git checkout -f --detach 71d44c4eabeb1127462cec20e4a8d43f6975c73e
+          test "$(git rev-parse HEAD)" = "71d44c4eabeb1127462cec20e4a8d43f6975c73e"
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 4b0ea1f39cbb36264e90fba3da842eb62ecac3b8
+          git checkout 4b0ea1f39cbb36264e90fba3da842eb62ecac3b8 -- src/commands/doctor-skills.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run src/commands/doctor-skills.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code=$?
+          set -e
+          cat /tmp/vitest-base.log
+          echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-skhint
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
