@@ -1,0 +1,1207 @@
+name: Proof-agent-runtime-label-dist
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "128b03bf7e31e727817e502bc9c619b8011c78a2"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write seed and proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
+          import path from "node:path";
+
+          const checkout = process.env.CHECKOUT_DIR!;
+          const storePath = process.env.STORE_PATH!;
+          const sessionKey = process.env.SESSION_KEY!;
+          const agentId = process.env.AGENT_ID || "main";
+          const entry = JSON.parse(process.env.ENTRY_JSON!);
+
+          const { resolveSqliteTargetFromSessionStorePath } = await import(
+            path.join(checkout, "src/config/sessions/session-sqlite-target.ts")
+          );
+          const { replaceSessionEntry } = await import(
+            path.join(checkout, "src/config/sessions/session-accessor.ts")
+          );
+          const { drainSessionDiskBudgetWorkers } = await import(
+            path.join(checkout, "src/config/sessions/disk-budget-runtime.ts")
+          );
+          const { openOpenClawAgentDatabase, closeOpenClawAgentDatabaseByPathAsync } = await import(
+            path.join(checkout, "src/state/openclaw-agent-db.ts")
+          );
+
+          const databasePath = resolveSqliteTargetFromSessionStorePath(storePath, { agentId }).path;
+          openOpenClawAgentDatabase({ agentId, path: databasePath });
+          await replaceSessionEntry({ agentId, sessionKey, storePath }, entry);
+          await drainSessionDiskBudgetWorkers();
+          await closeOpenClawAgentDatabaseByPathAsync(databasePath);
+          console.log(JSON.stringify({ databasePath }));
+          SEED_EOF
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn, spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import net from "node:net";
+          import os from "node:os";
+          import path from "node:path";
+          import { randomUUID } from "node:crypto";
+
+          const [label, treeDir, nodeBin, outDir, seedScript, checkoutDir] = process.argv.slice(2);
+          fs.mkdirSync(outDir, { recursive: true });
+          const entry = path.join(treeDir, "dist", "entry.js");
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+
+          const results = { label, commit: buildInfo.commit, buildId: buildInfo.buildId, scenarios: {} };
+          const stripAnsi = (s) =>
+            s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\x1b[()][A-Za-z0-9]/g, "")
+              .replace(/\r/g, "");
+          function shq(v) {
+            return `'${String(v).replaceAll("'", "'\\''")}'`;
+          }
+          function freePort() {
+            return new Promise((resolve, reject) => {
+              const srv = net.createServer();
+              srv.once("error", reject);
+              srv.listen(0, "127.0.0.1", () => {
+                const port = srv.address().port;
+                srv.close(() => resolve(port));
+              });
+            });
+          }
+          function makeRoot(tag) {
+            const root = fs.mkdtempSync(path.join(os.homedir(), `oc-proof-arl-${label}-${tag}-`));
+            fs.chmodSync(root, 0o700);
+            const home = path.join(root, "home");
+            const state = path.join(root, "state");
+            const workspace = path.join(root, "workspace");
+            for (const d of [home, state, workspace]) {
+              fs.mkdirSync(d, { recursive: true, mode: 0o700 });
+              fs.chmodSync(d, 0o700);
+            }
+            return { root, home, state, workspace };
+          }
+          function providerConfig() {
+            return {
+              catalogRefresh: { enabled: false },
+              providers: {
+                "proof-provider": {
+                  api: "openai-completions",
+                  apiKey: "sk-synthetic-proof",
+                  baseUrl: "http://127.0.0.1:1/v1",
+                  models: [{ id: "proof-model", name: "Proof Model" }],
+                },
+              },
+            };
+          }
+          function baseEnv(iso, configPath, extra = {}) {
+            const env = {
+              PATH: `${path.dirname(nodeBin)}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
+              HOME: iso.home,
+              USERPROFILE: iso.home,
+              OPENCLAW_HOME: iso.home,
+              OPENCLAW_STATE_DIR: iso.state,
+              OPENCLAW_CONFIG_PATH: configPath,
+              OPENCLAW_DISABLE_BUNDLED_PLUGINS: "1",
+              NO_COLOR: "1",
+              LANG: "C.UTF-8",
+              TERM: "xterm-256color",
+              ...extra,
+            };
+            delete env.VITEST;
+            delete env.NODE_OPTIONS;
+            return env;
+          }
+          function writeConfig(iso, config) {
+            const configPath = path.join(iso.state, "openclaw.json");
+            fs.writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
+            fs.chmodSync(configPath, 0o600);
+            return configPath;
+          }
+          function extractAssistantTexts(history) {
+            const msgs = Array.isArray(history?.messages) ? history.messages : [];
+            const out = [];
+            for (const m of msgs) {
+              if (!m || typeof m !== "object" || m.role !== "assistant") continue;
+              const parts = [];
+              if (Array.isArray(m.content)) {
+                for (const b of m.content) {
+                  if (b && typeof b === "object" && typeof b.text === "string") parts.push(b.text);
+                }
+              } else if (typeof m.content === "string") {
+                parts.push(m.content);
+              }
+              if (parts.length > 0) out.push(parts.join("\n"));
+            }
+            return out;
+          }
+          function seedEntry(iso, configPath, storePath, sessionKey, entryObj) {
+            const env = baseEnv(iso, configPath, {
+              CHECKOUT_DIR: checkoutDir,
+              STORE_PATH: storePath,
+              SESSION_KEY: sessionKey,
+              AGENT_ID: "main",
+              ENTRY_JSON: JSON.stringify(entryObj),
+            });
+            const r = spawnSync(nodeBin, ["--import", path.join(checkoutDir, "scripts/tsx.mjs"), seedScript], {
+              encoding: "utf8",
+              env,
+              timeout: 120000,
+              cwd: checkoutDir,
+            });
+            if (r.status !== 0) {
+              throw new Error(`seed failed: exit=${r.status}\n${r.stderr}\n${r.stdout}`);
+            }
+            return JSON.parse(r.stdout.trim().split("\n").pop());
+          }
+          function runSessionsPty(iso, configPath, extraArgs = ["--agent", "main"]) {
+            const env = baseEnv(iso, configPath);
+            const inner = `stty cols 240 rows 50; exec ${shq(nodeBin)} ${shq(entry)} sessions ${extraArgs.map(shq).join(" ")}`;
+            const r = spawnSync("script", ["-qec", inner, "/dev/null"], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+              maxBuffer: 16 * 1024 * 1024,
+            });
+            return {
+              exit: r.status,
+              signal: r.signal,
+              stdout: stripAnsi(r.stdout ?? ""),
+              stderr: stripAnsi(r.stderr ?? ""),
+            };
+          }
+
+          // ---------------------------------------------------------------- Scenario A: real Gateway /status
+          async function runStatusScenario() {
+            const iso = makeRoot("status");
+            const token = `proof-token-${randomUUID()}`;
+            const port = await freePort();
+            const configPath = writeConfig(iso, {
+              gateway: {
+                mode: "local",
+                bind: "loopback",
+                port,
+                auth: { mode: "token", token },
+                controlUi: { enabled: true },
+              },
+              cron: { enabled: false },
+              browser: { enabled: false },
+              update: { checkOnStart: false },
+              agents: {
+                defaults: {
+                  model: "proof-provider/proof-model",
+                  modelPolicy: { allow: ["proof-provider/*"] },
+                  workspace: iso.workspace,
+                  models: { "proof-provider/proof-model": { agentRuntime: { id: "constructor" } } },
+                },
+                entries: { main: { identity: { name: "ProofAssistant" } } },
+              },
+              models: providerConfig(),
+              plugins: { allow: [] },
+            });
+            const gwEnv = baseEnv(iso, configPath);
+            const redact = (s) =>
+              String(s)
+                .split(token)
+                .join("[gateway-token]")
+                .split(iso.root)
+                .join("[isolated-root]");
+            const runCli = (cliArgs, timeoutMs = 30000) =>
+              new Promise((resolve) => {
+                const child = spawn(nodeBin, [entry, ...cliArgs, "--json"], {
+                  env: gwEnv,
+                  cwd: treeDir,
+                  stdio: ["ignore", "pipe", "pipe"],
+                });
+                let stdout = "";
+                let stderr = "";
+                const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
+                child.stdout.on("data", (c) => (stdout += c));
+                child.stderr.on("data", (c) => (stderr += c));
+                child.on("exit", (code) => {
+                  clearTimeout(timer);
+                  let parsed;
+                  const start = stdout.indexOf("{");
+                  const end = stdout.lastIndexOf("}");
+                  if (start >= 0 && end > start) {
+                    try {
+                      parsed = JSON.parse(stdout.slice(start, end + 1));
+                    } catch {}
+                  }
+                  resolve({ code, stdout, stderr, parsed });
+                });
+              });
+
+            let gatewayLogs = "";
+            const gateway = spawn(nodeBin, [entry, "gateway", "run", "--port", String(port), "--bind", "loopback"], {
+              env: gwEnv,
+              cwd: treeDir,
+              stdio: ["ignore", "pipe", "pipe"],
+            });
+            gateway.stdout.on("data", (c) => (gatewayLogs += c));
+            gateway.stderr.on("data", (c) => (gatewayLogs += c));
+            const scenario = { port, gatewayReady: false, chatSend: null, assistantTexts: [], assertions: [] };
+            try {
+              const readyDeadline = Date.now() + 120000;
+              while (Date.now() < readyDeadline) {
+                if (gateway.exitCode !== null) {
+                  throw new Error(`gateway exited early ${gateway.exitCode}\n${redact(gatewayLogs)}`);
+                }
+                const h = await runCli(["gateway", "call", "health", "--port", String(port)], 5000);
+                if (h.code === 0) {
+                  scenario.gatewayReady = true;
+                  break;
+                }
+                await new Promise((r) => setTimeout(r, 500));
+              }
+              if (!scenario.gatewayReady) {
+                throw new Error(`gateway never became ready\n${redact(gatewayLogs)}`);
+              }
+              const sessionKey = "agent:main:proof-status";
+              const created = await runCli([
+                "gateway",
+                "call",
+                "sessions.create",
+                "--port",
+                String(port),
+                "--params",
+                JSON.stringify({ key: sessionKey, agentId: "main" }),
+              ]);
+              scenario.sessionsCreate = { code: created.code, parsed: created.parsed };
+              if (created.code !== 0) {
+                throw new Error(`sessions.create failed: ${redact(created.stderr)} ${redact(created.stdout)}`);
+              }
+              const sent = await runCli([
+                "gateway",
+                "call",
+                "chat.send",
+                "--port",
+                String(port),
+                "--params",
+                JSON.stringify({ sessionKey, idempotencyKey: randomUUID(), message: "/status" }),
+              ]);
+              scenario.chatSend = { code: sent.code, parsed: sent.parsed };
+              if (sent.code !== 0) {
+                throw new Error(`chat.send failed: ${redact(sent.stderr)} ${redact(sent.stdout)}`);
+              }
+              const historyDeadline = Date.now() + 120000;
+              let lastHistory;
+              let assistantTexts = [];
+              while (Date.now() < historyDeadline) {
+                const hist = await runCli([
+                  "gateway",
+                  "call",
+                  "chat.history",
+                  "--port",
+                  String(port),
+                  "--params",
+                  JSON.stringify({ sessionKey, limit: 20 }),
+                ]);
+                if (hist.code === 0 && hist.parsed) {
+                  lastHistory = hist.parsed;
+                  assistantTexts = extractAssistantTexts(hist.parsed);
+                  if (assistantTexts.some((t) => /Runtime:|error rendering response|not configured/.test(t))) {
+                    break;
+                  }
+                }
+                await new Promise((r) => setTimeout(r, 500));
+              }
+              scenario.assistantTexts = assistantTexts;
+              scenario.historyRaw = redact(JSON.stringify(lastHistory ?? null)).slice(0, 4000);
+            } catch (error) {
+              scenario.error = redact(error?.message ?? String(error));
+            } finally {
+              gateway.kill("SIGTERM");
+              await new Promise((resolve) => {
+                const t = setTimeout(() => {
+                  gateway.kill("SIGKILL");
+                  resolve();
+                }, 10000);
+                gateway.once("exit", () => {
+                  clearTimeout(t);
+                  resolve();
+                });
+              });
+              scenario.gatewayLogs = redact(gatewayLogs);
+              const failedLine = gatewayLogs
+                .split("\n")
+                .find((line) => line.includes("/status render failed"));
+              scenario.gatewayLogStatusRenderFailed = failedLine ? redact(failedLine).trim() : null;
+            }
+            const replyText = scenario.assistantTexts.join("\n");
+            scenario.replyText = redact(replyText);
+            const checks = [
+              {
+                name: "status_reply_present",
+                pass: scenario.assistantTexts.length > 0,
+              },
+            ];
+            if (label === "HEAD") {
+              checks.push({
+                name: "runtime_line_constructor",
+                pass: replyText.includes("🤖 Runtime: constructor"),
+              });
+              checks.push({
+                name: "status_render_not_error",
+                pass:
+                  !replyText.includes("error rendering response") &&
+                  replyText.length > 0,
+              });
+            } else {
+              checks.push({
+                name: "status_render_error_reply",
+                pass: replyText.includes("⚠️ Status: error rendering response"),
+              });
+              checks.push({
+                name: "gateway_log_status_render_failed",
+                pass: Boolean(scenario.gatewayLogStatusRenderFailed),
+              });
+            }
+            scenario.assertions = checks;
+            scenario.pass = checks.every((c) => c.pass);
+            results.scenarios.status = scenario;
+            console.log(`\n----- SCENARIO status (${label}) -----`);
+            console.log(`gatewayReady=${scenario.gatewayReady} chatSend=${JSON.stringify(scenario.chatSend?.parsed)}`);
+            console.log(`assistantTexts=${JSON.stringify(scenario.assistantTexts)}`);
+            console.log(`gatewayLogStatusRenderFailed=${JSON.stringify(scenario.gatewayLogStatusRenderFailed)}`);
+            if (scenario.error) console.log(`error=${scenario.error}`);
+            console.log(`assertions=${JSON.stringify(checks)} pass=${scenario.pass}`);
+            return scenario.pass;
+          }
+
+          // ---------------------------------------------------------------- Scenario B/C: real PTY openclaw sessions
+          function runSessionsScenario(tag, opts) {
+            const iso = makeRoot(tag);
+            const modelEntries = opts.models ?? {};
+            const plugins = opts.plugins ?? { allow: [] };
+            const configPath = writeConfig(iso, {
+              update: { checkOnStart: false },
+              agents: {
+                defaults: {
+                  model: opts.defaultModel,
+                  modelPolicy: { allow: opts.allow ?? ["proof-provider/*"] },
+                  workspace: iso.workspace,
+                  models: modelEntries,
+                },
+                entries: { main: { identity: { name: "ProofAssistant" } } },
+              },
+              models: opts.providerSection ?? providerConfig(),
+              plugins,
+            });
+            const storePath = path.join(iso.state, "agents", "main", "sessions", "sessions.json");
+            const sessionKey = "agent:main:proof-sessions";
+            const seeded = seedEntry(iso, configPath, storePath, sessionKey, opts.entry);
+            const pty = runSessionsPty(iso, configPath);
+            const rowLines = pty.stdout
+              .split("\n")
+              .filter((line) => line.includes("proof-sessions"));
+            const scenario = {
+              tag,
+              seed: { databasePath: seeded.databasePath.replace(iso.root, "[isolated-root]") },
+              exit: pty.exit,
+              signal: pty.signal,
+              rowLines: rowLines.map((line) => line.split(iso.root).join("[isolated-root]")),
+              stdout: pty.stdout.split(iso.root).join("[isolated-root]"),
+              stderr: pty.stderr.split(iso.root).join("[isolated-root]"),
+              assertions: [],
+            };
+            const text = pty.stdout;
+            if (label === "HEAD") {
+              scenario.assertions.push({
+                name: "expected_runtime_label",
+                pass: text.includes(opts.expectedHead),
+              });
+              if (opts.absentOnHead) {
+                scenario.assertions.push({
+                  name: "no_base_label",
+                  pass: !text.includes(opts.absentOnHead),
+                });
+              }
+            } else {
+              scenario.assertions.push({
+                name: "expected_base_label",
+                pass: text.includes(opts.expectedBase),
+              });
+            }
+            scenario.pass = pty.exit === 0 && scenario.assertions.every((c) => c.pass);
+            results.scenarios[tag] = scenario;
+            console.log(`\n----- SCENARIO ${tag} (${label}) -----`);
+            console.log(`exit=${pty.exit} signal=${pty.signal}`);
+            console.log(`rowLines=${JSON.stringify(scenario.rowLines)}`);
+            if (pty.stderr.trim()) console.log(`stderr=${JSON.stringify(scenario.stderr.slice(0, 2000))}`);
+            console.log(`assertions=${JSON.stringify(scenario.assertions)} pass=${scenario.pass}`);
+            return scenario.pass;
+          }
+
+          function makeCliPlugin(iso, pluginId, cliBackendId) {
+            const dir = path.join(iso.root, "plugins", pluginId);
+            fs.mkdirSync(dir, { recursive: true, mode: 0o755 });
+            fs.chmodSync(path.join(iso.root, "plugins"), 0o755);
+            fs.chmodSync(dir, 0o755);
+            fs.writeFileSync(
+              path.join(dir, "package.json"),
+              JSON.stringify({ name: pluginId, version: "1.0.0", openclaw: { extensions: ["./index.cjs"] } }, null, 2),
+            );
+            fs.writeFileSync(
+              path.join(dir, "openclaw.plugin.json"),
+              JSON.stringify(
+                {
+                  id: pluginId,
+                  configSchema: { type: "object", additionalProperties: false },
+                  cliBackends: [cliBackendId],
+                },
+                null,
+                2,
+              ),
+            );
+            fs.writeFileSync(
+              path.join(dir, "index.cjs"),
+              `module.exports = { id: ${JSON.stringify(pluginId)}, register(api) {
+                api.registerCliBackend({ id: ${JSON.stringify(cliBackendId)}, config: { command: "true" } });
+              } };`,
+            );
+            return dir;
+          }
+
+          let allPass = true;
+          try {
+            allPass = (await runStatusScenario()) && allPass;
+          } catch (error) {
+            allPass = false;
+            results.scenarios.status = { error: String(error?.stack ?? error), pass: false };
+            console.log("STATUS SCENARIO THREW:", results.scenarios.status.error);
+          }
+          try {
+            allPass =
+              runSessionsScenario("sessions-recorded", {
+                defaultModel: "proof-provider/proof-model",
+                models: { "proof-provider/proof-model": { agentRuntime: { id: "openclaw" } } },
+                entry: {
+                  sessionId: `proof-sessions-recorded-${label}`,
+                  updatedAt: Date.now() - 60000,
+                  agentHarnessId: "constructor",
+                  modelProvider: "proof-provider",
+                  model: "proof-model",
+                },
+                expectedHead: "OpenClaw Default (previous runtime: constructor)",
+                expectedBase: "OpenClaw Default (previous runtime: function Object() { [native code] })",
+                absentOnHead: "previous runtime: function Object()",
+              }) && allPass;
+          } catch (error) {
+            allPass = false;
+            results.scenarios["sessions-recorded"] = { error: String(error?.stack ?? error), pass: false };
+            console.log("SESSIONS-RECORDED SCENARIO THREW:", results.scenarios["sessions-recorded"].error);
+          }
+          try {
+            const isoPluginRoot = makeRoot("cli-provider");
+            const pluginDir = makeCliPlugin(isoPluginRoot, "proof-colliding-cli", "constructor");
+            results.scenarios["cli-provider"] = { pluginDir: pluginDir.replace(isoPluginRoot.root, "[isolated-root]") };
+            const cliOk = runSessionsScenario("cli-provider", {
+              defaultModel: "constructor/proof-model",
+              allow: ["constructor/*"],
+              models: { "constructor/proof-model": { agentRuntime: { id: "openclaw" } } },
+              providerSection: { catalogRefresh: { enabled: false } },
+              plugins: {
+                allow: ["proof-colliding-cli"],
+                load: { paths: [pluginDir] },
+                entries: { "proof-colliding-cli": { enabled: true } },
+              },
+              entry: {
+                sessionId: `proof-sessions-cli-${label}`,
+                updatedAt: Date.now() - 60000,
+                providerOverride: "constructor",
+                modelOverride: "proof-model",
+              },
+              expectedHead: "constructor (cli)",
+              expectedBase: "function Object() { [native code] }",
+            });
+            results.scenarios["cli-provider"].pass = cliOk;
+            if (!cliOk) {
+              results.scenarios["cli-provider"].nonFatal = true;
+              console.log("cli-provider scenario did not match (non-fatal)");
+            }
+          } catch (error) {
+            results.scenarios["cli-provider"] = {
+              error: String(error?.stack ?? error),
+              pass: false,
+              nonFatal: true,
+            };
+            console.log("CLI-PROVIDER SCENARIO THREW (non-fatal):", results.scenarios["cli-provider"].error);
+          }
+
+          results.requiredPass = Boolean(
+            results.scenarios.status?.pass && results.scenarios["sessions-recorded"]?.pass,
+          );
+          fs.writeFileSync(path.join(outDir, `${label}.json`), JSON.stringify(results, null, 2));
+          console.log(`\n##### SUMMARY label=${label} requiredPass=${results.requiredPass} #####`);
+          if (!results.requiredPass) {
+            process.exitCode = 1;
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 128b03bf7e31
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/wangmiao0668000666/openclaw.git
+          git fetch --depth=1 origin 128b03bf7e31e727817e502bc9c619b8011c78a2
+          git checkout -f --detach 128b03bf7e31e727817e502bc9c619b8011c78a2
+          test "$(git rev-parse HEAD)" = "128b03bf7e31e727817e502bc9c619b8011c78a2"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="128b03bf7e31e727817e502bc9c619b8011c78a2") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run shipped proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" /tmp/proof-out /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-head.log
+      - name: Upload HEAD proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-agent-runtime-label
+          path: |
+            /tmp/proof-out
+            /tmp/proof-head.log
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit
+        uses: actions/checkout@v4
+        with:
+          repository: openclaw/openclaw
+          ref: "223d77fb807db8e9332014491be987341505c5a4"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write seed and proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
+          import path from "node:path";
+
+          const checkout = process.env.CHECKOUT_DIR!;
+          const storePath = process.env.STORE_PATH!;
+          const sessionKey = process.env.SESSION_KEY!;
+          const agentId = process.env.AGENT_ID || "main";
+          const entry = JSON.parse(process.env.ENTRY_JSON!);
+
+          const { resolveSqliteTargetFromSessionStorePath } = await import(
+            path.join(checkout, "src/config/sessions/session-sqlite-target.ts")
+          );
+          const { replaceSessionEntry } = await import(
+            path.join(checkout, "src/config/sessions/session-accessor.ts")
+          );
+          const { drainSessionDiskBudgetWorkers } = await import(
+            path.join(checkout, "src/config/sessions/disk-budget-runtime.ts")
+          );
+          const { openOpenClawAgentDatabase, closeOpenClawAgentDatabaseByPathAsync } = await import(
+            path.join(checkout, "src/state/openclaw-agent-db.ts")
+          );
+
+          const databasePath = resolveSqliteTargetFromSessionStorePath(storePath, { agentId }).path;
+          openOpenClawAgentDatabase({ agentId, path: databasePath });
+          await replaceSessionEntry({ agentId, sessionKey, storePath }, entry);
+          await drainSessionDiskBudgetWorkers();
+          await closeOpenClawAgentDatabaseByPathAsync(databasePath);
+          console.log(JSON.stringify({ databasePath }));
+          SEED_EOF
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn, spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import net from "node:net";
+          import os from "node:os";
+          import path from "node:path";
+          import { randomUUID } from "node:crypto";
+
+          const [label, treeDir, nodeBin, outDir, seedScript, checkoutDir] = process.argv.slice(2);
+          fs.mkdirSync(outDir, { recursive: true });
+          const entry = path.join(treeDir, "dist", "entry.js");
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          console.log(`##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`);
+
+          const results = { label, commit: buildInfo.commit, buildId: buildInfo.buildId, scenarios: {} };
+          const stripAnsi = (s) =>
+            s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\x1b[()][A-Za-z0-9]/g, "")
+              .replace(/\r/g, "");
+          function shq(v) {
+            return `'${String(v).replaceAll("'", "'\\''")}'`;
+          }
+          function freePort() {
+            return new Promise((resolve, reject) => {
+              const srv = net.createServer();
+              srv.once("error", reject);
+              srv.listen(0, "127.0.0.1", () => {
+                const port = srv.address().port;
+                srv.close(() => resolve(port));
+              });
+            });
+          }
+          function makeRoot(tag) {
+            const root = fs.mkdtempSync(path.join(os.homedir(), `oc-proof-arl-${label}-${tag}-`));
+            fs.chmodSync(root, 0o700);
+            const home = path.join(root, "home");
+            const state = path.join(root, "state");
+            const workspace = path.join(root, "workspace");
+            for (const d of [home, state, workspace]) {
+              fs.mkdirSync(d, { recursive: true, mode: 0o700 });
+              fs.chmodSync(d, 0o700);
+            }
+            return { root, home, state, workspace };
+          }
+          function providerConfig() {
+            return {
+              catalogRefresh: { enabled: false },
+              providers: {
+                "proof-provider": {
+                  api: "openai-completions",
+                  apiKey: "sk-synthetic-proof",
+                  baseUrl: "http://127.0.0.1:1/v1",
+                  models: [{ id: "proof-model", name: "Proof Model" }],
+                },
+              },
+            };
+          }
+          function baseEnv(iso, configPath, extra = {}) {
+            const env = {
+              PATH: `${path.dirname(nodeBin)}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
+              HOME: iso.home,
+              USERPROFILE: iso.home,
+              OPENCLAW_HOME: iso.home,
+              OPENCLAW_STATE_DIR: iso.state,
+              OPENCLAW_CONFIG_PATH: configPath,
+              OPENCLAW_DISABLE_BUNDLED_PLUGINS: "1",
+              NO_COLOR: "1",
+              LANG: "C.UTF-8",
+              TERM: "xterm-256color",
+              ...extra,
+            };
+            delete env.VITEST;
+            delete env.NODE_OPTIONS;
+            return env;
+          }
+          function writeConfig(iso, config) {
+            const configPath = path.join(iso.state, "openclaw.json");
+            fs.writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
+            fs.chmodSync(configPath, 0o600);
+            return configPath;
+          }
+          function extractAssistantTexts(history) {
+            const msgs = Array.isArray(history?.messages) ? history.messages : [];
+            const out = [];
+            for (const m of msgs) {
+              if (!m || typeof m !== "object" || m.role !== "assistant") continue;
+              const parts = [];
+              if (Array.isArray(m.content)) {
+                for (const b of m.content) {
+                  if (b && typeof b === "object" && typeof b.text === "string") parts.push(b.text);
+                }
+              } else if (typeof m.content === "string") {
+                parts.push(m.content);
+              }
+              if (parts.length > 0) out.push(parts.join("\n"));
+            }
+            return out;
+          }
+          function seedEntry(iso, configPath, storePath, sessionKey, entryObj) {
+            const env = baseEnv(iso, configPath, {
+              CHECKOUT_DIR: checkoutDir,
+              STORE_PATH: storePath,
+              SESSION_KEY: sessionKey,
+              AGENT_ID: "main",
+              ENTRY_JSON: JSON.stringify(entryObj),
+            });
+            const r = spawnSync(nodeBin, ["--import", path.join(checkoutDir, "scripts/tsx.mjs"), seedScript], {
+              encoding: "utf8",
+              env,
+              timeout: 120000,
+              cwd: checkoutDir,
+            });
+            if (r.status !== 0) {
+              throw new Error(`seed failed: exit=${r.status}\n${r.stderr}\n${r.stdout}`);
+            }
+            return JSON.parse(r.stdout.trim().split("\n").pop());
+          }
+          function runSessionsPty(iso, configPath, extraArgs = ["--agent", "main"]) {
+            const env = baseEnv(iso, configPath);
+            const inner = `stty cols 240 rows 50; exec ${shq(nodeBin)} ${shq(entry)} sessions ${extraArgs.map(shq).join(" ")}`;
+            const r = spawnSync("script", ["-qec", inner, "/dev/null"], {
+              encoding: "utf8",
+              timeout: 120000,
+              input: "",
+              env,
+              maxBuffer: 16 * 1024 * 1024,
+            });
+            return {
+              exit: r.status,
+              signal: r.signal,
+              stdout: stripAnsi(r.stdout ?? ""),
+              stderr: stripAnsi(r.stderr ?? ""),
+            };
+          }
+
+          // ---------------------------------------------------------------- Scenario A: real Gateway /status
+          async function runStatusScenario() {
+            const iso = makeRoot("status");
+            const token = `proof-token-${randomUUID()}`;
+            const port = await freePort();
+            const configPath = writeConfig(iso, {
+              gateway: {
+                mode: "local",
+                bind: "loopback",
+                port,
+                auth: { mode: "token", token },
+                controlUi: { enabled: true },
+              },
+              cron: { enabled: false },
+              browser: { enabled: false },
+              update: { checkOnStart: false },
+              agents: {
+                defaults: {
+                  model: "proof-provider/proof-model",
+                  modelPolicy: { allow: ["proof-provider/*"] },
+                  workspace: iso.workspace,
+                  models: { "proof-provider/proof-model": { agentRuntime: { id: "constructor" } } },
+                },
+                entries: { main: { identity: { name: "ProofAssistant" } } },
+              },
+              models: providerConfig(),
+              plugins: { allow: [] },
+            });
+            const gwEnv = baseEnv(iso, configPath);
+            const redact = (s) =>
+              String(s)
+                .split(token)
+                .join("[gateway-token]")
+                .split(iso.root)
+                .join("[isolated-root]");
+            const runCli = (cliArgs, timeoutMs = 30000) =>
+              new Promise((resolve) => {
+                const child = spawn(nodeBin, [entry, ...cliArgs, "--json"], {
+                  env: gwEnv,
+                  cwd: treeDir,
+                  stdio: ["ignore", "pipe", "pipe"],
+                });
+                let stdout = "";
+                let stderr = "";
+                const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
+                child.stdout.on("data", (c) => (stdout += c));
+                child.stderr.on("data", (c) => (stderr += c));
+                child.on("exit", (code) => {
+                  clearTimeout(timer);
+                  let parsed;
+                  const start = stdout.indexOf("{");
+                  const end = stdout.lastIndexOf("}");
+                  if (start >= 0 && end > start) {
+                    try {
+                      parsed = JSON.parse(stdout.slice(start, end + 1));
+                    } catch {}
+                  }
+                  resolve({ code, stdout, stderr, parsed });
+                });
+              });
+
+            let gatewayLogs = "";
+            const gateway = spawn(nodeBin, [entry, "gateway", "run", "--port", String(port), "--bind", "loopback"], {
+              env: gwEnv,
+              cwd: treeDir,
+              stdio: ["ignore", "pipe", "pipe"],
+            });
+            gateway.stdout.on("data", (c) => (gatewayLogs += c));
+            gateway.stderr.on("data", (c) => (gatewayLogs += c));
+            const scenario = { port, gatewayReady: false, chatSend: null, assistantTexts: [], assertions: [] };
+            try {
+              const readyDeadline = Date.now() + 120000;
+              while (Date.now() < readyDeadline) {
+                if (gateway.exitCode !== null) {
+                  throw new Error(`gateway exited early ${gateway.exitCode}\n${redact(gatewayLogs)}`);
+                }
+                const h = await runCli(["gateway", "call", "health", "--port", String(port)], 5000);
+                if (h.code === 0) {
+                  scenario.gatewayReady = true;
+                  break;
+                }
+                await new Promise((r) => setTimeout(r, 500));
+              }
+              if (!scenario.gatewayReady) {
+                throw new Error(`gateway never became ready\n${redact(gatewayLogs)}`);
+              }
+              const sessionKey = "agent:main:proof-status";
+              const created = await runCli([
+                "gateway",
+                "call",
+                "sessions.create",
+                "--port",
+                String(port),
+                "--params",
+                JSON.stringify({ key: sessionKey, agentId: "main" }),
+              ]);
+              scenario.sessionsCreate = { code: created.code, parsed: created.parsed };
+              if (created.code !== 0) {
+                throw new Error(`sessions.create failed: ${redact(created.stderr)} ${redact(created.stdout)}`);
+              }
+              const sent = await runCli([
+                "gateway",
+                "call",
+                "chat.send",
+                "--port",
+                String(port),
+                "--params",
+                JSON.stringify({ sessionKey, idempotencyKey: randomUUID(), message: "/status" }),
+              ]);
+              scenario.chatSend = { code: sent.code, parsed: sent.parsed };
+              if (sent.code !== 0) {
+                throw new Error(`chat.send failed: ${redact(sent.stderr)} ${redact(sent.stdout)}`);
+              }
+              const historyDeadline = Date.now() + 120000;
+              let lastHistory;
+              let assistantTexts = [];
+              while (Date.now() < historyDeadline) {
+                const hist = await runCli([
+                  "gateway",
+                  "call",
+                  "chat.history",
+                  "--port",
+                  String(port),
+                  "--params",
+                  JSON.stringify({ sessionKey, limit: 20 }),
+                ]);
+                if (hist.code === 0 && hist.parsed) {
+                  lastHistory = hist.parsed;
+                  assistantTexts = extractAssistantTexts(hist.parsed);
+                  if (assistantTexts.some((t) => /Runtime:|error rendering response|not configured/.test(t))) {
+                    break;
+                  }
+                }
+                await new Promise((r) => setTimeout(r, 500));
+              }
+              scenario.assistantTexts = assistantTexts;
+              scenario.historyRaw = redact(JSON.stringify(lastHistory ?? null)).slice(0, 4000);
+            } catch (error) {
+              scenario.error = redact(error?.message ?? String(error));
+            } finally {
+              gateway.kill("SIGTERM");
+              await new Promise((resolve) => {
+                const t = setTimeout(() => {
+                  gateway.kill("SIGKILL");
+                  resolve();
+                }, 10000);
+                gateway.once("exit", () => {
+                  clearTimeout(t);
+                  resolve();
+                });
+              });
+              scenario.gatewayLogs = redact(gatewayLogs);
+              const failedLine = gatewayLogs
+                .split("\n")
+                .find((line) => line.includes("/status render failed"));
+              scenario.gatewayLogStatusRenderFailed = failedLine ? redact(failedLine).trim() : null;
+            }
+            const replyText = scenario.assistantTexts.join("\n");
+            scenario.replyText = redact(replyText);
+            const checks = [
+              {
+                name: "status_reply_present",
+                pass: scenario.assistantTexts.length > 0,
+              },
+            ];
+            if (label === "HEAD") {
+              checks.push({
+                name: "runtime_line_constructor",
+                pass: replyText.includes("🤖 Runtime: constructor"),
+              });
+              checks.push({
+                name: "status_render_not_error",
+                pass:
+                  !replyText.includes("error rendering response") &&
+                  replyText.length > 0,
+              });
+            } else {
+              checks.push({
+                name: "status_render_error_reply",
+                pass: replyText.includes("⚠️ Status: error rendering response"),
+              });
+              checks.push({
+                name: "gateway_log_status_render_failed",
+                pass: Boolean(scenario.gatewayLogStatusRenderFailed),
+              });
+            }
+            scenario.assertions = checks;
+            scenario.pass = checks.every((c) => c.pass);
+            results.scenarios.status = scenario;
+            console.log(`\n----- SCENARIO status (${label}) -----`);
+            console.log(`gatewayReady=${scenario.gatewayReady} chatSend=${JSON.stringify(scenario.chatSend?.parsed)}`);
+            console.log(`assistantTexts=${JSON.stringify(scenario.assistantTexts)}`);
+            console.log(`gatewayLogStatusRenderFailed=${JSON.stringify(scenario.gatewayLogStatusRenderFailed)}`);
+            if (scenario.error) console.log(`error=${scenario.error}`);
+            console.log(`assertions=${JSON.stringify(checks)} pass=${scenario.pass}`);
+            return scenario.pass;
+          }
+
+          // ---------------------------------------------------------------- Scenario B/C: real PTY openclaw sessions
+          function runSessionsScenario(tag, opts) {
+            const iso = makeRoot(tag);
+            const modelEntries = opts.models ?? {};
+            const plugins = opts.plugins ?? { allow: [] };
+            const configPath = writeConfig(iso, {
+              update: { checkOnStart: false },
+              agents: {
+                defaults: {
+                  model: opts.defaultModel,
+                  modelPolicy: { allow: opts.allow ?? ["proof-provider/*"] },
+                  workspace: iso.workspace,
+                  models: modelEntries,
+                },
+                entries: { main: { identity: { name: "ProofAssistant" } } },
+              },
+              models: opts.providerSection ?? providerConfig(),
+              plugins,
+            });
+            const storePath = path.join(iso.state, "agents", "main", "sessions", "sessions.json");
+            const sessionKey = "agent:main:proof-sessions";
+            const seeded = seedEntry(iso, configPath, storePath, sessionKey, opts.entry);
+            const pty = runSessionsPty(iso, configPath);
+            const rowLines = pty.stdout
+              .split("\n")
+              .filter((line) => line.includes("proof-sessions"));
+            const scenario = {
+              tag,
+              seed: { databasePath: seeded.databasePath.replace(iso.root, "[isolated-root]") },
+              exit: pty.exit,
+              signal: pty.signal,
+              rowLines: rowLines.map((line) => line.split(iso.root).join("[isolated-root]")),
+              stdout: pty.stdout.split(iso.root).join("[isolated-root]"),
+              stderr: pty.stderr.split(iso.root).join("[isolated-root]"),
+              assertions: [],
+            };
+            const text = pty.stdout;
+            if (label === "HEAD") {
+              scenario.assertions.push({
+                name: "expected_runtime_label",
+                pass: text.includes(opts.expectedHead),
+              });
+              if (opts.absentOnHead) {
+                scenario.assertions.push({
+                  name: "no_base_label",
+                  pass: !text.includes(opts.absentOnHead),
+                });
+              }
+            } else {
+              scenario.assertions.push({
+                name: "expected_base_label",
+                pass: text.includes(opts.expectedBase),
+              });
+            }
+            scenario.pass = pty.exit === 0 && scenario.assertions.every((c) => c.pass);
+            results.scenarios[tag] = scenario;
+            console.log(`\n----- SCENARIO ${tag} (${label}) -----`);
+            console.log(`exit=${pty.exit} signal=${pty.signal}`);
+            console.log(`rowLines=${JSON.stringify(scenario.rowLines)}`);
+            if (pty.stderr.trim()) console.log(`stderr=${JSON.stringify(scenario.stderr.slice(0, 2000))}`);
+            console.log(`assertions=${JSON.stringify(scenario.assertions)} pass=${scenario.pass}`);
+            return scenario.pass;
+          }
+
+          function makeCliPlugin(iso, pluginId, cliBackendId) {
+            const dir = path.join(iso.root, "plugins", pluginId);
+            fs.mkdirSync(dir, { recursive: true, mode: 0o755 });
+            fs.chmodSync(path.join(iso.root, "plugins"), 0o755);
+            fs.chmodSync(dir, 0o755);
+            fs.writeFileSync(
+              path.join(dir, "package.json"),
+              JSON.stringify({ name: pluginId, version: "1.0.0", openclaw: { extensions: ["./index.cjs"] } }, null, 2),
+            );
+            fs.writeFileSync(
+              path.join(dir, "openclaw.plugin.json"),
+              JSON.stringify(
+                {
+                  id: pluginId,
+                  configSchema: { type: "object", additionalProperties: false },
+                  cliBackends: [cliBackendId],
+                },
+                null,
+                2,
+              ),
+            );
+            fs.writeFileSync(
+              path.join(dir, "index.cjs"),
+              `module.exports = { id: ${JSON.stringify(pluginId)}, register(api) {
+                api.registerCliBackend({ id: ${JSON.stringify(cliBackendId)}, config: { command: "true" } });
+              } };`,
+            );
+            return dir;
+          }
+
+          let allPass = true;
+          try {
+            allPass = (await runStatusScenario()) && allPass;
+          } catch (error) {
+            allPass = false;
+            results.scenarios.status = { error: String(error?.stack ?? error), pass: false };
+            console.log("STATUS SCENARIO THREW:", results.scenarios.status.error);
+          }
+          try {
+            allPass =
+              runSessionsScenario("sessions-recorded", {
+                defaultModel: "proof-provider/proof-model",
+                models: { "proof-provider/proof-model": { agentRuntime: { id: "openclaw" } } },
+                entry: {
+                  sessionId: `proof-sessions-recorded-${label}`,
+                  updatedAt: Date.now() - 60000,
+                  agentHarnessId: "constructor",
+                  modelProvider: "proof-provider",
+                  model: "proof-model",
+                },
+                expectedHead: "OpenClaw Default (previous runtime: constructor)",
+                expectedBase: "OpenClaw Default (previous runtime: function Object() { [native code] })",
+                absentOnHead: "previous runtime: function Object()",
+              }) && allPass;
+          } catch (error) {
+            allPass = false;
+            results.scenarios["sessions-recorded"] = { error: String(error?.stack ?? error), pass: false };
+            console.log("SESSIONS-RECORDED SCENARIO THREW:", results.scenarios["sessions-recorded"].error);
+          }
+          try {
+            const isoPluginRoot = makeRoot("cli-provider");
+            const pluginDir = makeCliPlugin(isoPluginRoot, "proof-colliding-cli", "constructor");
+            results.scenarios["cli-provider"] = { pluginDir: pluginDir.replace(isoPluginRoot.root, "[isolated-root]") };
+            const cliOk = runSessionsScenario("cli-provider", {
+              defaultModel: "constructor/proof-model",
+              allow: ["constructor/*"],
+              models: { "constructor/proof-model": { agentRuntime: { id: "openclaw" } } },
+              providerSection: { catalogRefresh: { enabled: false } },
+              plugins: {
+                allow: ["proof-colliding-cli"],
+                load: { paths: [pluginDir] },
+                entries: { "proof-colliding-cli": { enabled: true } },
+              },
+              entry: {
+                sessionId: `proof-sessions-cli-${label}`,
+                updatedAt: Date.now() - 60000,
+                providerOverride: "constructor",
+                modelOverride: "proof-model",
+              },
+              expectedHead: "constructor (cli)",
+              expectedBase: "function Object() { [native code] }",
+            });
+            results.scenarios["cli-provider"].pass = cliOk;
+            if (!cliOk) {
+              results.scenarios["cli-provider"].nonFatal = true;
+              console.log("cli-provider scenario did not match (non-fatal)");
+            }
+          } catch (error) {
+            results.scenarios["cli-provider"] = {
+              error: String(error?.stack ?? error),
+              pass: false,
+              nonFatal: true,
+            };
+            console.log("CLI-PROVIDER SCENARIO THREW (non-fatal):", results.scenarios["cli-provider"].error);
+          }
+
+          results.requiredPass = Boolean(
+            results.scenarios.status?.pass && results.scenarios["sessions-recorded"]?.pass,
+          );
+          fs.writeFileSync(path.join(outDir, `${label}.json`), JSON.stringify(results, null, 2));
+          console.log(`\n##### SUMMARY label=${label} requiredPass=${results.requiredPass} #####`);
+          if (!results.requiredPass) {
+            process.exitCode = 1;
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact 223d77fb807d
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 223d77fb807db8e9332014491be987341505c5a4
+          git checkout -f --detach 223d77fb807db8e9332014491be987341505c5a4
+          test "$(git rev-parse HEAD)" = "223d77fb807db8e9332014491be987341505c5a4"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="223d77fb807db8e9332014491be987341505c5a4") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run shipped proof on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" /tmp/proof-out /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-base.log
+      - name: Upload BASE proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-agent-runtime-label
+          path: |
+            /tmp/proof-out
+            /tmp/proof-base.log
+          retention-days: 30
