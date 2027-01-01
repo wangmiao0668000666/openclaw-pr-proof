@@ -1,0 +1,50 @@
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > preserves skills whose missing bins may be available on a paired node 52ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > preserves skills whose missing anyBins may be available on a paired node 4ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > honors skill-repair authority for update 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > honors skill-repair authority for standalone repair 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > formats unavailable skill names compactly and alphabetically 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > keeps the selected profile in the disable unused skills hint 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for sudo operator 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for login operator 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for root operator 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for macOS sudo operator 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for explicit config directory 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for missing home 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for no known auth 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for XDG precedence 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for Windows APPDATA 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for Windows profile fallback 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for Windows HOME fallback 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not offer a global disable when another agent's skill is eligible 8ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not offer a global disable when another agent's skill is missing binary 2ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  09:14:16
+   Duration  70.30s (transform 95%, import 3%, worker 2%)
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > preserves skills whose missing bins may be available on a paired node 24ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > preserves skills whose missing anyBins may be available on a paired node 4ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > honors skill-repair authority for update 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > honors skill-repair authority for standalone repair 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > formats unavailable skill names compactly and alphabetically 3ms
+ × |commands| src/commands/doctor-skills.test.ts > doctor skills > keeps the selected profile in the disable unused skills hint 10ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for sudo operator 4ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for login operator 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for root operator 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > discovers the GitHub CLI hint for macOS sudo operator 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for explicit config directory 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for missing home 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for no known auth 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for XDG precedence 2ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for Windows APPDATA 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for Windows profile fallback 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not emit a GitHub CLI hint for Windows HOME fallback 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not offer a global disable when another agent's skill is eligible 3ms
+ ✓ |commands| src/commands/doctor-skills.test.ts > doctor skills > does not offer a global disable when another agent's skill is missing binary 3ms
+ FAIL  |commands| src/commands/doctor-skills.test.ts > doctor skills > keeps the selected profile in the disable unused skills hint
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  09:17:10
+   Duration  61.95s (transform 96%, import 3%, worker 1%)
+BASE_WITH_HEAD_TESTS_EXIT=1
