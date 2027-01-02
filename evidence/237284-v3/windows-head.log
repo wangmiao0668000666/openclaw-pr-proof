@@ -1,0 +1,137 @@
+##### LABEL=HEAD commit=3c3544f4d614a2633a1e2b7abd6b1257182d3c4e buildId=2026.12.27-3c3544f4d614-2027-01-02T09-31-07.354Z node=v24.24.0 platform=win32 hostRoot=<checkout> #####
+
+----- SCENARIO named-profile-dotenv-powershell PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                           │
+│  Registered plugin OpenClaw host links need repair:                                                                                                       │
+│  - email:                                                                                                                                                 │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                              │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                                │
+│  Repair with the following command to relink registered plugin                                                                                            │
+│  packages:                                                                                                                                                │
+│                                                                                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+PowerShell:
+  & { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }
+Command Prompt:
+  cmd /c "set OPENCLAW_PROFILE=work&& openclaw doctor --fix"
+ASSERTIONS preview: shellsParsed=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":false,"pointsToHost":false}
+$ (same shell) pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='work'; & { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }; ..."
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=work
+LINK AFTER: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":true,"pointsToHost":true}
+ASSERTIONS replay: shell=powershell hint="& { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }" cleanedTarget=workDotenv cleanedPointsToHost=true cleanedIsSymlink=true fallbackPointsToHost=false defaultPointsToHost=false callerProfilePreserved=true
+
+----- SCENARIO named-profile-dotenv-commandPrompt PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                              │
+│  Registered plugin OpenClaw host links need repair:                                                                                                          │
+│  - email:                                                                                                                                                    │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                                 │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                                   │
+│  Repair with the following command to relink registered plugin                                                                                               │
+│  packages:                                                                                                                                                   │
+│                                                                                                                                                              │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+PowerShell:
+  & { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }
+Command Prompt:
+  cmd /c "set OPENCLAW_PROFILE=work&& openclaw doctor --fix"
+ASSERTIONS preview: shellsParsed=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":false,"pointsToHost":false}
+$ (same shell) cmd.exe: set OPENCLAW_PROFILE=work & cmd /c "set OPENCLAW_PROFILE=work&& openclaw doctor --fix"
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=work
+LINK AFTER: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":true,"pointsToHost":true}
+ASSERTIONS replay: shell=commandPrompt hint="cmd /c \"set OPENCLAW_PROFILE=work&& openclaw doctor --fix\"" cleanedTarget=workDotenv cleanedPointsToHost=true cleanedIsSymlink=true fallbackPointsToHost=false defaultPointsToHost=false callerProfilePreserved=true
+
+----- SCENARIO explicit-default-ambient-work-powershell PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw --profile default doctor --non-interactive --no-color (native Windows)
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                     │
+│  Registered plugin OpenClaw host links need repair:                                                                                                 │
+│  - email:                                                                                                                                           │
+│    <ISOLATED_HOME>\.openclaw\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                        │
+│    <ISOLATED_HOME>\.openclaw\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                          │
+│  Repair with the following command to relink registered plugin                                                                                      │
+│  packages:                                                                                                                                          │
+│                                                                                                                                                     │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw --profile default doctor --fix
+ASSERTIONS preview: expectedHint="openclaw --profile default doctor --fix" actualHint="openclaw --profile default doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} work={"isSymlink":false,"pointsToHost":false}
+$ (same shell) pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='work'; openclaw --profile default doctor --fix; ..."
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=work
+LINK AFTER: default={"isSymlink":true,"pointsToHost":true} work={"isSymlink":false,"pointsToHost":false}
+ASSERTIONS replay: shell=powershell hint="openclaw --profile default doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true workPointsToHost=false callerProfilePreserved=true
+
+----- SCENARIO explicit-default-ambient-work-commandPrompt PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw --profile default doctor --non-interactive --no-color (native Windows)
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                        │
+│  Registered plugin OpenClaw host links need repair:                                                                                                    │
+│  - email:                                                                                                                                              │
+│    <ISOLATED_HOME>\.openclaw\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                           │
+│    <ISOLATED_HOME>\.openclaw\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                             │
+│  Repair with the following command to relink registered plugin                                                                                         │
+│  packages:                                                                                                                                             │
+│                                                                                                                                                        │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw --profile default doctor --fix
+ASSERTIONS preview: expectedHint="openclaw --profile default doctor --fix" actualHint="openclaw --profile default doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} work={"isSymlink":false,"pointsToHost":false}
+$ (same shell) cmd.exe: set OPENCLAW_PROFILE=work & openclaw --profile default doctor --fix
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=work
+LINK AFTER: default={"isSymlink":true,"pointsToHost":true} work={"isSymlink":false,"pointsToHost":false}
+ASSERTIONS replay: shell=commandPrompt hint="openclaw --profile default doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true workPointsToHost=false callerProfilePreserved=true
+
+----- SCENARIO inherited-default-no-flag PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color (native Windows)
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                           │
+│  Registered plugin OpenClaw host links need repair:                                                                                       │
+│  - email:                                                                                                                                 │
+│    <ISOLATED_HOME>\.openclaw\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                              │
+│    <ISOLATED_HOME>\.openclaw\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                │
+│  Repair with the following command to relink registered plugin                                                                            │
+│  packages:                                                                                                                                │
+│                                                                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+$ (same shell) pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='default'; openclaw doctor --fix; ..."
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=default
+LINK AFTER: default={"isSymlink":true,"pointsToHost":true} work={"isSymlink":false,"pointsToHost":false}
+ASSERTIONS replay: hint="openclaw doctor --fix" cleanedProfile=default cleanedPointsToHost=true workPointsToHost=false callerProfilePreserved=true
+ALL WINDOWS ASSERTIONS PASSED

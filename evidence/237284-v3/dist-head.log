@@ -1,0 +1,204 @@
+##### LABEL=HEAD commit=3c3544f4d614a2633a1e2b7abd6b1257182d3c4e buildId=2026.12.27-3c3544f4d614-2027-01-02T09-30-29.452Z node=v24.24.0 hostRoot=<checkout> #####
+
+----- SCENARIO explicit-default-ambient-work PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw --profile default doctor --non-interactive --no-color (80-column PTY)
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                    │
+│  Registered plugin OpenClaw host links need repair:                                                                │
+│  - email:                                                                                                          │
+│    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+│    points to                                                                                                       │
+│    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                            │
+│  Repair with the following command to relink registered plugin                                                     │
+│  packages:                                                                                                         │
+│                                                                                                                    │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw --profile default doctor --fix
+ASSERTIONS preview: expectedHint="openclaw --profile default doctor --fix" actualHint="openclaw --profile default doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) OPENCLAW_PROFILE=work openclaw --profile default doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":true,"real":"<checkout>","pointsToHost":true} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+ASSERTIONS replay: hint="openclaw --profile default doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+
+----- SCENARIO inherited-default-no-flag PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color (80-column PTY)
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                │
+│  Registered plugin OpenClaw host links need repair:                                                            │
+│  - email:                                                                                                      │
+│    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+│    points to                                                                                                   │
+│    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                        │
+│  Repair with the following command to relink registered plugin                                                 │
+│  packages:                                                                                                     │
+│                                                                                                                │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw doctor --fix
+ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":true,"real":"<checkout>","pointsToHost":true} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+ASSERTIONS replay: hint="openclaw doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+
+----- SCENARIO env-work-invocation-only PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (80-column PTY)
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                    │
+│  Registered plugin OpenClaw host links need repair:                                                                │
+│  - email:                                                                                                          │
+│    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+│    points to                                                                                                       │
+│    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                            │
+│  Repair with the following command to relink registered plugin                                                     │
+│  packages:                                                                                                         │
+│                                                                                                                    │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+env OPENCLAW_PROFILE=work openclaw doctor --fix
+ASSERTIONS preview: expectedHint="env OPENCLAW_PROFILE=work openclaw doctor --fix" actualHint="env OPENCLAW_PROFILE=work openclaw doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) env OPENCLAW_PROFILE=work openclaw doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":true,"real":"<checkout>","pointsToHost":true}
+ASSERTIONS replay: hint="env OPENCLAW_PROFILE=work openclaw doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+
+----- SCENARIO inherited-work-exported PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (80-column PTY)
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ─────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                   │
+│  Registered plugin OpenClaw host links need repair:                                                               │
+│  - email:                                                                                                         │
+│    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+│    points to                                                                                                      │
+│    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                           │
+│  Repair with the following command to relink registered plugin                                                    │
+│  packages:                                                                                                        │
+│                                                                                                                   │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+env OPENCLAW_PROFILE=work openclaw doctor --fix
+ASSERTIONS preview: expectedHint="env OPENCLAW_PROFILE=work openclaw doctor --fix" actualHint="env OPENCLAW_PROFILE=work openclaw doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) OPENCLAW_PROFILE=work env OPENCLAW_PROFILE=work openclaw doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":true,"real":"<checkout>","pointsToHost":true}
+ASSERTIONS replay: hint="env OPENCLAW_PROFILE=work openclaw doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+
+----- SCENARIO unscoped-no-profile PREVIEW (HEAD) -----
+$ HOME=<isolated> openclaw doctor --non-interactive --no-color (80-column PTY)
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                          │
+│  Registered plugin OpenClaw host links need repair:                                                      │
+│  - email:                                                                                                │
+│    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+│    points to                                                                                             │
+│    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                  │
+│  Repair with the following command to relink registered plugin                                           │
+│  packages:                                                                                               │
+│                                                                                                          │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw doctor --fix
+ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) openclaw doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":true,"real":"<checkout>","pointsToHost":true} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+ASSERTIONS replay: hint="openclaw doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+
+----- SCENARIO explicit-work-no-ambient PREVIEW (HEAD) -----
+$ HOME=<isolated> openclaw --profile work doctor --non-interactive --no-color (80-column PTY)
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                    │
+│  Registered plugin OpenClaw host links need repair:                                                                │
+│  - email:                                                                                                          │
+│    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+│    points to                                                                                                       │
+│    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                            │
+│  Repair with the following command to relink registered plugin                                                     │
+│  packages:                                                                                                         │
+│                                                                                                                    │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw --profile work doctor --fix
+ASSERTIONS preview: expectedHint="openclaw --profile work doctor --fix" actualHint="openclaw --profile work doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) openclaw --profile work doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"isSymlink":true,"real":"<checkout>","pointsToHost":true}
+ASSERTIONS replay: hint="openclaw --profile work doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+
+----- SCENARIO named-profile-dotenv PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (80-column PTY)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ───────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                             │
+│  Registered plugin OpenClaw host links need repair:                                                         │
+│  - email:                                                                                                   │
+│    <ISOLATED_HOME>/custom-work/extensions/email/node_modules/openclaw  │
+│    points to                                                                                                │
+│    <ISOLATED_HOME>/custom-work/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                     │
+│  Repair with the following command to relink registered plugin                                              │
+│  packages:                                                                                                  │
+│                                                                                                             │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+env OPENCLAW_PROFILE=work openclaw doctor --fix
+ASSERTIONS preview: expectedHint="env OPENCLAW_PROFILE=work openclaw doctor --fix" actualHint="env OPENCLAW_PROFILE=work openclaw doctor --fix" hintMatches=true
+LINK BEFORE: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} workFallback={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false} workDotenv={"isSymlink":false,"real":"<ISOLATED_HOME>/custom-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) env OPENCLAW_PROFILE=work openclaw doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: default={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} workFallback={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false} workDotenv={"isSymlink":true,"real":"<checkout>","pointsToHost":true}
+ASSERTIONS replay: hint="env OPENCLAW_PROFILE=work openclaw doctor --fix" cleanedTarget=workDotenv cleanedPointsToHost=true cleanedIsSymlink=true untouchedPointsToHost=false untouchedIsSymlink=false defaultPointsToHost=false
+
+----- SCENARIO dotenv-state-dir PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color (80-column PTY)
+# ~/.openclaw/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-state
+exit=0 signal=null ptyColumns=80
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                          │
+│  Registered plugin OpenClaw host links need repair:                                                      │
+│  - email:                                                                                                │
+│    <ISOLATED_HOME>/custom-state/extensions/email/node_modules/openclaw  │
+│    points to                                                                                             │
+│    <ISOLATED_HOME>/custom-state/extensions/email/node_modules/openclaw  │
+│    instead of <checkout>                                  │
+│  Repair with the following command to relink registered plugin                                           │
+│  packages:                                                                                               │
+│                                                                                                          │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+openclaw doctor --fix
+ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+LINK BEFORE: homeFallback={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} dotenvState={"isSymlink":false,"real":"<ISOLATED_HOME>/custom-state/extensions/email/node_modules/openclaw","pointsToHost":false}
+$ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+LINK AFTER: homeFallback={"isSymlink":false,"real":"<ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} dotenvState={"isSymlink":true,"real":"<checkout>","pointsToHost":true}
+ASSERTIONS replay: dotenvStatePointsToHost=true dotenvStateIsSymlink=true homeFallbackPointsToHost=false homeFallbackIsSymlink=false
+ALL ASSERTIONS PASSED
