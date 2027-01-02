@@ -43,10 +43,10 @@ jobs:
           import os from "node:os";
           import path from "node:path";
           import { createRequire } from "node:module";
-          const require = createRequire(path.join(tree, "package.json"));
-          const { WebSocketServer } = require("ws");
 
           const [label, tree] = process.argv.slice(2);
+          const require = createRequire(path.join(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
           console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
 
@@ -247,10 +247,10 @@ jobs:
           import os from "node:os";
           import path from "node:path";
           import { createRequire } from "node:module";
-          const require = createRequire(path.join(tree, "package.json"));
-          const { WebSocketServer } = require("ws");
 
           const [label, tree] = process.argv.slice(2);
+          const require = createRequire(path.join(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
           console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
 
