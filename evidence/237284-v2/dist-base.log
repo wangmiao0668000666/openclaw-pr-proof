@@ -1,0 +1,1222 @@
+﻿2027-01-02T08:23:00.1444647Z Current runner version: '2.338.2'
+2027-01-02T08:23:00.1468987Z ##[group]Runner Image Provisioner
+2027-01-02T08:23:00.1469932Z Hosted Compute Agent
+2027-01-02T08:23:00.1470894Z Version: 20261111.635
+2027-01-02T08:23:00.1471662Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T08:23:00.1472425Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T08:23:00.1473134Z Worker ID: {3868851a-ec14-40ab-bf9c-7252a6bcadf9}
+2027-01-02T08:23:00.1473922Z Region: northcentralus
+2027-01-02T08:23:00.1474506Z Cloud: Azure
+2027-01-02T08:23:00.1475222Z ##[endgroup]
+2027-01-02T08:23:00.1476761Z ##[group]Operating System
+2027-01-02T08:23:00.1477412Z Ubuntu
+2027-01-02T08:23:00.1478009Z 24.04.5
+2027-01-02T08:23:00.1478520Z LTS
+2027-01-02T08:23:00.1479053Z ##[endgroup]
+2027-01-02T08:23:00.1479680Z ##[group]Runner Image
+2027-01-02T08:23:00.1480754Z Image: ubuntu-24.04
+2027-01-02T08:23:00.1481909Z Version: 20261129.29.1
+2027-01-02T08:23:00.1483259Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T08:23:00.1484870Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T08:23:00.1485839Z ##[endgroup]
+2027-01-02T08:23:00.1486973Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T08:23:00.1489171Z Contents: read
+2027-01-02T08:23:00.1489870Z Metadata: read
+2027-01-02T08:23:00.1490616Z ##[endgroup]
+2027-01-02T08:23:00.1492728Z Secret source: Actions
+2027-01-02T08:23:00.1493847Z Cache mode: write
+2027-01-02T08:23:00.1494579Z Prepare workflow directory
+2027-01-02T08:23:00.1846691Z Prepare all required actions
+2027-01-02T08:23:00.1919299Z Getting action download info
+2027-01-02T08:23:00.5231714Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T08:23:00.6481724Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-02T08:23:00.7410279Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T08:23:00.9554231Z Complete job name: dist-base
+2027-01-02T08:23:01.0463207Z ##[group]Run actions/checkout@v4
+2027-01-02T08:23:01.0464079Z with:
+2027-01-02T08:23:01.0464608Z   repository: wangmiao0668000666/openclaw
+2027-01-02T08:23:01.0465220Z   ref: da52422bce50f9c3c20711679865079267188a64
+2027-01-02T08:23:01.0465808Z   fetch-depth: 1
+2027-01-02T08:23:01.0466234Z   path: src
+2027-01-02T08:23:01.0470081Z   token: ***
+2027-01-02T08:23:01.0470707Z   ssh-strict: true
+2027-01-02T08:23:01.0471143Z   ssh-user: git
+2027-01-02T08:23:01.0471582Z   persist-credentials: true
+2027-01-02T08:23:01.0472061Z   clean: true
+2027-01-02T08:23:01.0472503Z   sparse-checkout-cone-mode: true
+2027-01-02T08:23:01.0473022Z   fetch-tags: false
+2027-01-02T08:23:01.0473459Z   show-progress: true
+2027-01-02T08:23:01.0473894Z   lfs: false
+2027-01-02T08:23:01.0474305Z   submodules: false
+2027-01-02T08:23:01.0474758Z   set-safe-directory: true
+2027-01-02T08:23:01.0475265Z   allow-unsafe-pr-checkout: false
+2027-01-02T08:23:01.0476057Z ##[endgroup]
+2027-01-02T08:23:01.3974268Z Syncing repository: wangmiao0668000666/openclaw
+2027-01-02T08:23:01.3976926Z ##[group]Getting Git version info
+2027-01-02T08:23:01.3978279Z Working directory is '/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src'
+2027-01-02T08:23:01.3980535Z [command]/usr/bin/git version
+2027-01-02T08:23:01.4104038Z git version 2.56.1
+2027-01-02T08:23:01.4125977Z ##[endgroup]
+2027-01-02T08:23:01.4141587Z Temporarily overriding HOME='/home/runner/work/_temp/47f37786-7dad-4989-9bf6-eab8af2e2fc6' before making global git config changes
+2027-01-02T08:23:01.4144053Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T08:23:01.4149634Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T08:23:01.4207326Z ##[group]Initializing the repository
+2027-01-02T08:23:01.4212852Z [command]/usr/bin/git init /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T08:23:01.4388143Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T08:23:01.4389409Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T08:23:01.4390707Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T08:23:01.4391480Z hint: call:
+2027-01-02T08:23:01.4391893Z hint:
+2027-01-02T08:23:01.4392697Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T08:23:01.4393342Z hint:
+2027-01-02T08:23:01.4393915Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T08:23:01.4394838Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T08:23:01.4395951Z hint:
+2027-01-02T08:23:01.4396673Z hint: 	git branch -m <name>
+2027-01-02T08:23:01.4397446Z hint:
+2027-01-02T08:23:01.4398505Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T08:23:01.4412211Z Initialized empty Git repository in /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+2027-01-02T08:23:01.4415269Z [command]/usr/bin/git remote add origin https://github.com/wangmiao0668000666/openclaw
+2027-01-02T08:23:01.4478864Z ##[endgroup]
+2027-01-02T08:23:01.4480176Z ##[group]Disabling automatic garbage collection
+2027-01-02T08:23:01.4485082Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T08:23:01.4521433Z ##[endgroup]
+2027-01-02T08:23:01.4523196Z ##[group]Setting up auth
+2027-01-02T08:23:01.4530641Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:23:01.4580614Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:23:01.5033426Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:23:01.5078295Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:23:01.5325765Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T08:23:01.5371018Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T08:23:01.5616336Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T08:23:01.5759458Z ##[endgroup]
+2027-01-02T08:23:01.5760921Z ##[group]Fetching the repository
+2027-01-02T08:23:01.5762238Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin da52422bce50f9c3c20711679865079267188a64
+2027-01-02T08:23:32.6212416Z From https://github.com/wangmiao0668000666/openclaw
+2027-01-02T08:23:32.6213617Z  * branch                da52422bce50f9c3c20711679865079267188a64 -> FETCH_HEAD
+2027-01-02T08:23:32.6217604Z ##[endgroup]
+2027-01-02T08:23:32.6218591Z ##[group]Determining the checkout info
+2027-01-02T08:23:32.6220824Z ##[endgroup]
+2027-01-02T08:23:32.6227762Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T08:23:32.6309080Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T08:23:32.6351795Z ##[group]Checking out the ref
+2027-01-02T08:23:32.6365816Z [command]/usr/bin/git checkout --progress --force da52422bce50f9c3c20711679865079267188a64
+2027-01-02T08:23:33.7259631Z Updating files:  14% (10295/71981)
+2027-01-02T08:23:33.7696665Z Updating files:  15% (10798/71981)
+2027-01-02T08:23:33.8147419Z Updating files:  16% (11517/71981)
+2027-01-02T08:23:33.8571887Z Updating files:  17% (12237/71981)
+2027-01-02T08:23:33.9137546Z Updating files:  18% (12957/71981)
+2027-01-02T08:23:33.9585659Z Updating files:  19% (13677/71981)
+2027-01-02T08:23:34.0025985Z Updating files:  20% (14397/71981)
+2027-01-02T08:23:34.0479856Z Updating files:  21% (15117/71981)
+2027-01-02T08:23:34.0916764Z Updating files:  22% (15836/71981)
+2027-01-02T08:23:34.1381932Z Updating files:  23% (16556/71981)
+2027-01-02T08:23:34.1860872Z Updating files:  24% (17276/71981)
+2027-01-02T08:23:34.2285511Z Updating files:  25% (17996/71981)
+2027-01-02T08:23:34.2772706Z Updating files:  26% (18716/71981)
+2027-01-02T08:23:34.3200840Z Updating files:  27% (19435/71981)
+2027-01-02T08:23:34.3667105Z Updating files:  28% (20155/71981)
+2027-01-02T08:23:34.4134795Z Updating files:  29% (20875/71981)
+2027-01-02T08:23:34.4601963Z Updating files:  30% (21595/71981)
+2027-01-02T08:23:34.5053803Z Updating files:  31% (22315/71981)
+2027-01-02T08:23:34.5448459Z Updating files:  32% (23034/71981)
+2027-01-02T08:23:34.6053445Z Updating files:  33% (23754/71981)
+2027-01-02T08:23:34.6617935Z Updating files:  34% (24474/71981)
+2027-01-02T08:23:34.6907345Z Updating files:  35% (25194/71981)
+2027-01-02T08:23:34.7144606Z Updating files:  35% (25598/71981)
+2027-01-02T08:23:34.7721650Z Updating files:  36% (25914/71981)
+2027-01-02T08:23:34.8352545Z Updating files:  37% (26633/71981)
+2027-01-02T08:23:34.8831083Z Updating files:  38% (27353/71981)
+2027-01-02T08:23:34.9393868Z Updating files:  39% (28073/71981)
+2027-01-02T08:23:34.9943463Z Updating files:  40% (28793/71981)
+2027-01-02T08:23:35.0468914Z Updating files:  41% (29513/71981)
+2027-01-02T08:23:35.0964356Z Updating files:  42% (30233/71981)
+2027-01-02T08:23:35.1480223Z Updating files:  43% (30952/71981)
+2027-01-02T08:23:35.2021140Z Updating files:  44% (31672/71981)
+2027-01-02T08:23:35.2528080Z Updating files:  45% (32392/71981)
+2027-01-02T08:23:35.3051671Z Updating files:  46% (33112/71981)
+2027-01-02T08:23:35.3596596Z Updating files:  47% (33832/71981)
+2027-01-02T08:23:35.4030894Z Updating files:  48% (34551/71981)
+2027-01-02T08:23:35.4499272Z Updating files:  49% (35271/71981)
+2027-01-02T08:23:35.4990206Z Updating files:  50% (35991/71981)
+2027-01-02T08:23:35.5549754Z Updating files:  51% (36711/71981)
+2027-01-02T08:23:35.6063240Z Updating files:  52% (37431/71981)
+2027-01-02T08:23:35.6558470Z Updating files:  53% (38150/71981)
+2027-01-02T08:23:35.6907325Z Updating files:  54% (38870/71981)
+2027-01-02T08:23:35.7078191Z Updating files:  54% (39381/71981)
+2027-01-02T08:23:35.7563874Z Updating files:  55% (39590/71981)
+2027-01-02T08:23:35.8021779Z Updating files:  56% (40310/71981)
+2027-01-02T08:23:35.8550692Z Updating files:  57% (41030/71981)
+2027-01-02T08:23:35.9202903Z Updating files:  58% (41749/71981)
+2027-01-02T08:23:35.9783832Z Updating files:  59% (42469/71981)
+2027-01-02T08:23:36.0306179Z Updating files:  60% (43189/71981)
+2027-01-02T08:23:36.0893243Z Updating files:  61% (43909/71981)
+2027-01-02T08:23:36.1468085Z Updating files:  62% (44629/71981)
+2027-01-02T08:23:36.2047921Z Updating files:  63% (45349/71981)
+2027-01-02T08:23:36.2629946Z Updating files:  64% (46068/71981)
+2027-01-02T08:23:36.3180161Z Updating files:  65% (46788/71981)
+2027-01-02T08:23:36.3709837Z Updating files:  66% (47508/71981)
+2027-01-02T08:23:36.4195112Z Updating files:  67% (48228/71981)
+2027-01-02T08:23:36.4668472Z Updating files:  68% (48948/71981)
+2027-01-02T08:23:36.5142426Z Updating files:  69% (49667/71981)
+2027-01-02T08:23:36.5647864Z Updating files:  70% (50387/71981)
+2027-01-02T08:23:36.6160590Z Updating files:  71% (51107/71981)
+2027-01-02T08:23:36.6630312Z Updating files:  72% (51827/71981)
+2027-01-02T08:23:36.6906822Z Updating files:  73% (52547/71981)
+2027-01-02T08:23:36.7094854Z Updating files:  73% (52984/71981)
+2027-01-02T08:23:36.7484707Z Updating files:  74% (53266/71981)
+2027-01-02T08:23:36.7933668Z Updating files:  75% (53986/71981)
+2027-01-02T08:23:36.8424895Z Updating files:  76% (54706/71981)
+2027-01-02T08:23:36.8879430Z Updating files:  77% (55426/71981)
+2027-01-02T08:23:36.9323022Z Updating files:  78% (56146/71981)
+2027-01-02T08:23:36.9718503Z Updating files:  79% (56865/71981)
+2027-01-02T08:23:37.0207766Z Updating files:  80% (57585/71981)
+2027-01-02T08:23:37.0699256Z Updating files:  81% (58305/71981)
+2027-01-02T08:23:37.1154802Z Updating files:  82% (59025/71981)
+2027-01-02T08:23:37.1708374Z Updating files:  83% (59745/71981)
+2027-01-02T08:23:37.2452003Z Updating files:  84% (60465/71981)
+2027-01-02T08:23:37.3122641Z Updating files:  85% (61184/71981)
+2027-01-02T08:23:37.3808189Z Updating files:  86% (61904/71981)
+2027-01-02T08:23:37.4232137Z Updating files:  87% (62624/71981)
+2027-01-02T08:23:37.4743864Z Updating files:  88% (63344/71981)
+2027-01-02T08:23:37.5307604Z Updating files:  89% (64064/71981)
+2027-01-02T08:23:37.5793716Z Updating files:  90% (64783/71981)
+2027-01-02T08:23:37.6377887Z Updating files:  91% (65503/71981)
+2027-01-02T08:23:37.6967823Z Updating files:  92% (66223/71981)
+2027-01-02T08:23:37.9006504Z Updating files:  92% (66755/71981)
+2027-01-02T08:23:37.9415134Z Updating files:  93% (66943/71981)
+2027-01-02T08:23:37.9895454Z Updating files:  94% (67663/71981)
+2027-01-02T08:23:38.0452268Z Updating files:  95% (68382/71981)
+2027-01-02T08:23:38.0988557Z Updating files:  96% (69102/71981)
+2027-01-02T08:23:38.1485081Z Updating files:  97% (69822/71981)
+2027-01-02T08:23:38.1984446Z Updating files:  98% (70542/71981)
+2027-01-02T08:23:38.2442144Z Updating files:  99% (71262/71981)
+2027-01-02T08:23:38.2442974Z Updating files: 100% (71981/71981)
+2027-01-02T08:23:38.2443296Z Updating files: 100% (71981/71981), done.
+2027-01-02T08:23:38.3084402Z Note: switching to 'da52422bce50f9c3c20711679865079267188a64'.
+2027-01-02T08:23:38.3084937Z 
+2027-01-02T08:23:38.3085588Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T08:23:38.3086504Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T08:23:38.3087401Z state without impacting any branches by switching back to a branch.
+2027-01-02T08:23:38.3087927Z 
+2027-01-02T08:23:38.3088281Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T08:23:38.3089115Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T08:23:38.3089551Z 
+2027-01-02T08:23:38.3089686Z   git switch -c <new-branch-name>
+2027-01-02T08:23:38.3089948Z 
+2027-01-02T08:23:38.3090745Z Or undo this operation with:
+2027-01-02T08:23:38.3091083Z 
+2027-01-02T08:23:38.3091258Z   git switch -
+2027-01-02T08:23:38.3091485Z 
+2027-01-02T08:23:38.3091824Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T08:23:38.3092209Z 
+2027-01-02T08:23:38.3092596Z HEAD is now at da52422bc refactor(ui): let the chat plus-menu subview own its header and divider (#239072)
+2027-01-02T08:23:38.3193742Z ##[endgroup]
+2027-01-02T08:23:38.3246643Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T08:23:38.3280846Z da52422bce50f9c3c20711679865079267188a64
+2027-01-02T08:23:38.3558262Z ##[group]Run actions/setup-node@v4
+2027-01-02T08:23:38.3558555Z with:
+2027-01-02T08:23:38.3558762Z   node-version: 24.24.0
+2027-01-02T08:23:38.3558992Z   always-auth: false
+2027-01-02T08:23:38.3559205Z   check-latest: false
+2027-01-02T08:23:38.3562223Z   token: ***
+2027-01-02T08:23:38.3562436Z ##[endgroup]
+2027-01-02T08:23:38.5156552Z Attempting to download 24.24.0...
+2027-01-02T08:23:38.5331213Z (node:2227) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T08:23:38.5332497Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:23:39.1448735Z Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+2027-01-02T08:23:39.5604289Z Extracting ...
+2027-01-02T08:23:39.5744019Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/3291cdd0-59c0-42d3-9d96-32fd040e1d0f -f /home/runner/work/_temp/c8e44908-d4dc-48f7-9dfa-1536d9fa812c
+2027-01-02T08:23:40.8226011Z Adding to the cache ...
+2027-01-02T08:23:42.6162586Z ##[group]Environment details
+2027-01-02T08:23:42.8521941Z node: v24.24.0
+2027-01-02T08:23:42.8522334Z npm: 11.21.3
+2027-01-02T08:23:42.8522632Z yarn: 1.22.22
+2027-01-02T08:23:42.8523336Z ##[endgroup]
+2027-01-02T08:23:42.8732352Z ##[group]Run set -euo pipefail
+2027-01-02T08:23:42.8732751Z [36;1mset -euo pipefail[0m
+2027-01-02T08:23:42.8732997Z [36;1mcd src[0m
+2027-01-02T08:23:42.8733249Z [36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+2027-01-02T08:23:42.8733562Z [36;1mcorepack enable[0m
+2027-01-02T08:23:42.8733845Z [36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+2027-01-02T08:23:42.8734134Z [36;1mnode -v[0m
+2027-01-02T08:23:42.8734333Z [36;1mpnpm -v[0m
+2027-01-02T08:23:42.8734886Z [36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+2027-01-02T08:23:42.8785221Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:23:42.8785584Z ##[endgroup]
+2027-01-02T08:23:43.0033506Z Preparing pnpm@12.15.0 for immediate activation...
+2027-01-02T08:23:43.4516453Z v24.24.0
+2027-01-02T08:23:43.5108030Z Downloading the pnpm 12.15.0 binary for linux-x64...
+2027-01-02T08:23:44.3377659Z 12.15.0
+2027-01-02T08:23:44.4461659Z Scope: all 215 workspace projects
+2027-01-02T08:23:44.4793922Z . pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+2027-01-02T08:23:44.5089445Z . pnpm:devPreinstall: Done
+2027-01-02T08:23:44.5100817Z . preinstall$ node scripts/preinstall-package-manager-warning.mjs
+2027-01-02T08:23:44.5495087Z . preinstall: Done
+2027-01-02T08:23:44.6124091Z ? Verifying lockfile against supply-chain policies (1685 entries)...
+2027-01-02T08:23:44.7298060Z Downloading @openai/codex@0.180.0-linux-x64: 0.00 B/163.48 MB
+2027-01-02T08:23:44.7539798Z Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+2027-01-02T08:23:44.7584136Z Packages are copied from the content-addressable store to the virtual store.
+2027-01-02T08:23:44.7585279Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2027-01-02T08:23:44.7586107Z   Virtual store is at:             node_modules/.pnpm
+2027-01-02T08:23:45.7657710Z Progress: resolved 1418, reused 0, downloaded 224, added 194
+2027-01-02T08:23:46.2378819Z Downloading jscpd-linux-x64-gnu@5.4.3: 0.00 B/10.38 MB
+2027-01-02T08:23:46.2380660Z Downloading @typescript/typescript-linux-x64@7.1.0-dev.20261028.1: 0.00 B/10.21 MB
+2027-01-02T08:23:47.2457911Z Progress: resolved 1418, reused 0, downloaded 448, added 435
+2027-01-02T08:23:48.2428944Z Progress: resolved 1418, reused 0, downloaded 512, added 493
+2027-01-02T08:23:49.1994916Z Downloading @oxlint/binding-linux-x64-gnu@1.89.0: 0.00 B/6.38 MB
+2027-01-02T08:23:49.2020074Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+2027-01-02T08:23:50.2027164Z Progress: resolved 1418, reused 0, downloaded 693, added 672
+2027-01-02T08:23:50.5483015Z Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+2027-01-02T08:23:50.5939623Z Downloading @trycua/cua-driver-linux-x64-gnu@0.37.0: 0.00 B/16.15 MB
+2027-01-02T08:23:51.0280942Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 0.00 B/77.99 MB
+2027-01-02T08:23:51.0898962Z Downloading @oxlint-tsgolint/linux-x64@7.0.2005: 0.00 B/7.83 MB
+2027-01-02T08:23:51.1961856Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 0.00 B/99.91 MB
+2027-01-02T08:23:51.6421893Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 0.00 B/37.29 MB
+2027-01-02T08:23:51.7103982Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 0.00 B/132.75 MB
+2027-01-02T08:23:51.7707130Z Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+2027-01-02T08:23:51.7996896Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/13.83 MB
+2027-01-02T08:23:51.9663534Z ✓ Lockfile passes supply-chain policies (1685 entries in 7.4s)
+2027-01-02T08:23:51.9681403Z Lockfile is up to date, resolution step is skipped
+2027-01-02T08:23:53.0233749Z Progress: resolved 1418, reused 0, downloaded 1088, added 1079
+2027-01-02T08:23:54.2530058Z Progress: resolved 1418, reused 0, downloaded 1184, added 1184
+2027-01-02T08:23:55.2841459Z Progress: resolved 1418, reused 0, downloaded 1248, added 1247
+2027-01-02T08:23:56.2940741Z Progress: resolved 1418, reused 0, downloaded 1329, added 1312
+2027-01-02T08:23:57.4026350Z Progress: resolved 1418, reused 0, downloaded 1390, added 1376
+2027-01-02T08:23:58.4992823Z Progress: resolved 1418, reused 0, downloaded 1406, added 1376
+2027-01-02T08:23:59.6772867Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 69.28 MB/99.91 MB
+2027-01-02T08:24:00.6771813Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 97.04 MB/99.91 MB
+2027-01-02T08:24:01.6811787Z Downloading @openai/codex@0.180.0-linux-x64: 118.37 MB/163.48 MB
+2027-01-02T08:24:02.6825514Z Downloading @openai/codex@0.180.0-linux-x64: 151.59 MB/163.48 MB
+2027-01-02T08:24:04.0275349Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 119.19 MB/132.75 MB
+2027-01-02T08:24:05.6041583Z Progress: resolved 1418, reused 0, downloaded 1418, added 1416
+2027-01-02T08:24:06.7691271Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418
+2027-01-02T08:24:06.7923859Z Packages: +1418
+2027-01-02T08:24:06.7924603Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T08:24:09.1729306Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418, done
+2027-01-02T08:24:09.1962194Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2027-01-02T08:24:09.2401928Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+2027-01-02T08:24:09.2682293Z .../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+2027-01-02T08:24:09.3442299Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2027-01-02T08:24:09.3456731Z .../node_modules/node-pty install: > Checking prebuilds...
+2027-01-02T08:24:09.3505083Z .../node_modules/node-pty install: Done
+2027-01-02T08:24:09.3541422Z .../node_modules/node-pty postinstall$ node scripts/post-install.js
+2027-01-02T08:24:09.3806570Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-x64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-x64-gnu.node
+2027-01-02T08:24:09.4350616Z .../node_modules/node-pty postinstall: > Cleaning release folder...
+2027-01-02T08:24:09.4353303Z .../node_modules/node-pty postinstall: > Moving conpty.dll...
+2027-01-02T08:24:09.4355027Z .../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+2027-01-02T08:24:09.4393190Z .../node_modules/node-pty postinstall: Done
+2027-01-02T08:24:09.4394489Z .../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+2027-01-02T08:24:09.5085402Z .../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/node_modules/.pnpm/@tloncorp+tlon-skill-linux-x64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-x64/tlon
+2027-01-02T08:24:09.5111873Z .../node_modules/@tloncorp/tlon-skill postinstall: Done
+2027-01-02T08:24:09.6092579Z .../node_modules/baileys preinstall$ node ./engine-requirements.js
+2027-01-02T08:24:09.6851727Z .../node_modules/baileys preinstall: Done
+2027-01-02T08:24:09.7142433Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+2027-01-02T08:24:09.7241397Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+2027-01-02T08:24:09.9987896Z Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+2027-01-02T08:24:09.9988517Z Run "pnpm approve" to review them.
+2027-01-02T08:24:10.0084163Z . postinstall$ node scripts/postinstall-bundled-plugins.mjs
+2027-01-02T08:24:10.0818621Z . postinstall: Done
+2027-01-02T08:24:10.0819430Z . prepare$ node scripts/prepare-git-hooks.mjs
+2027-01-02T08:24:13.1940586Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+2027-01-02T08:24:13.1964458Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+2027-01-02T08:24:13.1968723Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+2027-01-02T08:24:13.1972291Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+2027-01-02T08:24:13.1976409Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+2027-01-02T08:24:13.1978587Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+2027-01-02T08:24:13.1980864Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+2027-01-02T08:24:13.1982759Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+2027-01-02T08:24:13.1985604Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+2027-01-02T08:24:13.1988787Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+2027-01-02T08:24:13.1991893Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+2027-01-02T08:24:13.1994492Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+2027-01-02T08:24:13.1997170Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+2027-01-02T08:24:13.2001193Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+2027-01-02T08:24:13.2003416Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+2027-01-02T08:24:13.2005812Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+2027-01-02T08:24:13.2007943Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+2027-01-02T08:24:13.2010656Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+2027-01-02T08:24:13.2012827Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+2027-01-02T08:24:13.2021023Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+2027-01-02T08:24:13.2023444Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+2027-01-02T08:24:13.2026290Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+2027-01-02T08:24:13.2028839Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+2027-01-02T08:24:13.2031281Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+2027-01-02T08:24:13.2033737Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+2027-01-02T08:24:13.2036301Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+2027-01-02T08:24:13.2038723Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+2027-01-02T08:24:13.2041554Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+2027-01-02T08:24:13.2043919Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+2027-01-02T08:24:13.2046377Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+2027-01-02T08:24:13.2049113Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+2027-01-02T08:24:13.2051585Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+2027-01-02T08:24:13.2054153Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+2027-01-02T08:24:13.2056511Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+2027-01-02T08:24:13.2061389Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+2027-01-02T08:24:13.2064014Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+2027-01-02T08:24:13.2068423Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+2027-01-02T08:24:13.2071622Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+2027-01-02T08:24:13.2074557Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+2027-01-02T08:24:13.2077135Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+2027-01-02T08:24:13.2081598Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+2027-01-02T08:24:13.2084427Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+2027-01-02T08:24:13.2087677Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+2027-01-02T08:24:13.2090700Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+2027-01-02T08:24:13.2093219Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+2027-01-02T08:24:13.2095457Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+2027-01-02T08:24:13.2097765Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+2027-01-02T08:24:13.2100186Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+2027-01-02T08:24:13.2103889Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+2027-01-02T08:24:13.2106121Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+2027-01-02T08:24:13.2108876Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+2027-01-02T08:24:13.2111310Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+2027-01-02T08:24:14.1254441Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+2027-01-02T08:24:14.1259967Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+2027-01-02T08:24:14.1809301Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+2027-01-02T08:24:14.1813257Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+2027-01-02T08:24:14.2216111Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+2027-01-02T08:24:14.2219210Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+2027-01-02T08:24:14.2610292Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+2027-01-02T08:24:14.2612730Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+2027-01-02T08:24:14.3650244Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+2027-01-02T08:24:14.3652857Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+2027-01-02T08:24:14.3766093Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+2027-01-02T08:24:14.3768608Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+2027-01-02T08:24:14.3992892Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+2027-01-02T08:24:14.3994557Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+2027-01-02T08:24:15.4188955Z . prepare: [native-protocol] swift: generated
+2027-01-02T08:24:15.4295031Z . prepare: [native-protocol] kotlin: generated
+2027-01-02T08:24:15.4460126Z . prepare: Done
+2027-01-02T08:24:15.4582612Z 
+2027-01-02T08:24:15.4582948Z dependencies:
+2027-01-02T08:24:15.4583360Z + @agentclientprotocol/sdk 2.1.0
+2027-01-02T08:24:15.4583771Z + @anthropic-ai/sdk 0.137.0
+2027-01-02T08:24:15.4584131Z + @babel/generator 8.1.3
+2027-01-02T08:24:15.4584477Z + @babel/parser 8.1.3
+2027-01-02T08:24:15.4584809Z + @babel/traverse 8.1.3
+2027-01-02T08:24:15.4585132Z + @clack/core 1.6.0
+2027-01-02T08:24:15.4585444Z + @clack/prompts 1.9.0
+2027-01-02T08:24:15.4585824Z + @earendil-works/pi-tui 1.4.0
+2027-01-02T08:24:15.4586173Z + @google/genai 3.9.0
+2027-01-02T08:24:15.4586599Z + @grammyjs/transformer-throttler 1.2.1
+2027-01-02T08:24:15.4587165Z + @homebridge/ciao 1.4.0
+2027-01-02T08:24:15.4587696Z + @lydell/node-pty 1.2.0-beta.19
+2027-01-02T08:24:15.4588232Z + @modelcontextprotocol/client 2.6.0
+2027-01-02T08:24:15.4588822Z + @modelcontextprotocol/core 2.6.0
+2027-01-02T08:24:15.4589390Z + @modelcontextprotocol/node 2.1.2
+2027-01-02T08:24:15.4589907Z + @modelcontextprotocol/sdk 1.32.2
+2027-01-02T08:24:15.4590596Z + @modelcontextprotocol/server 2.6.0
+2027-01-02T08:24:15.4591086Z + @mozilla/readability 0.6.0
+2027-01-02T08:24:15.4591544Z + @openclaw/ai <- packages/ai
+2027-01-02T08:24:15.4592095Z + @openclaw/fs-safe 0.29.1
+2027-01-02T08:24:15.4592674Z + @openclaw/proc-safe 0.7.0
+2027-01-02T08:24:15.4593132Z + @openclaw/proxyline 0.4.3
+2027-01-02T08:24:15.4593588Z + @opentelemetry/api 1.9.1
+2027-01-02T08:24:15.4594148Z + @opentelemetry/semantic-conventions 1.44.0
+2027-01-02T08:24:15.4594691Z + @resvg/resvg-js 2.6.2
+2027-01-02T08:24:15.4595175Z + @silvia-odwyer/photon-node 0.3.4
+2027-01-02T08:24:15.4595670Z + @trycua/cua-driver 0.37.0
+2027-01-02T08:24:15.4596090Z + @types/pg 8.23.1
+2027-01-02T08:24:15.4596438Z + acorn 8.19.2
+2027-01-02T08:24:15.4596809Z + agentprofiles 0.2.0
+2027-01-02T08:24:15.4597177Z + chalk 6.0.1
+2027-01-02T08:24:15.4597578Z + chrome-devtools-mcp 1.12.0
+2027-01-02T08:24:15.4598623Z + clawpdf 0.3.4
+2027-01-02T08:24:15.4598992Z + commander 15.1.0
+2027-01-02T08:24:15.4599397Z + croner 10.0.1
+2027-01-02T08:24:15.4599733Z + diff 9.0.0
+2027-01-02T08:24:15.4600076Z + dotenv 18.0.10
+2027-01-02T08:24:15.4600665Z + esbuild 0.28.2
+2027-01-02T08:24:15.4601027Z + execa 10.2.1
+2027-01-02T08:24:15.4601361Z + express 5.3.0
+2027-01-02T08:24:15.4601706Z + fast-uri 4.2.4
+2027-01-02T08:24:15.4602100Z + file-type 22.3.0
+2027-01-02T08:24:15.4602457Z + grammy 1.48.0
+2027-01-02T08:24:15.4602821Z + hosted-git-info 10.1.1
+2027-01-02T08:24:15.4603223Z + htmlparser2 12.0.0
+2027-01-02T08:24:15.4603583Z + iconv-lite 0.7.3
+2027-01-02T08:24:15.4603923Z + ignore 7.0.17
+2027-01-02T08:24:15.4604291Z + import-meta-resolve 4.2.0
+2027-01-02T08:24:15.4604667Z + jiti 2.7.0
+2027-01-02T08:24:15.4604974Z + json5 2.2.3
+2027-01-02T08:24:15.4605296Z + jszip 3.10.2
+2027-01-02T08:24:15.4605616Z + kysely 0.29.9
+2027-01-02T08:24:15.4605957Z + linkedom 0.18.15
+2027-01-02T08:24:15.4606709Z + markdown-it-emoji 3.1.0
+2027-01-02T08:24:15.4607317Z + minimatch 10.2.6
+2027-01-02T08:24:15.4607695Z + music-metadata 12.8.5
+2027-01-02T08:24:15.4608101Z + node-edge-tts 1.2.12
+2027-01-02T08:24:15.4608454Z + npm 12.2.1
+2027-01-02T08:24:15.4608772Z + openai 7.68.0
+2027-01-02T08:24:15.4609105Z + p-limit 7.3.3
+2027-01-02T08:24:15.4609439Z + p-map 7.1.1
+2027-01-02T08:24:15.4609788Z + parse5 8.1.1
+2027-01-02T08:24:15.4610519Z + partial-json 0.1.7
+2027-01-02T08:24:15.4610901Z + pg 8.23.1
+2027-01-02T08:24:15.4611261Z + playwright-core 1.66.0
+2027-01-02T08:24:15.4611676Z + proxy-from-env 2.1.0
+2027-01-02T08:24:15.4612065Z + rastermill 0.4.2
+2027-01-02T08:24:15.4612409Z + semver 7.8.6
+2027-01-02T08:24:15.4612747Z + tslog 5.5.0
+2027-01-02T08:24:15.4613070Z + typebox 1.4.5
+2027-01-02T08:24:15.4613401Z + undici 8.14.1
+2027-01-02T08:24:15.4613732Z + web-push 3.6.7
+2027-01-02T08:24:15.4614109Z + web-tree-sitter 0.27.2
+2027-01-02T08:24:15.4614478Z + ws 8.23.4
+2027-01-02T08:24:15.4614789Z + yaml 2.9.1
+2027-01-02T08:24:15.4615253Z + zod 4.6.7
+2027-01-02T08:24:15.4615618Z + zod-to-json-schema 3.25.2
+2027-01-02T08:24:15.4615867Z 
+2027-01-02T08:24:15.4616060Z optionalDependencies:
+2027-01-02T08:24:15.4616527Z + @openclaw/beam-clean-linux-x64 0.3.2
+2027-01-02T08:24:15.4616982Z + sqlite-vec 0.1.9
+2027-01-02T08:24:15.4617184Z 
+2027-01-02T08:24:15.4617328Z devDependencies:
+2027-01-02T08:24:15.4617697Z + @babel/types 8.1.3
+2027-01-02T08:24:15.4618089Z + @copilotkit/aimock 1.48.1
+2027-01-02T08:24:15.4618493Z + @mdx-js/mdx 3.1.1
+2027-01-02T08:24:15.4618867Z + @mistralai/mistralai 3.5.0
+2027-01-02T08:24:15.4619317Z + @openclaw/crabline 0.2.4
+2027-01-02T08:24:15.4619997Z + @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
+2027-01-02T08:24:15.4621111Z + @openclaw/session-url-contract <- packages/session-url-contract
+2027-01-02T08:24:15.4621871Z + @opentelemetry/sdk-node 0.223.2
+2027-01-02T08:24:15.4622449Z + @pnpm/parse-overrides 1001.0.4
+2027-01-02T08:24:15.4622891Z + @shikijs/core 4.6.0
+2027-01-02T08:24:15.4623348Z + @shikijs/engine-javascript 4.6.0
+2027-01-02T08:24:15.4623855Z + @shikijs/engine-oniguruma 4.6.0
+2027-01-02T08:24:15.4624334Z + @sindresorhus/slugify 3.0.1
+2027-01-02T08:24:15.4624781Z + @types/express 5.0.6
+2027-01-02T08:24:15.4625212Z + @types/hosted-git-info 3.0.5
+2027-01-02T08:24:15.4625637Z + @types/jsdom 30.0.0
+2027-01-02T08:24:15.4626028Z + @types/markdown-it 14.2.0
+2027-01-02T08:24:15.4626429Z + @types/mdast 4.0.4
+2027-01-02T08:24:15.4626803Z + @types/node 26.6.11
+2027-01-02T08:24:15.4627197Z + @types/semver 7.8.0
+2027-01-02T08:24:15.4627665Z + @types/web-push 3.6.4
+2027-01-02T08:24:15.4628070Z + @types/ws 8.18.2
+2027-01-02T08:24:15.4628512Z + @vitest/browser-playwright 5.1.2
+2027-01-02T08:24:15.4628996Z + @vitest/coverage-v8 5.1.2
+2027-01-02T08:24:15.4629511Z + @zip.js/zip.js 2.28.0
+2027-01-02T08:24:15.4629956Z + acpx 0.28.0
+2027-01-02T08:24:15.4630691Z + ajv 8.20.0
+2027-01-02T08:24:15.4631099Z + apache-arrow 21.2.0
+2027-01-02T08:24:15.4631499Z + baileys 7.0.1
+2027-01-02T08:24:15.4631851Z + entities 9.0.0
+2027-01-02T08:24:15.4632237Z + fast-check 5.0.1
+2027-01-02T08:24:15.4632640Z + highlight.js 11.12.0
+2027-01-02T08:24:15.4633054Z + ipaddr.js 2.5.0
+2027-01-02T08:24:15.4633406Z + jscpd 5.4.3
+2027-01-02T08:24:15.4633760Z + jsdom 30.1.3
+2027-01-02T08:24:15.4634125Z + libdeflate 0.1.0
+2027-01-02T08:24:15.4634512Z + markdown-it 15.0.3
+2027-01-02T08:24:15.4634938Z + markdown-it-anchor 10.1.0
+2027-01-02T08:24:15.4635367Z + marked 18.3.0
+2027-01-02T08:24:15.4635725Z + minipass 7.1.3
+2027-01-02T08:24:15.4636127Z + nostr-tools 2.26.1
+2027-01-02T08:24:15.4636503Z + oxfmt 0.74.0
+2027-01-02T08:24:15.4637015Z + oxlint 1.89.0
+2027-01-02T08:24:15.4637440Z + oxlint-tsgolint 7.0.2005
+2027-01-02T08:24:15.4637855Z + pako 3.0.3
+2027-01-02T08:24:15.4638244Z + playwright 1.66.0
+2027-01-02T08:24:15.4638628Z + postcss 8.5.33
+2027-01-02T08:24:15.4639079Z + postcss-selector-parser 7.2.1
+2027-01-02T08:24:15.4639554Z + qrcode 1.5.4
+2027-01-02T08:24:15.4639903Z + shiki 4.6.0
+2027-01-02T08:24:15.4640282Z + signal-utils 0.21.1
+2027-01-02T08:24:15.4641060Z + sigstore 5.0.1
+2027-01-02T08:24:15.4641634Z + string-width 8.3.0
+2027-01-02T08:24:15.4642043Z + stylelint 18.2.0
+2027-01-02T08:24:15.4642532Z + stylelint-config-recommended 19.1.0
+2027-01-02T08:24:15.4643013Z + tar 8.1.12
+2027-01-02T08:24:15.4643374Z + tinyglobby 0.2.17
+2027-01-02T08:24:15.4643778Z + tree-sitter-bash 0.25.1
+2027-01-02T08:24:15.4644185Z + tsdown 0.23.4
+2027-01-02T08:24:15.4644616Z + tsrs 0.18.0-ts7.1.0-dev.20260929
+2027-01-02T08:24:15.4645037Z + tsx 4.23.15
+2027-01-02T08:24:15.4645460Z + typescript 7.1.0-dev.20261028.1
+2027-01-02T08:24:15.4645881Z + unrun 0.3.1
+2027-01-02T08:24:15.4646206Z + vite 8.3.7
+2027-01-02T08:24:15.4646535Z + vitest 5.1.2
+2027-01-02T08:24:15.4646745Z 
+2027-01-02T08:24:15.5076668Z Done in 31.1s using pnpm v12.15.0
+2027-01-02T08:24:15.6242347Z ##[group]Run mkdir -p /tmp/proof-driver
+2027-01-02T08:24:15.6243619Z [36;1mmkdir -p /tmp/proof-driver[0m
+2027-01-02T08:24:15.6244092Z [36;1mcat > /tmp/proof-driver/seed.mts <<'SEED_EOF'[0m
+2027-01-02T08:24:15.6244643Z [36;1mimport fs from "node:fs";[0m
+2027-01-02T08:24:15.6245204Z [36;1mimport path from "node:path";[0m
+2027-01-02T08:24:15.6245715Z [36;1m[0m
+2027-01-02T08:24:15.6246304Z [36;1mconst [checkout, home, stateDir, pluginId] = process.argv.slice(2);[0m
+2027-01-02T08:24:15.6247499Z [36;1mconst env: NodeJS.ProcessEnv = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir };[0m
+2027-01-02T08:24:15.6248471Z [36;1mdelete env.OPENCLAW_PROFILE;[0m
+2027-01-02T08:24:15.6249015Z [36;1mdelete env.OPENCLAW_CONFIG_PATH;[0m
+2027-01-02T08:24:15.6249504Z [36;1mdelete env.OPENCLAW_CONTAINER_HINT;[0m
+2027-01-02T08:24:15.6249909Z [36;1m[0m
+2027-01-02T08:24:15.6250514Z [36;1mfs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });[0m
+2027-01-02T08:24:15.6251160Z [36;1mconst workspace = path.join(stateDir, "workspace");[0m
+2027-01-02T08:24:15.6251879Z [36;1mfs.mkdirSync(workspace, { recursive: true, mode: 0o700 });[0m
+2027-01-02T08:24:15.6252662Z [36;1mconst packageDir = path.join(stateDir, "extensions", pluginId);[0m
+2027-01-02T08:24:15.6253543Z [36;1mconst staleHostDir = path.join(packageDir, "node_modules", "openclaw");[0m
+2027-01-02T08:24:15.6254392Z [36;1mfs.mkdirSync(staleHostDir, { recursive: true, mode: 0o700 });[0m
+2027-01-02T08:24:15.6255014Z [36;1mfs.writeFileSync([0m
+2027-01-02T08:24:15.6255473Z [36;1m  path.join(packageDir, "package.json"),[0m
+2027-01-02T08:24:15.6255921Z [36;1m  JSON.stringify([0m
+2027-01-02T08:24:15.6256233Z [36;1m    {[0m
+2027-01-02T08:24:15.6256541Z [36;1m      name: `@clawemail/${pluginId}`,[0m
+2027-01-02T08:24:15.6256945Z [36;1m      version: "2026.7.1",[0m
+2027-01-02T08:24:15.6257381Z [36;1m      peerDependencies: { openclaw: ">=2026.7.1" },[0m
+2027-01-02T08:24:15.6257988Z [36;1m      openclaw: { extensions: ["./index.js"] },[0m
+2027-01-02T08:24:15.6258479Z [36;1m    },[0m
+2027-01-02T08:24:15.6258791Z [36;1m    null,[0m
+2027-01-02T08:24:15.6259107Z [36;1m    2,[0m
+2027-01-02T08:24:15.6259413Z [36;1m  ) + "\n",[0m
+2027-01-02T08:24:15.6259734Z [36;1m);[0m
+2027-01-02T08:24:15.6260311Z [36;1mfs.writeFileSync(path.join(packageDir, "index.js"), "export default {};\n");[0m
+2027-01-02T08:24:15.6261186Z [36;1mfs.writeFileSync([0m
+2027-01-02T08:24:15.6261672Z [36;1m  path.join(packageDir, "openclaw.plugin.json"),[0m
+2027-01-02T08:24:15.6262387Z [36;1m  JSON.stringify({ id: pluginId, configSchema: { type: "object" } }, null, 2) + "\n",[0m
+2027-01-02T08:24:15.6262997Z [36;1m);[0m
+2027-01-02T08:24:15.6263263Z [36;1mfs.writeFileSync([0m
+2027-01-02T08:24:15.6263721Z [36;1m  path.join(staleHostDir, "package.json"),[0m
+2027-01-02T08:24:15.6264470Z [36;1m  JSON.stringify({ name: "openclaw", version: "2026.7.1-beta.2" }, null, 2) + "\n",[0m
+2027-01-02T08:24:15.6265161Z [36;1m);[0m
+2027-01-02T08:24:15.6265489Z [36;1mfs.writeFileSync([0m
+2027-01-02T08:24:15.6265933Z [36;1m  path.join(stateDir, "openclaw.json"),[0m
+2027-01-02T08:24:15.6266448Z [36;1m  JSON.stringify([0m
+2027-01-02T08:24:15.6266812Z [36;1m    {[0m
+2027-01-02T08:24:15.6267157Z [36;1m      gateway: { mode: "local" },[0m
+2027-01-02T08:24:15.6267804Z [36;1m      agents: {[0m
+2027-01-02T08:24:15.6268130Z [36;1m        ownership: "explicit",[0m
+2027-01-02T08:24:15.6268590Z [36;1m        defaults: { systemAgent: { agentId: "main" } },[0m
+2027-01-02T08:24:15.6269077Z [36;1m        entries: { main: { workspace } },[0m
+2027-01-02T08:24:15.6269498Z [36;1m      },[0m
+2027-01-02T08:24:15.6269818Z [36;1m    },[0m
+2027-01-02T08:24:15.6270126Z [36;1m    null,[0m
+2027-01-02T08:24:15.6270617Z [36;1m    2,[0m
+2027-01-02T08:24:15.6270988Z [36;1m  ) + "\n",[0m
+2027-01-02T08:24:15.6271312Z [36;1m);[0m
+2027-01-02T08:24:15.6271607Z [36;1m[0m
+2027-01-02T08:24:15.6272026Z [36;1mconst { seedInstalledPluginIndex } = await import([0m
+2027-01-02T08:24:15.6273040Z [36;1m  path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")[0m
+2027-01-02T08:24:15.6273741Z [36;1m);[0m
+2027-01-02T08:24:15.6274071Z [36;1mawait seedInstalledPluginIndex([0m
+2027-01-02T08:24:15.6274617Z [36;1m  { [pluginId]: { source: "clawhub", installPath: packageDir } },[0m
+2027-01-02T08:24:15.6275185Z [36;1m  { stateDir, env, candidates: [] },[0m
+2027-01-02T08:24:15.6275620Z [36;1m);[0m
+2027-01-02T08:24:15.6276142Z [36;1mconsole.log(JSON.stringify({ stateDir, packageDir, staleHostDir }));[0m
+2027-01-02T08:24:15.6276809Z [36;1mSEED_EOF[0m
+2027-01-02T08:24:15.6277231Z [36;1mcat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'[0m
+2027-01-02T08:24:15.6277843Z [36;1mimport { spawnSync } from "node:child_process";[0m
+2027-01-02T08:24:15.6278390Z [36;1mimport fs from "node:fs";[0m
+2027-01-02T08:24:15.6278842Z [36;1mimport path from "node:path";[0m
+2027-01-02T08:24:15.6279266Z [36;1m[0m
+2027-01-02T08:24:15.6279593Z [36;1mprocess.umask(0o022);[0m
+2027-01-02T08:24:15.6279926Z [36;1m[0m
+2027-01-02T08:24:15.6280591Z [36;1mconst [label, treeDir, nodeBin, seedScript, checkoutDir] = process.argv.slice(2);[0m
+2027-01-02T08:24:15.6281639Z [36;1mconst buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));[0m
+2027-01-02T08:24:15.6282626Z [36;1mconst entry = path.join(treeDir, "dist", "entry.js");[0m
+2027-01-02T08:24:15.6283272Z [36;1mconst hostRoot = fs.realpathSync(checkoutDir);[0m
+2027-01-02T08:24:15.6283796Z [36;1mconsole.log([0m
+2027-01-02T08:24:15.6284934Z [36;1m  `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} hostRoot=${hostRoot} #####`,[0m
+2027-01-02T08:24:15.6286063Z [36;1m);[0m
+2027-01-02T08:24:15.6286311Z [36;1m[0m
+2027-01-02T08:24:15.6286587Z [36;1mfunction normalizeText(s) {[0m
+2027-01-02T08:24:15.6286951Z [36;1m  return (s || "")[0m
+2027-01-02T08:24:15.6287361Z [36;1m    .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")[0m
+2027-01-02T08:24:15.6287834Z [36;1m    .replace(/\s+/g, " ")[0m
+2027-01-02T08:24:15.6288241Z [36;1m    .trim();[0m
+2027-01-02T08:24:15.6288573Z [36;1m}[0m
+2027-01-02T08:24:15.6288863Z [36;1m[0m
+2027-01-02T08:24:15.6289180Z [36;1mfunction makeHome(tag) {[0m
+2027-01-02T08:24:15.6289666Z [36;1m  const root = fs.realpathSync.native([0m
+2027-01-02T08:24:15.6290484Z [36;1m    fs.mkdtempSync(path.join("/tmp", `oc-237284-${label}-${tag}-`)),[0m
+2027-01-02T08:24:15.6291114Z [36;1m  );[0m
+2027-01-02T08:24:15.6291451Z [36;1m  fs.chmodSync(root, 0o755);[0m
+2027-01-02T08:24:15.6291878Z [36;1m  const home = path.join(root, "home");[0m
+2027-01-02T08:24:15.6292317Z [36;1m  fs.mkdirSync(home, { mode: 0o700 });[0m
+2027-01-02T08:24:15.6292719Z [36;1m  return { root, home };[0m
+2027-01-02T08:24:15.6293052Z [36;1m}[0m
+2027-01-02T08:24:15.6293319Z [36;1m[0m
+2027-01-02T08:24:15.6293768Z [36;1mfunction seedState(home, stateDir, pluginId = "email") {[0m
+2027-01-02T08:24:15.6294382Z [36;1m  const r = spawnSync([0m
+2027-01-02T08:24:15.6294789Z [36;1m    nodeBin,[0m
+2027-01-02T08:24:15.6295129Z [36;1m    [[0m
+2027-01-02T08:24:15.6295449Z [36;1m      "--import",[0m
+2027-01-02T08:24:15.6295909Z [36;1m      path.join(checkoutDir, "scripts/tsx.mjs"),[0m
+2027-01-02T08:24:15.6296617Z [36;1m      seedScript,[0m
+2027-01-02T08:24:15.6296997Z [36;1m      checkoutDir,[0m
+2027-01-02T08:24:15.6297370Z [36;1m      home,[0m
+2027-01-02T08:24:15.6297686Z [36;1m      stateDir,[0m
+2027-01-02T08:24:15.6297989Z [36;1m      pluginId,[0m
+2027-01-02T08:24:15.6298286Z [36;1m    ],[0m
+2027-01-02T08:24:15.6298543Z [36;1m    {[0m
+2027-01-02T08:24:15.6298818Z [36;1m      encoding: "utf8",[0m
+2027-01-02T08:24:15.6299158Z [36;1m      timeout: 120000,[0m
+2027-01-02T08:24:15.6299536Z [36;1m      cwd: checkoutDir,[0m
+2027-01-02T08:24:15.6300170Z [36;1m      env: { PATH: process.env.PATH, HOME: home, LANG: "C.UTF-8", TERM: "dumb" },[0m
+2027-01-02T08:24:15.6301003Z [36;1m    },[0m
+2027-01-02T08:24:15.6301480Z [36;1m  );[0m
+2027-01-02T08:24:15.6301805Z [36;1m  if (r.status !== 0) {[0m
+2027-01-02T08:24:15.6302312Z [36;1m    console.error("SEED FAILED:", r.stderr, r.stdout);[0m
+2027-01-02T08:24:15.6302874Z [36;1m    process.exit(1);[0m
+2027-01-02T08:24:15.6303267Z [36;1m  }[0m
+2027-01-02T08:24:15.6303713Z [36;1m  return JSON.parse(r.stdout.trim().split("\n").pop());[0m
+2027-01-02T08:24:15.6304205Z [36;1m}[0m
+2027-01-02T08:24:15.6304453Z [36;1m[0m
+2027-01-02T08:24:15.6304729Z [36;1mfunction seedProfiles(tag) {[0m
+2027-01-02T08:24:15.6305130Z [36;1m  const { root, home } = makeHome(tag);[0m
+2027-01-02T08:24:15.6305676Z [36;1m  const defaultDir = path.join(home, ".openclaw");[0m
+2027-01-02T08:24:15.6306322Z [36;1m  const workDir = path.join(home, ".openclaw-work");[0m
+2027-01-02T08:24:15.6306938Z [36;1m  const def = seedState(home, defaultDir);[0m
+2027-01-02T08:24:15.6307490Z [36;1m  const work = seedState(home, workDir);[0m
+2027-01-02T08:24:15.6307975Z [36;1m  return {[0m
+2027-01-02T08:24:15.6308313Z [36;1m    root,[0m
+2027-01-02T08:24:15.6308638Z [36;1m    home,[0m
+2027-01-02T08:24:15.6308968Z [36;1m    defaultDir,[0m
+2027-01-02T08:24:15.6309328Z [36;1m    workDir,[0m
+2027-01-02T08:24:15.6309738Z [36;1m    defaultPackageDir: def.packageDir,[0m
+2027-01-02T08:24:15.6310196Z [36;1m    workPackageDir: work.packageDir,[0m
+2027-01-02T08:24:15.6310760Z [36;1m  };[0m
+2027-01-02T08:24:15.6311009Z [36;1m}[0m
+2027-01-02T08:24:15.6311251Z [36;1m[0m
+2027-01-02T08:24:15.6311514Z [36;1mfunction seedDotenv(tag) {[0m
+2027-01-02T08:24:15.6311953Z [36;1m  const { root, home } = makeHome(tag);[0m
+2027-01-02T08:24:15.6312530Z [36;1m  const homeState = path.join(home, ".openclaw");[0m
+2027-01-02T08:24:15.6313175Z [36;1m  const customState = path.join(home, "custom-state");[0m
+2027-01-02T08:24:15.6313807Z [36;1m  const homeSeed = seedState(home, homeState);[0m
+2027-01-02T08:24:15.6314414Z [36;1m  const customSeed = seedState(home, customState);[0m
+2027-01-02T08:24:15.6315262Z [36;1m  fs.writeFileSync(path.join(homeState, ".env"), `OPENCLAW_STATE_DIR=${customState}\n`);[0m
+2027-01-02T08:24:15.6316021Z [36;1m  return {[0m
+2027-01-02T08:24:15.6316294Z [36;1m    root,[0m
+2027-01-02T08:24:15.6316568Z [36;1m    home,[0m
+2027-01-02T08:24:15.6316852Z [36;1m    homeState,[0m
+2027-01-02T08:24:15.6317150Z [36;1m    customState,[0m
+2027-01-02T08:24:15.6317512Z [36;1m    homePackageDir: homeSeed.packageDir,[0m
+2027-01-02T08:24:15.6318047Z [36;1m    customPackageDir: customSeed.packageDir,[0m
+2027-01-02T08:24:15.6318545Z [36;1m  };[0m
+2027-01-02T08:24:15.6318844Z [36;1m}[0m
+2027-01-02T08:24:15.6319131Z [36;1m[0m
+2027-01-02T08:24:15.6319498Z [36;1mfunction runCli(home, args, extraEnv = {}) {[0m
+2027-01-02T08:24:15.6319996Z [36;1m  const env = {[0m
+2027-01-02T08:24:15.6320859Z [36;1m    PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",[0m
+2027-01-02T08:24:15.6321659Z [36;1m    HOME: home,[0m
+2027-01-02T08:24:15.6322030Z [36;1m    LANG: "C.UTF-8",[0m
+2027-01-02T08:24:15.6322404Z [36;1m    TERM: "dumb",[0m
+2027-01-02T08:24:15.6322720Z [36;1m    ...extraEnv,[0m
+2027-01-02T08:24:15.6323016Z [36;1m  };[0m
+2027-01-02T08:24:15.6323358Z [36;1m  const r = spawnSync(nodeBin, [entry, ...args], {[0m
+2027-01-02T08:24:15.6324013Z [36;1m    encoding: "utf8",[0m
+2027-01-02T08:24:15.6324411Z [36;1m    timeout: 240000,[0m
+2027-01-02T08:24:15.6324792Z [36;1m    input: "",[0m
+2027-01-02T08:24:15.6325137Z [36;1m    env,[0m
+2027-01-02T08:24:15.6325454Z [36;1m  });[0m
+2027-01-02T08:24:15.6325913Z [36;1m  return { ...r, args: `node dist/entry.js ${args.join(" ")}` };[0m
+2027-01-02T08:24:15.6326512Z [36;1m}[0m
+2027-01-02T08:24:15.6326710Z [36;1m[0m
+2027-01-02T08:24:15.6326909Z [36;1mfunction linkState(packageDir) {[0m
+2027-01-02T08:24:15.6327293Z [36;1m  const linkPath = path.join(packageDir, "node_modules", "openclaw");[0m
+2027-01-02T08:24:15.6327667Z [36;1m  let lstat = null;[0m
+2027-01-02T08:24:15.6328016Z [36;1m  try {[0m
+2027-01-02T08:24:15.6328235Z [36;1m    lstat = fs.lstatSync(linkPath);[0m
+2027-01-02T08:24:15.6328511Z [36;1m  } catch {}[0m
+2027-01-02T08:24:15.6328716Z [36;1m  let real = null;[0m
+2027-01-02T08:24:15.6328928Z [36;1m  try {[0m
+2027-01-02T08:24:15.6329148Z [36;1m    real = fs.realpathSync(linkPath);[0m
+2027-01-02T08:24:15.6329420Z [36;1m  } catch {}[0m
+2027-01-02T08:24:15.6329634Z [36;1m  let readlink = null;[0m
+2027-01-02T08:24:15.6329861Z [36;1m  try {[0m
+2027-01-02T08:24:15.6330078Z [36;1m    readlink = fs.readlinkSync(linkPath);[0m
+2027-01-02T08:24:15.6330571Z [36;1m  } catch {}[0m
+2027-01-02T08:24:15.6330801Z [36;1m  return {[0m
+2027-01-02T08:24:15.6331017Z [36;1m    exists: Boolean(lstat),[0m
+2027-01-02T08:24:15.6331314Z [36;1m    isSymlink: Boolean(lstat?.isSymbolicLink()),[0m
+2027-01-02T08:24:15.6331619Z [36;1m    readlink,[0m
+2027-01-02T08:24:15.6331819Z [36;1m    real,[0m
+2027-01-02T08:24:15.6332044Z [36;1m    pointsToHost: real === hostRoot,[0m
+2027-01-02T08:24:15.6332308Z [36;1m  };[0m
+2027-01-02T08:24:15.6332485Z [36;1m}[0m
+2027-01-02T08:24:15.6332656Z [36;1m[0m
+2027-01-02T08:24:15.6332877Z [36;1mfunction extractPluginRegistryNote(out) {[0m
+2027-01-02T08:24:15.6333185Z [36;1m  const lines = out.split("\n");[0m
+2027-01-02T08:24:15.6333652Z [36;1m  const idx = lines.findIndex((line) => line.includes("Plugin registry") && /[─╮]/.test(line));[0m
+2027-01-02T08:24:15.6334115Z [36;1m  if (idx === -1) {[0m
+2027-01-02T08:24:15.6334351Z [36;1m    return null;[0m
+2027-01-02T08:24:15.6334565Z [36;1m  }[0m
+2027-01-02T08:24:15.6334758Z [36;1m  const block = [];[0m
+2027-01-02T08:24:15.6335019Z [36;1m  for (let i = idx; i < lines.length; i++) {[0m
+2027-01-02T08:24:15.6335324Z [36;1m    block.push(lines[i]);[0m
+2027-01-02T08:24:15.6335674Z [36;1m    if (i > idx && /[├└]/.test(lines[i]) && /[─╯]/.test(lines[i])) {[0m
+2027-01-02T08:24:15.6336026Z [36;1m      break;[0m
+2027-01-02T08:24:15.6336240Z [36;1m    }[0m
+2027-01-02T08:24:15.6336435Z [36;1m  }[0m
+2027-01-02T08:24:15.6336636Z [36;1m  return block.join("\n");[0m
+2027-01-02T08:24:15.6336882Z [36;1m}[0m
+2027-01-02T08:24:15.6337059Z [36;1m[0m
+2027-01-02T08:24:15.6337257Z [36;1mfunction extractHint(noteText) {[0m
+2027-01-02T08:24:15.6337565Z [36;1m  const norm = normalizeText(noteText);[0m
+2027-01-02T08:24:15.6337871Z [36;1m  const match = norm.match([0m
+2027-01-02T08:24:15.6338316Z [36;1m    /Repair with (env \S+ openclaw (?:.+? )?doctor --fix|openclaw (?:.+? )?doctor --fix) to relink/,[0m
+2027-01-02T08:24:15.6338755Z [36;1m  );[0m
+2027-01-02T08:24:15.6338967Z [36;1m  return match ? match[1] : null;[0m
+2027-01-02T08:24:15.6339220Z [36;1m}[0m
+2027-01-02T08:24:15.6339391Z [36;1m[0m
+2027-01-02T08:24:15.6339578Z [36;1mfunction envLabel(envExtra) {[0m
+2027-01-02T08:24:15.6339987Z [36;1m  const keys = Object.keys(envExtra).filter((key) => envExtra[key] !== undefined);[0m
+2027-01-02T08:24:15.6340781Z [36;1m  return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";[0m
+2027-01-02T08:24:15.6341194Z [36;1m}[0m
+2027-01-02T08:24:15.6341363Z [36;1m[0m
+2027-01-02T08:24:15.6341562Z [36;1mfunction parseHintCommand(hint) {[0m
+2027-01-02T08:24:15.6341849Z [36;1m  const envPrefix = {};[0m
+2027-01-02T08:24:15.6342234Z [36;1m  let rest = hint;[0m
+2027-01-02T08:24:15.6342476Z [36;1m  if (rest.startsWith("env ")) {[0m
+2027-01-02T08:24:15.6342745Z [36;1m    rest = rest.slice(4);[0m
+2027-01-02T08:24:15.6343027Z [36;1m    while (!rest.startsWith("openclaw ")) {[0m
+2027-01-02T08:24:15.6343414Z [36;1m      const match = rest.match(/^([A-Za-z_][A-Za-z0-9_]*)=(\S+)\s+/);[0m
+2027-01-02T08:24:15.6343769Z [36;1m      if (!match) {[0m
+2027-01-02T08:24:15.6343993Z [36;1m        break;[0m
+2027-01-02T08:24:15.6344199Z [36;1m      }[0m
+2027-01-02T08:24:15.6344423Z [36;1m      envPrefix[match[1]] = match[2];[0m
+2027-01-02T08:24:15.6344725Z [36;1m      rest = rest.slice(match[0].length);[0m
+2027-01-02T08:24:15.6344998Z [36;1m    }[0m
+2027-01-02T08:24:15.6345289Z [36;1m  }[0m
+2027-01-02T08:24:15.6345604Z [36;1m  return { envPrefix, args: rest.replace(/^openclaw\s+/, "").split(/\s+/) };[0m
+2027-01-02T08:24:15.6345987Z [36;1m}[0m
+2027-01-02T08:24:15.6346160Z [36;1m[0m
+2027-01-02T08:24:15.6346489Z [36;1mfunction assertReplay(label, scenario, fx, hint, cleanedProfile, replayEnv) {[0m
+2027-01-02T08:24:15.6347002Z [36;1m  const { envPrefix, args: replayArgs } = parseHintCommand(hint);[0m
+2027-01-02T08:24:15.6347528Z [36;1m  const replay = runCli(fx.home, [...replayArgs, "--non-interactive", "--no-color"], {[0m
+2027-01-02T08:24:15.6347949Z [36;1m    ...replayEnv,[0m
+2027-01-02T08:24:15.6348173Z [36;1m    ...envPrefix,[0m
+2027-01-02T08:24:15.6348438Z [36;1m    OPENCLAW_SERVICE_REPAIR_POLICY: "external",[0m
+2027-01-02T08:24:15.6348737Z [36;1m  });[0m
+2027-01-02T08:24:15.6348927Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6349276Z [36;1m    `$ (same shell) ${envLabel(replayEnv)}${hint} --non-interactive --no-color`,[0m
+2027-01-02T08:24:15.6349669Z [36;1m  );[0m
+2027-01-02T08:24:15.6349982Z [36;1m  console.log(`replayExit=${replay.status} signal=${replay.signal}`);[0m
+2027-01-02T08:24:15.6350647Z [36;1m  const defaultAfter = linkState(fx.defaultPackageDir);[0m
+2027-01-02T08:24:15.6351039Z [36;1m  const workAfter = linkState(fx.workPackageDir);[0m
+2027-01-02T08:24:15.6351573Z [36;1m  console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);[0m
+2027-01-02T08:24:15.6352182Z [36;1m  const cleaned = cleanedProfile === "default" ? defaultAfter : workAfter;[0m
+2027-01-02T08:24:15.6352685Z [36;1m  const other = cleanedProfile === "default" ? workAfter : defaultAfter;[0m
+2027-01-02T08:24:15.6353062Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6354009Z [36;1m    `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedProfile=${cleanedProfile} cleanedPointsToHost=${cleaned.pointsToHost} cleanedIsSymlink=${cleaned.isSymlink} otherPointsToHost=${other.pointsToHost} otherIsSymlink=${other.isSymlink}`,[0m
+2027-01-02T08:24:15.6354995Z [36;1m  );[0m
+2027-01-02T08:24:15.6355252Z [36;1m  if (!cleaned.pointsToHost || !cleaned.isSymlink) {[0m
+2027-01-02T08:24:15.6355764Z [36;1m    console.error(`FAIL: replay did not relink ${cleanedProfile} for ${scenario} on ${label}`);[0m
+2027-01-02T08:24:15.6356226Z [36;1m    process.exit(1);[0m
+2027-01-02T08:24:15.6356448Z [36;1m  }[0m
+2027-01-02T08:24:15.6356652Z [36;1m  if (other.pointsToHost) {[0m
+2027-01-02T08:24:15.6357096Z [36;1m    console.error(`FAIL: replay also relinked the other profile for ${scenario} on ${label}`);[0m
+2027-01-02T08:24:15.6357551Z [36;1m    process.exit(1);[0m
+2027-01-02T08:24:15.6357770Z [36;1m  }[0m
+2027-01-02T08:24:15.6357947Z [36;1m}[0m
+2027-01-02T08:24:15.6358119Z [36;1m[0m
+2027-01-02T08:24:15.6358328Z [36;1mfunction runProfilesScenario(cfg) {[0m
+2027-01-02T08:24:15.6358633Z [36;1m  const fx = seedProfiles(cfg.id);[0m
+2027-01-02T08:24:15.6358993Z [36;1m  const beforeDefault = linkState(fx.defaultPackageDir);[0m
+2027-01-02T08:24:15.6359398Z [36;1m  const beforeWork = linkState(fx.workPackageDir);[0m
+2027-01-02T08:24:15.6359821Z [36;1m  console.log(`\n----- SCENARIO ${cfg.id} PREVIEW (${label}) -----`);[0m
+2027-01-02T08:24:15.6360317Z [36;1m  console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}${cfg.args.join(" ")}`);[0m
+2027-01-02T08:24:15.6361266Z [36;1m  const r = runCli(fx.home, cfg.args, cfg.env);[0m
+2027-01-02T08:24:15.6361642Z [36;1m  console.log(`exit=${r.status} signal=${r.signal}`);[0m
+2027-01-02T08:24:15.6362067Z [36;1m  const out = (r.stdout || "").replaceAll(fx.home, "<ISOLATED_HOME>");[0m
+2027-01-02T08:24:15.6362481Z [36;1m  const note = extractPluginRegistryNote(out);[0m
+2027-01-02T08:24:15.6362930Z [36;1m  console.log("[Plugin registry note verbatim, isolated home path replaced]");[0m
+2027-01-02T08:24:15.6363417Z [36;1m  console.log(note ?? "[Plugin registry note not found]");[0m
+2027-01-02T08:24:15.6363803Z [36;1m  const hint = note ? extractHint(note) : null;[0m
+2027-01-02T08:24:15.6364259Z [36;1m  const expectedHint = cfg.hints[label];[0m
+2027-01-02T08:24:15.6364556Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6365143Z [36;1m    `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,[0m
+2027-01-02T08:24:15.6365762Z [36;1m  );[0m
+2027-01-02T08:24:15.6366192Z [36;1m  console.log(`LINK BEFORE: default=${JSON.stringify(beforeDefault)} work=${JSON.stringify(beforeWork)}`);[0m
+2027-01-02T08:24:15.6366717Z [36;1m  if (hint !== expectedHint) {[0m
+2027-01-02T08:24:15.6367087Z [36;1m    console.error(`FAIL: hint mismatch for ${cfg.id} on ${label}`);[0m
+2027-01-02T08:24:15.6367465Z [36;1m    process.exit(1);[0m
+2027-01-02T08:24:15.6367693Z [36;1m  }[0m
+2027-01-02T08:24:15.6368043Z [36;1m  assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.replayEnv ?? cfg.env);[0m
+2027-01-02T08:24:15.6368535Z [36;1m  fs.rmSync(fx.root, { recursive: true, force: true });[0m
+2027-01-02T08:24:15.6368861Z [36;1m}[0m
+2027-01-02T08:24:15.6369040Z [36;1m[0m
+2027-01-02T08:24:15.6369247Z [36;1mfunction runDotenvScenario() {[0m
+2027-01-02T08:24:15.6369585Z [36;1m  const fx = seedDotenv("dotenv-state-dir");[0m
+2027-01-02T08:24:15.6369966Z [36;1m  const homeBefore = linkState(fx.homePackageDir);[0m
+2027-01-02T08:24:15.6370587Z [36;1m  const customBefore = linkState(fx.customPackageDir);[0m
+2027-01-02T08:24:15.6371111Z [36;1m  console.log(`\n----- SCENARIO dotenv-state-dir PREVIEW (${label}) -----`);[0m
+2027-01-02T08:24:15.6371737Z [36;1m  console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color`);[0m
+2027-01-02T08:24:15.6372427Z [36;1m  console.log(`# ~/.openclaw/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-state`);[0m
+2027-01-02T08:24:15.6372990Z [36;1m  const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {[0m
+2027-01-02T08:24:15.6373385Z [36;1m    OPENCLAW_PROFILE: "default",[0m
+2027-01-02T08:24:15.6373655Z [36;1m  });[0m
+2027-01-02T08:24:15.6373912Z [36;1m  console.log(`exit=${r.status} signal=${r.signal}`);[0m
+2027-01-02T08:24:15.6374338Z [36;1m  const out = (r.stdout || "").replaceAll(fx.home, "<ISOLATED_HOME>");[0m
+2027-01-02T08:24:15.6374753Z [36;1m  const note = extractPluginRegistryNote(out);[0m
+2027-01-02T08:24:15.6375207Z [36;1m  console.log("[Plugin registry note verbatim, isolated home path replaced]");[0m
+2027-01-02T08:24:15.6375713Z [36;1m  console.log(note ?? "[Plugin registry note not found]");[0m
+2027-01-02T08:24:15.6376093Z [36;1m  const hint = note ? extractHint(note) : null;[0m
+2027-01-02T08:24:15.6376443Z [36;1m  const expectedHint = "openclaw doctor --fix";[0m
+2027-01-02T08:24:15.6376754Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6377334Z [36;1m    `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,[0m
+2027-01-02T08:24:15.6377952Z [36;1m  );[0m
+2027-01-02T08:24:15.6378149Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6378599Z [36;1m    `LINK BEFORE: homeFallback=${JSON.stringify(homeBefore)} dotenvState=${JSON.stringify(customBefore)}`,[0m
+2027-01-02T08:24:15.6379105Z [36;1m  );[0m
+2027-01-02T08:24:15.6379314Z [36;1m  if (hint !== expectedHint) {[0m
+2027-01-02T08:24:15.6379846Z [36;1m    console.error(`FAIL: dotenv scenario hint should be bare on ${label}`);[0m
+2027-01-02T08:24:15.6380252Z [36;1m    process.exit(1);[0m
+2027-01-02T08:24:15.6380828Z [36;1m  }[0m
+2027-01-02T08:24:15.6381467Z [36;1m  const replay = runCli(fx.home, ["doctor", "--fix", "--non-interactive", "--no-color"], {[0m
+2027-01-02T08:24:15.6382238Z [36;1m    OPENCLAW_PROFILE: "default",[0m
+2027-01-02T08:24:15.6382564Z [36;1m    OPENCLAW_SERVICE_REPAIR_POLICY: "external",[0m
+2027-01-02T08:24:15.6382862Z [36;1m  });[0m
+2027-01-02T08:24:15.6383297Z [36;1m  console.log(`$ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color`);[0m
+2027-01-02T08:24:15.6384072Z [36;1m  console.log(`replayExit=${replay.status} signal=${replay.signal}`);[0m
+2027-01-02T08:24:15.6384532Z [36;1m  const homeAfter = linkState(fx.homePackageDir);[0m
+2027-01-02T08:24:15.6384919Z [36;1m  const customAfter = linkState(fx.customPackageDir);[0m
+2027-01-02T08:24:15.6385251Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6385690Z [36;1m    `LINK AFTER: homeFallback=${JSON.stringify(homeAfter)} dotenvState=${JSON.stringify(customAfter)}`,[0m
+2027-01-02T08:24:15.6386167Z [36;1m  );[0m
+2027-01-02T08:24:15.6386359Z [36;1m  console.log([0m
+2027-01-02T08:24:15.6387244Z [36;1m    `ASSERTIONS replay: dotenvStatePointsToHost=${customAfter.pointsToHost} dotenvStateIsSymlink=${customAfter.isSymlink} homeFallbackPointsToHost=${homeAfter.pointsToHost} homeFallbackIsSymlink=${homeAfter.isSymlink}`,[0m
+2027-01-02T08:24:15.6388185Z [36;1m  );[0m
+2027-01-02T08:24:15.6388557Z [36;1m  if (!customAfter.pointsToHost || !customAfter.isSymlink || homeAfter.pointsToHost) {[0m
+2027-01-02T08:24:15.6389184Z [36;1m    console.error(`FAIL: dotenv replay did not repair the diagnosed state root on ${label}`);[0m
+2027-01-02T08:24:15.6389651Z [36;1m    process.exit(1);[0m
+2027-01-02T08:24:15.6389888Z [36;1m  }[0m
+2027-01-02T08:24:15.6390157Z [36;1m  fs.rmSync(fx.root, { recursive: true, force: true });[0m
+2027-01-02T08:24:15.6390686Z [36;1m}[0m
+2027-01-02T08:24:15.6390873Z [36;1m[0m
+2027-01-02T08:24:15.6391184Z [36;1mconst scopedDefault = "openclaw --profile default doctor --fix";[0m
+2027-01-02T08:24:15.6391651Z [36;1mconst scopedWork = "openclaw --profile work doctor --fix";[0m
+2027-01-02T08:24:15.6392110Z [36;1mconst envWork = "env OPENCLAW_PROFILE=work openclaw doctor --fix";[0m
+2027-01-02T08:24:15.6392509Z [36;1mconst bare = "openclaw doctor --fix";[0m
+2027-01-02T08:24:15.6392782Z [36;1m[0m
+2027-01-02T08:24:15.6392976Z [36;1mrunProfilesScenario({[0m
+2027-01-02T08:24:15.6393257Z [36;1m  id: "explicit-default-ambient-work",[0m
+2027-01-02T08:24:15.6393573Z [36;1m  env: { OPENCLAW_PROFILE: "work" },[0m
+2027-01-02T08:24:15.6393978Z [36;1m  args: ["--profile", "default", "doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T08:24:15.6394422Z [36;1m  hints: { HEAD: scopedDefault, BASE: bare },[0m
+2027-01-02T08:24:15.6394757Z [36;1m  cleaned: { HEAD: "default", BASE: "work" },[0m
+2027-01-02T08:24:15.6395044Z [36;1m});[0m
+2027-01-02T08:24:15.6395246Z [36;1mrunProfilesScenario({[0m
+2027-01-02T08:24:15.6395513Z [36;1m  id: "inherited-default-no-flag",[0m
+2027-01-02T08:24:15.6395821Z [36;1m  env: { OPENCLAW_PROFILE: "default" },[0m
+2027-01-02T08:24:15.6396160Z [36;1m  args: ["doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T08:24:15.6396499Z [36;1m  hints: { HEAD: bare, BASE: bare },[0m
+2027-01-02T08:24:15.6396827Z [36;1m  cleaned: { HEAD: "default", BASE: "default" },[0m
+2027-01-02T08:24:15.6397120Z [36;1m});[0m
+2027-01-02T08:24:15.6397325Z [36;1mrunProfilesScenario({[0m
+2027-01-02T08:24:15.6397588Z [36;1m  id: "env-work-invocation-only",[0m
+2027-01-02T08:24:15.6397885Z [36;1m  env: { OPENCLAW_PROFILE: "work" },[0m
+2027-01-02T08:24:15.6398161Z [36;1m  replayEnv: {},[0m
+2027-01-02T08:24:15.6398443Z [36;1m  args: ["doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T08:24:15.6398796Z [36;1m  hints: { HEAD: envWork, BASE: scopedWork },[0m
+2027-01-02T08:24:15.6399272Z [36;1m  cleaned: { HEAD: "work", BASE: "work" },[0m
+2027-01-02T08:24:15.6399556Z [36;1m});[0m
+2027-01-02T08:24:15.6399759Z [36;1mrunProfilesScenario({[0m
+2027-01-02T08:24:15.6400018Z [36;1m  id: "inherited-work-exported",[0m
+2027-01-02T08:24:15.6400310Z [36;1m  env: { OPENCLAW_PROFILE: "work" },[0m
+2027-01-02T08:24:15.6400896Z [36;1m  args: ["doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T08:24:15.6401273Z [36;1m  hints: { HEAD: envWork, BASE: scopedWork },[0m
+2027-01-02T08:24:15.6401594Z [36;1m  cleaned: { HEAD: "work", BASE: "work" },[0m
+2027-01-02T08:24:15.6401870Z [36;1m});[0m
+2027-01-02T08:24:15.6402069Z [36;1mrunProfilesScenario({[0m
+2027-01-02T08:24:15.6402460Z [36;1m  id: "unscoped-no-profile",[0m
+2027-01-02T08:24:15.6402724Z [36;1m  env: {},[0m
+2027-01-02T08:24:15.6402982Z [36;1m  args: ["doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T08:24:15.6403309Z [36;1m  hints: { HEAD: bare, BASE: bare },[0m
+2027-01-02T08:24:15.6403633Z [36;1m  cleaned: { HEAD: "default", BASE: "default" },[0m
+2027-01-02T08:24:15.6403925Z [36;1m});[0m
+2027-01-02T08:24:15.6404120Z [36;1mrunProfilesScenario({[0m
+2027-01-02T08:24:15.6404378Z [36;1m  id: "explicit-work-no-ambient",[0m
+2027-01-02T08:24:15.6404648Z [36;1m  env: {},[0m
+2027-01-02T08:24:15.6404957Z [36;1m  args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T08:24:15.6405385Z [36;1m  hints: { HEAD: scopedWork, BASE: scopedWork },[0m
+2027-01-02T08:24:15.6405797Z [36;1m  cleaned: { HEAD: "work", BASE: "work" },[0m
+2027-01-02T08:24:15.6406073Z [36;1m});[0m
+2027-01-02T08:24:15.6406275Z [36;1mrunDotenvScenario();[0m
+2027-01-02T08:24:15.6406509Z [36;1m[0m
+2027-01-02T08:24:15.6406727Z [36;1mconsole.log("ALL ASSERTIONS PASSED");[0m
+2027-01-02T08:24:15.6407015Z [36;1mPROOF_EOF[0m
+2027-01-02T08:24:15.6407276Z [36;1mnode --check /tmp/proof-driver/proof.mjs[0m
+2027-01-02T08:24:15.6452215Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:24:15.6452573Z ##[endgroup]
+2027-01-02T08:24:15.7669605Z ##[group]Run set -euo pipefail
+2027-01-02T08:24:15.7669993Z [36;1mset -euo pipefail[0m
+2027-01-02T08:24:15.7670270Z [36;1mcd src[0m
+2027-01-02T08:24:15.7670667Z [36;1mrm -rf dist[0m
+2027-01-02T08:24:15.7671056Z [36;1mgit checkout -f --detach da52422bce50f9c3c20711679865079267188a64[0m
+2027-01-02T08:24:15.7671656Z [36;1mtest "$(git rev-parse HEAD)" = "da52422bce50f9c3c20711679865079267188a64"[0m
+2027-01-02T08:24:15.7672153Z [36;1mtest -z "$(git status --porcelain)"[0m
+2027-01-02T08:24:15.7672540Z [36;1mexport OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1[0m
+2027-01-02T08:24:15.7672938Z [36;1mexport OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0[0m
+2027-01-02T08:24:15.7673295Z [36;1mexport OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120[0m
+2027-01-02T08:24:15.7673592Z [36;1munset GIT_COMMIT[0m
+2027-01-02T08:24:15.7673946Z [36;1mnode --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup[0m
+2027-01-02T08:24:15.7674397Z [36;1mnode scripts/copy-bundled-plugin-metadata.mjs[0m
+2027-01-02T08:24:15.7674754Z [36;1mcat dist/build-info.json[0m
+2027-01-02T08:24:15.7675440Z [36;1mnode -e 'const b=require("./dist/build-info.json"); if(b.commit!=="da52422bce50f9c3c20711679865079267188a64") throw new Error("build-info commit mismatch: "+b.commit)'[0m
+2027-01-02T08:24:15.7719856Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:24:15.7720200Z ##[endgroup]
+2027-01-02T08:24:16.4034041Z HEAD is now at da52422bc refactor(ui): let the chat plus-menu subview own its header and divider (#239072)
+2027-01-02T08:24:24.8581677Z [build-all] runtime:scripts:check
+2027-01-02T08:24:28.6787606Z [build-all] runtime:scripts:check done in 3.82s
+2027-01-02T08:24:28.6788366Z [build-all] protocol-validators
+2027-01-02T08:24:28.7418526Z [build-all] protocol-validators done in 63ms
+2027-01-02T08:24:28.7419187Z [build-all] tsdown
+2027-01-02T08:24:36.0710780Z [tsdown-build] invocation 1/2 finished in 1.0s
+2027-01-02T08:25:06.0809100Z [tsdown-build] still running pid=2781; no output for 30s
+2027-01-02T08:25:10.1432861Z extensions/browser/src/browser/page-function-runtime.ts (12:31) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+2027-01-02T08:25:10.1436635Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m extensions/browser/src/browser/page-function-runtime.ts:12:32 [38;5;246m][0m
+2027-01-02T08:25:10.1437401Z     [38;5;246m│[0m
+2027-01-02T08:25:10.1442331Z  [38;5;246m12 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mk[0m[38;5;249mn[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m"[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m;[0m[38;5;249m\[0m[38;5;249mn[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mn[0m[38;5;249mS[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+2027-01-02T08:25:10.1445914Z  [38;5;240m   │[0m                                ──┬─  
+2027-01-02T08:25:10.1446455Z  [38;5;240m   │[0m                                  ╰─── Use of direct `eval` here.
+2027-01-02T08:25:10.1446868Z  [38;5;240m   │[0m 
+2027-01-02T08:25:10.1448302Z  [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+2027-01-02T08:25:10.1449216Z [38;5;246m────╯[0m
+2027-01-02T08:25:10.1449365Z 
+2027-01-02T08:25:35.5056137Z [tsdown-build] invocation 2/2 finished in 59.4s
+2027-01-02T08:25:35.6790757Z [build-all] tsdown done in 1m 6.9s
+2027-01-02T08:25:35.6791383Z [build-all] external-plugins:local-dist
+2027-01-02T08:25:38.1531517Z [plugin-npm-runtime-build] build assets diffs: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts curated
+2027-01-02T08:25:38.9094382Z [plugin-npm-runtime-build] build assets diffs-language-pack: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts full
+2027-01-02T08:25:39.8309799Z [plugin-npm-runtime-build] build assets discord: node --import ../../scripts/tsx.mjs ../../scripts/build-discord-activity-sdk.mts
+2027-01-02T08:25:42.0591514Z [plugin-npm-runtime-build] build assets nostr: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr
+2027-01-02T08:25:45.5113932Z [plugin-npm-runtime-build] build assets whatsapp: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp
+2027-01-02T08:25:47.5244106Z [external-plugin-local-dist] built 105 plugins in 11376ms
+2027-01-02T08:25:47.6177642Z [build-all] external-plugins:local-dist done in 11.9s
+2027-01-02T08:25:47.6178643Z [build-all] check-cli-bootstrap-imports
+2027-01-02T08:25:48.2531748Z agents/identity-file.worker.js: 218 evaluated modules (budget 220)
+2027-01-02T08:25:48.3876543Z extensions/codex/catalog-page.worker.js: 74 evaluated modules (budget 100)
+2027-01-02T08:25:48.3897729Z CLI bootstrap import guard passed.
+2027-01-02T08:25:48.4062872Z [build-all] check-cli-bootstrap-imports done in 788ms
+2027-01-02T08:25:48.4064210Z [build-all] runtime-postbuild
+2027-01-02T08:25:56.1591855Z [plugin-control-plane-loads] verified 59 built modules with native require and checked doctor closures
+2027-01-02T08:25:56.3438763Z runtime-postbuild: 15 phases completed in 6113ms (slowest: built plugin control-plane loads 3256ms)
+2027-01-02T08:25:56.4193490Z [build-all] runtime-postbuild done in 8.01s
+2027-01-02T08:25:56.4194276Z [build-all] build-stamp
+2027-01-02T08:25:56.5654655Z [build-all] build-stamp done in 146ms
+2027-01-02T08:25:56.5655201Z [build-all] runtime-postbuild-stamp
+2027-01-02T08:25:56.6709753Z [build-all] runtime-postbuild-stamp done in 105ms
+2027-01-02T08:25:56.7124633Z [build-all] write-cli-startup-metadata
+2027-01-02T08:26:04.5569094Z [build-all] write-cli-startup-metadata done in 7.88s
+2027-01-02T08:26:04.5586065Z [build-all] phase timings: total 1m 39.7s; slowest tsdown 1m 6.9s; external-plugins:local-dist 11.9s; runtime-postbuild 8.01s; write-cli-startup-metadata 7.88s; runtime:scripts:check 3.82s; check-cli-bootstrap-imports 788ms; build-stamp 146ms; runtime-postbuild-stamp 105ms; protocol-validators 63ms
+2027-01-02T08:26:06.2636738Z {
+2027-01-02T08:26:06.2637215Z   "version": "2026.12.27",
+2027-01-02T08:26:06.2637894Z   "commit": "da52422bce50f9c3c20711679865079267188a64",
+2027-01-02T08:26:06.2638659Z   "builtAt": "2027-01-02T08:24:17.488Z",
+2027-01-02T08:26:06.2639386Z   "modelCatalogUpdatedAt": "2027-01-02T05:25:43.000Z",
+2027-01-02T08:26:06.2640236Z   "buildId": "2026.12.27-da52422bce50-2027-01-02T08-24-17.488Z"
+2027-01-02T08:26:06.2641006Z }
+2027-01-02T08:26:06.2933542Z ##[group]Run set -euo pipefail
+2027-01-02T08:26:06.2933905Z [36;1mset -euo pipefail[0m
+2027-01-02T08:26:06.2934167Z [36;1mcd src[0m
+2027-01-02T08:26:06.2934697Z [36;1mnode /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" /tmp/proof-driver/seed.mts "$(pwd)" | tee /tmp/proof-base.log[0m
+2027-01-02T08:26:06.3001340Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:26:06.3001739Z ##[endgroup]
+2027-01-02T08:26:06.3421022Z ##### LABEL=BASE commit=da52422bce50f9c3c20711679865079267188a64 buildId=2026.12.27-da52422bce50-2027-01-02T08-24-17.488Z node=v24.24.0 hostRoot=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src #####
+2027-01-02T08:26:34.8095304Z 
+2027-01-02T08:26:34.8096228Z ----- SCENARIO explicit-default-ambient-work PREVIEW (BASE) -----
+2027-01-02T08:26:34.8097580Z $ HOME=<isolated> OPENCLAW_PROFILE=work --profile default doctor --non-interactive --no-color
+2027-01-02T08:26:56.1368323Z exit=0 signal=null
+2027-01-02T08:26:56.1372909Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:26:56.1374136Z ◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:26:56.1375025Z │                                                                                                                    │
+2027-01-02T08:26:56.1376523Z │  Registered plugin OpenClaw host links need repair:                                                                │
+2027-01-02T08:26:56.1378057Z │  - email:                                                                                                          │
+2027-01-02T08:26:56.1378842Z │    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+2027-01-02T08:26:56.1379700Z │    points to                                                                                                       │
+2027-01-02T08:26:56.1380653Z │    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+2027-01-02T08:26:56.1381733Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                            │
+2027-01-02T08:26:56.1382927Z │  Repair with openclaw doctor --fix to relink registered plugin                                                     │
+2027-01-02T08:26:56.1383900Z │  packages.                                                                                                         │
+2027-01-02T08:26:56.1384598Z │                                                                                                                    │
+2027-01-02T08:26:56.1385413Z ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:26:56.1386994Z ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+2027-01-02T08:26:56.1389300Z LINK BEFORE: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-explicit-default-ambient-work-8AfcS9/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-explicit-default-ambient-work-8AfcS9/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:27:23.5723635Z $ (same shell) OPENCLAW_PROFILE=work openclaw doctor --fix --non-interactive --no-color
+2027-01-02T08:27:23.5724581Z replayExit=0 signal=null
+2027-01-02T08:27:23.5738075Z LINK AFTER: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-explicit-default-ambient-work-8AfcS9/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true}
+2027-01-02T08:27:23.5743349Z ASSERTIONS replay: hint="openclaw doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+2027-01-02T08:27:52.1880880Z 
+2027-01-02T08:27:52.1881761Z ----- SCENARIO inherited-default-no-flag PREVIEW (BASE) -----
+2027-01-02T08:27:52.1882991Z $ HOME=<isolated> OPENCLAW_PROFILE=default doctor --non-interactive --no-color
+2027-01-02T08:28:13.1821900Z exit=0 signal=null
+2027-01-02T08:28:13.1824228Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:28:13.1826020Z ◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:28:13.1827360Z │                                                                                                                │
+2027-01-02T08:28:13.1828637Z │  Registered plugin OpenClaw host links need repair:                                                            │
+2027-01-02T08:28:13.1830245Z │  - email:                                                                                                      │
+2027-01-02T08:28:13.1831793Z │    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+2027-01-02T08:28:13.1833276Z │    points to                                                                                                   │
+2027-01-02T08:28:13.1834934Z │    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+2027-01-02T08:28:13.1836547Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                        │
+2027-01-02T08:28:13.1838234Z │  Repair with openclaw doctor --fix to relink registered plugin                                                 │
+2027-01-02T08:28:13.1839661Z │  packages.                                                                                                     │
+2027-01-02T08:28:13.1840681Z │                                                                                                                │
+2027-01-02T08:28:13.1841624Z ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:28:13.1842445Z ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+2027-01-02T08:28:13.1844655Z LINK BEFORE: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-inherited-default-no-flag-rrd5aq/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-inherited-default-no-flag-rrd5aq/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:28:42.7451170Z $ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color
+2027-01-02T08:28:42.7452620Z replayExit=0 signal=null
+2027-01-02T08:28:42.7456639Z LINK AFTER: default={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-inherited-default-no-flag-rrd5aq/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:28:42.7460678Z ASSERTIONS replay: hint="openclaw doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+2027-01-02T08:29:10.6399071Z 
+2027-01-02T08:29:10.6399964Z ----- SCENARIO env-work-invocation-only PREVIEW (BASE) -----
+2027-01-02T08:29:10.6401683Z $ HOME=<isolated> OPENCLAW_PROFILE=work doctor --non-interactive --no-color
+2027-01-02T08:29:31.2279561Z exit=0 signal=null
+2027-01-02T08:29:31.2288317Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:29:31.2289869Z ◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:29:31.2291371Z │                                                                                                                    │
+2027-01-02T08:29:31.2293061Z │  Registered plugin OpenClaw host links need repair:                                                                │
+2027-01-02T08:29:31.2294738Z │  - email:                                                                                                          │
+2027-01-02T08:29:31.2295952Z │    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+2027-01-02T08:29:31.2297263Z │    points to                                                                                                       │
+2027-01-02T08:29:31.2298462Z │    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+2027-01-02T08:29:31.2300056Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                            │
+2027-01-02T08:29:31.2302013Z │  Repair with openclaw --profile work doctor --fix to relink registered                                             │
+2027-01-02T08:29:31.2303509Z │  plugin packages.                                                                                                  │
+2027-01-02T08:29:31.2304761Z │                                                                                                                    │
+2027-01-02T08:29:31.2306146Z ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:29:31.2307779Z ASSERTIONS preview: expectedHint="openclaw --profile work doctor --fix" actualHint="openclaw --profile work doctor --fix" hintMatches=true
+2027-01-02T08:29:31.2311973Z LINK BEFORE: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-env-work-invocation-only-tYuERK/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-env-work-invocation-only-tYuERK/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:29:59.7779293Z $ (same shell) openclaw --profile work doctor --fix --non-interactive --no-color
+2027-01-02T08:29:59.7779889Z replayExit=0 signal=null
+2027-01-02T08:29:59.7784014Z LINK AFTER: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-env-work-invocation-only-tYuERK/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true}
+2027-01-02T08:29:59.7786256Z ASSERTIONS replay: hint="openclaw --profile work doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+2027-01-02T08:30:27.8531809Z 
+2027-01-02T08:30:27.8532657Z ----- SCENARIO inherited-work-exported PREVIEW (BASE) -----
+2027-01-02T08:30:27.8533661Z $ HOME=<isolated> OPENCLAW_PROFILE=work doctor --non-interactive --no-color
+2027-01-02T08:30:48.5128940Z exit=0 signal=null
+2027-01-02T08:30:48.5139856Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:30:48.5142228Z ◇  Plugin registry ─────────────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:30:48.5143759Z │                                                                                                                   │
+2027-01-02T08:30:48.5145386Z │  Registered plugin OpenClaw host links need repair:                                                               │
+2027-01-02T08:30:48.5147321Z │  - email:                                                                                                         │
+2027-01-02T08:30:48.5149144Z │    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+2027-01-02T08:30:48.5151044Z │    points to                                                                                                      │
+2027-01-02T08:30:48.5152655Z │    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+2027-01-02T08:30:48.5154544Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                           │
+2027-01-02T08:30:48.5156533Z │  Repair with openclaw --profile work doctor --fix to relink registered                                            │
+2027-01-02T08:30:48.5158301Z │  plugin packages.                                                                                                 │
+2027-01-02T08:30:48.5159756Z │                                                                                                                   │
+2027-01-02T08:30:48.5161533Z ├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:30:48.5163352Z ASSERTIONS preview: expectedHint="openclaw --profile work doctor --fix" actualHint="openclaw --profile work doctor --fix" hintMatches=true
+2027-01-02T08:30:48.5167825Z LINK BEFORE: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-inherited-work-exported-ZX4WC3/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-inherited-work-exported-ZX4WC3/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:31:17.2374408Z $ (same shell) OPENCLAW_PROFILE=work openclaw --profile work doctor --fix --non-interactive --no-color
+2027-01-02T08:31:17.2375825Z replayExit=0 signal=null
+2027-01-02T08:31:17.2378768Z LINK AFTER: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-inherited-work-exported-ZX4WC3/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true}
+2027-01-02T08:31:17.2382125Z ASSERTIONS replay: hint="openclaw --profile work doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+2027-01-02T08:31:46.0626237Z 
+2027-01-02T08:31:46.0627138Z ----- SCENARIO unscoped-no-profile PREVIEW (BASE) -----
+2027-01-02T08:31:46.0627749Z $ HOME=<isolated> doctor --non-interactive --no-color
+2027-01-02T08:32:06.6682196Z exit=0 signal=null
+2027-01-02T08:32:06.6685139Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:32:06.6686869Z ◇  Plugin registry ────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:32:06.6688080Z │                                                                                                          │
+2027-01-02T08:32:06.6689050Z │  Registered plugin OpenClaw host links need repair:                                                      │
+2027-01-02T08:32:06.6689987Z │  - email:                                                                                                │
+2027-01-02T08:32:06.6691368Z │    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+2027-01-02T08:32:06.6692292Z │    points to                                                                                             │
+2027-01-02T08:32:06.6692973Z │    <ISOLATED_HOME>/.openclaw/extensions/email/node_modules/openclaw  │
+2027-01-02T08:32:06.6693837Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                  │
+2027-01-02T08:32:06.6694808Z │  Repair with openclaw doctor --fix to relink registered plugin                                           │
+2027-01-02T08:32:06.6695640Z │  packages.                                                                                               │
+2027-01-02T08:32:06.6696346Z │                                                                                                          │
+2027-01-02T08:32:06.6697107Z ├──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:32:06.6697950Z ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+2027-01-02T08:32:06.6700312Z LINK BEFORE: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-unscoped-no-profile-BoeGgT/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-unscoped-no-profile-BoeGgT/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:32:35.5816803Z $ (same shell) openclaw doctor --fix --non-interactive --no-color
+2027-01-02T08:32:35.5817447Z replayExit=0 signal=null
+2027-01-02T08:32:35.5822231Z LINK AFTER: default={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-unscoped-no-profile-BoeGgT/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:32:35.5825438Z ASSERTIONS replay: hint="openclaw doctor --fix" cleanedProfile=default cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+2027-01-02T08:33:04.7441535Z 
+2027-01-02T08:33:04.7442324Z ----- SCENARIO explicit-work-no-ambient PREVIEW (BASE) -----
+2027-01-02T08:33:04.7442979Z $ HOME=<isolated> --profile work doctor --non-interactive --no-color
+2027-01-02T08:33:25.3953204Z exit=0 signal=null
+2027-01-02T08:33:25.3955756Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:33:25.3957257Z ◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:33:25.3958055Z │                                                                                                                    │
+2027-01-02T08:33:25.3959089Z │  Registered plugin OpenClaw host links need repair:                                                                │
+2027-01-02T08:33:25.3959979Z │  - email:                                                                                                          │
+2027-01-02T08:33:25.3961231Z │    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+2027-01-02T08:33:25.3961980Z │    points to                                                                                                       │
+2027-01-02T08:33:25.3962629Z │    <ISOLATED_HOME>/.openclaw-work/extensions/email/node_modules/openclaw  │
+2027-01-02T08:33:25.3963473Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                            │
+2027-01-02T08:33:25.3964461Z │  Repair with openclaw --profile work doctor --fix to relink registered                                             │
+2027-01-02T08:33:25.3965313Z │  plugin packages.                                                                                                  │
+2027-01-02T08:33:25.3966011Z │                                                                                                                    │
+2027-01-02T08:33:25.3966769Z ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:33:25.3967678Z ASSERTIONS preview: expectedHint="openclaw --profile work doctor --fix" actualHint="openclaw --profile work doctor --fix" hintMatches=true
+2027-01-02T08:33:25.3969989Z LINK BEFORE: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-explicit-work-no-ambient-XPhno7/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-explicit-work-no-ambient-XPhno7/home/.openclaw-work/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:33:54.2016519Z $ (same shell) openclaw --profile work doctor --fix --non-interactive --no-color
+2027-01-02T08:33:54.2017227Z replayExit=0 signal=null
+2027-01-02T08:33:54.2020918Z LINK AFTER: default={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-explicit-work-no-ambient-XPhno7/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} work={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true}
+2027-01-02T08:33:54.2023374Z ASSERTIONS replay: hint="openclaw --profile work doctor --fix" cleanedProfile=work cleanedPointsToHost=true cleanedIsSymlink=true otherPointsToHost=false otherIsSymlink=false
+2027-01-02T08:34:22.0379709Z 
+2027-01-02T08:34:22.0382187Z ----- SCENARIO dotenv-state-dir PREVIEW (BASE) -----
+2027-01-02T08:34:22.0382901Z $ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color
+2027-01-02T08:34:22.0383607Z # ~/.openclaw/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-state
+2027-01-02T08:34:43.0880228Z exit=0 signal=null
+2027-01-02T08:34:43.0881312Z [Plugin registry note verbatim, isolated home path replaced]
+2027-01-02T08:34:43.0882969Z ◇  Plugin registry ────────────────────────────────────────────────────────────────────────────────────────╮
+2027-01-02T08:34:43.0884349Z │                                                                                                          │
+2027-01-02T08:34:43.0885849Z │  Registered plugin OpenClaw host links need repair:                                                      │
+2027-01-02T08:34:43.0889415Z │  - email:                                                                                                │
+2027-01-02T08:34:43.0890607Z │    <ISOLATED_HOME>/custom-state/extensions/email/node_modules/openclaw  │
+2027-01-02T08:34:43.0891553Z │    points to                                                                                             │
+2027-01-02T08:34:43.0892448Z │    <ISOLATED_HOME>/custom-state/extensions/email/node_modules/openclaw  │
+2027-01-02T08:34:43.0893506Z │    instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src                                  │
+2027-01-02T08:34:43.0894429Z │  Repair with openclaw doctor --fix to relink registered plugin                                           │
+2027-01-02T08:34:43.0895205Z │  packages.                                                                                               │
+2027-01-02T08:34:43.0895836Z │                                                                                                          │
+2027-01-02T08:34:43.0896916Z ├──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T08:34:43.0897712Z ASSERTIONS preview: expectedHint="openclaw doctor --fix" actualHint="openclaw doctor --fix" hintMatches=true
+2027-01-02T08:34:43.0899880Z LINK BEFORE: homeFallback={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-dotenv-state-dir-OhxN2O/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} dotenvState={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-dotenv-state-dir-OhxN2O/home/custom-state/extensions/email/node_modules/openclaw","pointsToHost":false}
+2027-01-02T08:35:11.3066009Z $ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color
+2027-01-02T08:35:11.3066591Z replayExit=0 signal=null
+2027-01-02T08:35:11.3072743Z LINK AFTER: homeFallback={"exists":true,"isSymlink":false,"readlink":null,"real":"/tmp/oc-237284-BASE-dotenv-state-dir-OhxN2O/home/.openclaw/extensions/email/node_modules/openclaw","pointsToHost":false} dotenvState={"exists":true,"isSymlink":true,"readlink":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","real":"/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src","pointsToHost":true}
+2027-01-02T08:35:11.3076923Z ASSERTIONS replay: dotenvStatePointsToHost=true dotenvStateIsSymlink=true homeFallbackPointsToHost=false homeFallbackIsSymlink=false
+2027-01-02T08:35:11.3124382Z ALL ASSERTIONS PASSED
+2027-01-02T08:35:11.3244781Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T08:35:11.3245090Z with:
+2027-01-02T08:35:11.3245297Z   name: proof-base-237284
+2027-01-02T08:35:11.3245553Z   path: /tmp/proof-base.log
+2027-01-02T08:35:11.3245789Z   retention-days: 30
+2027-01-02T08:35:11.3246004Z   if-no-files-found: warn
+2027-01-02T08:35:11.3246231Z   compression-level: 6
+2027-01-02T08:35:11.3246440Z   overwrite: false
+2027-01-02T08:35:11.3246650Z   include-hidden-files: false
+2027-01-02T08:35:11.3246888Z ##[endgroup]
+2027-01-02T08:35:11.5210565Z (node:7929) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T08:35:11.5213412Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:35:11.5268383Z With the provided path, there will be 1 file uploaded
+2027-01-02T08:35:11.5283972Z Artifact name is valid!
+2027-01-02T08:35:11.5285019Z Root directory input is valid!
+2027-01-02T08:35:11.8004388Z Beginning upload of artifact content to blob storage
+2027-01-02T08:35:11.8219003Z (node:7929) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T08:35:11.9363261Z Uploaded bytes 1555
+2027-01-02T08:35:11.9719502Z Finished uploading artifact content to blob storage!
+2027-01-02T08:35:11.9720980Z SHA256 digest of uploaded artifact zip is ea5ad0d7ae4c4e2cbea127c79a27390e2c70c1fa33fba7e5439142fc00d9f8b9
+2027-01-02T08:35:11.9722795Z Finalizing artifact upload
+2027-01-02T08:35:12.3174304Z Artifact proof-base-237284.zip successfully finalized. Artifact ID 18456040760
+2027-01-02T08:35:12.3175877Z Artifact proof-base-237284 has been successfully uploaded! Final size is 1555 bytes. Artifact ID is 18456040760
+2027-01-02T08:35:12.3177362Z Artifact download URL: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53271737327/artifacts/18456040760
+2027-01-02T08:35:12.3382770Z Post job cleanup.
+2027-01-02T08:35:12.4717367Z (node:7942) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T08:35:12.4718774Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:35:12.4887571Z Post job cleanup.
+2027-01-02T08:35:12.5951187Z [command]/usr/bin/git version
+2027-01-02T08:35:12.6011279Z git version 2.56.1
+2027-01-02T08:35:12.6041786Z Temporarily overriding HOME='/home/runner/work/_temp/844c2adc-2fbb-4c61-8695-ac85469de61d' before making global git config changes
+2027-01-02T08:35:12.6043438Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T08:35:12.6045004Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T08:35:12.6098010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:35:12.6145122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:35:12.6571653Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:35:12.6618856Z http.https://github.com/.extraheader
+2027-01-02T08:35:12.6633807Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T08:35:12.6684454Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:35:12.7232764Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T08:35:12.7294643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T08:35:12.7802466Z Cleaning up orphan processes
+2027-01-02T08:35:12.8309116Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
