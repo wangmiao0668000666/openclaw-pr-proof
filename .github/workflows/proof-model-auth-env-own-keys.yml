@@ -1,0 +1,324 @@
+name: Proof-model-auth-env-own-keys
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  vitest-red-green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "03b1bbe7a45ffc9018b2bd492366d9f4818440dd"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run HEAD tests on HEAD sources (expect GREEN)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "03b1bbe7a45ffc9018b2bd492366d9f4818440dd"
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.agents-core-isolated.config.ts src/agents/model-auth-env.provider-aliases.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run HEAD tests against BASE production file (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin 424d5ee16c7ee275b2b715278109d90a11f24f62
+          git checkout FETCH_HEAD -- src/agents/model-auth-env.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.agents-core-isolated.config.ts src/agents/model-auth-env.provider-aliases.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code1=$?
+          set -e
+          tail -80 /tmp/vitest-base.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base.log
+          if [ "$code1" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-model-auth-env-own-keys
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit
+        uses: actions/checkout@v4
+        with:
+          repository: openclaw/openclaw
+          ref: "424d5ee16c7ee275b2b715278109d90a11f24f62"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn } from "node:child_process";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+
+          const [label, tree] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
+          console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
+
+          function runProc(cmd, args, opts) {
+            return new Promise((resolve) => {
+              const child = spawn(cmd, args, { env: opts.env, stdio: ["pipe", "pipe", "pipe"] });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d) => (stdout += d));
+              child.stderr.on("data", (d) => (stderr += d));
+              const timer = setTimeout(() => child.kill("SIGKILL"), 45000);
+              child.stdin.end();
+              child.on("close", (c) => { clearTimeout(timer); resolve({ code: c, stdout, stderr }); });
+            });
+          }
+
+          const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+
+          const cases = [
+            { name: "constructor-provider", provider: "constructor" },
+            { name: "proto-provider", provider: "__proto__" },
+            { name: "toString-provider", provider: "toString" },
+            { name: "normal-provider-control", provider: "proof-provider" },
+          ];
+
+          for (const c of cases) {
+            const home = fs.mkdtempSync(path.join(os.tmpdir(), "mae-home-"));
+            const stateDir = path.join(home, ".openclaw");
+            fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(stateDir, 0o700);
+            const cfg = {
+              agents: { defaults: { model: `${c.provider}/proof-model` } },
+              models: {
+                providers: {
+                  [c.provider]: {
+                    baseUrl: "https://example.invalid/v1",
+                    api: "openai-completions",
+                    models: [{ id: "proof-model", name: "proof-model" }],
+                  },
+                },
+              },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(cfg));
+            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const base = [path.join(tree, "dist/entry.js"), "models", "status"];
+            for (const mode of ["human", "json"]) {
+              const args = mode === "json" ? [...base, "--json"] : base;
+              const res = await runProc(process.execPath, args, { env });
+              console.log("================================================================");
+              console.log(`CASE ${c.name} mode=${mode}`);
+              console.log(`exit: ${res.code}`);
+              console.log(`stdout: ${JSON.stringify(clean(res.stdout)).slice(0, 1200)}`);
+              if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr)).slice(0, 1200)}`);
+            }
+            fs.rmSync(home, { recursive: true, force: true });
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact 424d5ee16c7e
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "424d5ee16c7ee275b2b715278109d90a11f24f62"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="424d5ee16c7ee275b2b715278109d90a11f24f62") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof matrix on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . | tee /tmp/proof-out/base.log
+      - name: Upload BASE proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-model-auth-env-own-keys
+          path: /tmp/proof-out
+          retention-days: 30
+
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "03b1bbe7a45ffc9018b2bd492366d9f4818440dd"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn } from "node:child_process";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+
+          const [label, tree] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
+          console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
+
+          function runProc(cmd, args, opts) {
+            return new Promise((resolve) => {
+              const child = spawn(cmd, args, { env: opts.env, stdio: ["pipe", "pipe", "pipe"] });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d) => (stdout += d));
+              child.stderr.on("data", (d) => (stderr += d));
+              const timer = setTimeout(() => child.kill("SIGKILL"), 45000);
+              child.stdin.end();
+              child.on("close", (c) => { clearTimeout(timer); resolve({ code: c, stdout, stderr }); });
+            });
+          }
+
+          const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+
+          const cases = [
+            { name: "constructor-provider", provider: "constructor" },
+            { name: "proto-provider", provider: "__proto__" },
+            { name: "toString-provider", provider: "toString" },
+            { name: "normal-provider-control", provider: "proof-provider" },
+          ];
+
+          for (const c of cases) {
+            const home = fs.mkdtempSync(path.join(os.tmpdir(), "mae-home-"));
+            const stateDir = path.join(home, ".openclaw");
+            fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(stateDir, 0o700);
+            const cfg = {
+              agents: { defaults: { model: `${c.provider}/proof-model` } },
+              models: {
+                providers: {
+                  [c.provider]: {
+                    baseUrl: "https://example.invalid/v1",
+                    api: "openai-completions",
+                    models: [{ id: "proof-model", name: "proof-model" }],
+                  },
+                },
+              },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(cfg));
+            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const base = [path.join(tree, "dist/entry.js"), "models", "status"];
+            for (const mode of ["human", "json"]) {
+              const args = mode === "json" ? [...base, "--json"] : base;
+              const res = await runProc(process.execPath, args, { env });
+              console.log("================================================================");
+              console.log(`CASE ${c.name} mode=${mode}`);
+              console.log(`exit: ${res.code}`);
+              console.log(`stdout: ${JSON.stringify(clean(res.stdout)).slice(0, 1200)}`);
+              if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr)).slice(0, 1200)}`);
+            }
+            fs.rmSync(home, { recursive: true, force: true });
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 03b1bbe7a45f
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "03b1bbe7a45ffc9018b2bd492366d9f4818440dd"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="03b1bbe7a45ffc9018b2bd492366d9f4818440dd") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof matrix on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . | tee /tmp/proof-out/head.log
+      - name: Upload HEAD proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-model-auth-env-own-keys
+          path: /tmp/proof-out
+          retention-days: 30
