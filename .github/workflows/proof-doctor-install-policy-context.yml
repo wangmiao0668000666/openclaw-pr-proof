@@ -180,6 +180,10 @@ jobs:
           // Scenario 3: inherited-only profile (no --profile flag) stays bare
           {
             const fx = makeFixture("inherited", "error");
+            fs.copyFileSync(
+              path.join(fx.defaultDir, "openclaw.json"),
+              path.join(fx.workDir, "openclaw.json"),
+            );
             const r = runCli(
               fx.home,
               ["doctor", "--non-interactive", "--no-color"],
@@ -411,6 +415,10 @@ jobs:
           // Scenario 3: inherited-only profile (no --profile flag) stays bare
           {
             const fx = makeFixture("inherited", "error");
+            fs.copyFileSync(
+              path.join(fx.defaultDir, "openclaw.json"),
+              path.join(fx.workDir, "openclaw.json"),
+            );
             const r = runCli(
               fx.home,
               ["doctor", "--non-interactive", "--no-color"],
