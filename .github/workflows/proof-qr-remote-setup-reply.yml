@@ -59,8 +59,10 @@ jobs:
             { name: "null-reply", payload: null },
             { name: "empty-object", payload: {} },
             { name: "numeric-setup-code", payload: { setupCode: 123, auth: "token", urlSource: "request.publicUrl", access: "full" } },
+            { name: "blank-setup-code", payload: { setupCode: " ", auth: "token", urlSource: "request.publicUrl", access: "full" } },
             { name: "unknown-auth", payload: { setupCode: validSetupCode, auth: "none", urlSource: "request.publicUrl", access: "full" } },
             { name: "missing-url-source", payload: { setupCode: validSetupCode, auth: "token", access: "full" } },
+            { name: "blank-url-source", payload: { setupCode: validSetupCode, auth: "token", urlSource: " ", access: "full" } },
             { name: "unknown-access", payload: { setupCode: validSetupCode, auth: "token", urlSource: "request.publicUrl", access: "admin" } },
             { name: "non-boolean-downgraded", payload: { setupCode: validSetupCode, auth: "token", urlSource: "request.publicUrl", accessDowngraded: "yes" } },
             { name: "unreadable-setup-code", payload: { setupCode: "not-a-setup-code", auth: "token", urlSource: "request.publicUrl", access: "full" } },
@@ -185,7 +187,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "176e4fd51195d5e4ae1f6a3648cfa35c02d8fcd3"
+          ref: "5748a0bbcc32f71181fa201709b025ff8967a642"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -230,8 +232,10 @@ jobs:
             { name: "null-reply", payload: null },
             { name: "empty-object", payload: {} },
             { name: "numeric-setup-code", payload: { setupCode: 123, auth: "token", urlSource: "request.publicUrl", access: "full" } },
+            { name: "blank-setup-code", payload: { setupCode: " ", auth: "token", urlSource: "request.publicUrl", access: "full" } },
             { name: "unknown-auth", payload: { setupCode: validSetupCode, auth: "none", urlSource: "request.publicUrl", access: "full" } },
             { name: "missing-url-source", payload: { setupCode: validSetupCode, auth: "token", access: "full" } },
+            { name: "blank-url-source", payload: { setupCode: validSetupCode, auth: "token", urlSource: " ", access: "full" } },
             { name: "unknown-access", payload: { setupCode: validSetupCode, auth: "token", urlSource: "request.publicUrl", access: "admin" } },
             { name: "non-boolean-downgraded", payload: { setupCode: validSetupCode, auth: "token", urlSource: "request.publicUrl", accessDowngraded: "yes" } },
             { name: "unreadable-setup-code", payload: { setupCode: "not-a-setup-code", auth: "token", urlSource: "request.publicUrl", access: "full" } },
@@ -319,13 +323,13 @@ jobs:
           }
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact 176e4fd51195
+      - name: Build HEAD dist at exact 5748a0bbcc32
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          test "$(git rev-parse HEAD)" = "176e4fd51195d5e4ae1f6a3648cfa35c02d8fcd3"
+          test "$(git rev-parse HEAD)" = "5748a0bbcc32f71181fa201709b025ff8967a642"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
@@ -333,7 +337,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="176e4fd51195d5e4ae1f6a3648cfa35c02d8fcd3") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="5748a0bbcc32f71181fa201709b025ff8967a642") throw new Error("build-info commit mismatch: "+b.commit)'
       - name: Run proof matrix on HEAD dist
         shell: bash
         run: |
@@ -356,7 +360,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "176e4fd51195d5e4ae1f6a3648cfa35c02d8fcd3"
+          ref: "5748a0bbcc32f71181fa201709b025ff8967a642"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -379,7 +383,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "176e4fd51195d5e4ae1f6a3648cfa35c02d8fcd3"
+          test "$(git rev-parse HEAD)" = "5748a0bbcc32f71181fa201709b025ff8967a642"
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/qr-cli.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
       - name: Run HEAD tests against BASE production file (expect RED)
