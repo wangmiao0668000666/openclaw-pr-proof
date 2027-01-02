@@ -168,9 +168,9 @@ jobs:
             });
           }
 
-          function runProc(args, env) {
+          function runProc(args, env, cwd) {
             return new Promise((resolve) => {
-              const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
+              const child = spawn(process.execPath, args, { env, cwd, stdio: ["pipe", "pipe", "pipe"] });
               let stdout = "";
               let stderr = "";
               child.stdout.on("data", (d) => (stdout += d));
@@ -190,6 +190,7 @@ jobs:
               .trim();
 
           async function runCase(c, argv, tag) {
+            const deviceTokenCase = c.kind === "own-then-admin";
             const { wss, methods } = await startFixture(c);
             const port = wss.address().port;
             const home = fs.mkdtempSync(path.join(os.tmpdir(), "pair-list-home-"));
@@ -199,13 +200,38 @@ jobs:
             const config = {
               gateway: {
                 mode: "remote",
-                remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
+                remote: {
+                  url: deviceTokenCase
+                    ? `ws://pairing-fixture.test:${port}`
+                    : `ws://127.0.0.1:${port}`,
+                  token: "fixture",
+                },
                 auth: { mode: "token", token: "fixture" },
               },
             };
             fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
-            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            const env = {
+              ...process.env,
+              HOME: home,
+              OPENCLAW_STATE_DIR: stateDir,
+              OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"),
+              NO_COLOR: "1",
+              ...(deviceTokenCase ? { OPENCLAW_ALLOW_INSECURE_PRIVATE_WS: "1" } : {}),
+            };
             for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            if (deviceTokenCase) {
+              await runProc(
+                [
+                  "--import",
+                  path.join(tree, "scripts/tsx.mjs"),
+                  "--input-type=module",
+                  "-e",
+                  "import { loadOrCreateDeviceIdentityAsync } from './src/infra/device-identity-async.ts'; await loadOrCreateDeviceIdentityAsync({ env: process.env });",
+                ],
+                env,
+                tree,
+              );
+            }
             const args = [path.join(tree, "dist/entry.js"), "devices", ...argv];
             const res = await runProc(args, env);
             await new Promise((r) => wss.close(r));
@@ -254,6 +280,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          grep -q 'pairing-fixture.test' /etc/hosts || echo '127.0.0.1 pairing-fixture.test' | sudo tee -a /etc/hosts
           cd src
           node /tmp/proof-driver/proof.mjs BASE . | tee /tmp/proof-out/base.log
       - name: Upload BASE proof outputs
@@ -426,9 +453,9 @@ jobs:
             });
           }
 
-          function runProc(args, env) {
+          function runProc(args, env, cwd) {
             return new Promise((resolve) => {
-              const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
+              const child = spawn(process.execPath, args, { env, cwd, stdio: ["pipe", "pipe", "pipe"] });
               let stdout = "";
               let stderr = "";
               child.stdout.on("data", (d) => (stdout += d));
@@ -448,6 +475,7 @@ jobs:
               .trim();
 
           async function runCase(c, argv, tag) {
+            const deviceTokenCase = c.kind === "own-then-admin";
             const { wss, methods } = await startFixture(c);
             const port = wss.address().port;
             const home = fs.mkdtempSync(path.join(os.tmpdir(), "pair-list-home-"));
@@ -457,13 +485,38 @@ jobs:
             const config = {
               gateway: {
                 mode: "remote",
-                remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
+                remote: {
+                  url: deviceTokenCase
+                    ? `ws://pairing-fixture.test:${port}`
+                    : `ws://127.0.0.1:${port}`,
+                  token: "fixture",
+                },
                 auth: { mode: "token", token: "fixture" },
               },
             };
             fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
-            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            const env = {
+              ...process.env,
+              HOME: home,
+              OPENCLAW_STATE_DIR: stateDir,
+              OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"),
+              NO_COLOR: "1",
+              ...(deviceTokenCase ? { OPENCLAW_ALLOW_INSECURE_PRIVATE_WS: "1" } : {}),
+            };
             for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            if (deviceTokenCase) {
+              await runProc(
+                [
+                  "--import",
+                  path.join(tree, "scripts/tsx.mjs"),
+                  "--input-type=module",
+                  "-e",
+                  "import { loadOrCreateDeviceIdentityAsync } from './src/infra/device-identity-async.ts'; await loadOrCreateDeviceIdentityAsync({ env: process.env });",
+                ],
+                env,
+                tree,
+              );
+            }
             const args = [path.join(tree, "dist/entry.js"), "devices", ...argv];
             const res = await runProc(args, env);
             await new Promise((r) => wss.close(r));
@@ -512,6 +565,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          grep -q 'pairing-fixture.test' /etc/hosts || echo '127.0.0.1 pairing-fixture.test' | sudo tee -a /etc/hosts
           cd src
           node /tmp/proof-driver/proof.mjs HEAD . | tee /tmp/proof-out/head.log
       - name: Upload HEAD proof outputs
