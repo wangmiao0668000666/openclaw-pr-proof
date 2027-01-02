@@ -246,7 +246,9 @@ jobs:
 
           function extractHint(noteText) {
             const norm = normalizeText(noteText);
-            const match = norm.match(/Repair with (openclaw (?:.+? )?doctor --fix) to relink/);
+            const match = norm.match(
+              /Repair with (env \S+ openclaw (?:.+? )?doctor --fix|openclaw (?:.+? )?doctor --fix) to relink/,
+            );
             return match ? match[1] : null;
           }
 
@@ -701,7 +703,9 @@ jobs:
 
           function extractHint(noteText) {
             const norm = normalizeText(noteText);
-            const match = norm.match(/Repair with (openclaw (?:.+? )?doctor --fix) to relink/);
+            const match = norm.match(
+              /Repair with (env \S+ openclaw (?:.+? )?doctor --fix|openclaw (?:.+? )?doctor --fix) to relink/,
+            );
             return match ? match[1] : null;
           }
 
