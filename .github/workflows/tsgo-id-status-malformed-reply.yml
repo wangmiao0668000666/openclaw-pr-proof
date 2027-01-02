@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "7cec377f7ab3dbe33a9369f49453305d250979b5"
+          ref: "09181fb89c31f1950d1b873ed10e213a3a0f456c"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -37,5 +37,5 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "7cec377f7ab3dbe33a9369f49453305d250979b5"
+          test "$(git rev-parse HEAD)" = "09181fb89c31f1950d1b873ed10e213a3a0f456c"
           node scripts/run-tsgo.mjs -p test/tsconfig/tsconfig.core.test.config-cli.json --incremental
