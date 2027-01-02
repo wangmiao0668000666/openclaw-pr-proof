@@ -1,0 +1,1092 @@
+﻿2027-01-02T07:26:02.2332818Z Current runner version: '2.338.2'
+2027-01-02T07:26:02.2348819Z ##[group]Runner Image Provisioner
+2027-01-02T07:26:02.2349543Z Hosted Compute Agent
+2027-01-02T07:26:02.2349942Z Version: 20261111.635
+2027-01-02T07:26:02.2350383Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T07:26:02.2350916Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T07:26:02.2351646Z Worker ID: {2f1dab10-1da2-431c-9978-1f48c00a402d}
+2027-01-02T07:26:02.2352280Z Region: us-west-2
+2027-01-02T07:26:02.2352672Z Cloud: AWS
+2027-01-02T07:26:02.2353055Z ##[endgroup]
+2027-01-02T07:26:02.2354075Z ##[group]Operating System
+2027-01-02T07:26:02.2354507Z Ubuntu
+2027-01-02T07:26:02.2354880Z 24.04.5
+2027-01-02T07:26:02.2355247Z LTS
+2027-01-02T07:26:02.2355621Z ##[endgroup]
+2027-01-02T07:26:02.2356014Z ##[group]Runner Image
+2027-01-02T07:26:02.2356436Z Image: ubuntu-24.04
+2027-01-02T07:26:02.2356894Z Version: 20261129.29.1
+2027-01-02T07:26:02.2357803Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T07:26:02.2358877Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T07:26:02.2359593Z ##[endgroup]
+2027-01-02T07:26:02.2360375Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T07:26:02.2362123Z Contents: read
+2027-01-02T07:26:02.2362528Z Metadata: read
+2027-01-02T07:26:02.2362909Z ##[endgroup]
+2027-01-02T07:26:02.2364330Z Secret source: Actions
+2027-01-02T07:26:02.2365228Z Cache mode: write
+2027-01-02T07:26:02.2365709Z Prepare workflow directory
+2027-01-02T07:26:02.2586506Z Prepare all required actions
+2027-01-02T07:26:02.2635962Z Getting action download info
+2027-01-02T07:26:02.7385208Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T07:26:03.4418642Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-02T07:26:03.6324958Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T07:26:03.9920717Z Complete job name: vitest
+2027-01-02T07:26:04.0619099Z ##[group]Run actions/checkout@v4
+2027-01-02T07:26:04.0620182Z with:
+2027-01-02T07:26:04.0620896Z   repository: wangmiao0668000666/openclaw
+2027-01-02T07:26:04.0622196Z   ref: 1ab79a0cc1d57396d1307cac7ee8407d9f00d191
+2027-01-02T07:26:04.0623163Z   fetch-depth: 1
+2027-01-02T07:26:04.0623842Z   path: src
+2027-01-02T07:26:04.0629705Z   token: ***
+2027-01-02T07:26:04.0630402Z   ssh-strict: true
+2027-01-02T07:26:04.0631258Z   ssh-user: git
+2027-01-02T07:26:04.0632060Z   persist-credentials: true
+2027-01-02T07:26:04.0632841Z   clean: true
+2027-01-02T07:26:04.0633664Z   sparse-checkout-cone-mode: true
+2027-01-02T07:26:04.0634554Z   fetch-tags: false
+2027-01-02T07:26:04.0635298Z   show-progress: true
+2027-01-02T07:26:04.0636042Z   lfs: false
+2027-01-02T07:26:04.0636694Z   submodules: false
+2027-01-02T07:26:04.0637443Z   set-safe-directory: true
+2027-01-02T07:26:04.0638277Z   allow-unsafe-pr-checkout: false
+2027-01-02T07:26:04.0639335Z ##[endgroup]
+2027-01-02T07:26:05.5486149Z Syncing repository: wangmiao0668000666/openclaw
+2027-01-02T07:26:05.5487479Z ##[group]Getting Git version info
+2027-01-02T07:26:05.5487913Z Working directory is '/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src'
+2027-01-02T07:26:05.5488534Z [command]/usr/bin/git version
+2027-01-02T07:26:05.6548853Z git version 2.56.1
+2027-01-02T07:26:05.6561075Z ##[endgroup]
+2027-01-02T07:26:05.6569972Z Temporarily overriding HOME='/home/runner/work/_temp/816a96d4-ae71-45e5-8c9f-be8e6f1b032f' before making global git config changes
+2027-01-02T07:26:05.6570810Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:26:05.6573114Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:26:05.6927022Z ##[group]Initializing the repository
+2027-01-02T07:26:05.6930578Z [command]/usr/bin/git init /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:26:05.8125491Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T07:26:05.8126251Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T07:26:05.8126743Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T07:26:05.8127144Z hint: call:
+2027-01-02T07:26:05.8127400Z hint:
+2027-01-02T07:26:05.8127724Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T07:26:05.8128035Z hint:
+2027-01-02T07:26:05.8128370Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T07:26:05.8129064Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T07:26:05.8129443Z hint:
+2027-01-02T07:26:05.8129686Z hint: 	git branch -m <name>
+2027-01-02T07:26:05.8130055Z hint:
+2027-01-02T07:26:05.8130436Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T07:26:05.8141948Z Initialized empty Git repository in /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+2027-01-02T07:26:05.8148505Z [command]/usr/bin/git remote add origin https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:26:05.8194848Z ##[endgroup]
+2027-01-02T07:26:05.8195431Z ##[group]Disabling automatic garbage collection
+2027-01-02T07:26:05.8196968Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T07:26:05.8217758Z ##[endgroup]
+2027-01-02T07:26:05.8218205Z ##[group]Setting up auth
+2027-01-02T07:26:05.8222105Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:26:05.8250124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:26:06.0151739Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:26:06.0176387Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:26:06.0323177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:26:06.0345700Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:26:06.0492445Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T07:26:06.0518573Z ##[endgroup]
+2027-01-02T07:26:06.0519095Z ##[group]Fetching the repository
+2027-01-02T07:26:06.0529327Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 1ab79a0cc1d57396d1307cac7ee8407d9f00d191
+2027-01-02T07:26:37.6389893Z From https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:26:37.6390853Z  * branch                1ab79a0cc1d57396d1307cac7ee8407d9f00d191 -> FETCH_HEAD
+2027-01-02T07:26:37.6394055Z ##[endgroup]
+2027-01-02T07:26:37.6394520Z ##[group]Determining the checkout info
+2027-01-02T07:26:37.6396502Z ##[endgroup]
+2027-01-02T07:26:37.6402342Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T07:26:37.6464776Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T07:26:37.6486135Z ##[group]Checking out the ref
+2027-01-02T07:26:37.6488832Z [command]/usr/bin/git checkout --progress --force 1ab79a0cc1d57396d1307cac7ee8407d9f00d191
+2027-01-02T07:26:38.7093179Z Updating files:  26% (18920/71981)
+2027-01-02T07:26:38.7328885Z Updating files:  27% (19435/71981)
+2027-01-02T07:26:38.7602256Z Updating files:  28% (20155/71981)
+2027-01-02T07:26:38.7837313Z Updating files:  29% (20875/71981)
+2027-01-02T07:26:38.8088859Z Updating files:  30% (21595/71981)
+2027-01-02T07:26:38.8297847Z Updating files:  31% (22315/71981)
+2027-01-02T07:26:38.8513953Z Updating files:  32% (23034/71981)
+2027-01-02T07:26:38.8907973Z Updating files:  33% (23754/71981)
+2027-01-02T07:26:38.9265179Z Updating files:  34% (24474/71981)
+2027-01-02T07:26:38.9588315Z Updating files:  35% (25194/71981)
+2027-01-02T07:26:38.9961697Z Updating files:  36% (25914/71981)
+2027-01-02T07:26:39.0369096Z Updating files:  37% (26633/71981)
+2027-01-02T07:26:39.0650629Z Updating files:  38% (27353/71981)
+2027-01-02T07:26:39.1001308Z Updating files:  39% (28073/71981)
+2027-01-02T07:26:39.1346408Z Updating files:  40% (28793/71981)
+2027-01-02T07:26:39.1669508Z Updating files:  41% (29513/71981)
+2027-01-02T07:26:39.1954275Z Updating files:  42% (30233/71981)
+2027-01-02T07:26:39.2266603Z Updating files:  43% (30952/71981)
+2027-01-02T07:26:39.2602542Z Updating files:  44% (31672/71981)
+2027-01-02T07:26:39.2909128Z Updating files:  45% (32392/71981)
+2027-01-02T07:26:39.3232087Z Updating files:  46% (33112/71981)
+2027-01-02T07:26:39.3566121Z Updating files:  47% (33832/71981)
+2027-01-02T07:26:39.3814908Z Updating files:  48% (34551/71981)
+2027-01-02T07:26:39.4087160Z Updating files:  49% (35271/71981)
+2027-01-02T07:26:39.4382318Z Updating files:  50% (35991/71981)
+2027-01-02T07:26:39.4730283Z Updating files:  51% (36711/71981)
+2027-01-02T07:26:39.5045661Z Updating files:  52% (37431/71981)
+2027-01-02T07:26:39.5342817Z Updating files:  53% (38150/71981)
+2027-01-02T07:26:39.5684925Z Updating files:  54% (38870/71981)
+2027-01-02T07:26:39.5966641Z Updating files:  55% (39590/71981)
+2027-01-02T07:26:39.6219288Z Updating files:  56% (40310/71981)
+2027-01-02T07:26:39.6558884Z Updating files:  57% (41030/71981)
+2027-01-02T07:26:39.6888691Z Updating files:  58% (41749/71981)
+2027-01-02T07:26:39.6940357Z Updating files:  58% (42362/71981)
+2027-01-02T07:26:39.7285872Z Updating files:  59% (42469/71981)
+2027-01-02T07:26:39.7606523Z Updating files:  60% (43189/71981)
+2027-01-02T07:26:39.7965555Z Updating files:  61% (43909/71981)
+2027-01-02T07:26:39.8321864Z Updating files:  62% (44629/71981)
+2027-01-02T07:26:39.8682758Z Updating files:  63% (45349/71981)
+2027-01-02T07:26:39.9052616Z Updating files:  64% (46068/71981)
+2027-01-02T07:26:39.9397008Z Updating files:  65% (46788/71981)
+2027-01-02T07:26:39.9721968Z Updating files:  66% (47508/71981)
+2027-01-02T07:26:40.0008996Z Updating files:  67% (48228/71981)
+2027-01-02T07:26:40.0282051Z Updating files:  68% (48948/71981)
+2027-01-02T07:26:40.0558642Z Updating files:  69% (49667/71981)
+2027-01-02T07:26:40.0851385Z Updating files:  70% (50387/71981)
+2027-01-02T07:26:40.1162663Z Updating files:  71% (51107/71981)
+2027-01-02T07:26:40.1437409Z Updating files:  72% (51827/71981)
+2027-01-02T07:26:40.1708881Z Updating files:  73% (52547/71981)
+2027-01-02T07:26:40.1908125Z Updating files:  74% (53266/71981)
+2027-01-02T07:26:40.2166211Z Updating files:  75% (53986/71981)
+2027-01-02T07:26:40.2454418Z Updating files:  76% (54706/71981)
+2027-01-02T07:26:40.2718424Z Updating files:  77% (55426/71981)
+2027-01-02T07:26:40.2971241Z Updating files:  78% (56146/71981)
+2027-01-02T07:26:40.3187679Z Updating files:  79% (56865/71981)
+2027-01-02T07:26:40.3480889Z Updating files:  80% (57585/71981)
+2027-01-02T07:26:40.3776372Z Updating files:  81% (58305/71981)
+2027-01-02T07:26:40.4042093Z Updating files:  82% (59025/71981)
+2027-01-02T07:26:40.4390955Z Updating files:  83% (59745/71981)
+2027-01-02T07:26:40.4817680Z Updating files:  84% (60465/71981)
+2027-01-02T07:26:40.5265942Z Updating files:  85% (61184/71981)
+2027-01-02T07:26:40.5726733Z Updating files:  86% (61904/71981)
+2027-01-02T07:26:40.5960314Z Updating files:  87% (62624/71981)
+2027-01-02T07:26:40.6241603Z Updating files:  88% (63344/71981)
+2027-01-02T07:26:40.6543282Z Updating files:  89% (64064/71981)
+2027-01-02T07:26:40.6824681Z Updating files:  90% (64783/71981)
+2027-01-02T07:26:40.6888993Z Updating files:  91% (65503/71981)
+2027-01-02T07:26:40.7187896Z Updating files:  91% (65626/71981)
+2027-01-02T07:26:40.9476675Z Updating files:  92% (66223/71981)
+2027-01-02T07:26:40.9694502Z Updating files:  93% (66943/71981)
+2027-01-02T07:26:40.9979268Z Updating files:  94% (67663/71981)
+2027-01-02T07:26:41.0323974Z Updating files:  95% (68382/71981)
+2027-01-02T07:26:41.0623159Z Updating files:  96% (69102/71981)
+2027-01-02T07:26:41.0923973Z Updating files:  97% (69822/71981)
+2027-01-02T07:26:41.1225085Z Updating files:  98% (70542/71981)
+2027-01-02T07:26:41.1493185Z Updating files:  99% (71262/71981)
+2027-01-02T07:26:41.1493614Z Updating files: 100% (71981/71981)
+2027-01-02T07:26:41.1493917Z Updating files: 100% (71981/71981), done.
+2027-01-02T07:26:41.1969237Z Note: switching to '1ab79a0cc1d57396d1307cac7ee8407d9f00d191'.
+2027-01-02T07:26:41.1969497Z 
+2027-01-02T07:26:41.1969719Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T07:26:41.1970139Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T07:26:41.1970584Z state without impacting any branches by switching back to a branch.
+2027-01-02T07:26:41.1970811Z 
+2027-01-02T07:26:41.1970963Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T07:26:41.1971573Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T07:26:41.1971820Z 
+2027-01-02T07:26:41.1971969Z   git switch -c <new-branch-name>
+2027-01-02T07:26:41.1972134Z 
+2027-01-02T07:26:41.1972255Z Or undo this operation with:
+2027-01-02T07:26:41.1972418Z 
+2027-01-02T07:26:41.1972516Z   git switch -
+2027-01-02T07:26:41.1972677Z 
+2027-01-02T07:26:41.1972845Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T07:26:41.1973107Z 
+2027-01-02T07:26:41.1973308Z HEAD is now at 1ab79a0cc fix(doctor): keep the CLI context in the plugin host links repair hint
+2027-01-02T07:26:41.2019320Z ##[endgroup]
+2027-01-02T07:26:41.2061045Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T07:26:41.2087497Z 1ab79a0cc1d57396d1307cac7ee8407d9f00d191
+2027-01-02T07:26:41.2282413Z ##[group]Run actions/setup-node@v4
+2027-01-02T07:26:41.2282679Z with:
+2027-01-02T07:26:41.2282910Z   node-version: 24.24.0
+2027-01-02T07:26:41.2283126Z   always-auth: false
+2027-01-02T07:26:41.2283352Z   check-latest: false
+2027-01-02T07:26:41.2285022Z   token: ***
+2027-01-02T07:26:41.2285218Z ##[endgroup]
+2027-01-02T07:26:41.3309401Z Attempting to download 24.24.0...
+2027-01-02T07:26:41.3487520Z (node:2131) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:26:41.3488287Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:26:41.9884463Z Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+2027-01-02T07:26:42.4093908Z Extracting ...
+2027-01-02T07:26:42.4195865Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/96c6e45f-d8d8-4a11-9094-d7474bebf29c -f /home/runner/work/_temp/1bb24a65-a0ec-4f3e-a121-06e5601e5434
+2027-01-02T07:26:43.4575462Z Adding to the cache ...
+2027-01-02T07:26:44.3618906Z ##[group]Environment details
+2027-01-02T07:26:44.6509898Z node: v24.24.0
+2027-01-02T07:26:44.6510217Z npm: 11.21.3
+2027-01-02T07:26:44.6510549Z yarn: 1.22.22
+2027-01-02T07:26:44.6511931Z ##[endgroup]
+2027-01-02T07:26:44.6628397Z ##[group]Run set -euo pipefail
+2027-01-02T07:26:44.6628840Z [36;1mset -euo pipefail[0m
+2027-01-02T07:26:44.6629109Z [36;1mcd src[0m
+2027-01-02T07:26:44.6629367Z [36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+2027-01-02T07:26:44.6629667Z [36;1mcorepack enable[0m
+2027-01-02T07:26:44.6629924Z [36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+2027-01-02T07:26:44.6630200Z [36;1mnode -v[0m
+2027-01-02T07:26:44.6630421Z [36;1mpnpm -v[0m
+2027-01-02T07:26:44.6630901Z [36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+2027-01-02T07:26:45.0413239Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:26:45.0413586Z ##[endgroup]
+2027-01-02T07:26:45.1294900Z Preparing pnpm@12.15.0 for immediate activation...
+2027-01-02T07:26:45.3923371Z v24.24.0
+2027-01-02T07:26:45.4355193Z Downloading the pnpm 12.15.0 binary for linux-x64...
+2027-01-02T07:26:45.9869573Z 12.15.0
+2027-01-02T07:26:46.0602813Z Scope: all 215 workspace projects
+2027-01-02T07:26:46.0793629Z . pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+2027-01-02T07:26:46.1008044Z . pnpm:devPreinstall: Done
+2027-01-02T07:26:46.1016154Z . preinstall$ node scripts/preinstall-package-manager-warning.mjs
+2027-01-02T07:26:46.1323620Z . preinstall: Done
+2027-01-02T07:26:46.1845166Z ? Verifying lockfile against supply-chain policies (1685 entries)...
+2027-01-02T07:26:46.4000372Z Packages are copied from the content-addressable store to the virtual store.
+2027-01-02T07:26:46.4001009Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2027-01-02T07:26:46.4002000Z   Virtual store is at:             node_modules/.pnpm
+2027-01-02T07:26:46.7392302Z Downloading @openai/codex@0.180.0-linux-x64: 0.00 B/163.48 MB
+2027-01-02T07:26:46.9988301Z Downloading @oxlint/binding-linux-x64-gnu@1.89.0: 0.00 B/6.38 MB
+2027-01-02T07:26:47.0762820Z Downloading @typescript/typescript-linux-x64@7.1.0-dev.20261028.1: 0.00 B/10.21 MB
+2027-01-02T07:26:47.2153284Z Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+2027-01-02T07:26:47.2375195Z Downloading @trycua/cua-driver-linux-x64-gnu@0.37.0: 0.00 B/16.15 MB
+2027-01-02T07:26:47.2553582Z Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+2027-01-02T07:26:47.8518563Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 0.00 B/77.99 MB
+2027-01-02T07:26:47.9872967Z Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+2027-01-02T07:26:48.3617843Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 0.00 B/99.91 MB
+2027-01-02T07:26:49.1188147Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+2027-01-02T07:26:49.5823720Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 0.00 B/37.29 MB
+2027-01-02T07:26:50.2772313Z Downloading @oxlint-tsgolint/linux-x64@7.0.2005: 0.00 B/7.83 MB
+2027-01-02T07:26:50.6747939Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 0.00 B/132.75 MB
+2027-01-02T07:26:50.6874116Z Downloading jscpd-linux-x64-gnu@5.4.3: 0.00 B/10.38 MB
+2027-01-02T07:26:51.0338590Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/13.83 MB
+2027-01-02T07:26:51.0383002Z ✓ Lockfile passes supply-chain policies (1685 entries in 4.9s)
+2027-01-02T07:26:51.0412354Z Lockfile is up to date, resolution step is skipped
+2027-01-02T07:26:52.1552840Z Progress: resolved 1418, reused 0, downloaded 992, added 989
+2027-01-02T07:26:53.1825353Z Progress: resolved 1418, reused 0, downloaded 1152, added 1152
+2027-01-02T07:26:54.1920352Z Progress: resolved 1418, reused 0, downloaded 1344, added 1337
+2027-01-02T07:26:55.1948043Z Progress: resolved 1418, reused 0, downloaded 1383, added 1376
+2027-01-02T07:26:56.2084222Z Downloading onnxruntime-node@1.31.1: 52.64 MB/115.39 MB
+2027-01-02T07:26:57.2284963Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 37.32 MB/77.99 MB
+2027-01-02T07:26:58.2597204Z Progress: resolved 1418, reused 0, downloaded 1408, added 1404
+2027-01-02T07:26:59.3703457Z Downloading @openai/codex@0.180.0-linux-x64: 65.01 MB/163.48 MB
+2027-01-02T07:27:00.3884241Z Downloading @openai/codex@0.180.0-linux-x64: 77.16 MB/163.48 MB
+2027-01-02T07:27:01.3964658Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 75.73 MB/77.99 MB
+2027-01-02T07:27:02.4103364Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 17.86 MB/37.29 MB
+2027-01-02T07:27:03.4425536Z Downloading @openai/codex@0.180.0-linux-x64: 127.45 MB/163.48 MB
+2027-01-02T07:27:04.4656120Z Downloading @openai/codex@0.180.0-linux-x64: 147.31 MB/163.48 MB
+2027-01-02T07:27:05.8854381Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 117.34 MB/132.75 MB
+2027-01-02T07:27:07.0537610Z Progress: resolved 1418, reused 0, downloaded 1418, added 1413
+2027-01-02T07:27:09.7628126Z Progress: resolved 1418, reused 0, downloaded 1418, added 1414
+2027-01-02T07:27:12.0748149Z Progress: resolved 1418, reused 0, downloaded 1418, added 1417
+2027-01-02T07:27:12.9246780Z Packages: +1418
+2027-01-02T07:27:12.9247487Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T07:27:13.0540629Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418, done
+2027-01-02T07:27:13.0733183Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2027-01-02T07:27:13.1002681Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+2027-01-02T07:27:13.2308588Z .../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+2027-01-02T07:27:13.2459357Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2027-01-02T07:27:13.2624156Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-x64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-x64-gnu.node
+2027-01-02T07:27:13.2769006Z .../node_modules/node-pty install: > Checking prebuilds...
+2027-01-02T07:27:13.2785852Z .../node_modules/node-pty install: Done
+2027-01-02T07:27:13.2786613Z .../node_modules/node-pty postinstall$ node scripts/post-install.js
+2027-01-02T07:27:13.2952398Z .../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+2027-01-02T07:27:13.3176481Z .../node_modules/node-pty postinstall: > Cleaning release folder...
+2027-01-02T07:27:13.3177560Z .../node_modules/node-pty postinstall: > Moving conpty.dll...
+2027-01-02T07:27:13.3178322Z .../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+2027-01-02T07:27:13.3189984Z .../node_modules/node-pty postinstall: Done
+2027-01-02T07:27:13.3335522Z .../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/node_modules/.pnpm/@tloncorp+tlon-skill-linux-x64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-x64/tlon
+2027-01-02T07:27:13.3352163Z .../node_modules/@tloncorp/tlon-skill postinstall: Done
+2027-01-02T07:27:13.3523170Z .../node_modules/baileys preinstall$ node ./engine-requirements.js
+2027-01-02T07:27:13.3820176Z .../node_modules/baileys preinstall: Done
+2027-01-02T07:27:13.5763105Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+2027-01-02T07:27:13.5798892Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+2027-01-02T07:27:14.2137808Z Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+2027-01-02T07:27:14.2138513Z Run "pnpm approve" to review them.
+2027-01-02T07:27:14.2209841Z . postinstall$ node scripts/postinstall-bundled-plugins.mjs
+2027-01-02T07:27:14.2900713Z . postinstall: Done
+2027-01-02T07:27:14.2901624Z . prepare$ node scripts/prepare-git-hooks.mjs
+2027-01-02T07:27:16.3958647Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+2027-01-02T07:27:16.3976459Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+2027-01-02T07:27:16.3979793Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+2027-01-02T07:27:16.3982068Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+2027-01-02T07:27:16.3983662Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+2027-01-02T07:27:16.3986280Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+2027-01-02T07:27:16.3987294Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+2027-01-02T07:27:16.3988128Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+2027-01-02T07:27:16.3989926Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+2027-01-02T07:27:16.3991985Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+2027-01-02T07:27:16.3993353Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+2027-01-02T07:27:16.3994650Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+2027-01-02T07:27:16.3995759Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+2027-01-02T07:27:16.3997191Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+2027-01-02T07:27:16.3998283Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+2027-01-02T07:27:16.3999277Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+2027-01-02T07:27:16.4000389Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+2027-01-02T07:27:16.4001432Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+2027-01-02T07:27:16.4002449Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+2027-01-02T07:27:16.4006965Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+2027-01-02T07:27:16.4008136Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+2027-01-02T07:27:16.4009062Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+2027-01-02T07:27:16.4009806Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+2027-01-02T07:27:16.4012286Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+2027-01-02T07:27:16.4015458Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+2027-01-02T07:27:16.4016313Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+2027-01-02T07:27:16.4018821Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+2027-01-02T07:27:16.4020032Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+2027-01-02T07:27:16.4023500Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+2027-01-02T07:27:16.4024669Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+2027-01-02T07:27:16.4025994Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+2027-01-02T07:27:16.4026940Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+2027-01-02T07:27:16.4028145Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+2027-01-02T07:27:16.4029239Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+2027-01-02T07:27:16.4033985Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+2027-01-02T07:27:16.4035537Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+2027-01-02T07:27:16.4039423Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+2027-01-02T07:27:16.4040543Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+2027-01-02T07:27:16.4041731Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+2027-01-02T07:27:16.4042837Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+2027-01-02T07:27:16.4044984Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+2027-01-02T07:27:16.4048704Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+2027-01-02T07:27:16.4051932Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+2027-01-02T07:27:16.4055861Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+2027-01-02T07:27:16.4056833Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+2027-01-02T07:27:16.4057688Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+2027-01-02T07:27:16.4058811Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+2027-01-02T07:27:16.4059772Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+2027-01-02T07:27:16.4060871Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+2027-01-02T07:27:16.4062220Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+2027-01-02T07:27:16.4063322Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+2027-01-02T07:27:16.4064413Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+2027-01-02T07:27:16.9879952Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+2027-01-02T07:27:16.9886977Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+2027-01-02T07:27:17.0270162Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+2027-01-02T07:27:17.0270854Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+2027-01-02T07:27:17.0522953Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+2027-01-02T07:27:17.0543039Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+2027-01-02T07:27:17.0777394Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+2027-01-02T07:27:17.0781012Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+2027-01-02T07:27:17.1405511Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+2027-01-02T07:27:17.1406729Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+2027-01-02T07:27:17.1487932Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+2027-01-02T07:27:17.1489155Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+2027-01-02T07:27:17.1635273Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+2027-01-02T07:27:17.1636244Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+2027-01-02T07:27:17.8592783Z . prepare: [native-protocol] swift: generated
+2027-01-02T07:27:17.8726286Z . prepare: [native-protocol] kotlin: generated
+2027-01-02T07:27:17.8826430Z . prepare: Done
+2027-01-02T07:27:17.8929498Z 
+2027-01-02T07:27:17.8930177Z dependencies:
+2027-01-02T07:27:17.8930612Z + @agentclientprotocol/sdk 2.1.0
+2027-01-02T07:27:17.8930979Z + @anthropic-ai/sdk 0.137.0
+2027-01-02T07:27:17.8931394Z + @babel/generator 8.1.3
+2027-01-02T07:27:17.8931677Z + @babel/parser 8.1.3
+2027-01-02T07:27:17.8931910Z + @babel/traverse 8.1.3
+2027-01-02T07:27:17.8932147Z + @clack/core 1.6.0
+2027-01-02T07:27:17.8932417Z + @clack/prompts 1.9.0
+2027-01-02T07:27:17.8932790Z + @earendil-works/pi-tui 1.4.0
+2027-01-02T07:27:17.8933143Z + @google/genai 3.9.0
+2027-01-02T07:27:17.8933503Z + @grammyjs/transformer-throttler 1.2.1
+2027-01-02T07:27:17.8933867Z + @homebridge/ciao 1.4.0
+2027-01-02T07:27:17.8934239Z + @lydell/node-pty 1.2.0-beta.19
+2027-01-02T07:27:17.8934611Z + @modelcontextprotocol/client 2.6.0
+2027-01-02T07:27:17.8935079Z + @modelcontextprotocol/core 2.6.0
+2027-01-02T07:27:17.8935441Z + @modelcontextprotocol/node 2.1.2
+2027-01-02T07:27:17.8935810Z + @modelcontextprotocol/sdk 1.32.2
+2027-01-02T07:27:17.8936237Z + @modelcontextprotocol/server 2.6.0
+2027-01-02T07:27:17.8936635Z + @mozilla/readability 0.6.0
+2027-01-02T07:27:17.8937044Z + @openclaw/ai <- packages/ai
+2027-01-02T07:27:17.8937373Z + @openclaw/fs-safe 0.29.1
+2027-01-02T07:27:17.8937683Z + @openclaw/proc-safe 0.7.0
+2027-01-02T07:27:17.8938032Z + @openclaw/proxyline 0.4.3
+2027-01-02T07:27:17.8938346Z + @opentelemetry/api 1.9.1
+2027-01-02T07:27:17.8939136Z + @opentelemetry/semantic-conventions 1.44.0
+2027-01-02T07:27:17.8939523Z + @resvg/resvg-js 2.6.2
+2027-01-02T07:27:17.8939857Z + @silvia-odwyer/photon-node 0.3.4
+2027-01-02T07:27:17.8940219Z + @trycua/cua-driver 0.37.0
+2027-01-02T07:27:17.8940519Z + @types/pg 8.23.1
+2027-01-02T07:27:17.8940783Z + acorn 8.19.2
+2027-01-02T07:27:17.8941053Z + agentprofiles 0.2.0
+2027-01-02T07:27:17.8941642Z + chalk 6.0.1
+2027-01-02T07:27:17.8941939Z + chrome-devtools-mcp 1.12.0
+2027-01-02T07:27:17.8942224Z + clawpdf 0.3.4
+2027-01-02T07:27:17.8942495Z + commander 15.1.0
+2027-01-02T07:27:17.8942747Z + croner 10.0.1
+2027-01-02T07:27:17.8942986Z + diff 9.0.0
+2027-01-02T07:27:17.8943311Z + dotenv 18.0.10
+2027-01-02T07:27:17.8943560Z + esbuild 0.28.2
+2027-01-02T07:27:17.8943821Z + execa 10.2.1
+2027-01-02T07:27:17.8944077Z + express 5.3.0
+2027-01-02T07:27:17.8944336Z + fast-uri 4.2.4
+2027-01-02T07:27:17.8944633Z + file-type 22.3.0
+2027-01-02T07:27:17.8944969Z + grammy 1.48.0
+2027-01-02T07:27:17.8945253Z + hosted-git-info 10.1.1
+2027-01-02T07:27:17.8945545Z + htmlparser2 12.0.0
+2027-01-02T07:27:17.8945834Z + iconv-lite 0.7.3
+2027-01-02T07:27:17.8946121Z + ignore 7.0.17
+2027-01-02T07:27:17.8946439Z + import-meta-resolve 4.2.0
+2027-01-02T07:27:17.8946743Z + jiti 2.7.0
+2027-01-02T07:27:17.8946997Z + json5 2.2.3
+2027-01-02T07:27:17.8947256Z + jszip 3.10.2
+2027-01-02T07:27:17.8947549Z + kysely 0.29.9
+2027-01-02T07:27:17.8947829Z + linkedom 0.18.15
+2027-01-02T07:27:17.8948403Z + markdown-it-emoji 3.1.0
+2027-01-02T07:27:17.8948726Z + minimatch 10.2.6
+2027-01-02T07:27:17.8948989Z + music-metadata 12.8.5
+2027-01-02T07:27:17.8949323Z + node-edge-tts 1.2.12
+2027-01-02T07:27:17.8949593Z + npm 12.2.1
+2027-01-02T07:27:17.8949849Z + openai 7.68.0
+2027-01-02T07:27:17.8950165Z + p-limit 7.3.3
+2027-01-02T07:27:17.8950424Z + p-map 7.1.1
+2027-01-02T07:27:17.8950872Z + parse5 8.1.1
+2027-01-02T07:27:17.8951322Z + partial-json 0.1.7
+2027-01-02T07:27:17.8951612Z + pg 8.23.1
+2027-01-02T07:27:17.8951946Z + playwright-core 1.66.0
+2027-01-02T07:27:17.8952308Z + proxy-from-env 2.1.0
+2027-01-02T07:27:17.8952633Z + rastermill 0.4.2
+2027-01-02T07:27:17.8952895Z + semver 7.8.6
+2027-01-02T07:27:17.8953147Z + tslog 5.5.0
+2027-01-02T07:27:17.8953420Z + typebox 1.4.5
+2027-01-02T07:27:17.8953697Z + undici 8.14.1
+2027-01-02T07:27:17.8953980Z + web-push 3.6.7
+2027-01-02T07:27:17.8954263Z + web-tree-sitter 0.27.2
+2027-01-02T07:27:17.8954703Z + ws 8.23.4
+2027-01-02T07:27:17.8954984Z + yaml 2.9.1
+2027-01-02T07:27:17.8955238Z + zod 4.6.7
+2027-01-02T07:27:17.8955557Z + zod-to-json-schema 3.25.2
+2027-01-02T07:27:17.8955728Z 
+2027-01-02T07:27:17.8955884Z optionalDependencies:
+2027-01-02T07:27:17.8956225Z + @openclaw/beam-clean-linux-x64 0.3.2
+2027-01-02T07:27:17.8956586Z + sqlite-vec 0.1.9
+2027-01-02T07:27:17.8956755Z 
+2027-01-02T07:27:17.8956855Z devDependencies:
+2027-01-02T07:27:17.8957142Z + @babel/types 8.1.3
+2027-01-02T07:27:17.8957464Z + @copilotkit/aimock 1.48.1
+2027-01-02T07:27:17.8957763Z + @mdx-js/mdx 3.1.1
+2027-01-02T07:27:17.8958086Z + @mistralai/mistralai 3.5.0
+2027-01-02T07:27:17.8958395Z + @openclaw/crabline 0.2.4
+2027-01-02T07:27:17.8958836Z + @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
+2027-01-02T07:27:17.8959392Z + @openclaw/session-url-contract <- packages/session-url-contract
+2027-01-02T07:27:17.8959908Z + @opentelemetry/sdk-node 0.223.2
+2027-01-02T07:27:17.8960260Z + @pnpm/parse-overrides 1001.0.4
+2027-01-02T07:27:17.8960577Z + @shikijs/core 4.6.0
+2027-01-02T07:27:17.8960920Z + @shikijs/engine-javascript 4.6.0
+2027-01-02T07:27:17.8961477Z + @shikijs/engine-oniguruma 4.6.0
+2027-01-02T07:27:17.8961879Z + @sindresorhus/slugify 3.0.1
+2027-01-02T07:27:17.8962200Z + @types/express 5.0.6
+2027-01-02T07:27:17.8962516Z + @types/hosted-git-info 3.0.5
+2027-01-02T07:27:17.8962846Z + @types/jsdom 30.0.0
+2027-01-02T07:27:17.8963184Z + @types/markdown-it 14.2.0
+2027-01-02T07:27:17.8963518Z + @types/mdast 4.0.4
+2027-01-02T07:27:17.8963882Z + @types/node 26.6.11
+2027-01-02T07:27:17.8964198Z + @types/semver 7.8.0
+2027-01-02T07:27:17.8964511Z + @types/web-push 3.6.4
+2027-01-02T07:27:17.8964786Z + @types/ws 8.18.2
+2027-01-02T07:27:17.8965140Z + @vitest/browser-playwright 5.1.2
+2027-01-02T07:27:17.8965519Z + @vitest/coverage-v8 5.1.2
+2027-01-02T07:27:17.8965858Z + @zip.js/zip.js 2.28.0
+2027-01-02T07:27:17.8966145Z + acpx 0.28.0
+2027-01-02T07:27:17.8966403Z + ajv 8.20.0
+2027-01-02T07:27:17.8966695Z + apache-arrow 21.2.0
+2027-01-02T07:27:17.8967044Z + baileys 7.0.1
+2027-01-02T07:27:17.8967312Z + entities 9.0.0
+2027-01-02T07:27:17.8967652Z + fast-check 5.0.1
+2027-01-02T07:27:17.8967942Z + highlight.js 11.12.0
+2027-01-02T07:27:17.8968263Z + ipaddr.js 2.5.0
+2027-01-02T07:27:17.8968550Z + jscpd 5.4.3
+2027-01-02T07:27:17.8968810Z + jsdom 30.1.3
+2027-01-02T07:27:17.8969088Z + libdeflate 0.1.0
+2027-01-02T07:27:17.8969379Z + markdown-it 15.0.3
+2027-01-02T07:27:17.8969730Z + markdown-it-anchor 10.1.0
+2027-01-02T07:27:17.8970067Z + marked 18.3.0
+2027-01-02T07:27:17.8970367Z + minipass 7.1.3
+2027-01-02T07:27:17.8970668Z + nostr-tools 2.26.1
+2027-01-02T07:27:17.8970952Z + oxfmt 0.74.0
+2027-01-02T07:27:17.8971396Z + oxlint 1.89.0
+2027-01-02T07:27:17.8971744Z + oxlint-tsgolint 7.0.2005
+2027-01-02T07:27:17.8972055Z + pako 3.0.3
+2027-01-02T07:27:17.8972340Z + playwright 1.66.0
+2027-01-02T07:27:17.8972651Z + postcss 8.5.33
+2027-01-02T07:27:17.8973035Z + postcss-selector-parser 7.2.1
+2027-01-02T07:27:17.8973358Z + qrcode 1.5.4
+2027-01-02T07:27:17.8973648Z + shiki 4.6.0
+2027-01-02T07:27:17.8973941Z + signal-utils 0.21.1
+2027-01-02T07:27:17.8974397Z + sigstore 5.0.1
+2027-01-02T07:27:17.8974681Z + string-width 8.3.0
+2027-01-02T07:27:17.8974985Z + stylelint 18.2.0
+2027-01-02T07:27:17.8975315Z + stylelint-config-recommended 19.1.0
+2027-01-02T07:27:17.8975679Z + tar 8.1.12
+2027-01-02T07:27:17.8975984Z + tinyglobby 0.2.17
+2027-01-02T07:27:17.8976280Z + tree-sitter-bash 0.25.1
+2027-01-02T07:27:17.8976585Z + tsdown 0.23.4
+2027-01-02T07:27:17.8976893Z + tsrs 0.18.0-ts7.1.0-dev.20260929
+2027-01-02T07:27:17.8977186Z + tsx 4.23.15
+2027-01-02T07:27:17.8977559Z + typescript 7.1.0-dev.20261028.1
+2027-01-02T07:27:17.8977859Z + unrun 0.3.1
+2027-01-02T07:27:17.8978119Z + vite 8.3.7
+2027-01-02T07:27:17.8978373Z + vitest 5.1.2
+2027-01-02T07:27:17.8978543Z 
+2027-01-02T07:27:17.9265239Z Done in 31.9s using pnpm v12.15.0
+2027-01-02T07:27:17.9690868Z ##[group]Run set -euo pipefail
+2027-01-02T07:27:17.9691356Z [36;1mset -euo pipefail[0m
+2027-01-02T07:27:17.9691683Z [36;1mcd src[0m
+2027-01-02T07:27:17.9692053Z [36;1mexport OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1[0m
+2027-01-02T07:27:17.9692576Z [36;1mnode scripts/run-vitest.mjs run src/commands/doctor-plugin-host-links.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log[0m
+2027-01-02T07:27:17.9721996Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:27:17.9722319Z ##[endgroup]
+2027-01-02T07:27:19.0266789Z [test] starting test/vitest/vitest.commands.config.ts
+2027-01-02T07:27:19.0282904Z [vitest] test runtime: Node 24.24.0
+2027-01-02T07:27:19.6645712Z 
+2027-01-02T07:27:19.6647735Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:27:19.6648174Z 
+2027-01-02T07:27:38.9293540Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:27:38.9294744Z 
+2027-01-02T07:27:42.7773667Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:27:42.7774996Z 
+2027-01-02T07:28:01.2940441Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+2027-01-02T07:28:01.2956522Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+2027-01-02T07:28:01.2957595Z     [38;5;246m│[0m
+2027-01-02T07:28:01.2957977Z  [38;5;246m48 │[0m ''
+2027-01-02T07:28:01.2958345Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:28:01.2958859Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:28:01.2959350Z  [38;5;240m   │[0m 
+2027-01-02T07:28:01.2960060Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:28:01.2960692Z [38;5;246m────╯[0m
+2027-01-02T07:28:01.2960904Z 
+2027-01-02T07:28:01.2962833Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+2027-01-02T07:28:01.2964935Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+2027-01-02T07:28:01.2965796Z     [38;5;246m│[0m
+2027-01-02T07:28:01.2966127Z  [38;5;246m11 │[0m ''
+2027-01-02T07:28:01.2966463Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:28:01.2967006Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:28:01.2967425Z  [38;5;240m   │[0m 
+2027-01-02T07:28:01.2968138Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:28:01.2968755Z [38;5;246m────╯[0m
+2027-01-02T07:28:01.2968970Z 
+2027-01-02T07:28:01.2971324Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+2027-01-02T07:28:01.2973437Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+2027-01-02T07:28:01.2974170Z    [38;5;246m│[0m
+2027-01-02T07:28:01.2974523Z  [38;5;246m6 │[0m ''
+2027-01-02T07:28:01.2974892Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:28:01.2975403Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:28:01.2975837Z  [38;5;240m  │[0m 
+2027-01-02T07:28:01.2976498Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:28:01.2977152Z [38;5;246m───╯[0m
+2027-01-02T07:28:01.2977339Z 
+2027-01-02T07:28:01.2979098Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+2027-01-02T07:28:01.2981329Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+2027-01-02T07:28:01.2982147Z    [38;5;246m│[0m
+2027-01-02T07:28:01.2982508Z  [38;5;246m9 │[0m ''
+2027-01-02T07:28:01.2982847Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:28:01.2983309Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:28:01.2983791Z  [38;5;240m  │[0m 
+2027-01-02T07:28:01.2984495Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:28:01.2985151Z [38;5;246m───╯[0m
+2027-01-02T07:28:01.2985336Z 
+2027-01-02T07:28:01.2987141Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+2027-01-02T07:28:01.2989263Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+2027-01-02T07:28:01.2990138Z     [38;5;246m│[0m
+2027-01-02T07:28:01.2990502Z  [38;5;246m12 │[0m ''
+2027-01-02T07:28:01.2990849Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:28:01.2991511Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:28:01.2991962Z  [38;5;240m   │[0m 
+2027-01-02T07:28:01.2992821Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:28:01.2993525Z [38;5;246m────╯[0m
+2027-01-02T07:28:01.2993689Z 
+2027-01-02T07:28:03.9782964Z [vitest-workers] prepared 1fbb9d0331f2 in 41586ms (17116 inputs, 28141 outputs)
+2027-01-02T07:28:09.8011642Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > audits and repairs only the selected managed npm generations 1036ms
+2027-01-02T07:28:09.8014914Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > warns and falls back for unreadable records without swallowing invalid records 6ms
+2027-01-02T07:28:11.6262576Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > relinks a cloned plugin without changing the source host link or package 1820ms
+2027-01-02T07:28:12.7469794Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a stale registered extensions-root host without changing it in read-only doctor 1119ms
+2027-01-02T07:28:14.3910485Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair an external registry-owned install 1645ms
+2027-01-02T07:28:15.9838526Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair a developer-controlled path install 1593ms
+2027-01-02T07:28:17.5711821Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias outside its owner root 1587ms
+2027-01-02T07:28:19.1623149Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias to a developer-owned sibling 1591ms
+2027-01-02T07:28:20.9200827Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a malformed registered package and still repairs its valid sibling 1758ms
+2027-01-02T07:28:22.5067341Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > repairs an archive plugin's dangling host link without its original archive 1585ms
+2027-01-02T07:28:23.3894414Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=undefined, inherited=undefined) in the plugin host links repair note 883ms
+2027-01-02T07:28:24.2604384Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=undefined, inherited=default) in the plugin host links repair note 871ms
+2027-01-02T07:28:25.1246838Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=undefined, inherited=work) in the plugin host links repair note 864ms
+2027-01-02T07:28:25.9806199Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=work, inherited=work) in the plugin host links repair note 856ms
+2027-01-02T07:28:26.8426673Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=default, inherited=default) in the plugin host links repair note 862ms
+2027-01-02T07:28:27.7197400Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=default, inherited=work) in the plugin host links repair note 877ms
+2027-01-02T07:28:28.4928389Z stderr | unknown test
+2027-01-02T07:28:28.4930160Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.databaseProcessRole
+2027-01-02T07:28:28.4931667Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > names the container in the plugin host links repair note 863ms
+2027-01-02T07:28:28.4932697Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.agentDatabaseReaders
+2027-01-02T07:28:28.4933619Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDatabaseLifecycle
+2027-01-02T07:28:28.4934552Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+2027-01-02T07:28:28.4935785Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateSnapshotOwners
+2027-01-02T07:28:28.4936648Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateReadWorkers
+2027-01-02T07:28:28.4937658Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+2027-01-02T07:28:28.4938727Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+2027-01-02T07:28:28.4939613Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sqliteWorkerBroker
+2027-01-02T07:28:28.4940445Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sharedStateWorkerOwner
+2027-01-02T07:28:28.4940897Z 
+2027-01-02T07:28:28.5355689Z 
+2027-01-02T07:28:28.5358710Z  Test Files  1 passed (1)
+2027-01-02T07:28:28.5359333Z       Tests  17 passed (17)
+2027-01-02T07:28:28.5359706Z    Start at  07:27:19
+2027-01-02T07:28:28.5363109Z    Duration  68.82s (transform 68%, tests 29%, worker 2%, import 1%)
+2027-01-02T07:28:28.5373583Z 
+2027-01-02T07:28:28.5596876Z [vitest-workers] verifying completed generation before cleanup
+2027-01-02T07:28:29.9335603Z [test] passed 1 Vitest shard in 71.47s
+2027-01-02T07:28:29.9598729Z ##[group]Run set -euo pipefail
+2027-01-02T07:28:29.9599031Z [36;1mset -euo pipefail[0m
+2027-01-02T07:28:29.9599248Z [36;1mcd src[0m
+2027-01-02T07:28:29.9599676Z [36;1mgit fetch --depth=1 https://github.com/openclaw/openclaw.git da52422bce50f9c3c20711679865079267188a64[0m
+2027-01-02T07:28:29.9600219Z [36;1mpnpm check:source-comments --base da52422bce50f9c3c20711679865079267188a64 --no-merge-base[0m
+2027-01-02T07:28:29.9628576Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:28:29.9628960Z ##[endgroup]
+2027-01-02T07:29:00.9891543Z From https://github.com/openclaw/openclaw
+2027-01-02T07:29:00.9892171Z  * branch                da52422bce50f9c3c20711679865079267188a64 -> FETCH_HEAD
+2027-01-02T07:29:01.0517851Z $ node --import ./scripts/tsx.mjs scripts/check-source-comments.mts --base da52422bce50f9c3c20711679865079267188a64 --no-merge-base
+2027-01-02T07:29:01.5796227Z ##[group]Run set -euo pipefail
+2027-01-02T07:29:01.5796693Z [36;1mset -euo pipefail[0m
+2027-01-02T07:29:01.5797061Z [36;1mcd src[0m
+2027-01-02T07:29:01.5797354Z [36;1mgit reset --hard[0m
+2027-01-02T07:29:01.5797743Z [36;1mgit remote remove origin 2>/dev/null || true[0m
+2027-01-02T07:29:01.5798268Z [36;1mgit remote add origin https://github.com/openclaw/openclaw.git[0m
+2027-01-02T07:29:01.5798839Z [36;1mgit fetch --depth=1 origin da52422bce50f9c3c20711679865079267188a64[0m
+2027-01-02T07:29:01.5799408Z [36;1mgit checkout -f --detach da52422bce50f9c3c20711679865079267188a64[0m
+2027-01-02T07:29:01.5799954Z [36;1mtest "$(git rev-parse HEAD)" = "da52422bce50f9c3c20711679865079267188a64"[0m
+2027-01-02T07:29:01.5800770Z [36;1mgit fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 1ab79a0cc1d57396d1307cac7ee8407d9f00d191[0m
+2027-01-02T07:29:01.5802267Z [36;1mgit checkout 1ab79a0cc1d57396d1307cac7ee8407d9f00d191 -- src/commands/doctor-plugin-host-links.test.ts[0m
+2027-01-02T07:29:01.5802895Z [36;1mgit status --short[0m
+2027-01-02T07:29:01.5803271Z [36;1mexport OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1[0m
+2027-01-02T07:29:01.5803678Z [36;1mcode=0[0m
+2027-01-02T07:29:01.5803979Z [36;1m: > /tmp/vitest-base.log[0m
+2027-01-02T07:29:01.5804647Z [36;1mnode scripts/run-vitest.mjs run src/commands/doctor-plugin-host-links.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1[0m
+2027-01-02T07:29:01.5805417Z [36;1mcat /tmp/vitest-base.log[0m
+2027-01-02T07:29:01.5805904Z [36;1mecho "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log[0m
+2027-01-02T07:29:01.5806602Z [36;1mif [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi[0m
+2027-01-02T07:29:01.5840471Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:29:01.5840841Z ##[endgroup]
+2027-01-02T07:29:01.7213950Z HEAD is now at 1ab79a0cc fix(doctor): keep the CLI context in the plugin host links repair hint
+2027-01-02T07:29:33.8430363Z From https://github.com/openclaw/openclaw
+2027-01-02T07:29:33.8431618Z  * branch                da52422bce50f9c3c20711679865079267188a64 -> FETCH_HEAD
+2027-01-02T07:29:33.9162151Z Warning: you are leaving 1 commit behind, not connected to
+2027-01-02T07:29:33.9162856Z any of your branches:
+2027-01-02T07:29:33.9163266Z 
+2027-01-02T07:29:33.9163647Z   1ab79a0cc fix(doctor): keep the CLI context in the plugin host links repair hint
+2027-01-02T07:29:33.9164302Z 
+2027-01-02T07:29:33.9164917Z If you want to keep it by creating a new branch, this may be a good time
+2027-01-02T07:29:33.9165527Z to do so with:
+2027-01-02T07:29:33.9165685Z 
+2027-01-02T07:29:33.9165870Z  git branch <new-branch-name> 1ab79a0cc
+2027-01-02T07:29:33.9166081Z 
+2027-01-02T07:29:33.9177930Z HEAD is now at da52422bc refactor(ui): let the chat plus-menu subview own its header and divider (#239072)
+2027-01-02T07:30:05.0446273Z From https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:30:05.0447390Z  * branch                  1ab79a0cc1d57396d1307cac7ee8407d9f00d191 -> FETCH_HEAD
+2027-01-02T07:30:05.1904390Z M  src/commands/doctor-plugin-host-links.test.ts
+2027-01-02T07:31:13.1701905Z [test] starting test/vitest/vitest.commands.config.ts
+2027-01-02T07:31:13.1702518Z [vitest] test runtime: Node 24.24.0
+2027-01-02T07:31:13.1702834Z 
+2027-01-02T07:31:13.1703164Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1703500Z 
+2027-01-02T07:31:13.1705156Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:31:13.1706194Z 
+2027-01-02T07:31:13.1707795Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:31:13.1708823Z 
+2027-01-02T07:31:13.1710635Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+2027-01-02T07:31:13.1713055Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+2027-01-02T07:31:13.1713929Z     [38;5;246m│[0m
+2027-01-02T07:31:13.1714313Z  [38;5;246m48 │[0m ''
+2027-01-02T07:31:13.1714671Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:31:13.1715223Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:31:13.1715598Z  [38;5;240m   │[0m 
+2027-01-02T07:31:13.1716150Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:31:13.1716632Z [38;5;246m────╯[0m
+2027-01-02T07:31:13.1716753Z 
+2027-01-02T07:31:13.1718372Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+2027-01-02T07:31:13.1720274Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+2027-01-02T07:31:13.1720847Z     [38;5;246m│[0m
+2027-01-02T07:31:13.1721300Z  [38;5;246m11 │[0m ''
+2027-01-02T07:31:13.1721583Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:31:13.1721956Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:31:13.1722352Z  [38;5;240m   │[0m 
+2027-01-02T07:31:13.1722837Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:31:13.1723300Z [38;5;246m────╯[0m
+2027-01-02T07:31:13.1723447Z 
+2027-01-02T07:31:13.1724544Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+2027-01-02T07:31:13.1725904Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+2027-01-02T07:31:13.1726441Z    [38;5;246m│[0m
+2027-01-02T07:31:13.1726682Z  [38;5;246m6 │[0m ''
+2027-01-02T07:31:13.1727127Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:31:13.1727476Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:31:13.1727847Z  [38;5;240m  │[0m 
+2027-01-02T07:31:13.1728330Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:31:13.1728761Z [38;5;246m───╯[0m
+2027-01-02T07:31:13.1728925Z 
+2027-01-02T07:31:13.1730127Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+2027-01-02T07:31:13.1731902Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+2027-01-02T07:31:13.1732578Z    [38;5;246m│[0m
+2027-01-02T07:31:13.1732834Z  [38;5;246m9 │[0m ''
+2027-01-02T07:31:13.1733353Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:31:13.1733851Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:31:13.1734161Z  [38;5;240m  │[0m 
+2027-01-02T07:31:13.1734687Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:31:13.1735128Z [38;5;246m───╯[0m
+2027-01-02T07:31:13.1735243Z 
+2027-01-02T07:31:13.1736457Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+2027-01-02T07:31:13.1737911Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+2027-01-02T07:31:13.1738465Z     [38;5;246m│[0m
+2027-01-02T07:31:13.1738726Z  [38;5;246m12 │[0m ''
+2027-01-02T07:31:13.1738974Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:31:13.1739335Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:31:13.1739680Z  [38;5;240m   │[0m 
+2027-01-02T07:31:13.1740143Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:31:13.1740606Z [38;5;246m────╯[0m
+2027-01-02T07:31:13.1740747Z 
+2027-01-02T07:31:13.1740975Z [vitest-workers] prepared 8424d2561727 in 40870ms (17116 inputs, 28141 outputs)
+2027-01-02T07:31:13.1742072Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > audits and repairs only the selected managed npm generations 1002ms
+2027-01-02T07:31:13.1742863Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > warns and falls back for unreadable records without swallowing invalid records 5ms
+2027-01-02T07:31:13.1743672Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > relinks a cloned plugin without changing the source host link or package 1793ms
+2027-01-02T07:31:13.1744551Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a stale registered extensions-root host without changing it in read-only doctor 1115ms
+2027-01-02T07:31:13.1745375Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair an external registry-owned install 1628ms
+2027-01-02T07:31:13.1746091Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair a developer-controlled path install 1588ms
+2027-01-02T07:31:13.1746823Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias outside its owner root 1605ms
+2027-01-02T07:31:13.1747632Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias to a developer-owned sibling 1581ms
+2027-01-02T07:31:13.1748530Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a malformed registered package and still repairs its valid sibling 1728ms
+2027-01-02T07:31:13.1749351Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > repairs an archive plugin's dangling host link without its original archive 1586ms
+2027-01-02T07:31:13.1750271Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=undefined, inherited=undefined) in the plugin host links repair note 901ms
+2027-01-02T07:31:13.1751392Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=undefined, inherited=default) in the plugin host links repair note 872ms
+2027-01-02T07:31:13.1752509Z  ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=undefined, inherited=work) in the plugin host links repair note 865ms
+2027-01-02T07:31:13.1753512Z  × |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=work, inherited=work) in the plugin host links repair note 877ms
+2027-01-02T07:31:13.1754241Z    → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1754489Z 
+2027-01-02T07:31:13.1754611Z Received:
+2027-01-02T07:31:13.1754713Z 
+2027-01-02T07:31:13.1754828Z   1st vi.fn() call:
+2027-01-02T07:31:13.1754961Z 
+2027-01-02T07:31:13.1755053Z   [
+2027-01-02T07:31:13.1755458Z -   StringContaining "Repair with openclaw --profile work doctor --fix to relink",
+2027-01-02T07:31:13.1755906Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1756980Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-yaU7KR/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-yaU7KR/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1757951Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1758291Z     "Plugin registry",
+2027-01-02T07:31:13.1758562Z   ]
+2027-01-02T07:31:13.1758658Z 
+2027-01-02T07:31:13.1758663Z 
+2027-01-02T07:31:13.1758766Z Number of calls: 1
+2027-01-02T07:31:13.1758888Z 
+2027-01-02T07:31:13.1759424Z  × |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=default, inherited=default) in the plugin host links repair note 878ms
+2027-01-02T07:31:13.1760123Z    → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1760363Z 
+2027-01-02T07:31:13.1760511Z Received:
+2027-01-02T07:31:13.1760667Z 
+2027-01-02T07:31:13.1760790Z   1st vi.fn() call:
+2027-01-02T07:31:13.1760912Z 
+2027-01-02T07:31:13.1761015Z   [
+2027-01-02T07:31:13.1761557Z -   StringContaining "Repair with openclaw --profile default doctor --fix to relink",
+2027-01-02T07:31:13.1762004Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1763144Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-vHOhSC/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-vHOhSC/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1764108Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1764448Z     "Plugin registry",
+2027-01-02T07:31:13.1764705Z   ]
+2027-01-02T07:31:13.1764838Z 
+2027-01-02T07:31:13.1764843Z 
+2027-01-02T07:31:13.1764971Z Number of calls: 1
+2027-01-02T07:31:13.1765072Z 
+2027-01-02T07:31:13.1765658Z  × |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=default, inherited=work) in the plugin host links repair note 893ms
+2027-01-02T07:31:13.1766372Z    → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1766700Z 
+2027-01-02T07:31:13.1766771Z Received:
+2027-01-02T07:31:13.1766935Z 
+2027-01-02T07:31:13.1767054Z   1st vi.fn() call:
+2027-01-02T07:31:13.1767172Z 
+2027-01-02T07:31:13.1767288Z   [
+2027-01-02T07:31:13.1767687Z -   StringContaining "Repair with openclaw --profile default doctor --fix to relink",
+2027-01-02T07:31:13.1768127Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1769198Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-f2MlyS/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-f2MlyS/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1770193Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1770564Z     "Plugin registry",
+2027-01-02T07:31:13.1770811Z   ]
+2027-01-02T07:31:13.1770941Z 
+2027-01-02T07:31:13.1771001Z 
+2027-01-02T07:31:13.1771211Z Number of calls: 1
+2027-01-02T07:31:13.1771389Z 
+2027-01-02T07:31:13.1771527Z stderr | unknown test
+2027-01-02T07:31:13.1772029Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.databaseProcessRole
+2027-01-02T07:31:13.1772743Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.agentDatabaseReaders
+2027-01-02T07:31:13.1773446Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDatabaseLifecycle
+2027-01-02T07:31:13.1774188Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+2027-01-02T07:31:13.1774882Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateSnapshotOwners
+2027-01-02T07:31:13.1775559Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateReadWorkers
+2027-01-02T07:31:13.1776341Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+2027-01-02T07:31:13.1777247Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+2027-01-02T07:31:13.1778009Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sqliteWorkerBroker
+2027-01-02T07:31:13.1778694Z [sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sharedStateWorkerOwner
+2027-01-02T07:31:13.1779072Z 
+2027-01-02T07:31:13.1779462Z  × |commands| src/commands/doctor-plugin-host-links.test.ts > names the container in the plugin host links repair note 884ms
+2027-01-02T07:31:13.1780102Z    → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1780346Z 
+2027-01-02T07:31:13.1780475Z Received:
+2027-01-02T07:31:13.1780582Z 
+2027-01-02T07:31:13.1780703Z   1st vi.fn() call:
+2027-01-02T07:31:13.1780854Z 
+2027-01-02T07:31:13.1780948Z   [
+2027-01-02T07:31:13.1781496Z -   StringContaining "Repair with openclaw --container demo doctor --fix to relink",
+2027-01-02T07:31:13.1781949Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1783037Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-af5Lce/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-af5Lce/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1784031Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1784384Z     "Plugin registry",
+2027-01-02T07:31:13.1784682Z   ]
+2027-01-02T07:31:13.1784782Z 
+2027-01-02T07:31:13.1784786Z 
+2027-01-02T07:31:13.1784900Z Number of calls: 1
+2027-01-02T07:31:13.1785030Z 
+2027-01-02T07:31:13.1785034Z 
+2027-01-02T07:31:13.1785255Z ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+2027-01-02T07:31:13.1785429Z 
+2027-01-02T07:31:13.1785861Z  FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=work, inherited=work) in the plugin host links repair note
+2027-01-02T07:31:13.1786773Z AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1787037Z 
+2027-01-02T07:31:13.1787157Z Received:
+2027-01-02T07:31:13.1787264Z 
+2027-01-02T07:31:13.1787370Z   1st vi.fn() call:
+2027-01-02T07:31:13.1787547Z 
+2027-01-02T07:31:13.1787627Z   [
+2027-01-02T07:31:13.1788068Z -   StringContaining "Repair with openclaw --profile work doctor --fix to relink",
+2027-01-02T07:31:13.1788532Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1789633Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-yaU7KR/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-yaU7KR/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1790632Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1790997Z     "Plugin registry",
+2027-01-02T07:31:13.1791369Z   ]
+2027-01-02T07:31:13.1791564Z 
+2027-01-02T07:31:13.1791569Z 
+2027-01-02T07:31:13.1791678Z Number of calls: 1
+2027-01-02T07:31:13.1791816Z 
+2027-01-02T07:31:13.1792045Z  ❯ src/commands/doctor-plugin-host-links.test.ts:328:18
+2027-01-02T07:31:13.1792420Z     326|     };
+2027-01-02T07:31:13.1792735Z     327|     await maybeRepairPluginOpenClawHostLinks(params);
+2027-01-02T07:31:13.1793093Z     328|     expect(note).toHaveBeenCalledWith(
+2027-01-02T07:31:13.1793399Z        |                  ^
+2027-01-02T07:31:13.1793820Z     329|       expect.stringContaining(`Repair with ${expectedCommand} to relin…
+2027-01-02T07:31:13.1794183Z     330|       "Plugin registry",
+2027-01-02T07:31:13.1794335Z 
+2027-01-02T07:31:13.1794512Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+2027-01-02T07:31:13.1794670Z 
+2027-01-02T07:31:13.1795157Z  FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=default, inherited=default) in the plugin host links repair note
+2027-01-02T07:31:13.1795959Z AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1796222Z 
+2027-01-02T07:31:13.1796328Z Received:
+2027-01-02T07:31:13.1796430Z 
+2027-01-02T07:31:13.1796540Z   1st vi.fn() call:
+2027-01-02T07:31:13.1796687Z 
+2027-01-02T07:31:13.1796762Z   [
+2027-01-02T07:31:13.1797128Z -   StringContaining "Repair with openclaw --profile default doctor --fix to relink",
+2027-01-02T07:31:13.1797585Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1798627Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-vHOhSC/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-vHOhSC/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1799586Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1799930Z     "Plugin registry",
+2027-01-02T07:31:13.1800181Z   ]
+2027-01-02T07:31:13.1800283Z 
+2027-01-02T07:31:13.1800288Z 
+2027-01-02T07:31:13.1800412Z Number of calls: 1
+2027-01-02T07:31:13.1800519Z 
+2027-01-02T07:31:13.1800732Z  ❯ src/commands/doctor-plugin-host-links.test.ts:328:18
+2027-01-02T07:31:13.1801023Z     326|     };
+2027-01-02T07:31:13.1801459Z     327|     await maybeRepairPluginOpenClawHostLinks(params);
+2027-01-02T07:31:13.1801841Z     328|     expect(note).toHaveBeenCalledWith(
+2027-01-02T07:31:13.1802197Z        |                  ^
+2027-01-02T07:31:13.1802596Z     329|       expect.stringContaining(`Repair with ${expectedCommand} to relin…
+2027-01-02T07:31:13.1802968Z     330|       "Plugin registry",
+2027-01-02T07:31:13.1803155Z 
+2027-01-02T07:31:13.1803306Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+2027-01-02T07:31:13.1803492Z 
+2027-01-02T07:31:13.1803951Z  FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the selected CLI profile (selected=default, inherited=work) in the plugin host links repair note
+2027-01-02T07:31:13.1804824Z AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1805112Z 
+2027-01-02T07:31:13.1805199Z Received:
+2027-01-02T07:31:13.1805327Z 
+2027-01-02T07:31:13.1805429Z   1st vi.fn() call:
+2027-01-02T07:31:13.1805592Z 
+2027-01-02T07:31:13.1805725Z   [
+2027-01-02T07:31:13.1806081Z -   StringContaining "Repair with openclaw --profile default doctor --fix to relink",
+2027-01-02T07:31:13.1806547Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1807582Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-f2MlyS/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-f2MlyS/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1808656Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1809006Z     "Plugin registry",
+2027-01-02T07:31:13.1809227Z   ]
+2027-01-02T07:31:13.1809386Z 
+2027-01-02T07:31:13.1809391Z 
+2027-01-02T07:31:13.1809485Z Number of calls: 1
+2027-01-02T07:31:13.1809632Z 
+2027-01-02T07:31:13.1809826Z  ❯ src/commands/doctor-plugin-host-links.test.ts:328:18
+2027-01-02T07:31:13.1810191Z     326|     };
+2027-01-02T07:31:13.1810498Z     327|     await maybeRepairPluginOpenClawHostLinks(params);
+2027-01-02T07:31:13.1810843Z     328|     expect(note).toHaveBeenCalledWith(
+2027-01-02T07:31:13.1811267Z        |                  ^
+2027-01-02T07:31:13.1811677Z     329|       expect.stringContaining(`Repair with ${expectedCommand} to relin…
+2027-01-02T07:31:13.1812112Z     330|       "Plugin registry",
+2027-01-02T07:31:13.1812256Z 
+2027-01-02T07:31:13.1812439Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+2027-01-02T07:31:13.1812576Z 
+2027-01-02T07:31:13.1812916Z  FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > names the container in the plugin host links repair note
+2027-01-02T07:31:13.1813619Z AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+2027-01-02T07:31:13.1813913Z 
+2027-01-02T07:31:13.1814030Z Received:
+2027-01-02T07:31:13.1814122Z 
+2027-01-02T07:31:13.1814287Z   1st vi.fn() call:
+2027-01-02T07:31:13.1814406Z 
+2027-01-02T07:31:13.1814523Z   [
+2027-01-02T07:31:13.1814873Z -   StringContaining "Repair with openclaw --container demo doctor --fix to relink",
+2027-01-02T07:31:13.1815339Z +   "Registered plugin OpenClaw host links need repair:
+2027-01-02T07:31:13.1816421Z + - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-af5Lce/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-af5Lce/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:13.1817425Z + Repair with openclaw doctor --fix to relink registered plugin packages.",
+2027-01-02T07:31:13.1817781Z     "Plugin registry",
+2027-01-02T07:31:13.1818088Z   ]
+2027-01-02T07:31:13.1818254Z 
+2027-01-02T07:31:13.1818259Z 
+2027-01-02T07:31:13.1818386Z Number of calls: 1
+2027-01-02T07:31:13.1818502Z 
+2027-01-02T07:31:13.1818748Z  ❯ src/commands/doctor-plugin-host-links.test.ts:350:16
+2027-01-02T07:31:13.1819068Z     348|     },
+2027-01-02T07:31:13.1819292Z     349|   });
+2027-01-02T07:31:13.1819552Z     350|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:31:13.1819901Z        |                ^
+2027-01-02T07:31:13.1820301Z     351|     expect.stringContaining("Repair with openclaw --container demo doc…
+2027-01-02T07:31:13.1820682Z     352|     "Plugin registry",
+2027-01-02T07:31:13.1820855Z 
+2027-01-02T07:31:13.1821007Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+2027-01-02T07:31:13.1821299Z 
+2027-01-02T07:31:13.1821304Z 
+2027-01-02T07:31:13.1821439Z  Test Files  1 failed (1)
+2027-01-02T07:31:13.1821734Z       Tests  4 failed | 13 passed (17)
+2027-01-02T07:31:13.1822024Z    Start at  07:30:06
+2027-01-02T07:31:13.1822376Z    Duration  64.95s (transform 67%, tests 31%, import 1%, worker 1%)
+2027-01-02T07:31:13.1822723Z 
+2027-01-02T07:31:13.1822728Z 
+2027-01-02T07:31:13.1842690Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with openclaw --profile work doctor --fix to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-yaU7KR/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-yaU7KR/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:328:18
+
+
+2027-01-02T07:31:13.1849101Z 
+2027-01-02T07:31:13.1853896Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with openclaw --profile default doctor --fix to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-vHOhSC/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-vHOhSC/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:328:18
+
+
+2027-01-02T07:31:13.1856110Z 
+2027-01-02T07:31:13.1860052Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with openclaw --profile default doctor --fix to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-f2MlyS/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-f2MlyS/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:328:18
+
+
+2027-01-02T07:31:13.1862423Z 
+2027-01-02T07:31:13.1866158Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with openclaw --container demo doctor --fix to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-af5Lce/extensions/email/node_modules/openclaw points to /tmp/oc-vt-mbZNKu/openclaw-doctor-plugin-host-links-af5Lce/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:350:16
+
+
+2027-01-02T07:31:13.1868367Z [vitest-workers] verifying completed generation before cleanup
+2027-01-02T07:31:13.1868749Z [test] failed 1 Vitest shard in 67.49s
+2027-01-02T07:31:13.1869025Z [test] FAILED (exit 1)
+2027-01-02T07:31:13.1869283Z BASE_WITH_HEAD_TESTS_EXIT=1
+2027-01-02T07:31:13.1931680Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T07:31:13.1931960Z with:
+2027-01-02T07:31:13.1932166Z   name: vitest-237284
+2027-01-02T07:31:13.1932453Z   path: /tmp/vitest-head.log
+/tmp/vitest-base.log
+
+2027-01-02T07:31:13.1932739Z   retention-days: 30
+2027-01-02T07:31:13.1932989Z   if-no-files-found: warn
+2027-01-02T07:31:13.1933232Z   compression-level: 6
+2027-01-02T07:31:13.1933456Z   overwrite: false
+2027-01-02T07:31:13.1933686Z   include-hidden-files: false
+2027-01-02T07:31:13.1933925Z ##[endgroup]
+2027-01-02T07:31:13.3151939Z (node:3137) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:31:13.3152952Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:31:13.3208428Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T07:31:13.3209380Z The least common ancestor is /tmp. This will be the root directory of the artifact
+2027-01-02T07:31:13.3209921Z With the provided path, there will be 2 files uploaded
+2027-01-02T07:31:13.3210426Z Artifact name is valid!
+2027-01-02T07:31:13.3210870Z Root directory input is valid!
+2027-01-02T07:31:13.7929561Z Beginning upload of artifact content to blob storage
+2027-01-02T07:31:13.8078954Z (node:3137) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T07:31:14.1344442Z Uploaded bytes 3518
+2027-01-02T07:31:14.2242170Z Finished uploading artifact content to blob storage!
+2027-01-02T07:31:14.2242872Z SHA256 digest of uploaded artifact zip is 3d96c101cd03f5ba3a24774d4095028f7913da621aed220794e5464f4de5d5c7
+2027-01-02T07:31:14.2243452Z Finalizing artifact upload
+2027-01-02T07:31:14.5979041Z Artifact vitest-237284.zip successfully finalized. Artifact ID 18451484912
+2027-01-02T07:31:14.5979764Z Artifact vitest-237284 has been successfully uploaded! Final size is 3518 bytes. Artifact ID is 18451484912
+2027-01-02T07:31:14.5984757Z Artifact download URL: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53266030651/artifacts/18451484912
+2027-01-02T07:31:14.6117924Z Post job cleanup.
+2027-01-02T07:31:14.6994358Z (node:3149) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:31:14.6995083Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:31:14.7140415Z Post job cleanup.
+2027-01-02T07:31:14.7799853Z [command]/usr/bin/git version
+2027-01-02T07:31:14.7829861Z git version 2.56.1
+2027-01-02T07:31:14.7854505Z Temporarily overriding HOME='/home/runner/work/_temp/c674bb3e-c484-4d30-b3d2-99b2004fca28' before making global git config changes
+2027-01-02T07:31:14.7855542Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:31:14.7858658Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:31:14.7886222Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:31:14.7908895Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:31:14.8169477Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:31:14.8186754Z http.https://github.com/.extraheader
+2027-01-02T07:31:14.8201345Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T07:31:14.8233544Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:31:14.8473894Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:31:14.8508091Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:31:14.8820671Z Cleaning up orphan processes
+2027-01-02T07:31:14.9167393Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
