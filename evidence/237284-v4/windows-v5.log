@@ -1,0 +1,1235 @@
+﻿2027-01-02T11:25:54.5104071Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {c02d7bac-c410-4dbf-b4bb-a63936708e80}
+Region: centralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Microsoft Windows Server 2025
+10.0.26100
+Datacenter
+##[endgroup]
+##[group]Runner Image
+Image: windows-2025-vs2026
+Version: 20261213.340.1
+Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: windows-head
+##[group]Run actions/checkout@v4
+with:
+  repository: wangmiao0668000666/openclaw
+  ref: 5f3dcbabd8ff1f602e5edb5837a4722966e7afed
+  fetch-depth: 1
+  path: src
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: wangmiao0668000666/openclaw
+##[group]Getting Git version info
+Working directory is 'D:\a\openclaw-pr-proof\openclaw-pr-proof\src'
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.2
+##[endgroup]
+Temporarily overriding HOME='D:\a\_temp\80b3bd0d-3c49-4cd4-8c89-16d30783d9b3' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\openclaw-pr-proof\openclaw-pr-proof\src
+##[group]Initializing the repository
+[command]"C:\Program Files\Git\bin\git.exe" init D:\a\openclaw-pr-proof\openclaw-pr-proof\src
+Initialized empty Git repository in D:/a/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+[command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/wangmiao0668000666/openclaw
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+[command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+##[endgroup]
+##[group]Fetching the repository
+[command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 5f3dcbabd8ff1f602e5edb5837a4722966e7afed
+From https://github.com/wangmiao0668000666/openclaw
+ * branch                5f3dcbabd8ff1f602e5edb5837a4722966e7afed -> FETCH_HEAD
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+[command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 5f3dcbabd8ff1f602e5edb5837a4722966e7afed
+Updating files:   7% (5454/71981)
+Updating files:   8% (5759/71981)
+Updating files:   9% (6479/71981)
+Updating files:  10% (7199/71981)
+Updating files:  11% (7918/71981)
+Updating files:  12% (8638/71981)
+Updating files:  13% (9358/71981)
+Updating files:  14% (10078/71981)
+Updating files:  14% (10250/71981)
+Updating files:  15% (10798/71981)
+Updating files:  16% (11517/71981)
+Updating files:  17% (12237/71981)
+Updating files:  18% (12957/71981)
+Updating files:  19% (13677/71981)
+Updating files:  20% (14397/71981)
+Updating files:  20% (15000/71981)
+Updating files:  21% (15117/71981)
+Updating files:  22% (15836/71981)
+Updating files:  23% (16556/71981)
+Updating files:  24% (17276/71981)
+Updating files:  25% (17996/71981)
+Updating files:  26% (18716/71981)
+Updating files:  27% (19435/71981)
+Updating files:  28% (20155/71981)
+Updating files:  29% (20875/71981)
+Updating files:  29% (21405/71981)
+Updating files:  30% (21595/71981)
+Updating files:  31% (22315/71981)
+Updating files:  32% (23034/71981)
+Updating files:  33% (23754/71981)
+Updating files:  34% (24474/71981)
+Updating files:  35% (25194/71981)
+Updating files:  36% (25914/71981)
+Updating files:  37% (26633/71981)
+Updating files:  37% (27257/71981)
+Updating files:  38% (27353/71981)
+Updating files:  39% (28073/71981)
+Updating files:  40% (28793/71981)
+Updating files:  41% (29513/71981)
+Updating files:  42% (30233/71981)
+Updating files:  43% (30952/71981)
+Updating files:  44% (31672/71981)
+Updating files:  44% (31813/71981)
+Updating files:  45% (32392/71981)
+Updating files:  46% (33112/71981)
+Updating files:  47% (33832/71981)
+Updating files:  48% (34551/71981)
+Updating files:  49% (35271/71981)
+Updating files:  50% (35991/71981)
+Updating files:  51% (36711/71981)
+Updating files:  52% (37431/71981)
+Updating files:  52% (37953/71981)
+Updating files:  53% (38150/71981)
+Updating files:  54% (38870/71981)
+Updating files:  55% (39590/71981)
+Updating files:  56% (40310/71981)
+Updating files:  57% (41030/71981)
+Updating files:  58% (41749/71981)
+Updating files:  59% (42469/71981)
+Updating files:  60% (43189/71981)
+Updating files:  61% (43909/71981)
+Updating files:  61% (44104/71981)
+Updating files:  62% (44629/71981)
+Updating files:  63% (45349/71981)
+Updating files:  64% (46068/71981)
+Updating files:  65% (46788/71981)
+Updating files:  66% (47508/71981)
+Updating files:  67% (48228/71981)
+Updating files:  68% (48948/71981)
+Updating files:  69% (49667/71981)
+Updating files:  69% (50371/71981)
+Updating files:  70% (50387/71981)
+Updating files:  71% (51107/71981)
+Updating files:  72% (51827/71981)
+Updating files:  73% (52547/71981)
+Updating files:  74% (53266/71981)
+Updating files:  75% (53986/71981)
+Updating files:  76% (54706/71981)
+Updating files:  77% (55426/71981)
+Updating files:  78% (56146/71981)
+Updating files:  79% (56865/71981)
+Updating files:  79% (57140/71981)
+Updating files:  80% (57585/71981)
+Updating files:  81% (58305/71981)
+Updating files:  82% (59025/71981)
+Updating files:  83% (59745/71981)
+Updating files:  84% (60465/71981)
+Updating files:  85% (61184/71981)
+Updating files:  86% (61904/71981)
+Updating files:  86% (61980/71981)
+Updating files:  87% (62624/71981)
+Updating files:  88% (63344/71981)
+Updating files:  89% (64064/71981)
+Updating files:  90% (64783/71981)
+Updating files:  91% (65503/71981)
+Updating files:  92% (66223/71981)
+Updating files:  92% (66787/71981)
+Updating files:  93% (66943/71981)
+Updating files:  94% (67663/71981)
+Updating files:  95% (68382/71981)
+Updating files:  96% (69102/71981)
+Updating files:  97% (69822/71981)
+Updating files:  98% (70542/71981)
+Updating files:  99% (71262/71981)
+Updating files: 100% (71981/71981)
+Updating files: 100% (71981/71981), done.
+Note: switching to '5f3dcbabd8ff1f602e5edb5837a4722966e7afed'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 5f3dcbabd fix(doctor): preserve a command-scoped state override in the host links repair hint
+##[endgroup]
+[command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+5f3dcbabd8ff1f602e5edb5837a4722966e7afed
+##[group]Run actions/setup-node@v4
+with:
+  node-version: 24.24.0
+  always-auth: false
+  check-latest: false
+  token: ***
+##[endgroup]
+Found in cache @ C:\hostedtoolcache\windows\node\24.24.0\x64
+(node:5756) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+##[group]Environment details
+node: v24.24.0
+npm: 11.21.3
+yarn: 1.22.22
+##[endgroup]
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mcd src[0m
+[36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+[36;1mcorepack enable[0m
+[36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+[36;1mnode -v[0m
+[36;1mpnpm -v[0m
+[36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+Preparing pnpm@12.15.0 for immediate activation...
+v24.24.0
+Downloading the pnpm 12.15.0 binary for win32-x64...
+12.15.0
+Scope: all 215 workspace projects
+. pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+. pnpm:devPreinstall: Done
+. preinstall$ node scripts/preinstall-package-manager-warning.mjs
+. preinstall: Done
+? Verifying lockfile against supply-chain policies (1685 entries)...
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: D:\.pnpm-store\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 1416, reused 0, downloaded 160, added 159
+Downloading @openai/codex@0.180.0-win32-x64: 0.00 B/173.13 MB
+Downloading @lancedb/lancedb-win32-x64-msvc@0.41.0: 0.00 B/117.62 MB
+Downloading jscpd-windows-x64-msvc@5.4.3: 0.00 B/9.18 MB
+Progress: resolved 1416, reused 0, downloaded 320, added 320
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261028.1: 0.00 B/10.32 MB
+[WARN] Tarball download average speed 28 KiB/s (size 36 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-7.29.7.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 0.00 B/7.98 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.312: 0.00 B/136.50 MB
+Progress: resolved 1416, reused 0, downloaded 512, added 508
+Progress: resolved 1416, reused 0, downloaded 576, added 574
+Progress: resolved 1416, reused 0, downloaded 672, added 646
+[WARN] Tarball download average speed 46 KiB/s (size 59 KiB) is below 50 KiB/s: https://registry.npmjs.org/astring/-/astring-1.9.0.tgz (GET)
+Downloading @trycua/cua-driver-win32-x64-msvc@0.37.0: 0.00 B/11.20 MB
+Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.10: 0.00 B/90.36 MB
+Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.2.18: 0.00 B/8.92 MB
+Progress: resolved 1416, reused 0, downloaded 832, added 803
+Progress: resolved 1416, reused 0, downloaded 947, added 928
+Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.89.0: 0.00 B/5.86 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.89.0: 5.86 MB/5.86 MB, done
+Progress: resolved 1416, reused 0, downloaded 1056, added 1027
+Progress: resolved 1416, reused 0, downloaded 1056, added 1056
+✓ Lockfile passes supply-chain policies (1685 entries in 17.5s)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1416, reused 0, downloaded 1173, added 1152
+Progress: resolved 1416, reused 0, downloaded 1190, added 1184
+Progress: resolved 1416, reused 0, downloaded 1280, added 1269
+Progress: resolved 1416, reused 0, downloaded 1333, added 1312
+Progress: resolved 1416, reused 0, downloaded 1376, added 1375
+Progress: resolved 1416, reused 0, downloaded 1408, added 1400
+Progress: resolved 1416, reused 0, downloaded 1408, added 1401
+Downloading @openai/codex@0.180.0-win32-x64: 173.13 MB/173.13 MB, done
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.312: 136.50 MB/136.50 MB, done
+Progress: resolved 1416, reused 0, downloaded 1416, added 1410
+Packages: +1416
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1416, reused 0, downloaded 1416, added 1416, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.win32-x64-msvc.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.win32-x64-msvc.node
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+.../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+.../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+.../node_modules/baileys preinstall$ node ./engine-requirements.js
+.../node_modules/node-pty install: > Checking prebuilds...
+.../node_modules/node-pty install: Done
+.../node_modules/node-pty postinstall$ node scripts/post-install.js
+.../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Warning: No binary available for win32-x64
+.../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Supported platforms: darwin-arm64, darwin-x64, linux-x64, linux-arm64
+.../node_modules/@tloncorp/tlon-skill postinstall: Done
+.../node_modules/node-pty postinstall: > Cleaning release folder...
+.../node_modules/node-pty postinstall: > Moving conpty.dll...
+.../node_modules/node-pty postinstall:   Using os.arch(): x64
+.../node_modules/baileys preinstall: Done
+.../node_modules/node-pty postinstall:   Found version 1.25.260303002
+.../node_modules/node-pty postinstall:   Copying D:\a\openclaw-pr-proof\openclaw-pr-proof\src\node_modules\.pnpm\node-pty@1.2.0-beta.15\node_modules\node-pty\third_party\conpty\1.25.260303002\win10-x64\conpty.dll -> D:\a\openclaw-pr-proof\openclaw-pr-proof\src\node_modules\.pnpm\node-pty@1.2.0-beta.15\node_modules\node-pty\build\Release\conpty\conpty.dll
+.../node_modules/node-pty postinstall:   Copying D:\a\openclaw-pr-proof\openclaw-pr-proof\src\node_modules\.pnpm\node-pty@1.2.0-beta.15\node_modules\node-pty\third_party\conpty\1.25.260303002\win10-x64\OpenConsole.exe -> D:\a\openclaw-pr-proof\openclaw-pr-proof\src\node_modules\.pnpm\node-pty@1.2.0-beta.15\node_modules\node-pty\build\Release\conpty\OpenConsole.exe
+.../node_modules/node-pty postinstall: Done
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+Run "pnpm approve" to review them.
+. postinstall$ node scripts/postinstall-bundled-plugins.mjs
+. postinstall: Done
+. prepare$ node scripts/prepare-git-hooks.mjs
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\predicates.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\predicates.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\approval-result-validators.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\approval-result-validators.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\audit-run-validators.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\audit-run-validators.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\migration-api.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\migration-api.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-diagnostics.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-diagnostics.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-plugin-credentials.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-plugin-credentials.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-plugin-skills.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-plugin-skills.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-presence.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-presence.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-skill-library.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-skill-library.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-system-event.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-system-event.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-web-search.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-web-search.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-worker-exec-approval.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-worker-exec-approval.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-worker-gateway-tool.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\schema-worker-gateway-tool.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\session-placement-validators.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\session-placement-validators.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\session-result-validators.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\session-result-validators.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\system-run-execution-context.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\system-run-execution-context.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\terminal-validators.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\terminal-validators.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-agents.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-agents.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-conversations.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-conversations.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-integrations.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-integrations.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-operations.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-operations.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-sessions.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-sessions.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-users-channel-identity.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-users-channel-identity.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-workers.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-workers.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-workspaces.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\validators-workspaces.d.ts
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\worker-response-validators.js
+. prepare: [gateway:validators] updated packages\gateway-protocol\src\compiled\protocol.generated\worker-response-validators.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+. prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+. prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+. prepare: [native-protocol] swift: generated
+. prepare: [native-protocol] kotlin: generated
+. prepare: Done
+
+dependencies:
++ @agentclientprotocol/sdk 2.1.0
++ @anthropic-ai/sdk 0.137.0
++ @babel/generator 8.1.3
++ @babel/parser 8.1.3
++ @babel/traverse 8.1.3
++ @clack/core 1.6.0
++ @clack/prompts 1.9.0
++ @earendil-works/pi-tui 1.4.0
++ @google/genai 3.9.0
++ @grammyjs/transformer-throttler 1.2.1
++ @homebridge/ciao 1.4.0
++ @lydell/node-pty 1.2.0-beta.19
++ @modelcontextprotocol/client 2.6.0
++ @modelcontextprotocol/core 2.6.0
++ @modelcontextprotocol/node 2.1.2
++ @modelcontextprotocol/sdk 1.32.2
++ @modelcontextprotocol/server 2.6.0
++ @mozilla/readability 0.6.0
++ @openclaw/ai <- packages/ai
++ @openclaw/fs-safe 0.29.1
++ @openclaw/proc-safe 0.7.0
++ @openclaw/proxyline 0.4.3
++ @opentelemetry/api 1.9.1
++ @opentelemetry/semantic-conventions 1.44.0
++ @resvg/resvg-js 2.6.2
++ @silvia-odwyer/photon-node 0.3.4
++ @trycua/cua-driver 0.37.0
++ @types/pg 8.23.1
++ acorn 8.19.2
++ agentprofiles 0.2.0
++ chalk 6.0.1
++ chrome-devtools-mcp 1.12.0
++ clawpdf 0.3.4
++ commander 15.1.0
++ croner 10.0.1
++ diff 9.0.0
++ dotenv 18.0.10
++ esbuild 0.28.2
++ execa 10.2.1
++ express 5.3.0
++ fast-uri 4.2.4
++ file-type 22.3.0
++ grammy 1.48.0
++ hosted-git-info 10.1.1
++ htmlparser2 12.0.0
++ iconv-lite 0.7.3
++ ignore 7.0.17
++ import-meta-resolve 4.2.0
++ jiti 2.7.0
++ json5 2.2.3
++ jszip 3.10.2
++ kysely 0.29.9
++ linkedom 0.18.15
++ markdown-it-emoji 3.1.0
++ minimatch 10.2.6
++ music-metadata 12.8.5
++ node-edge-tts 1.2.12
++ npm 12.2.1
++ openai 7.68.0
++ p-limit 7.3.3
++ p-map 7.1.1
++ parse5 8.1.1
++ partial-json 0.1.7
++ pg 8.23.1
++ playwright-core 1.66.0
++ proxy-from-env 2.1.0
++ rastermill 0.4.2
++ semver 7.8.6
++ tslog 5.5.0
++ typebox 1.4.5
++ undici 8.14.1
++ web-push 3.6.7
++ web-tree-sitter 0.27.2
++ ws 8.23.4
++ yaml 2.9.1
++ zod 4.6.7
++ zod-to-json-schema 3.25.2
+
+optionalDependencies:
++ @openclaw/beam-clean-win32-x64 0.3.2
++ sqlite-vec 0.1.9
+
+devDependencies:
++ @babel/types 8.1.3
++ @copilotkit/aimock 1.48.1
++ @mdx-js/mdx 3.1.1
++ @mistralai/mistralai 3.5.0
++ @openclaw/crabline 0.2.4
++ @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
++ @openclaw/session-url-contract <- packages/session-url-contract
++ @opentelemetry/sdk-node 0.223.2
++ @pnpm/parse-overrides 1001.0.4
++ @shikijs/core 4.6.0
++ @shikijs/engine-javascript 4.6.0
++ @shikijs/engine-oniguruma 4.6.0
++ @sindresorhus/slugify 3.0.1
++ @types/express 5.0.6
++ @types/hosted-git-info 3.0.5
++ @types/jsdom 30.0.0
++ @types/markdown-it 14.2.0
++ @types/mdast 4.0.4
++ @types/node 26.6.11
++ @types/semver 7.8.0
++ @types/web-push 3.6.4
++ @types/ws 8.18.2
++ @vitest/browser-playwright 5.1.2
++ @vitest/coverage-v8 5.1.2
++ @zip.js/zip.js 2.28.0
++ acpx 0.28.0
++ ajv 8.20.0
++ apache-arrow 21.2.0
++ baileys 7.0.1
++ entities 9.0.0
++ fast-check 5.0.1
++ highlight.js 11.12.0
++ ipaddr.js 2.5.0
++ jscpd 5.4.3
++ jsdom 30.1.3
++ libdeflate 0.1.0
++ markdown-it 15.0.3
++ markdown-it-anchor 10.1.0
++ marked 18.3.0
++ minipass 7.1.3
++ nostr-tools 2.26.1
++ oxfmt 0.74.0
++ oxlint 1.89.0
++ oxlint-tsgolint 7.0.2005
++ pako 3.0.3
++ playwright 1.66.0
++ postcss 8.5.33
++ postcss-selector-parser 7.2.1
++ qrcode 1.5.4
++ shiki 4.6.0
++ signal-utils 0.21.1
++ sigstore 5.0.1
++ string-width 8.3.0
++ stylelint 18.2.0
++ stylelint-config-recommended 19.1.0
++ tar 8.1.12
++ tinyglobby 0.2.17
++ tree-sitter-bash 0.25.1
++ tsdown 0.23.4
++ tsrs 0.18.0-ts7.1.0-dev.20260929
++ tsx 4.23.15
++ typescript 7.1.0-dev.20261028.1
++ unrun 0.3.1
++ vite 8.3.7
++ vitest 5.1.2
+
+Done in 45s using pnpm v12.15.0
+##[group]Run mkdir -p "$RUNNER_TEMP/proof-driver"
+[36;1mmkdir -p "$RUNNER_TEMP/proof-driver"[0m
+[36;1mcat > "$RUNNER_TEMP/proof-driver/seed.mts" <<'SEED_EOF'[0m
+[36;1mimport fs from "node:fs";[0m
+[36;1mimport path from "node:path";[0m
+[36;1mimport { pathToFileURL } from "node:url";[0m
+[36;1m[0m
+[36;1mconst [checkout, home, stateDir, pluginId] = process.argv.slice(2);[0m
+[36;1mconst env: NodeJS.ProcessEnv = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir };[0m
+[36;1mif (process.platform === "win32") {[0m
+[36;1m  env.USERPROFILE = home;[0m
+[36;1m  env.OPENCLAW_HOME = home;[0m
+[36;1m}[0m
+[36;1mdelete env.OPENCLAW_PROFILE;[0m
+[36;1mdelete env.OPENCLAW_CONFIG_PATH;[0m
+[36;1mdelete env.OPENCLAW_CONTAINER_HINT;[0m
+[36;1m[0m
+[36;1mfs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });[0m
+[36;1mconst workspace = path.join(stateDir, "workspace");[0m
+[36;1mfs.mkdirSync(workspace, { recursive: true, mode: 0o700 });[0m
+[36;1mconst packageDir = path.join(stateDir, "extensions", pluginId);[0m
+[36;1mconst staleHostDir = path.join(packageDir, "node_modules", "openclaw");[0m
+[36;1mfs.mkdirSync(staleHostDir, { recursive: true, mode: 0o700 });[0m
+[36;1mfs.writeFileSync([0m
+[36;1m  path.join(packageDir, "package.json"),[0m
+[36;1m  JSON.stringify([0m
+[36;1m    {[0m
+[36;1m      name: `@clawemail/${pluginId}`,[0m
+[36;1m      version: "2026.7.1",[0m
+[36;1m      peerDependencies: { openclaw: ">=2026.7.1" },[0m
+[36;1m      openclaw: { extensions: ["./index.js"] },[0m
+[36;1m    },[0m
+[36;1m    null,[0m
+[36;1m    2,[0m
+[36;1m  ) + "\n",[0m
+[36;1m);[0m
+[36;1mfs.writeFileSync(path.join(packageDir, "index.js"), "export default {};\n");[0m
+[36;1mfs.writeFileSync([0m
+[36;1m  path.join(packageDir, "openclaw.plugin.json"),[0m
+[36;1m  JSON.stringify({ id: pluginId, configSchema: { type: "object" } }, null, 2) + "\n",[0m
+[36;1m);[0m
+[36;1mfs.writeFileSync([0m
+[36;1m  path.join(staleHostDir, "package.json"),[0m
+[36;1m  JSON.stringify({ name: "openclaw", version: "2026.7.1-beta.2" }, null, 2) + "\n",[0m
+[36;1m);[0m
+[36;1mfs.writeFileSync([0m
+[36;1m  path.join(stateDir, "openclaw.json"),[0m
+[36;1m  JSON.stringify([0m
+[36;1m    {[0m
+[36;1m      gateway: { mode: "local" },[0m
+[36;1m      agents: {[0m
+[36;1m        ownership: "explicit",[0m
+[36;1m        defaults: { systemAgent: { agentId: "main" } },[0m
+[36;1m        entries: { main: { workspace } },[0m
+[36;1m      },[0m
+[36;1m    },[0m
+[36;1m    null,[0m
+[36;1m    2,[0m
+[36;1m  ) + "\n",[0m
+[36;1m);[0m
+[36;1m[0m
+[36;1mconst { seedInstalledPluginIndex } = await import([0m
+[36;1m  pathToFileURL(path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")).href[0m
+[36;1m);[0m
+[36;1mawait seedInstalledPluginIndex([0m
+[36;1m  { [pluginId]: { source: "clawhub", installPath: packageDir } },[0m
+[36;1m  { stateDir, env, candidates: [] },[0m
+[36;1m);[0m
+[36;1mconsole.log(JSON.stringify({ stateDir, packageDir, staleHostDir }));[0m
+[36;1mSEED_EOF[0m
+[36;1mcat > "$RUNNER_TEMP/proof-driver/proof.mjs" <<'PROOF_EOF'[0m
+[36;1mimport { spawnSync } from "node:child_process";[0m
+[36;1mimport fs from "node:fs";[0m
+[36;1mimport path from "node:path";[0m
+[36;1mimport { pathToFileURL } from "node:url";[0m
+[36;1m[0m
+[36;1mconst [label, treeDir, , seedScript, checkoutDir] = process.argv.slice(2);[0m
+[36;1mconst nodeBin = process.execPath;[0m
+[36;1mconst buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));[0m
+[36;1mconst entry = path.join(treeDir, "dist", "entry.js");[0m
+[36;1mconst checkoutReal = fs.realpathSync.native(checkoutDir);[0m
+[36;1mconst hostRoot = fs.realpathSync.native(checkoutReal);[0m
+[36;1mconsole.log([0m
+[36;1m  `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} platform=win32 hostRoot=<checkout> #####`,[0m
+[36;1m);[0m
+[36;1m[0m
+[36;1mconst shimDir = fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMP || ".", "oc-237284-shim-"));[0m
+[36;1mfs.writeFileSync([0m
+[36;1m  path.join(shimDir, "openclaw.cmd"),[0m
+[36;1m  `@echo off\r\n"${nodeBin}" "${entry}" %*\r\n`,[0m
+[36;1m);[0m
+[36;1m[0m
+[36;1mfunction stripAnsi(s) {[0m
+[36;1m  return s[0m
+[36;1m    .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")[0m
+[36;1m    .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")[0m
+[36;1m    .replace(/\r/g, "");[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction makeHome(tag) {[0m
+[36;1m  const root = fs.realpathSync.native([0m
+[36;1m    fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMP || ".", `oc-237284-${label}-${tag}-`)),[0m
+[36;1m  );[0m
+[36;1m  const home = path.join(root, "home");[0m
+[36;1m  fs.mkdirSync(home, { recursive: true });[0m
+[36;1m  return { root, home };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction seedState(home, stateDir, pluginId = "email") {[0m
+[36;1m  const r = spawnSync([0m
+[36;1m    nodeBin,[0m
+[36;1m    [[0m
+[36;1m      "--import",[0m
+[36;1m      pathToFileURL(path.join(checkoutDir, "scripts", "tsx.mjs")).href,[0m
+[36;1m      seedScript,[0m
+[36;1m      checkoutDir,[0m
+[36;1m      home,[0m
+[36;1m      stateDir,[0m
+[36;1m      pluginId,[0m
+[36;1m    ],[0m
+[36;1m    {[0m
+[36;1m      encoding: "utf8",[0m
+[36;1m      timeout: 240000,[0m
+[36;1m      cwd: checkoutDir,[0m
+[36;1m      env: {[0m
+[36;1m        ...process.env,[0m
+[36;1m        HOME: home,[0m
+[36;1m        USERPROFILE: home,[0m
+[36;1m        OPENCLAW_HOME: home,[0m
+[36;1m        OPENCLAW_STATE_DIR: stateDir,[0m
+[36;1m        OPENCLAW_PROFILE: undefined,[0m
+[36;1m        OPENCLAW_CONFIG_PATH: undefined,[0m
+[36;1m        OPENCLAW_CONTAINER_HINT: undefined,[0m
+[36;1m      },[0m
+[36;1m    },[0m
+[36;1m  );[0m
+[36;1m  if (r.status !== 0) {[0m
+[36;1m    console.error("SEED FAILED:", r.stderr, r.stdout);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  return JSON.parse(r.stdout.trim().split("\n").pop());[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction baseEnv(home, extraEnv = {}) {[0m
+[36;1m  const env = {[0m
+[36;1m    ...process.env,[0m
+[36;1m    HOME: home,[0m
+[36;1m    USERPROFILE: home,[0m
+[36;1m    OPENCLAW_HOME: home,[0m
+[36;1m    OPENCLAW_PROFILE: undefined,[0m
+[36;1m    OPENCLAW_STATE_DIR: undefined,[0m
+[36;1m    OPENCLAW_CONFIG_PATH: undefined,[0m
+[36;1m    OPENCLAW_CONTAINER_HINT: undefined,[0m
+[36;1m    OPENCLAW_SERVICE_REPAIR_POLICY: "external",[0m
+[36;1m    PATH: `${shimDir};${path.dirname(nodeBin)};${process.env.PATH ?? ""}`,[0m
+[36;1m    NO_COLOR: "1",[0m
+[36;1m  };[0m
+[36;1m  for (const [key, value] of Object.entries(extraEnv)) {[0m
+[36;1m    if (value === undefined) {[0m
+[36;1m      delete env[key];[0m
+[36;1m    } else {[0m
+[36;1m      env[key] = value;[0m
+[36;1m    }[0m
+[36;1m  }[0m
+[36;1m  return env;[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction runCli(home, args, extraEnv = {}) {[0m
+[36;1m  const r = spawnSync(nodeBin, [entry, ...args], {[0m
+[36;1m    encoding: "utf8",[0m
+[36;1m    timeout: 240000,[0m
+[36;1m    env: baseEnv(home, extraEnv),[0m
+[36;1m    input: "",[0m
+[36;1m    maxBuffer: 32 * 1024 * 1024,[0m
+[36;1m  });[0m
+[36;1m  return { status: r.status, signal: r.signal, text: stripAnsi(r.stdout ?? "") };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction extractNoteBox(out) {[0m
+[36;1m  const lines = out.split("\n");[0m
+[36;1m  const idx = lines.findIndex((line) => line.includes("Plugin registry") && /[─╮]/.test(line));[0m
+[36;1m  if (idx === -1) {[0m
+[36;1m    return { note: null, after: [] };[0m
+[36;1m  }[0m
+[36;1m  const block = [];[0m
+[36;1m  let end = lines.length;[0m
+[36;1m  for (let i = idx; i < lines.length; i++) {[0m
+[36;1m    block.push(lines[i]);[0m
+[36;1m    if (i > idx && /[├└]/.test(lines[i]) && /[─╯]/.test(lines[i])) {[0m
+[36;1m      end = i + 1;[0m
+[36;1m      break;[0m
+[36;1m    }[0m
+[36;1m  }[0m
+[36;1m  const after = [];[0m
+[36;1m  for (let i = end; i < lines.length; i++) {[0m
+[36;1m    if (lines[i].trim() === "") {[0m
+[36;1m      if (after.length > 0) {[0m
+[36;1m        break;[0m
+[36;1m      }[0m
+[36;1m      continue;[0m
+[36;1m    }[0m
+[36;1m    after.push(lines[i]);[0m
+[36;1m  }[0m
+[36;1m  return { note: block.join("\n"), after };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction linkState(packageDir) {[0m
+[36;1m  const linkPath = path.join(packageDir, "node_modules", "openclaw");[0m
+[36;1m  let lstat = null;[0m
+[36;1m  try {[0m
+[36;1m    lstat = fs.lstatSync(linkPath);[0m
+[36;1m  } catch {}[0m
+[36;1m  let real = null;[0m
+[36;1m  try {[0m
+[36;1m    real = fs.realpathSync.native(linkPath);[0m
+[36;1m  } catch {}[0m
+[36;1m  return {[0m
+[36;1m    isSymlink: Boolean(lstat?.isSymbolicLink()),[0m
+[36;1m    pointsToHost: real !== null && real.toLowerCase() === hostRoot.toLowerCase(),[0m
+[36;1m  };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction redact(text, home) {[0m
+[36;1m  return text[0m
+[36;1m    .replaceAll(home, "<ISOLATED_HOME>")[0m
+[36;1m    .replaceAll(checkoutDir, "<checkout>")[0m
+[36;1m    .replaceAll(checkoutReal, "<checkout>");[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction parseShellBlock(lines) {[0m
+[36;1m  const psIndex = lines.findIndex((line) => line.trim() === "PowerShell:");[0m
+[36;1m  const cmdIndex = lines.findIndex((line) => line.trim() === "Command Prompt:");[0m
+[36;1m  if (psIndex === -1 || cmdIndex === -1 || cmdIndex !== psIndex + 2) {[0m
+[36;1m    return null;[0m
+[36;1m  }[0m
+[36;1m  return {[0m
+[36;1m    powershell: lines[psIndex + 1].trim(),[0m
+[36;1m    commandPrompt: lines[cmdIndex + 1].trim(),[0m
+[36;1m  };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction replayPowerShell(home, hint, callerProfile, callerStateDir) {[0m
+[36;1m  const script = [[0m
+[36;1m    `$env:OPENCLAW_PROFILE = '${callerProfile}'`,[0m
+[36;1m    callerStateDir ? `$env:OPENCLAW_STATE_DIR = '${callerStateDir}'` : "$env:OPENCLAW_STATE_DIR = $null",[0m
+[36;1m    hint,[0m
+[36;1m    `Write-Output "REPLAY_EXIT=$LASTEXITCODE"`,[0m
+[36;1m    `Write-Output "PROFILE_AFTER=$env:OPENCLAW_PROFILE"`,[0m
+[36;1m    `Write-Output "STATE_AFTER=$env:OPENCLAW_STATE_DIR"`,[0m
+[36;1m  ].join("\n");[0m
+[36;1m  const r = spawnSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", script], {[0m
+[36;1m    encoding: "utf8",[0m
+[36;1m    timeout: 240000,[0m
+[36;1m    env: baseEnv(home),[0m
+[36;1m    input: "",[0m
+[36;1m    maxBuffer: 32 * 1024 * 1024,[0m
+[36;1m  });[0m
+[36;1m  const out = stripAnsi(`${r.stdout ?? ""}\n${r.stderr ?? ""}`);[0m
+[36;1m  const exit = out.match(/REPLAY_EXIT=(-?\d+)/);[0m
+[36;1m  const after = out.match(/PROFILE_AFTER=([^\n\r]*)/);[0m
+[36;1m  const stateAfter = out.match(/STATE_AFTER=([^\n\r]*)/);[0m
+[36;1m  return {[0m
+[36;1m    status: r.status,[0m
+[36;1m    command: `pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='${callerProfile}'; ...; ${hint}; ..."`,[0m
+[36;1m    replayExit: exit ? Number(exit[1]) : null,[0m
+[36;1m    profileAfter: after ? after[1].trim() : null,[0m
+[36;1m    stateAfter: stateAfter ? stateAfter[1].trim() : null,[0m
+[36;1m    tail: out.trim().split("\n").slice(-6).join("\n"),[0m
+[36;1m  };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction replayCommandPrompt(home, hint, callerProfile, callerStateDir) {[0m
+[36;1m  const lines = [[0m
+[36;1m    "@echo off",[0m
+[36;1m    `set OPENCLAW_PROFILE=${callerProfile}`,[0m
+[36;1m    callerStateDir ? `set OPENCLAW_STATE_DIR=${callerStateDir}` : "set OPENCLAW_STATE_DIR=",[0m
+[36;1m    hint,[0m
+[36;1m    "echo REPLAY_EXIT=%ERRORLEVEL%",[0m
+[36;1m    "echo PROFILE_AFTER=%OPENCLAW_PROFILE%",[0m
+[36;1m    "echo STATE_AFTER=%OPENCLAW_STATE_DIR%",[0m
+[36;1m  ];[0m
+[36;1m  const r = spawnSync("cmd.exe", ["/d", "/q"], {[0m
+[36;1m    encoding: "utf8",[0m
+[36;1m    timeout: 240000,[0m
+[36;1m    env: baseEnv(home),[0m
+[36;1m    input: `${lines.join("\r\n")}\r\nexit /b 0\r\n`,[0m
+[36;1m    maxBuffer: 32 * 1024 * 1024,[0m
+[36;1m  });[0m
+[36;1m  const out = stripAnsi(`${r.stdout ?? ""}\n${r.stderr ?? ""}`);[0m
+[36;1m  const exit = out.match(/REPLAY_EXIT=(-?\d+)/);[0m
+[36;1m  const after = out.match(/PROFILE_AFTER=([^\n\r]*)/);[0m
+[36;1m  const stateAfter = out.match(/STATE_AFTER=([^\n\r]*)/);[0m
+[36;1m  return {[0m
+[36;1m    status: r.status,[0m
+[36;1m    command: `cmd.exe: set OPENCLAW_PROFILE=${callerProfile} & ${hint}`,[0m
+[36;1m    replayExit: exit ? Number(exit[1]) : null,[0m
+[36;1m    profileAfter: after ? after[1].trim() : null,[0m
+[36;1m    stateAfter: stateAfter ? stateAfter[1].trim() : null,[0m
+[36;1m    tail: out.trim().split("\n").slice(-6).join("\n"),[0m
+[36;1m  };[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction runStateOverrideScenario(shell) {[0m
+[36;1m  const fx = makeHome(`state-override-${shell}`);[0m
+[36;1m  const defaultDir = path.join(fx.home, ".openclaw");[0m
+[36;1m  const workDir = path.join(fx.home, ".openclaw-work");[0m
+[36;1m  const customWork = path.join(fx.home, "custom-work");[0m
+[36;1m  const def = seedState(fx.home, defaultDir);[0m
+[36;1m  const work = seedState(fx.home, workDir);[0m
+[36;1m  const custom = seedState(fx.home, customWork);[0m
+[36;1m  fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);[0m
+[36;1m  const beforeDefault = linkState(def.packageDir);[0m
+[36;1m  const beforeFallback = linkState(work.packageDir);[0m
+[36;1m  const beforeCustom = linkState(custom.packageDir);[0m
+[36;1m  console.log(`\n----- SCENARIO command-scoped-state-override-${shell} PREVIEW (${label}) -----`);[0m
+[36;1m  console.log([0m
+[36;1m    `$ HOME=<isolated> OPENCLAW_PROFILE=work OPENCLAW_STATE_DIR=<ISOLATED_HOME>/.openclaw-work openclaw doctor --non-interactive --no-color (native Windows)`,[0m
+[36;1m  );[0m
+[36;1m  console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);[0m
+[36;1m  const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {[0m
+[36;1m    OPENCLAW_PROFILE: "work",[0m
+[36;1m    OPENCLAW_STATE_DIR: workDir,[0m
+[36;1m  });[0m
+[36;1m  console.log(`exit=${r.status} signal=${r.signal}`);[0m
+[36;1m  const { note, after } = extractNoteBox(r.text);[0m
+[36;1m  console.log("[Plugin registry note verbatim, isolated home path replaced]");[0m
+[36;1m  console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");[0m
+[36;1m  if (after.length > 0) {[0m
+[36;1m    console.log("[Command block printed after the note]");[0m
+[36;1m    for (const line of after) {[0m
+[36;1m      console.log(redact(line, fx.home));[0m
+[36;1m    }[0m
+[36;1m  }[0m
+[36;1m  const shells = parseShellBlock(after);[0m
+[36;1m  console.log(`ASSERTIONS preview: shellsParsed=${shells !== null}`);[0m
+[36;1m  if (!shells) {[0m
+[36;1m    console.error(`FAIL: Windows state-override hint missing PowerShell/Command Prompt block`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  console.log([0m
+[36;1m    `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,[0m
+[36;1m  );[0m
+[36;1m  const hint = shell === "powershell" ? shells.powershell : shells.commandPrompt;[0m
+[36;1m  const replay =[0m
+[36;1m    shell === "powershell"[0m
+[36;1m      ? replayPowerShell(fx.home, hint, "work", workDir)[0m
+[36;1m      : replayCommandPrompt(fx.home, hint, "work", workDir);[0m
+[36;1m  console.log(`$ (same shell) ${replay.command}`);[0m
+[36;1m  console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);[0m
+[36;1m  console.log(`PROFILE_AFTER=${replay.profileAfter}`);[0m
+[36;1m  console.log(`STATE_AFTER=${redact(replay.stateAfter ?? "", fx.home)}`);[0m
+[36;1m  const defaultAfter = linkState(def.packageDir);[0m
+[36;1m  const fallbackAfter = linkState(work.packageDir);[0m
+[36;1m  const customAfter = linkState(custom.packageDir);[0m
+[36;1m  console.log([0m
+[36;1m    `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,[0m
+[36;1m  );[0m
+[36;1m  console.log([0m
+[36;1m    `ASSERTIONS replay: shell=${shell} hint=${JSON.stringify(redact(hint, fx.home))} cleanedTarget=workFallback cleanedPointsToHost=${fallbackAfter.pointsToHost} cleanedIsSymlink=${fallbackAfter.isSymlink} workDotenvPointsToHost=${customAfter.pointsToHost} workDotenvIsSymlink=${customAfter.isSymlink} defaultPointsToHost=${defaultAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === "work"} callerStateDirPreserved=${(replay.stateAfter ?? "").toLowerCase() === workDir.toLowerCase()}`,[0m
+[36;1m  );[0m
+[36;1m  if (!fallbackAfter.pointsToHost || !fallbackAfter.isSymlink) {[0m
+[36;1m    console.error(`FAIL: ${shell} state-override replay did not relink the inspected workFallback`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  if (customAfter.pointsToHost || defaultAfter.pointsToHost) {[0m
+[36;1m    console.error(`FAIL: ${shell} state-override replay relinked an unexpected state dir`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  if (replay.profileAfter !== "work") {[0m
+[36;1m    console.error(`FAIL: ${shell} state-override replay did not preserve the caller OPENCLAW_PROFILE`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  if ((replay.stateAfter ?? "").toLowerCase() !== workDir.toLowerCase()) {[0m
+[36;1m    console.error(`FAIL: ${shell} state-override replay did not restore the caller OPENCLAW_STATE_DIR`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  fs.rmSync(fx.root, { recursive: true, force: true });[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mfunction runNamedProfileDotenvScenario(shell) {[0m
+[36;1m  const fx = makeHome(`named-profile-dotenv-${shell}`);[0m
+[36;1m  const defaultDir = path.join(fx.home, ".openclaw");[0m
+[36;1m  const workDir = path.join(fx.home, ".openclaw-work");[0m
+[36;1m  const customWork = path.join(fx.home, "custom-work");[0m
+[36;1m  const def = seedState(fx.home, defaultDir);[0m
+[36;1m  const work = seedState(fx.home, workDir);[0m
+[36;1m  const custom = seedState(fx.home, customWork);[0m
+[36;1m  fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);[0m
+[36;1m  const beforeDefault = linkState(def.packageDir);[0m
+[36;1m  const beforeFallback = linkState(work.packageDir);[0m
+[36;1m  const beforeCustom = linkState(custom.packageDir);[0m
+[36;1m  console.log(`\n----- SCENARIO named-profile-dotenv-${shell} PREVIEW (${label}) -----`);[0m
+[36;1m  console.log([0m
+[36;1m    `$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)`,[0m
+[36;1m  );[0m
+[36;1m  console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);[0m
+[36;1m  const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {[0m
+[36;1m    OPENCLAW_PROFILE: "work",[0m
+[36;1m  });[0m
+[36;1m  console.log(`exit=${r.status} signal=${r.signal}`);[0m
+[36;1m  const { note, after } = extractNoteBox(r.text);[0m
+[36;1m  console.log("[Plugin registry note verbatim, isolated home path replaced]");[0m
+[36;1m  console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");[0m
+[36;1m  if (after.length > 0) {[0m
+[36;1m    console.log("[Command block printed after the note]");[0m
+[36;1m    for (const line of after) {[0m
+[36;1m      console.log(redact(line, fx.home));[0m
+[36;1m    }[0m
+[36;1m  }[0m
+[36;1m  const shells = parseShellBlock(after);[0m
+[36;1m  console.log(`ASSERTIONS preview: shellsParsed=${shells !== null}`);[0m
+[36;1m  if (!shells) {[0m
+[36;1m    console.error(`FAIL: Windows named-profile hint missing PowerShell/Command Prompt block`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  console.log([0m
+[36;1m    `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,[0m
+[36;1m  );[0m
+[36;1m  const hint = shell === "powershell" ? shells.powershell : shells.commandPrompt;[0m
+[36;1m  const callerProfile = "default";[0m
+[36;1m  const replay =[0m
+[36;1m    shell === "powershell"[0m
+[36;1m      ? replayPowerShell(fx.home, hint, callerProfile)[0m
+[36;1m      : replayCommandPrompt(fx.home, hint, callerProfile);[0m
+[36;1m  console.log(`$ (same shell) ${replay.command}`);[0m
+[36;1m  console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);[0m
+[36;1m  console.log(`PROFILE_AFTER=${replay.profileAfter}`);[0m
+[36;1m  const defaultAfter = linkState(def.packageDir);[0m
+[36;1m  const fallbackAfter = linkState(work.packageDir);[0m
+[36;1m  const customAfter = linkState(custom.packageDir);[0m
+[36;1m  console.log([0m
+[36;1m    `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,[0m
+[36;1m  );[0m
+[36;1m  console.log([0m
+[36;1m    `ASSERTIONS replay: shell=${shell} hint=${JSON.stringify(hint)} callerProfile=${callerProfile} cleanedTarget=workDotenv cleanedPointsToHost=${customAfter.pointsToHost} cleanedIsSymlink=${customAfter.isSymlink} fallbackPointsToHost=${fallbackAfter.pointsToHost} defaultPointsToHost=${defaultAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === callerProfile}`,[0m
+[36;1m  );[0m
+[36;1m  if (!customAfter.pointsToHost || !customAfter.isSymlink) {[0m
+[36;1m    console.error(`FAIL: ${shell} replay did not relink the named-profile dotenv state dir`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  if (fallbackAfter.pointsToHost || defaultAfter.pointsToHost) {[0m
+[36;1m    console.error(`FAIL: ${shell} replay relinked an unexpected state dir`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  if (replay.profileAfter !== callerProfile) {[0m
+[36;1m    console.error(`FAIL: ${shell} replay did not preserve the caller OPENCLAW_PROFILE`);[0m
+[36;1m    process.exit(1);[0m
+[36;1m  }[0m
+[36;1m  fs.rmSync(fx.root, { recursive: true, force: true });[0m
+[36;1m}[0m
+[36;1m[0m
+[36;1mrunStateOverrideScenario("powershell");[0m
+[36;1mrunStateOverrideScenario("commandPrompt");[0m
+[36;1mrunNamedProfileDotenvScenario("powershell");[0m
+[36;1mrunNamedProfileDotenvScenario("commandPrompt");[0m
+[36;1m[0m
+[36;1mconsole.log("ALL WINDOWS ASSERTIONS PASSED");[0m
+[36;1mPROOF_EOF[0m
+[36;1mnode --check "$RUNNER_TEMP/proof-driver/proof.mjs"[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mcd src[0m
+[36;1mrm -rf dist[0m
+[36;1mgit checkout -f --detach 5f3dcbabd8ff1f602e5edb5837a4722966e7afed[0m
+[36;1mtest "$(git rev-parse HEAD)" = "5f3dcbabd8ff1f602e5edb5837a4722966e7afed"[0m
+[36;1mtest -z "$(git status --porcelain)"[0m
+[36;1mexport OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1[0m
+[36;1mexport OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0[0m
+[36;1mexport OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120[0m
+[36;1munset GIT_COMMIT[0m
+[36;1mnode --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup[0m
+[36;1mnode scripts/copy-bundled-plugin-metadata.mjs[0m
+[36;1mcat dist/build-info.json[0m
+[36;1mnode -e 'const b=require("./dist/build-info.json"); if(b.commit!=="5f3dcbabd8ff1f602e5edb5837a4722966e7afed") throw new Error("build-info commit mismatch: "+b.commit)'[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+HEAD is now at 5f3dcbabd fix(doctor): preserve a command-scoped state override in the host links repair hint
+[build-all] runtime:scripts:check
+[build-all] runtime:scripts:check done in 3.24s
+[build-all] protocol-validators
+[build-all] protocol-validators done in 150ms
+[build-all] tsdown
+[tsdown-build] invocation 1/2 finished in 1.5s
+extensions\browser\src\browser\page-function-runtime.ts (12:31) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m extensions/browser/src/browser/page-function-runtime.ts:12:32 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m12 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mk[0m[38;5;249mn[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m"[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m;[0m[38;5;249m\[0m[38;5;249mn[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mn[0m[38;5;249mS[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m   │[0m                                ──┬─  
+ [38;5;240m   │[0m                                  ╰─── Use of direct `eval` here.
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m────╯[0m
+
+[tsdown-build] invocation 2/2 finished in 48.6s
+[build-all] tsdown done in 58.6s
+[build-all] external-plugins:local-dist
+[plugin-npm-runtime-build] build assets diffs: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts curated
+[plugin-npm-runtime-build] build assets diffs-language-pack: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts full
+[plugin-npm-runtime-build] build assets discord: node --import ../../scripts/tsx.mjs ../../scripts/build-discord-activity-sdk.mts
+[plugin-npm-runtime-build] build assets nostr: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr
+[plugin-npm-runtime-build] build assets whatsapp: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp
+[external-plugin-local-dist] built 105 plugins in 12685ms
+[build-all] external-plugins:local-dist done in 13.3s
+[build-all] check-cli-bootstrap-imports
+agents/identity-file.worker.js: 218 evaluated modules (budget 220)
+extensions/codex/catalog-page.worker.js: 74 evaluated modules (budget 100)
+CLI bootstrap import guard passed.
+[build-all] check-cli-bootstrap-imports done in 662ms
+[build-all] runtime-postbuild
+[plugin-control-plane-loads] verified 59 built modules with native require and checked doctor closures
+runtime-postbuild: 15 phases completed in 6865ms (slowest: built plugin control-plane loads 2896ms)
+[build-all] runtime-postbuild done in 8.48s
+[build-all] build-stamp
+[build-all] build-stamp done in 113ms
+[build-all] runtime-postbuild-stamp
+[build-all] runtime-postbuild-stamp done in 95ms
+[build-all] write-cli-startup-metadata
+[build-all] write-cli-startup-metadata done in 7.07s
+[build-all] phase timings: total 1m 31.7s; slowest tsdown 58.6s; external-plugins:local-dist 13.3s; runtime-postbuild 8.48s; write-cli-startup-metadata 7.07s; runtime:scripts:check 3.24s; check-cli-bootstrap-imports 662ms; protocol-validators 150ms; build-stamp 113ms; runtime-postbuild-stamp 95ms
+{
+  "version": "2026.12.27",
+  "commit": "5f3dcbabd8ff1f602e5edb5837a4722966e7afed",
+  "builtAt": "2027-01-02T11:27:46.123Z",
+  "modelCatalogUpdatedAt": "2027-01-02T11:05:06.000Z",
+  "buildId": "2026.12.27-5f3dcbabd8ff-2027-01-02T11-27-46.123Z"
+}
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mcd src[0m
+[36;1mnode "$RUNNER_TEMP/proof-driver/proof.mjs" HEAD . node "$RUNNER_TEMP/proof-driver/seed.mts" "$(pwd)" | tee /tmp/proof-win.log[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##### LABEL=HEAD commit=5f3dcbabd8ff1f602e5edb5837a4722966e7afed buildId=2026.12.27-5f3dcbabd8ff-2027-01-02T11-27-46.123Z node=v24.24.0 platform=win32 hostRoot=<checkout> #####
+
+----- SCENARIO command-scoped-state-override-powershell PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work OPENCLAW_STATE_DIR=<ISOLATED_HOME>/.openclaw-work openclaw doctor --non-interactive --no-color (native Windows)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                        │
+│  Registered plugin OpenClaw host links need repair:                                                                                                    │
+│  - email:                                                                                                                                              │
+│    <ISOLATED_HOME>\.openclaw-work\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                           │
+│    <ISOLATED_HOME>\.openclaw-work\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                             │
+│  Repair with the following command to relink registered plugin                                                                                         │
+│  packages:                                                                                                                                             │
+│                                                                                                                                                        │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+PowerShell:
+  & { $previous=$env:OPENCLAW_PROFILE; $previousStateDir=$env:OPENCLAW_STATE_DIR; try { $env:OPENCLAW_PROFILE='work'; $env:OPENCLAW_STATE_DIR='<ISOLATED_HOME>\.openclaw-work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous; $env:OPENCLAW_STATE_DIR=$previousStateDir } }
+Command Prompt:
+  cmd /c "set OPENCLAW_PROFILE=work&& set "OPENCLAW_STATE_DIR=<ISOLATED_HOME>\.openclaw-work"&& openclaw doctor --fix"
+ASSERTIONS preview: shellsParsed=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":false,"pointsToHost":false}
+$ (same shell) pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='work'; ...; & { $previous=$env:OPENCLAW_PROFILE; $previousStateDir=$env:OPENCLAW_STATE_DIR; try { $env:OPENCLAW_PROFILE='work'; $env:OPENCLAW_STATE_DIR='C:\Users\runneradmin\AppData\Local\Temp\oc-237284-HEAD-state-override-powershell-HfrOYU\home\.openclaw-work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous; $env:OPENCLAW_STATE_DIR=$previousStateDir } }; ..."
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=work
+STATE_AFTER=<ISOLATED_HOME>\.openclaw-work
+LINK AFTER: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":true,"pointsToHost":true} workDotenv={"isSymlink":false,"pointsToHost":false}
+ASSERTIONS replay: shell=powershell hint="& { $previous=$env:OPENCLAW_PROFILE; $previousStateDir=$env:OPENCLAW_STATE_DIR; try { $env:OPENCLAW_PROFILE='work'; $env:OPENCLAW_STATE_DIR='<ISOLATED_HOME>\\.openclaw-work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous; $env:OPENCLAW_STATE_DIR=$previousStateDir } }" cleanedTarget=workFallback cleanedPointsToHost=true cleanedIsSymlink=true workDotenvPointsToHost=false workDotenvIsSymlink=false defaultPointsToHost=false callerProfilePreserved=true callerStateDirPreserved=true
+
+----- SCENARIO command-scoped-state-override-commandPrompt PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work OPENCLAW_STATE_DIR=<ISOLATED_HOME>/.openclaw-work openclaw doctor --non-interactive --no-color (native Windows)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                           │
+│  Registered plugin OpenClaw host links need repair:                                                                                                       │
+│  - email:                                                                                                                                                 │
+│    <ISOLATED_HOME>\.openclaw-work\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                              │
+│    <ISOLATED_HOME>\.openclaw-work\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                                │
+│  Repair with the following command to relink registered plugin                                                                                            │
+│  packages:                                                                                                                                                │
+│                                                                                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+PowerShell:
+  & { $previous=$env:OPENCLAW_PROFILE; $previousStateDir=$env:OPENCLAW_STATE_DIR; try { $env:OPENCLAW_PROFILE='work'; $env:OPENCLAW_STATE_DIR='<ISOLATED_HOME>\.openclaw-work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous; $env:OPENCLAW_STATE_DIR=$previousStateDir } }
+Command Prompt:
+  cmd /c "set OPENCLAW_PROFILE=work&& set "OPENCLAW_STATE_DIR=<ISOLATED_HOME>\.openclaw-work"&& openclaw doctor --fix"
+ASSERTIONS preview: shellsParsed=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":false,"pointsToHost":false}
+$ (same shell) cmd.exe: set OPENCLAW_PROFILE=work & cmd /c "set OPENCLAW_PROFILE=work&& set "OPENCLAW_STATE_DIR=C:\Users\runneradmin\AppData\Local\Temp\oc-237284-HEAD-state-override-commandPrompt-0jYKLm\home\.openclaw-work"&& openclaw doctor --fix"
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=work
+STATE_AFTER=<ISOLATED_HOME>\.openclaw-work
+LINK AFTER: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":true,"pointsToHost":true} workDotenv={"isSymlink":false,"pointsToHost":false}
+ASSERTIONS replay: shell=commandPrompt hint="cmd /c \"set OPENCLAW_PROFILE=work&& set \"OPENCLAW_STATE_DIR=<ISOLATED_HOME>\\.openclaw-work\"&& openclaw doctor --fix\"" cleanedTarget=workFallback cleanedPointsToHost=true cleanedIsSymlink=true workDotenvPointsToHost=false workDotenvIsSymlink=false defaultPointsToHost=false callerProfilePreserved=true callerStateDirPreserved=true
+
+----- SCENARIO named-profile-dotenv-powershell PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                           │
+│  Registered plugin OpenClaw host links need repair:                                                                                                       │
+│  - email:                                                                                                                                                 │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                              │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                                │
+│  Repair with the following command to relink registered plugin                                                                                            │
+│  packages:                                                                                                                                                │
+│                                                                                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+PowerShell:
+  & { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }
+Command Prompt:
+  cmd /c "set OPENCLAW_PROFILE=work&& openclaw doctor --fix"
+ASSERTIONS preview: shellsParsed=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":false,"pointsToHost":false}
+$ (same shell) pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='default'; ...; & { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }; ..."
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=default
+LINK AFTER: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":true,"pointsToHost":true}
+ASSERTIONS replay: shell=powershell hint="& { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }" callerProfile=default cleanedTarget=workDotenv cleanedPointsToHost=true cleanedIsSymlink=true fallbackPointsToHost=false defaultPointsToHost=false callerProfilePreserved=true
+
+----- SCENARIO named-profile-dotenv-commandPrompt PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)
+# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work
+exit=0 signal=null
+[Plugin registry note verbatim, isolated home path replaced]
+◇  Plugin registry ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                              │
+│  Registered plugin OpenClaw host links need repair:                                                                                                          │
+│  - email:                                                                                                                                                    │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    points to                                                                                                                                                 │
+│    <ISOLATED_HOME>\custom-work\extensions\email\node_modules\openclaw  │
+│    instead of <checkout>                                                                                                   │
+│  Repair with the following command to relink registered plugin                                                                                               │
+│  packages:                                                                                                                                                   │
+│                                                                                                                                                              │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Command block printed after the note]
+PowerShell:
+  & { $previous=$env:OPENCLAW_PROFILE; try { $env:OPENCLAW_PROFILE='work'; openclaw doctor --fix } finally { $env:OPENCLAW_PROFILE=$previous } }
+Command Prompt:
+  cmd /c "set OPENCLAW_PROFILE=work&& openclaw doctor --fix"
+ASSERTIONS preview: shellsParsed=true
+LINK BEFORE: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":false,"pointsToHost":false}
+$ (same shell) cmd.exe: set OPENCLAW_PROFILE=default & cmd /c "set OPENCLAW_PROFILE=work&& openclaw doctor --fix"
+replayExit=0 wrapperExit=0
+PROFILE_AFTER=default
+LINK AFTER: default={"isSymlink":false,"pointsToHost":false} workFallback={"isSymlink":false,"pointsToHost":false} workDotenv={"isSymlink":true,"pointsToHost":true}
+ASSERTIONS replay: shell=commandPrompt hint="cmd /c \"set OPENCLAW_PROFILE=work&& openclaw doctor --fix\"" callerProfile=default cleanedTarget=workDotenv cleanedPointsToHost=true cleanedIsSymlink=true fallbackPointsToHost=false defaultPointsToHost=false callerProfilePreserved=true
+ALL WINDOWS ASSERTIONS PASSED
+##[group]Run actions/upload-artifact@v4
+with:
+  name: proof-win-237284
+  path: /tmp/proof-win.log
+  retention-days: 30
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+##[endgroup]
+(node:8740) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+##[warning]No files were found with the provided path: /tmp/proof-win.log. No artifacts will be uploaded.
+Post job cleanup.
+(node:7520) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Post job cleanup.
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\022d42bb-3946-4287-8a24-d59a4f9fdee6' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\openclaw-pr-proof\openclaw-pr-proof\src
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
