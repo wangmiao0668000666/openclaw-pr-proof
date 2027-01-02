@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "e3a2fc72498c36a150be778c57f4379cad2a510a"
+          ref: "3c3544f4d614a2633a1e2b7abd6b1257182d3c4e"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -37,9 +37,14 @@ jobs:
           cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
           import fs from "node:fs";
           import path from "node:path";
+          import { pathToFileURL } from "node:url";
 
           const [checkout, home, stateDir, pluginId] = process.argv.slice(2);
           const env: NodeJS.ProcessEnv = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir };
+          if (process.platform === "win32") {
+            env.USERPROFILE = home;
+            env.OPENCLAW_HOME = home;
+          }
           delete env.OPENCLAW_PROFILE;
           delete env.OPENCLAW_CONFIG_PATH;
           delete env.OPENCLAW_CONTAINER_HINT;
@@ -89,7 +94,7 @@ jobs:
           );
 
           const { seedInstalledPluginIndex } = await import(
-            path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")
+            pathToFileURL(path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")).href
           );
           await seedInstalledPluginIndex(
             { [pluginId]: { source: "clawhub", installPath: packageDir } },
@@ -109,15 +114,29 @@ jobs:
           const entry = path.join(treeDir, "dist", "entry.js");
           const hostRoot = fs.realpathSync(checkoutDir);
           console.log(
-            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} hostRoot=${hostRoot} #####`,
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} hostRoot=<checkout> #####`,
           );
 
-          function normalizeText(s) {
-            return (s || "")
-              .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")
-              .replace(/\s+/g, " ")
-              .trim();
+          function shq(value) {
+            return `'${String(value).replaceAll("'", "'\\''")}'`;
           }
+
+          function stripAnsi(s) {
+            return s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\x1b[()][A-Za-z0-9]/g, "")
+              .replace(/\r/g, "");
+          }
+
+          const shimDir = fs.mkdtempSync(path.join("/tmp", `oc-237284-${label}-bin-`));
+          fs.chmodSync(shimDir, 0o755);
+          const shim = path.join(shimDir, "openclaw");
+          fs.writeFileSync(
+            shim,
+            `#!/bin/sh\nexec ${shq(nodeBin)} ${shq(entry)} "$@"\n`,
+            { mode: 0o755 },
+          );
 
           function makeHome(tag) {
             const root = fs.realpathSync.native(
@@ -143,7 +162,7 @@ jobs:
               ],
               {
                 encoding: "utf8",
-                timeout: 120000,
+                timeout: 180000,
                 cwd: checkoutDir,
                 env: { PATH: process.env.PATH, HOME: home, LANG: "C.UTF-8", TERM: "dumb" },
               },
@@ -171,6 +190,24 @@ jobs:
             };
           }
 
+          function seedNamedProfileDotenv(tag) {
+            const { root, home } = makeHome(tag);
+            const defaultDir = path.join(home, ".openclaw");
+            const workDir = path.join(home, ".openclaw-work");
+            const customWork = path.join(home, "custom-work");
+            const def = seedState(home, defaultDir);
+            const work = seedState(home, workDir);
+            const custom = seedState(home, customWork);
+            fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);
+            return {
+              root,
+              home,
+              defaultPackageDir: def.packageDir,
+              fallbackPackageDir: work.packageDir,
+              customPackageDir: custom.packageDir,
+            };
+          }
+
           function seedDotenv(tag) {
             const { root, home } = makeHome(tag);
             const homeState = path.join(home, ".openclaw");
@@ -188,21 +225,53 @@ jobs:
             };
           }
 
-          function runCli(home, args, extraEnv = {}) {
+          function baseEnv(home, extraEnv = {}) {
             const env = {
-              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              PATH:
+                shimDir +
+                ":" +
+                path.dirname(nodeBin) +
+                ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
               HOME: home,
               LANG: "C.UTF-8",
-              TERM: "dumb",
-              ...extraEnv,
+              TERM: "xterm-256color",
             };
-            const r = spawnSync(nodeBin, [entry, ...args], {
+            for (const [key, value] of Object.entries(extraEnv)) {
+              if (value === undefined) {
+                delete env[key];
+              } else {
+                env[key] = value;
+              }
+            }
+            return env;
+          }
+
+          function runPty(home, args, extraEnv = {}, columns = 80) {
+            const env = baseEnv(home, extraEnv);
+            const envPairs = Object.entries(env).map(([key, value]) => `${key}=${shq(value)}`);
+            const nodeArgs = [nodeBin, entry, ...args].map(shq).join(" ");
+            const inner = `stty cols ${columns} rows 40; env -i ${envPairs.join(" ")} ${nodeArgs}`;
+            const r = spawnSync("script", ["-qec", inner, "/dev/null"], {
               encoding: "utf8",
               timeout: 240000,
+              env: { PATH: process.env.PATH, LANG: "C.UTF-8" },
               input: "",
-              env,
+              maxBuffer: 32 * 1024 * 1024,
             });
-            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+            return {
+              status: r.status,
+              signal: r.signal,
+              text: stripAnsi(r.stdout ?? ""),
+            };
+          }
+
+          function runHintReplay(home, hint, replayEnv) {
+            const env = baseEnv(home, { ...replayEnv, OPENCLAW_SERVICE_REPAIR_POLICY: "external" });
+            const envPairs = Object.entries(env).map(([key, value]) => `${key}=${shq(value)}`);
+            const command = `${hint} --non-interactive --no-color`;
+            const inner = `env -i ${envPairs.join(" ")} sh -c ${shq(command)}`;
+            const r = spawnSync(inner, { shell: "/bin/sh", encoding: "utf8", timeout: 240000, input: "" });
+            return { ...r, command };
           }
 
           function linkState(packageDir) {
@@ -215,37 +284,46 @@ jobs:
             try {
               real = fs.realpathSync(linkPath);
             } catch {}
-            let readlink = null;
-            try {
-              readlink = fs.readlinkSync(linkPath);
-            } catch {}
             return {
-              exists: Boolean(lstat),
               isSymlink: Boolean(lstat?.isSymbolicLink()),
-              readlink,
               real,
               pointsToHost: real === hostRoot,
             };
           }
 
-          function extractPluginRegistryNote(out) {
+          function extractNoteBox(out) {
             const lines = out.split("\n");
             const idx = lines.findIndex((line) => line.includes("Plugin registry") && /[─╮]/.test(line));
             if (idx === -1) {
-              return null;
+              return { note: null, after: [] };
             }
             const block = [];
+            let end = lines.length;
             for (let i = idx; i < lines.length; i++) {
               block.push(lines[i]);
               if (i > idx && /[├└]/.test(lines[i]) && /[─╯]/.test(lines[i])) {
+                end = i + 1;
                 break;
               }
             }
-            return block.join("\n");
+            const after = [];
+            for (let i = end; i < lines.length; i++) {
+              if (lines[i].trim() === "") {
+                if (after.length > 0) {
+                  break;
+                }
+                continue;
+              }
+              after.push(lines[i]);
+            }
+            return { note: block.join("\n"), after };
           }
 
           function extractHint(noteText) {
-            const norm = normalizeText(noteText);
+            const norm = noteText
+              .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
             const match = norm.match(
               /Repair with (env \S+ openclaw (?:.+? )?doctor --fix|openclaw (?:.+? )?doctor --fix) to relink/,
             );
@@ -253,54 +331,17 @@ jobs:
           }
 
           function envLabel(envExtra) {
-            const keys = Object.keys(envExtra).filter((key) => envExtra[key] !== undefined);
+            const keys = Object.keys(envExtra).filter(
+              (key) => envExtra[key] !== undefined && key !== "PATH" && key !== "HOME" && key !== "LANG" && key !== "TERM",
+            );
             return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";
           }
 
-          function parseHintCommand(hint) {
-            const envPrefix = {};
-            let rest = hint;
-            if (rest.startsWith("env ")) {
-              rest = rest.slice(4);
-              while (!rest.startsWith("openclaw ")) {
-                const match = rest.match(/^([A-Za-z_][A-Za-z0-9_]*)=(\S+)\s+/);
-                if (!match) {
-                  break;
-                }
-                envPrefix[match[1]] = match[2];
-                rest = rest.slice(match[0].length);
-              }
-            }
-            return { envPrefix, args: rest.replace(/^openclaw\s+/, "").split(/\s+/) };
-          }
-
-          function assertReplay(label, scenario, fx, hint, cleanedProfile, replayEnv) {
-            const { envPrefix, args: replayArgs } = parseHintCommand(hint);
-            const replay = runCli(fx.home, [...replayArgs, "--non-interactive", "--no-color"], {
-              ...replayEnv,
-              ...envPrefix,
-              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
-            });
-            console.log(
-              `$ (same shell) ${envLabel(replayEnv)}${hint} --non-interactive --no-color`,
-            );
-            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
-            const defaultAfter = linkState(fx.defaultPackageDir);
-            const workAfter = linkState(fx.workPackageDir);
-            console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);
-            const cleaned = cleanedProfile === "default" ? defaultAfter : workAfter;
-            const other = cleanedProfile === "default" ? workAfter : defaultAfter;
-            console.log(
-              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedProfile=${cleanedProfile} cleanedPointsToHost=${cleaned.pointsToHost} cleanedIsSymlink=${cleaned.isSymlink} otherPointsToHost=${other.pointsToHost} otherIsSymlink=${other.isSymlink}`,
-            );
-            if (!cleaned.pointsToHost || !cleaned.isSymlink) {
-              console.error(`FAIL: replay did not relink ${cleanedProfile} for ${scenario} on ${label}`);
-              process.exit(1);
-            }
-            if (other.pointsToHost) {
-              console.error(`FAIL: replay also relinked the other profile for ${scenario} on ${label}`);
-              process.exit(1);
-            }
+          function redact(text, home) {
+            return text
+              .replaceAll(home, "<ISOLATED_HOME>")
+              .replaceAll(checkoutDir, "<checkout>")
+              .replaceAll(hostRoot, "<checkout>");
           }
 
           function runProfilesScenario(cfg) {
@@ -308,15 +349,20 @@ jobs:
             const beforeDefault = linkState(fx.defaultPackageDir);
             const beforeWork = linkState(fx.workPackageDir);
             console.log(`\n----- SCENARIO ${cfg.id} PREVIEW (${label}) -----`);
-            console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}${cfg.args.join(" ")}`);
-            const r = runCli(fx.home, cfg.args, cfg.env);
-            console.log(`exit=${r.status} signal=${r.signal}`);
-            const out = (r.stdout || "").replaceAll(fx.home, "<ISOLATED_HOME>");
-            const note = extractPluginRegistryNote(out);
+            console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}openclaw ${cfg.args.join(" ")} (80-column PTY)`);
+            const r = runPty(fx.home, cfg.args, cfg.env);
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=80`);
+            const { note, after } = extractNoteBox(r.text);
             console.log("[Plugin registry note verbatim, isolated home path replaced]");
-            console.log(note ?? "[Plugin registry note not found]");
-            const hint = note ? extractHint(note) : null;
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (label === "HEAD" && after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
             const expectedHint = cfg.hints[label];
+            const hint = label === "HEAD" ? after.join("\n").trim() : note ? extractHint(note) : null;
             console.log(
               `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
             );
@@ -325,7 +371,96 @@ jobs:
               console.error(`FAIL: hint mismatch for ${cfg.id} on ${label}`);
               process.exit(1);
             }
-            assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.replayEnv ?? cfg.env);
+            if (label === "HEAD" && after.length !== 1) {
+              console.error(`FAIL: HEAD ${cfg.id} expected one unwrapped command line, got ${after.length}`);
+              process.exit(1);
+            }
+            const replay = runHintReplay(fx.home, hint, cfg.replayEnv ?? cfg.env);
+            console.log(`$ (same shell) ${envLabel(cfg.replayEnv ?? cfg.env)}${replay.command}`);
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const defaultAfter = linkState(fx.defaultPackageDir);
+            const workAfter = linkState(fx.workPackageDir);
+            console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);
+            const cleanedProfile = cfg.cleaned[label];
+            const cleaned = cleanedProfile === "default" ? defaultAfter : workAfter;
+            const other = cleanedProfile === "default" ? workAfter : defaultAfter;
+            console.log(
+              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedProfile=${cleanedProfile} cleanedPointsToHost=${cleaned.pointsToHost} cleanedIsSymlink=${cleaned.isSymlink} otherPointsToHost=${other.pointsToHost} otherIsSymlink=${other.isSymlink}`,
+            );
+            if (!cleaned.pointsToHost || !cleaned.isSymlink) {
+              console.error(`FAIL: replay did not relink ${cleanedProfile} for ${cfg.id} on ${label}`);
+              process.exit(1);
+            }
+            if (other.pointsToHost) {
+              console.error(`FAIL: replay also relinked the other profile for ${cfg.id} on ${label}`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          function runNamedProfileDotenvScenario() {
+            const fx = seedNamedProfileDotenv("named-profile-dotenv");
+            const beforeDefault = linkState(fx.defaultPackageDir);
+            const beforeFallback = linkState(fx.fallbackPackageDir);
+            const beforeCustom = linkState(fx.customPackageDir);
+            console.log(`\n----- SCENARIO named-profile-dotenv PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (80-column PTY)`,
+            );
+            console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);
+            const r = runPty(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "work",
+            });
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=80`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (label === "HEAD" && after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
+            const expectedHint = label === "HEAD"
+              ? "env OPENCLAW_PROFILE=work openclaw doctor --fix"
+              : "openclaw --profile work doctor --fix";
+            const hint = label === "HEAD" ? after.join("\n").trim() : note ? extractHint(note) : null;
+            console.log(
+              `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
+            );
+            console.log(
+              `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,
+            );
+            if (hint !== expectedHint) {
+              console.error(`FAIL: hint mismatch for named-profile-dotenv on ${label}`);
+              process.exit(1);
+            }
+            if (label === "HEAD" && after.length !== 1) {
+              console.error(`FAIL: HEAD named-profile-dotenv expected one unwrapped command line, got ${after.length}`);
+              process.exit(1);
+            }
+            const replay = runHintReplay(fx.home, hint, {});
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const defaultAfter = linkState(fx.defaultPackageDir);
+            const fallbackAfter = linkState(fx.fallbackPackageDir);
+            const customAfter = linkState(fx.customPackageDir);
+            console.log(
+              `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,
+            );
+            const cleanedTarget = label === "HEAD" ? customAfter : fallbackAfter;
+            const untouchedTarget = label === "HEAD" ? fallbackAfter : customAfter;
+            console.log(
+              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedTarget=${label === "HEAD" ? "workDotenv" : "workFallback"} cleanedPointsToHost=${cleanedTarget.pointsToHost} cleanedIsSymlink=${cleanedTarget.isSymlink} untouchedPointsToHost=${untouchedTarget.pointsToHost} untouchedIsSymlink=${untouchedTarget.isSymlink} defaultPointsToHost=${defaultAfter.pointsToHost}`,
+            );
+            if (!cleanedTarget.pointsToHost || !cleanedTarget.isSymlink) {
+              console.error(`FAIL: named-profile-dotenv replay did not relink the expected state dir on ${label}`);
+              process.exit(1);
+            }
+            if (untouchedTarget.pointsToHost || defaultAfter.pointsToHost) {
+              console.error(`FAIL: named-profile-dotenv replay relinked an unexpected state dir on ${label}`);
+              process.exit(1);
+            }
             fs.rmSync(fx.root, { recursive: true, force: true });
           }
 
@@ -334,18 +469,23 @@ jobs:
             const homeBefore = linkState(fx.homePackageDir);
             const customBefore = linkState(fx.customPackageDir);
             console.log(`\n----- SCENARIO dotenv-state-dir PREVIEW (${label}) -----`);
-            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color (80-column PTY)`);
             console.log(`# ~/.openclaw/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-state`);
-            const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+            const r = runPty(fx.home, ["doctor", "--non-interactive", "--no-color"], {
               OPENCLAW_PROFILE: "default",
             });
-            console.log(`exit=${r.status} signal=${r.signal}`);
-            const out = (r.stdout || "").replaceAll(fx.home, "<ISOLATED_HOME>");
-            const note = extractPluginRegistryNote(out);
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=80`);
+            const { note, after } = extractNoteBox(r.text);
             console.log("[Plugin registry note verbatim, isolated home path replaced]");
-            console.log(note ?? "[Plugin registry note not found]");
-            const hint = note ? extractHint(note) : null;
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (label === "HEAD" && after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
             const expectedHint = "openclaw doctor --fix";
+            const hint = label === "HEAD" ? after.join("\n").trim() : note ? extractHint(note) : null;
             console.log(
               `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
             );
@@ -356,11 +496,12 @@ jobs:
               console.error(`FAIL: dotenv scenario hint should be bare on ${label}`);
               process.exit(1);
             }
-            const replay = runCli(fx.home, ["doctor", "--fix", "--non-interactive", "--no-color"], {
-              OPENCLAW_PROFILE: "default",
-              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
-            });
-            console.log(`$ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color`);
+            if (label === "HEAD" && after.length !== 1) {
+              console.error(`FAIL: HEAD dotenv-state-dir expected one unwrapped command line, got ${after.length}`);
+              process.exit(1);
+            }
+            const replay = runHintReplay(fx.home, hint, { OPENCLAW_PROFILE: "default" });
+            console.log(`$ (same shell) OPENCLAW_PROFILE=default ${replay.command}`);
             console.log(`replayExit=${replay.status} signal=${replay.signal}`);
             const homeAfter = linkState(fx.homePackageDir);
             const customAfter = linkState(fx.customPackageDir);
@@ -425,19 +566,20 @@ jobs:
             hints: { HEAD: scopedWork, BASE: scopedWork },
             cleaned: { HEAD: "work", BASE: "work" },
           });
+          runNamedProfileDotenvScenario();
           runDotenvScenario();
 
           console.log("ALL ASSERTIONS PASSED");
           PROOF_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact e3a2fc72498c
+      - name: Build HEAD dist at exact 3c3544f4d614
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          git checkout -f --detach e3a2fc72498c36a150be778c57f4379cad2a510a
-          test "$(git rev-parse HEAD)" = "e3a2fc72498c36a150be778c57f4379cad2a510a"
+          git checkout -f --detach 3c3544f4d614a2633a1e2b7abd6b1257182d3c4e
+          test "$(git rev-parse HEAD)" = "3c3544f4d614a2633a1e2b7abd6b1257182d3c4e"
           test -z "$(git status --porcelain)"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
@@ -446,7 +588,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="e3a2fc72498c36a150be778c57f4379cad2a510a") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="3c3544f4d614a2633a1e2b7abd6b1257182d3c4e") throw new Error("build-info commit mismatch: "+b.commit)'
       - name: Run proof on HEAD dist
         shell: bash
         run: |
@@ -494,9 +636,14 @@ jobs:
           cat > /tmp/proof-driver/seed.mts <<'SEED_EOF'
           import fs from "node:fs";
           import path from "node:path";
+          import { pathToFileURL } from "node:url";
 
           const [checkout, home, stateDir, pluginId] = process.argv.slice(2);
           const env: NodeJS.ProcessEnv = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir };
+          if (process.platform === "win32") {
+            env.USERPROFILE = home;
+            env.OPENCLAW_HOME = home;
+          }
           delete env.OPENCLAW_PROFILE;
           delete env.OPENCLAW_CONFIG_PATH;
           delete env.OPENCLAW_CONTAINER_HINT;
@@ -546,7 +693,7 @@ jobs:
           );
 
           const { seedInstalledPluginIndex } = await import(
-            path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")
+            pathToFileURL(path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")).href
           );
           await seedInstalledPluginIndex(
             { [pluginId]: { source: "clawhub", installPath: packageDir } },
@@ -566,15 +713,29 @@ jobs:
           const entry = path.join(treeDir, "dist", "entry.js");
           const hostRoot = fs.realpathSync(checkoutDir);
           console.log(
-            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} hostRoot=${hostRoot} #####`,
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} hostRoot=<checkout> #####`,
           );
 
-          function normalizeText(s) {
-            return (s || "")
-              .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")
-              .replace(/\s+/g, " ")
-              .trim();
+          function shq(value) {
+            return `'${String(value).replaceAll("'", "'\\''")}'`;
           }
+
+          function stripAnsi(s) {
+            return s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\x1b[()][A-Za-z0-9]/g, "")
+              .replace(/\r/g, "");
+          }
+
+          const shimDir = fs.mkdtempSync(path.join("/tmp", `oc-237284-${label}-bin-`));
+          fs.chmodSync(shimDir, 0o755);
+          const shim = path.join(shimDir, "openclaw");
+          fs.writeFileSync(
+            shim,
+            `#!/bin/sh\nexec ${shq(nodeBin)} ${shq(entry)} "$@"\n`,
+            { mode: 0o755 },
+          );
 
           function makeHome(tag) {
             const root = fs.realpathSync.native(
@@ -600,7 +761,7 @@ jobs:
               ],
               {
                 encoding: "utf8",
-                timeout: 120000,
+                timeout: 180000,
                 cwd: checkoutDir,
                 env: { PATH: process.env.PATH, HOME: home, LANG: "C.UTF-8", TERM: "dumb" },
               },
@@ -628,6 +789,24 @@ jobs:
             };
           }
 
+          function seedNamedProfileDotenv(tag) {
+            const { root, home } = makeHome(tag);
+            const defaultDir = path.join(home, ".openclaw");
+            const workDir = path.join(home, ".openclaw-work");
+            const customWork = path.join(home, "custom-work");
+            const def = seedState(home, defaultDir);
+            const work = seedState(home, workDir);
+            const custom = seedState(home, customWork);
+            fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);
+            return {
+              root,
+              home,
+              defaultPackageDir: def.packageDir,
+              fallbackPackageDir: work.packageDir,
+              customPackageDir: custom.packageDir,
+            };
+          }
+
           function seedDotenv(tag) {
             const { root, home } = makeHome(tag);
             const homeState = path.join(home, ".openclaw");
@@ -645,21 +824,53 @@ jobs:
             };
           }
 
-          function runCli(home, args, extraEnv = {}) {
+          function baseEnv(home, extraEnv = {}) {
             const env = {
-              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              PATH:
+                shimDir +
+                ":" +
+                path.dirname(nodeBin) +
+                ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
               HOME: home,
               LANG: "C.UTF-8",
-              TERM: "dumb",
-              ...extraEnv,
+              TERM: "xterm-256color",
             };
-            const r = spawnSync(nodeBin, [entry, ...args], {
+            for (const [key, value] of Object.entries(extraEnv)) {
+              if (value === undefined) {
+                delete env[key];
+              } else {
+                env[key] = value;
+              }
+            }
+            return env;
+          }
+
+          function runPty(home, args, extraEnv = {}, columns = 80) {
+            const env = baseEnv(home, extraEnv);
+            const envPairs = Object.entries(env).map(([key, value]) => `${key}=${shq(value)}`);
+            const nodeArgs = [nodeBin, entry, ...args].map(shq).join(" ");
+            const inner = `stty cols ${columns} rows 40; env -i ${envPairs.join(" ")} ${nodeArgs}`;
+            const r = spawnSync("script", ["-qec", inner, "/dev/null"], {
               encoding: "utf8",
               timeout: 240000,
+              env: { PATH: process.env.PATH, LANG: "C.UTF-8" },
               input: "",
-              env,
+              maxBuffer: 32 * 1024 * 1024,
             });
-            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+            return {
+              status: r.status,
+              signal: r.signal,
+              text: stripAnsi(r.stdout ?? ""),
+            };
+          }
+
+          function runHintReplay(home, hint, replayEnv) {
+            const env = baseEnv(home, { ...replayEnv, OPENCLAW_SERVICE_REPAIR_POLICY: "external" });
+            const envPairs = Object.entries(env).map(([key, value]) => `${key}=${shq(value)}`);
+            const command = `${hint} --non-interactive --no-color`;
+            const inner = `env -i ${envPairs.join(" ")} sh -c ${shq(command)}`;
+            const r = spawnSync(inner, { shell: "/bin/sh", encoding: "utf8", timeout: 240000, input: "" });
+            return { ...r, command };
           }
 
           function linkState(packageDir) {
@@ -672,37 +883,46 @@ jobs:
             try {
               real = fs.realpathSync(linkPath);
             } catch {}
-            let readlink = null;
-            try {
-              readlink = fs.readlinkSync(linkPath);
-            } catch {}
             return {
-              exists: Boolean(lstat),
               isSymlink: Boolean(lstat?.isSymbolicLink()),
-              readlink,
               real,
               pointsToHost: real === hostRoot,
             };
           }
 
-          function extractPluginRegistryNote(out) {
+          function extractNoteBox(out) {
             const lines = out.split("\n");
             const idx = lines.findIndex((line) => line.includes("Plugin registry") && /[─╮]/.test(line));
             if (idx === -1) {
-              return null;
+              return { note: null, after: [] };
             }
             const block = [];
+            let end = lines.length;
             for (let i = idx; i < lines.length; i++) {
               block.push(lines[i]);
               if (i > idx && /[├└]/.test(lines[i]) && /[─╯]/.test(lines[i])) {
+                end = i + 1;
                 break;
               }
             }
-            return block.join("\n");
+            const after = [];
+            for (let i = end; i < lines.length; i++) {
+              if (lines[i].trim() === "") {
+                if (after.length > 0) {
+                  break;
+                }
+                continue;
+              }
+              after.push(lines[i]);
+            }
+            return { note: block.join("\n"), after };
           }
 
           function extractHint(noteText) {
-            const norm = normalizeText(noteText);
+            const norm = noteText
+              .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
             const match = norm.match(
               /Repair with (env \S+ openclaw (?:.+? )?doctor --fix|openclaw (?:.+? )?doctor --fix) to relink/,
             );
@@ -710,54 +930,17 @@ jobs:
           }
 
           function envLabel(envExtra) {
-            const keys = Object.keys(envExtra).filter((key) => envExtra[key] !== undefined);
+            const keys = Object.keys(envExtra).filter(
+              (key) => envExtra[key] !== undefined && key !== "PATH" && key !== "HOME" && key !== "LANG" && key !== "TERM",
+            );
             return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";
           }
 
-          function parseHintCommand(hint) {
-            const envPrefix = {};
-            let rest = hint;
-            if (rest.startsWith("env ")) {
-              rest = rest.slice(4);
-              while (!rest.startsWith("openclaw ")) {
-                const match = rest.match(/^([A-Za-z_][A-Za-z0-9_]*)=(\S+)\s+/);
-                if (!match) {
-                  break;
-                }
-                envPrefix[match[1]] = match[2];
-                rest = rest.slice(match[0].length);
-              }
-            }
-            return { envPrefix, args: rest.replace(/^openclaw\s+/, "").split(/\s+/) };
-          }
-
-          function assertReplay(label, scenario, fx, hint, cleanedProfile, replayEnv) {
-            const { envPrefix, args: replayArgs } = parseHintCommand(hint);
-            const replay = runCli(fx.home, [...replayArgs, "--non-interactive", "--no-color"], {
-              ...replayEnv,
-              ...envPrefix,
-              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
-            });
-            console.log(
-              `$ (same shell) ${envLabel(replayEnv)}${hint} --non-interactive --no-color`,
-            );
-            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
-            const defaultAfter = linkState(fx.defaultPackageDir);
-            const workAfter = linkState(fx.workPackageDir);
-            console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);
-            const cleaned = cleanedProfile === "default" ? defaultAfter : workAfter;
-            const other = cleanedProfile === "default" ? workAfter : defaultAfter;
-            console.log(
-              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedProfile=${cleanedProfile} cleanedPointsToHost=${cleaned.pointsToHost} cleanedIsSymlink=${cleaned.isSymlink} otherPointsToHost=${other.pointsToHost} otherIsSymlink=${other.isSymlink}`,
-            );
-            if (!cleaned.pointsToHost || !cleaned.isSymlink) {
-              console.error(`FAIL: replay did not relink ${cleanedProfile} for ${scenario} on ${label}`);
-              process.exit(1);
-            }
-            if (other.pointsToHost) {
-              console.error(`FAIL: replay also relinked the other profile for ${scenario} on ${label}`);
-              process.exit(1);
-            }
+          function redact(text, home) {
+            return text
+              .replaceAll(home, "<ISOLATED_HOME>")
+              .replaceAll(checkoutDir, "<checkout>")
+              .replaceAll(hostRoot, "<checkout>");
           }
 
           function runProfilesScenario(cfg) {
@@ -765,15 +948,20 @@ jobs:
             const beforeDefault = linkState(fx.defaultPackageDir);
             const beforeWork = linkState(fx.workPackageDir);
             console.log(`\n----- SCENARIO ${cfg.id} PREVIEW (${label}) -----`);
-            console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}${cfg.args.join(" ")}`);
-            const r = runCli(fx.home, cfg.args, cfg.env);
-            console.log(`exit=${r.status} signal=${r.signal}`);
-            const out = (r.stdout || "").replaceAll(fx.home, "<ISOLATED_HOME>");
-            const note = extractPluginRegistryNote(out);
+            console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}openclaw ${cfg.args.join(" ")} (80-column PTY)`);
+            const r = runPty(fx.home, cfg.args, cfg.env);
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=80`);
+            const { note, after } = extractNoteBox(r.text);
             console.log("[Plugin registry note verbatim, isolated home path replaced]");
-            console.log(note ?? "[Plugin registry note not found]");
-            const hint = note ? extractHint(note) : null;
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (label === "HEAD" && after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
             const expectedHint = cfg.hints[label];
+            const hint = label === "HEAD" ? after.join("\n").trim() : note ? extractHint(note) : null;
             console.log(
               `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
             );
@@ -782,7 +970,96 @@ jobs:
               console.error(`FAIL: hint mismatch for ${cfg.id} on ${label}`);
               process.exit(1);
             }
-            assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.replayEnv ?? cfg.env);
+            if (label === "HEAD" && after.length !== 1) {
+              console.error(`FAIL: HEAD ${cfg.id} expected one unwrapped command line, got ${after.length}`);
+              process.exit(1);
+            }
+            const replay = runHintReplay(fx.home, hint, cfg.replayEnv ?? cfg.env);
+            console.log(`$ (same shell) ${envLabel(cfg.replayEnv ?? cfg.env)}${replay.command}`);
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const defaultAfter = linkState(fx.defaultPackageDir);
+            const workAfter = linkState(fx.workPackageDir);
+            console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);
+            const cleanedProfile = cfg.cleaned[label];
+            const cleaned = cleanedProfile === "default" ? defaultAfter : workAfter;
+            const other = cleanedProfile === "default" ? workAfter : defaultAfter;
+            console.log(
+              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedProfile=${cleanedProfile} cleanedPointsToHost=${cleaned.pointsToHost} cleanedIsSymlink=${cleaned.isSymlink} otherPointsToHost=${other.pointsToHost} otherIsSymlink=${other.isSymlink}`,
+            );
+            if (!cleaned.pointsToHost || !cleaned.isSymlink) {
+              console.error(`FAIL: replay did not relink ${cleanedProfile} for ${cfg.id} on ${label}`);
+              process.exit(1);
+            }
+            if (other.pointsToHost) {
+              console.error(`FAIL: replay also relinked the other profile for ${cfg.id} on ${label}`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          function runNamedProfileDotenvScenario() {
+            const fx = seedNamedProfileDotenv("named-profile-dotenv");
+            const beforeDefault = linkState(fx.defaultPackageDir);
+            const beforeFallback = linkState(fx.fallbackPackageDir);
+            const beforeCustom = linkState(fx.customPackageDir);
+            console.log(`\n----- SCENARIO named-profile-dotenv PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (80-column PTY)`,
+            );
+            console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);
+            const r = runPty(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "work",
+            });
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=80`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (label === "HEAD" && after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
+            const expectedHint = label === "HEAD"
+              ? "env OPENCLAW_PROFILE=work openclaw doctor --fix"
+              : "openclaw --profile work doctor --fix";
+            const hint = label === "HEAD" ? after.join("\n").trim() : note ? extractHint(note) : null;
+            console.log(
+              `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
+            );
+            console.log(
+              `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,
+            );
+            if (hint !== expectedHint) {
+              console.error(`FAIL: hint mismatch for named-profile-dotenv on ${label}`);
+              process.exit(1);
+            }
+            if (label === "HEAD" && after.length !== 1) {
+              console.error(`FAIL: HEAD named-profile-dotenv expected one unwrapped command line, got ${after.length}`);
+              process.exit(1);
+            }
+            const replay = runHintReplay(fx.home, hint, {});
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const defaultAfter = linkState(fx.defaultPackageDir);
+            const fallbackAfter = linkState(fx.fallbackPackageDir);
+            const customAfter = linkState(fx.customPackageDir);
+            console.log(
+              `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,
+            );
+            const cleanedTarget = label === "HEAD" ? customAfter : fallbackAfter;
+            const untouchedTarget = label === "HEAD" ? fallbackAfter : customAfter;
+            console.log(
+              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedTarget=${label === "HEAD" ? "workDotenv" : "workFallback"} cleanedPointsToHost=${cleanedTarget.pointsToHost} cleanedIsSymlink=${cleanedTarget.isSymlink} untouchedPointsToHost=${untouchedTarget.pointsToHost} untouchedIsSymlink=${untouchedTarget.isSymlink} defaultPointsToHost=${defaultAfter.pointsToHost}`,
+            );
+            if (!cleanedTarget.pointsToHost || !cleanedTarget.isSymlink) {
+              console.error(`FAIL: named-profile-dotenv replay did not relink the expected state dir on ${label}`);
+              process.exit(1);
+            }
+            if (untouchedTarget.pointsToHost || defaultAfter.pointsToHost) {
+              console.error(`FAIL: named-profile-dotenv replay relinked an unexpected state dir on ${label}`);
+              process.exit(1);
+            }
             fs.rmSync(fx.root, { recursive: true, force: true });
           }
 
@@ -791,18 +1068,23 @@ jobs:
             const homeBefore = linkState(fx.homePackageDir);
             const customBefore = linkState(fx.customPackageDir);
             console.log(`\n----- SCENARIO dotenv-state-dir PREVIEW (${label}) -----`);
-            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color (80-column PTY)`);
             console.log(`# ~/.openclaw/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-state`);
-            const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+            const r = runPty(fx.home, ["doctor", "--non-interactive", "--no-color"], {
               OPENCLAW_PROFILE: "default",
             });
-            console.log(`exit=${r.status} signal=${r.signal}`);
-            const out = (r.stdout || "").replaceAll(fx.home, "<ISOLATED_HOME>");
-            const note = extractPluginRegistryNote(out);
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=80`);
+            const { note, after } = extractNoteBox(r.text);
             console.log("[Plugin registry note verbatim, isolated home path replaced]");
-            console.log(note ?? "[Plugin registry note not found]");
-            const hint = note ? extractHint(note) : null;
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (label === "HEAD" && after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
             const expectedHint = "openclaw doctor --fix";
+            const hint = label === "HEAD" ? after.join("\n").trim() : note ? extractHint(note) : null;
             console.log(
               `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
             );
@@ -813,11 +1095,12 @@ jobs:
               console.error(`FAIL: dotenv scenario hint should be bare on ${label}`);
               process.exit(1);
             }
-            const replay = runCli(fx.home, ["doctor", "--fix", "--non-interactive", "--no-color"], {
-              OPENCLAW_PROFILE: "default",
-              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
-            });
-            console.log(`$ (same shell) OPENCLAW_PROFILE=default openclaw doctor --fix --non-interactive --no-color`);
+            if (label === "HEAD" && after.length !== 1) {
+              console.error(`FAIL: HEAD dotenv-state-dir expected one unwrapped command line, got ${after.length}`);
+              process.exit(1);
+            }
+            const replay = runHintReplay(fx.home, hint, { OPENCLAW_PROFILE: "default" });
+            console.log(`$ (same shell) OPENCLAW_PROFILE=default ${replay.command}`);
             console.log(`replayExit=${replay.status} signal=${replay.signal}`);
             const homeAfter = linkState(fx.homePackageDir);
             const customAfter = linkState(fx.customPackageDir);
@@ -882,6 +1165,7 @@ jobs:
             hints: { HEAD: scopedWork, BASE: scopedWork },
             cleaned: { HEAD: "work", BASE: "work" },
           });
+          runNamedProfileDotenvScenario();
           runDotenvScenario();
 
           console.log("ALL ASSERTIONS PASSED");
@@ -918,6 +1202,541 @@ jobs:
           path: /tmp/proof-base.log
           retention-days: 30
 
+  windows-head:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "3c3544f4d614a2633a1e2b7abd6b1257182d3c4e"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/proof-driver"
+          cat > "$RUNNER_TEMP/proof-driver/seed.mts" <<'SEED_EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [checkout, home, stateDir, pluginId] = process.argv.slice(2);
+          const env: NodeJS.ProcessEnv = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir };
+          if (process.platform === "win32") {
+            env.USERPROFILE = home;
+            env.OPENCLAW_HOME = home;
+          }
+          delete env.OPENCLAW_PROFILE;
+          delete env.OPENCLAW_CONFIG_PATH;
+          delete env.OPENCLAW_CONTAINER_HINT;
+
+          fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+          const workspace = path.join(stateDir, "workspace");
+          fs.mkdirSync(workspace, { recursive: true, mode: 0o700 });
+          const packageDir = path.join(stateDir, "extensions", pluginId);
+          const staleHostDir = path.join(packageDir, "node_modules", "openclaw");
+          fs.mkdirSync(staleHostDir, { recursive: true, mode: 0o700 });
+          fs.writeFileSync(
+            path.join(packageDir, "package.json"),
+            JSON.stringify(
+              {
+                name: `@clawemail/${pluginId}`,
+                version: "2026.7.1",
+                peerDependencies: { openclaw: ">=2026.7.1" },
+                openclaw: { extensions: ["./index.js"] },
+              },
+              null,
+              2,
+            ) + "\n",
+          );
+          fs.writeFileSync(path.join(packageDir, "index.js"), "export default {};\n");
+          fs.writeFileSync(
+            path.join(packageDir, "openclaw.plugin.json"),
+            JSON.stringify({ id: pluginId, configSchema: { type: "object" } }, null, 2) + "\n",
+          );
+          fs.writeFileSync(
+            path.join(staleHostDir, "package.json"),
+            JSON.stringify({ name: "openclaw", version: "2026.7.1-beta.2" }, null, 2) + "\n",
+          );
+          fs.writeFileSync(
+            path.join(stateDir, "openclaw.json"),
+            JSON.stringify(
+              {
+                gateway: { mode: "local" },
+                agents: {
+                  ownership: "explicit",
+                  defaults: { systemAgent: { agentId: "main" } },
+                  entries: { main: { workspace } },
+                },
+              },
+              null,
+              2,
+            ) + "\n",
+          );
+
+          const { seedInstalledPluginIndex } = await import(
+            pathToFileURL(path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")).href
+          );
+          await seedInstalledPluginIndex(
+            { [pluginId]: { source: "clawhub", installPath: packageDir } },
+            { stateDir, env, candidates: [] },
+          );
+          console.log(JSON.stringify({ stateDir, packageDir, staleHostDir }));
+          SEED_EOF
+          cat > "$RUNNER_TEMP/proof-driver/proof.mjs" <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir, , seedScript, checkoutDir] = process.argv.slice(2);
+          const nodeBin = process.execPath;
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          const checkoutReal = fs.realpathSync.native(checkoutDir);
+          const hostRoot = fs.realpathSync.native(checkoutReal);
+          console.log(
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} platform=win32 hostRoot=<checkout> #####`,
+          );
+
+          const shimDir = fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMP || ".", "oc-237284-shim-"));
+          fs.writeFileSync(
+            path.join(shimDir, "openclaw.cmd"),
+            `@echo off\r\n"${nodeBin}" "${entry}" %*\r\n`,
+          );
+
+          function stripAnsi(s) {
+            return s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\r/g, "");
+          }
+
+          function makeHome(tag) {
+            const root = fs.realpathSync.native(
+              fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMP || ".", `oc-237284-${label}-${tag}-`)),
+            );
+            const home = path.join(root, "home");
+            fs.mkdirSync(home, { recursive: true });
+            return { root, home };
+          }
+
+          function seedState(home, stateDir, pluginId = "email") {
+            const r = spawnSync(
+              nodeBin,
+              [
+                "--import",
+                pathToFileURL(path.join(checkoutDir, "scripts", "tsx.mjs")).href,
+                seedScript,
+                checkoutDir,
+                home,
+                stateDir,
+                pluginId,
+              ],
+              {
+                encoding: "utf8",
+                timeout: 240000,
+                cwd: checkoutDir,
+                env: {
+                  ...process.env,
+                  HOME: home,
+                  USERPROFILE: home,
+                  OPENCLAW_HOME: home,
+                  OPENCLAW_STATE_DIR: stateDir,
+                  OPENCLAW_PROFILE: undefined,
+                  OPENCLAW_CONFIG_PATH: undefined,
+                  OPENCLAW_CONTAINER_HINT: undefined,
+                },
+              },
+            );
+            if (r.status !== 0) {
+              console.error("SEED FAILED:", r.stderr, r.stdout);
+              process.exit(1);
+            }
+            return JSON.parse(r.stdout.trim().split("\n").pop());
+          }
+
+          function baseEnv(home, extraEnv = {}) {
+            const env = {
+              ...process.env,
+              HOME: home,
+              USERPROFILE: home,
+              OPENCLAW_HOME: home,
+              OPENCLAW_PROFILE: undefined,
+              OPENCLAW_STATE_DIR: undefined,
+              OPENCLAW_CONFIG_PATH: undefined,
+              OPENCLAW_CONTAINER_HINT: undefined,
+              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+              PATH: `${shimDir};${path.dirname(nodeBin)};${process.env.PATH ?? ""}`,
+              NO_COLOR: "1",
+            };
+            for (const [key, value] of Object.entries(extraEnv)) {
+              if (value === undefined) {
+                delete env[key];
+              } else {
+                env[key] = value;
+              }
+            }
+            return env;
+          }
+
+          function runCli(home, args, extraEnv = {}) {
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: baseEnv(home, extraEnv),
+              input: "",
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            return { status: r.status, signal: r.signal, text: stripAnsi(r.stdout ?? "") };
+          }
+
+          function extractNoteBox(out) {
+            const lines = out.split("\n");
+            const idx = lines.findIndex((line) => line.includes("Plugin registry") && /[─╮]/.test(line));
+            if (idx === -1) {
+              return { note: null, after: [] };
+            }
+            const block = [];
+            let end = lines.length;
+            for (let i = idx; i < lines.length; i++) {
+              block.push(lines[i]);
+              if (i > idx && /[├└]/.test(lines[i]) && /[─╯]/.test(lines[i])) {
+                end = i + 1;
+                break;
+              }
+            }
+            const after = [];
+            for (let i = end; i < lines.length; i++) {
+              if (lines[i].trim() === "") {
+                if (after.length > 0) {
+                  break;
+                }
+                continue;
+              }
+              after.push(lines[i]);
+            }
+            return { note: block.join("\n"), after };
+          }
+
+          function linkState(packageDir) {
+            const linkPath = path.join(packageDir, "node_modules", "openclaw");
+            let lstat = null;
+            try {
+              lstat = fs.lstatSync(linkPath);
+            } catch {}
+            let real = null;
+            try {
+              real = fs.realpathSync.native(linkPath);
+            } catch {}
+            return {
+              isSymlink: Boolean(lstat?.isSymbolicLink()),
+              pointsToHost: real !== null && real.toLowerCase() === hostRoot.toLowerCase(),
+            };
+          }
+
+          function redact(text, home) {
+            return text
+              .replaceAll(home, "<ISOLATED_HOME>")
+              .replaceAll(checkoutDir, "<checkout>")
+              .replaceAll(checkoutReal, "<checkout>");
+          }
+
+          function parseShellBlock(lines) {
+            const psIndex = lines.findIndex((line) => line.trim() === "PowerShell:");
+            const cmdIndex = lines.findIndex((line) => line.trim() === "Command Prompt:");
+            if (psIndex === -1 || cmdIndex === -1 || cmdIndex !== psIndex + 2) {
+              return null;
+            }
+            return {
+              powershell: lines[psIndex + 1].trim(),
+              commandPrompt: lines[cmdIndex + 1].trim(),
+            };
+          }
+
+          function replayPowerShell(home, hint, callerProfile) {
+            const script = [
+              `$env:OPENCLAW_PROFILE = '${callerProfile}'`,
+              hint,
+              `Write-Output "REPLAY_EXIT=$LASTEXITCODE"`,
+              `Write-Output "PROFILE_AFTER=$env:OPENCLAW_PROFILE"`,
+            ].join("\n");
+            const r = spawnSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", script], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: baseEnv(home),
+              input: "",
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            const out = stripAnsi(`${r.stdout ?? ""}\n${r.stderr ?? ""}`);
+            const exit = out.match(/REPLAY_EXIT=(-?\d+)/);
+            const after = out.match(/PROFILE_AFTER=([^\n\r]*)/);
+            return {
+              status: r.status,
+              command: `pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='${callerProfile}'; ${hint}; ..."`,
+              replayExit: exit ? Number(exit[1]) : null,
+              profileAfter: after ? after[1].trim() : null,
+              tail: out.trim().split("\n").slice(-6).join("\n"),
+            };
+          }
+
+          function replayCommandPrompt(home, hint, callerProfile) {
+            const lines = [
+              "@echo off",
+              `set OPENCLAW_PROFILE=${callerProfile}`,
+              hint,
+              "echo REPLAY_EXIT=%ERRORLEVEL%",
+              "echo PROFILE_AFTER=%OPENCLAW_PROFILE%",
+            ];
+            const r = spawnSync("cmd.exe", ["/d", "/q"], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: baseEnv(home),
+              input: `${lines.join("\r\n")}\r\nexit /b 0\r\n`,
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            const out = stripAnsi(`${r.stdout ?? ""}\n${r.stderr ?? ""}`);
+            const exit = out.match(/REPLAY_EXIT=(-?\d+)/);
+            const after = out.match(/PROFILE_AFTER=([^\n\r]*)/);
+            return {
+              status: r.status,
+              command: `cmd.exe: set OPENCLAW_PROFILE=${callerProfile} & ${hint}`,
+              replayExit: exit ? Number(exit[1]) : null,
+              profileAfter: after ? after[1].trim() : null,
+              tail: out.trim().split("\n").slice(-6).join("\n"),
+            };
+          }
+
+          function runNamedProfileDotenvScenario(shell) {
+            const fx = makeHome(`named-profile-dotenv-${shell}`);
+            const defaultDir = path.join(fx.home, ".openclaw");
+            const workDir = path.join(fx.home, ".openclaw-work");
+            const customWork = path.join(fx.home, "custom-work");
+            const def = seedState(fx.home, defaultDir);
+            const work = seedState(fx.home, workDir);
+            const custom = seedState(fx.home, customWork);
+            fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);
+            const beforeDefault = linkState(def.packageDir);
+            const beforeFallback = linkState(work.packageDir);
+            const beforeCustom = linkState(custom.packageDir);
+            console.log(`\n----- SCENARIO named-profile-dotenv-${shell} PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)`,
+            );
+            console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);
+            const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "work",
+            });
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
+            const shells = parseShellBlock(after);
+            console.log(`ASSERTIONS preview: shellsParsed=${shells !== null}`);
+            if (!shells) {
+              console.error(`FAIL: Windows named-profile hint missing PowerShell/Command Prompt block`);
+              process.exit(1);
+            }
+            console.log(
+              `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,
+            );
+            const hint = shell === "powershell" ? shells.powershell : shells.commandPrompt;
+            const replay =
+              shell === "powershell"
+                ? replayPowerShell(fx.home, hint, "work")
+                : replayCommandPrompt(fx.home, hint, "work");
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);
+            console.log(`PROFILE_AFTER=${replay.profileAfter}`);
+            const defaultAfter = linkState(def.packageDir);
+            const fallbackAfter = linkState(work.packageDir);
+            const customAfter = linkState(custom.packageDir);
+            console.log(
+              `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,
+            );
+            console.log(
+              `ASSERTIONS replay: shell=${shell} hint=${JSON.stringify(hint)} cleanedTarget=workDotenv cleanedPointsToHost=${customAfter.pointsToHost} cleanedIsSymlink=${customAfter.isSymlink} fallbackPointsToHost=${fallbackAfter.pointsToHost} defaultPointsToHost=${defaultAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === "work"}`,
+            );
+            if (!customAfter.pointsToHost || !customAfter.isSymlink) {
+              console.error(`FAIL: ${shell} replay did not relink the named-profile dotenv state dir`);
+              process.exit(1);
+            }
+            if (fallbackAfter.pointsToHost || defaultAfter.pointsToHost) {
+              console.error(`FAIL: ${shell} replay relinked an unexpected state dir`);
+              process.exit(1);
+            }
+            if (replay.profileAfter !== "work") {
+              console.error(`FAIL: ${shell} replay did not preserve the caller OPENCLAW_PROFILE`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          function runExplicitDefaultScenario(shell) {
+            const fx = makeHome(`explicit-default-${shell}`);
+            const defaultDir = path.join(fx.home, ".openclaw");
+            const workDir = path.join(fx.home, ".openclaw-work");
+            const def = seedState(fx.home, defaultDir);
+            const work = seedState(fx.home, workDir);
+            const beforeDefault = linkState(def.packageDir);
+            const beforeWork = linkState(work.packageDir);
+            console.log(`\n----- SCENARIO explicit-default-ambient-work-${shell} PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw --profile default doctor --non-interactive --no-color (native Windows)`,
+            );
+            const r = runCli(fx.home, ["--profile", "default", "doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "work",
+            });
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
+            const hint = after.join("\n").trim();
+            const expectedHint = "openclaw --profile default doctor --fix";
+            console.log(
+              `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
+            );
+            console.log(`LINK BEFORE: default=${JSON.stringify(beforeDefault)} work=${JSON.stringify(beforeWork)}`);
+            if (hint !== expectedHint) {
+              console.error(`FAIL: explicit-default hint mismatch on Windows`);
+              process.exit(1);
+            }
+            const replay =
+              shell === "powershell"
+                ? replayPowerShell(fx.home, hint, "work")
+                : replayCommandPrompt(fx.home, hint, "work");
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);
+            console.log(`PROFILE_AFTER=${replay.profileAfter}`);
+            const defaultAfter = linkState(def.packageDir);
+            const workAfter = linkState(work.packageDir);
+            console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);
+            console.log(
+              `ASSERTIONS replay: shell=${shell} hint=${JSON.stringify(hint)} cleanedProfile=default cleanedPointsToHost=${defaultAfter.pointsToHost} cleanedIsSymlink=${defaultAfter.isSymlink} workPointsToHost=${workAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === "work"}`,
+            );
+            if (!defaultAfter.pointsToHost || !defaultAfter.isSymlink || workAfter.pointsToHost) {
+              console.error(`FAIL: ${shell} replay did not relink only the default profile`);
+              process.exit(1);
+            }
+            if (replay.profileAfter !== "work") {
+              console.error(`FAIL: ${shell} replay did not preserve the caller OPENCLAW_PROFILE`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          function runInheritedDefaultScenario() {
+            const fx = makeHome("inherited-default");
+            const defaultDir = path.join(fx.home, ".openclaw");
+            const workDir = path.join(fx.home, ".openclaw-work");
+            const def = seedState(fx.home, defaultDir);
+            const work = seedState(fx.home, workDir);
+            console.log(`\n----- SCENARIO inherited-default-no-flag PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=default openclaw doctor --non-interactive --no-color (native Windows)`,
+            );
+            const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "default",
+            });
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            const hint = after.join("\n").trim();
+            const expectedHint = "openclaw doctor --fix";
+            console.log(
+              `ASSERTIONS preview: expectedHint=${JSON.stringify(expectedHint)} actualHint=${JSON.stringify(hint)} hintMatches=${hint === expectedHint}`,
+            );
+            if (hint !== expectedHint) {
+              console.error(`FAIL: inherited-default hint should be bare on Windows`);
+              process.exit(1);
+            }
+            const replay = replayPowerShell(fx.home, hint, "default");
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);
+            console.log(`PROFILE_AFTER=${replay.profileAfter}`);
+            const defaultAfter = linkState(def.packageDir);
+            const workAfter = linkState(work.packageDir);
+            console.log(`LINK AFTER: default=${JSON.stringify(defaultAfter)} work=${JSON.stringify(workAfter)}`);
+            console.log(
+              `ASSERTIONS replay: hint=${JSON.stringify(hint)} cleanedProfile=default cleanedPointsToHost=${defaultAfter.pointsToHost} workPointsToHost=${workAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === "default"}`,
+            );
+            if (!defaultAfter.pointsToHost || workAfter.pointsToHost || replay.profileAfter !== "default") {
+              console.error(`FAIL: inherited-default PowerShell replay mismatch`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          runNamedProfileDotenvScenario("powershell");
+          runNamedProfileDotenvScenario("commandPrompt");
+          runExplicitDefaultScenario("powershell");
+          runExplicitDefaultScenario("commandPrompt");
+          runInheritedDefaultScenario();
+
+          console.log("ALL WINDOWS ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check "$RUNNER_TEMP/proof-driver/proof.mjs"
+      - name: Build HEAD dist at exact 3c3544f4d614
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 3c3544f4d614a2633a1e2b7abd6b1257182d3c4e
+          test "$(git rev-parse HEAD)" = "3c3544f4d614a2633a1e2b7abd6b1257182d3c4e"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="3c3544f4d614a2633a1e2b7abd6b1257182d3c4e") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run Windows proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node "$RUNNER_TEMP/proof-driver/proof.mjs" HEAD . node "$RUNNER_TEMP/proof-driver/seed.mts" "$(pwd)" | tee /tmp/proof-win.log
+      - name: Upload Windows proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-win-237284
+          path: /tmp/proof-win.log
+          retention-days: 30
+
   vitest:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -926,7 +1745,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "e3a2fc72498c36a150be778c57f4379cad2a510a"
+          ref: "3c3544f4d614a2633a1e2b7abd6b1257182d3c4e"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -951,6 +1770,7 @@ jobs:
           cd src
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           node scripts/run-vitest.mjs run src/commands/doctor-plugin-host-links.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log
+          node scripts/run-vitest.mjs run src/commands/doctor-plugin-registry.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log
       - name: Run source-comments check on HEAD
         shell: bash
         run: |
@@ -958,6 +1778,12 @@ jobs:
           cd src
           git fetch --depth=1 https://github.com/openclaw/openclaw.git da52422bce50f9c3c20711679865079267188a64
           pnpm check:source-comments --base da52422bce50f9c3c20711679865079267188a64 --no-merge-base
+      - name: Run extra repository checks on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          pnpm check:test-mock-exports --base da52422bce50f9c3c20711679865079267188a64 --no-merge-base
       - name: Run vitest on BASE with HEAD tests overlaid (expect RED)
         shell: bash
         run: |
@@ -969,13 +1795,15 @@ jobs:
           git fetch --depth=1 origin da52422bce50f9c3c20711679865079267188a64
           git checkout -f --detach da52422bce50f9c3c20711679865079267188a64
           test "$(git rev-parse HEAD)" = "da52422bce50f9c3c20711679865079267188a64"
-          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git e3a2fc72498c36a150be778c57f4379cad2a510a
-          git checkout e3a2fc72498c36a150be778c57f4379cad2a510a -- src/commands/doctor-plugin-host-links.test.ts
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 3c3544f4d614a2633a1e2b7abd6b1257182d3c4e
+          git checkout 3c3544f4d614a2633a1e2b7abd6b1257182d3c4e -- src/commands/doctor-plugin-host-links.test.ts
+          git checkout 3c3544f4d614a2633a1e2b7abd6b1257182d3c4e -- src/commands/doctor-plugin-registry.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           code=0
           : > /tmp/vitest-base.log
           node scripts/run-vitest.mjs run src/commands/doctor-plugin-host-links.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1
+          node scripts/run-vitest.mjs run src/commands/doctor-plugin-registry.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1
           cat /tmp/vitest-base.log
           echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log
           if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi
