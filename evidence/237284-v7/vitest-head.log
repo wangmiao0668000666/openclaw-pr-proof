@@ -1,0 +1,77 @@
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > audits and repairs only the selected managed npm generations 1344ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > warns and falls back for unreadable records without swallowing invalid records 7ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > relinks a cloned plugin without changing the source host link or package 2327ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a stale registered extensions-root host without changing it in read-only doctor 1424ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair an external registry-owned install 2117ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair a developer-controlled path install 2069ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias outside its owner root 2013ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias to a developer-owned sibling 2311ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a malformed registered package and still repairs its valid sibling 2402ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > repairs an archive plugin's dangling host link without its original archive 2368ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=undefined, container=undefined) 1129ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=default, container=undefined) 1149ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=work, container=undefined) 1259ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work, inherited=work, container=undefined) 1167ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work, inherited=undefined, container=undefined) 1180ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default, inherited=default, container=undefined) 1223ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default, inherited=work, container=undefined) 1247ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=undefined, container=demo) 1153ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the explicit default selector when the inspected state directory is the default profile directory 1104ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:26:34
+   Duration  93.28s (transform 66%, tests 31%, worker 2%, import 1%)
+
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > builds missing registry state only with repair enabled (false) 51ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > builds missing registry state only with repair enabled (true) 1477ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves the original registry read error and stored records before repair 1418ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > does not warn for uninitialized registry state 325ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > maps stale managed npm bundled plugin shadows with JSON5 manifests to structured findings 851ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > maps stale local bundled install records to structured findings 839ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > refreshes an existing registry during repair 1509ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > leaves a current registry untouched when discovery carries build metadata the store drops 1824ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > warns about stale managed npm packages that shadow bundled plugins 1256ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > reports the supported manual recovery for invalid persisted records 64ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves installed source-external plugin payload and records across repeated doctor repairs 1326ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves installed partial catalog-owned external plugin payload and records across repeated doctor repairs 2254ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves installed healthy catalog-owned external beside a… plugin payload and records across repeated doctor repairs 1361ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > keeps a managed plugin available for rollback until post-core repair 2312ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > does not remove retained managed npm packages during stale bundled repair 1405ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes recovered npm install records when a managed package shadows a bundled plugin 1252ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a JSON5 shadow together with the record stored under its npm name 1229ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > keeps a same-id record at a separate in… during stale bundled repair 1360ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > keeps a same-id record whose path canno… during stale bundled repair 1231ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a same-id record that links to … during stale bundled repair 1399ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a same-id record whose path was… during stale bundled repair 1343ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a same-id record without a path during stale bundled repair 1341ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles stale local bundled plugin install records with repair=false 1061ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles stale local bundled plugin install records with repair=true 1370ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes stale managed npm packages from the package lock during repair 1270ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles managed npm openclaw peer links with repair=false 1282ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles managed npm openclaw peer links with repair=true 2055ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > reports an unreadable managed npm package without aborting doctor 1266ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves payload and record state for a non-bundled external plugin 996ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > persists missing ClawHub authority from a proven official record 1381ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven path source for reinstall instead of inventing authority 1344ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven local source path for reinstall instead of inventing authority 1352ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven missing URL only for reinstall instead of inventing authority 1464ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven missing channel only for reinstall instead of inventing authority 1418ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven custom host for reinstall instead of inventing authority 1413ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven community channel for reinstall instead of inventing authority 1495ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven conflicting identity for reinstall instead of inventing authority 1398ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven npm-only catalog identity for reinstall instead of inventing authority 1319ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven unlisted spec for reinstall instead of inventing authority 1327ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > leaves legacy authority untouched without repair 987ms
+
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+   Start at  15:28:14
+   Duration  115.41s (transform 53%, tests 45%, import 2%, worker 1%)
+

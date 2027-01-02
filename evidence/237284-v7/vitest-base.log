@@ -1,0 +1,649 @@
+[test] starting test/vitest/vitest.commands.config.ts
+[vitest] test runtime: Node 24.24.0
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m48 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m11 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m6 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m9 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m12 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+[vitest-workers] prepared 2e0abc9a7028 in 49527ms (17116 inputs, 28141 outputs)
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > audits and repairs only the selected managed npm generations 1378ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > warns and falls back for unreadable records without swallowing invalid records 6ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > relinks a cloned plugin without changing the source host link or package 2098ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a stale registered extensions-root host without changing it in read-only doctor 1564ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair an external registry-owned install 1915ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not repair a developer-controlled path install 1843ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias outside its owner root 1983ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > does not follow a registered package alias to a developer-owned sibling 1838ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > reports a malformed registered package and still repairs its valid sibling 2034ms
+ ✓ |commands| src/commands/doctor-plugin-host-links.test.ts > repairs an archive plugin's dangling host link without its original archive 1819ms
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=undefined, container=undefined) 1007ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-HgZ9lR/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-HgZ9lR/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=default, container=undefined) 1195ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-OsrvTL/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-OsrvTL/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=work, container=undefined) 1023ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-9RE8G8/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-9RE8G8/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work, inherited=work, container=undefined) 1064ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-ZlNOXx/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-ZlNOXx/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work, inherited=undefined, container=undefined) 1150ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jyGYtL/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jyGYtL/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default, inherited=default, container=undefined) 1186ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-634n8D/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-634n8D/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default, inherited=work, container=undefined) 1039ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jCj00M/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jCj00M/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=undefined, container=demo) 1106ms
+   → expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-bFEICT/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-bFEICT/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+stderr | unknown test
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateReadWorkers
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sqliteWorkerBroker
+[sqlite-test-lifecycle] src/commands/doctor-plugin-host-links.test.ts: retiring openclaw.sharedStateWorkerOwner
+
+ × |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the explicit default selector when the inspected state directory is the default profile directory 1020ms
+   → expected "vi.fn()" to be called once with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=undefined, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-HgZ9lR/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-HgZ9lR/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=default, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-OsrvTL/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-OsrvTL/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=work, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-9RE8G8/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-9RE8G8/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work, inherited=work, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-ZlNOXx/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-ZlNOXx/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work, inherited=undefined, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jyGYtL/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jyGYtL/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default, inherited=default, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-634n8D/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-634n8D/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default, inherited=work, container=undefined)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jCj00M/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jCj00M/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined, inherited=undefined, container=demo)
+AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Repair with the following command to relink",
++   "Registered plugin OpenClaw host links need repair:
++ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-bFEICT/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-bFEICT/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
++ Repair with openclaw doctor --fix to relink registered plugin packages.",
+    "Plugin registry",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:332:18
+    330|       },
+    331|     });
+    332|     expect(note).toHaveBeenCalledWith(
+       |                  ^
+    333|       expect.stringContaining("Repair with the following command to re…
+    334|       "Plugin registry",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-host-links.test.ts > keeps the explicit default selector when the inspected state directory is the default profile directory
+AssertionError: expected "vi.fn()" to be called once with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+ ❯ src/commands/doctor-plugin-host-links.test.ts:357:28
+    355|     },
+    356|   });
+    357|   expect(noteCommandBlock).toHaveBeenCalledExactlyOnceWith(
+       |                            ^
+    358|     "openclaw --profile default doctor --fix",
+    359|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 10 passed (19)
+   Start at  15:32:14
+   Duration  81.34s (transform 66%, tests 33%, import 1%, worker 1%)
+
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined%2C inherited=undefined%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-HgZ9lR/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-HgZ9lR/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined%2C inherited=default%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-OsrvTL/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-OsrvTL/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined%2C inherited=work%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-9RE8G8/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-9RE8G8/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work%2C inherited=work%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-ZlNOXx/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-ZlNOXx/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=work%2C inherited=undefined%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jyGYtL/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jyGYtL/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default%2C inherited=default%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-634n8D/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-634n8D/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=default%2C inherited=work%2C container=undefined),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jCj00M/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-jCj00M/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > renders the plugin host links repair command (selected=undefined%2C inherited=undefined%2C container=demo),line=332,column=18::AssertionError: expected "vi.fn()" to be called with arguments: [ StringContaining{…}, …(1) ]%0A%0AReceived:%0A%0A  1st vi.fn() call:%0A%0A  [%0A-   StringContaining "Repair with the following command to relink",%0A+   "Registered plugin OpenClaw host links need repair:%0A+ - email: /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-bFEICT/extensions/email/node_modules/openclaw points to /tmp/oc-vt-PdvBiA/openclaw-doctor-plugin-host-links-bFEICT/extensions/email/node_modules/openclaw instead of /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src%0A+ Repair with openclaw doctor --fix to relink registered plugin packages.",%0A    "Plugin registry",%0A  ]%0A%0A%0ANumber of calls: 1%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:332:18%0A%0A
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-host-links.test.ts,title=[commands] src/commands/doctor-plugin-host-links.test.ts > keeps the explicit default selector when the inspected state directory is the default profile directory,line=357,column=28::AssertionError: expected "vi.fn()" to be called once with arguments: [ Array(1) ]%0A%0ANumber of calls: 0%0A%0A ❯ src/commands/doctor-plugin-host-links.test.ts:357:28%0A%0A
+[vitest-workers] verifying completed generation before cleanup
+[test] failed 1 Vitest shard in 86.60s
+[test] FAILED (exit 1)
+[test] starting test/vitest/vitest.commands.config.ts
+[vitest] test runtime: Node 24.24.0
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m48 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m11 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m6 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m9 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m12 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+[vitest-workers] prepared 34cb015ebf9f in 49528ms (17116 inputs, 28141 outputs)
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > builds missing registry state only with repair enabled (false) 46ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > builds missing registry state only with repair enabled (true) 1494ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves the original registry read error and stored records before repair 1373ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > does not warn for uninitialized registry state 314ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > maps stale managed npm bundled plugin shadows with JSON5 manifests to structured findings 836ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > maps stale local bundled install records to structured findings 868ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > refreshes an existing registry during repair 1510ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > leaves a current registry untouched when discovery carries build metadata the store drops 1868ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > warns about stale managed npm packages that shadow bundled plugins 1099ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > reports the supported manual recovery for invalid persisted records 414ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves installed source-external plugin payload and records across repeated doctor repairs 1299ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves installed partial catalog-owned external plugin payload and records across repeated doctor repairs 1901ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves installed healthy catalog-owned external beside a… plugin payload and records across repeated doctor repairs 1263ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > keeps a managed plugin available for rollback until post-core repair 1991ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > does not remove retained managed npm packages during stale bundled repair 1369ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes recovered npm install records when a managed package shadows a bundled plugin 1169ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a JSON5 shadow together with the record stored under its npm name 1274ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > keeps a same-id record at a separate in… during stale bundled repair 1399ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > keeps a same-id record whose path canno… during stale bundled repair 1395ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a same-id record that links to … during stale bundled repair 1307ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a same-id record whose path was… during stale bundled repair 1181ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes a same-id record without a path during stale bundled repair 1334ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles stale local bundled plugin install records with repair=false 1070ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles stale local bundled plugin install records with repair=true 1427ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > removes stale managed npm packages from the package lock during repair 1010ms
+ × |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles managed npm openclaw peer links with repair=false 1329ms
+   → expected "vi.fn()" to be called with arguments: [ 'openclaw doctor --fix' ]
+
+Number of calls: 0
+
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles managed npm openclaw peer links with repair=true 2077ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > reports an unreadable managed npm package without aborting doctor 1375ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > preserves payload and record state for a non-bundled external plugin 1100ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > persists missing ClawHub authority from a proven official record 1400ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven path source for reinstall instead of inventing authority 1455ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven local source path for reinstall instead of inventing authority 1381ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven missing URL only for reinstall instead of inventing authority 1687ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven missing channel only for reinstall instead of inventing authority 1394ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven custom host for reinstall instead of inventing authority 1388ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven community channel for reinstall instead of inventing authority 1429ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven conflicting identity for reinstall instead of inventing authority 1420ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven npm-only catalog identity for reinstall instead of inventing authority 1409ms
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > preserves unproven unlisted spec for reinstall instead of inventing authority 1447ms
+stderr | unknown test
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.stateReadWorkers
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.sqliteWorkerBroker
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.sharedStateWorkerOwner
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.stateDomainPublication.workspace-state
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] src/commands/doctor-plugin-registry.test.ts: retiring openclaw.agentDatabaseBorrowers
+
+ ✓ |commands| src/commands/doctor-plugin-registry.test.ts > doctor official plugin provenance > leaves legacy authority untouched without repair 1127ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |commands| src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles managed npm openclaw peer links with repair=false
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'openclaw doctor --fix' ]
+
+Number of calls: 0
+
+ ❯ src/commands/doctor-plugin-registry.test.ts:862:34
+    860|         expect(notes).toContain("Managed npm OpenClaw host peer links …
+    861|         expect(notes).toContain("codex-plugin");
+    862|         expect(noteCommandBlock).toHaveBeenCalledWith("openclaw doctor…
+       |                                  ^
+    863|         expect(fs.existsSync(linkPath)).toBe(false);
+    864|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 39 passed (40)
+   Start at  15:33:41
+   Duration  108.65s (transform 50%, tests 48%, import 1%, worker 1%)
+
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-plugin-registry.test.ts,title=[commands] src/commands/doctor-plugin-registry.test.ts > maybeRepairPluginRegistryState > handles managed npm openclaw peer links with repair=false,line=862,column=34::AssertionError: expected "vi.fn()" to be called with arguments: [ 'openclaw doctor --fix' ]%0A%0ANumber of calls: 0%0A%0A ❯ src/commands/doctor-plugin-registry.test.ts:862:34%0A%0A
+[vitest-workers] verifying completed generation before cleanup
+[test] failed 1 Vitest shard in 113.87s
+[test] FAILED (exit 1)
+BASE_WITH_HEAD_TESTS_EXIT=1
