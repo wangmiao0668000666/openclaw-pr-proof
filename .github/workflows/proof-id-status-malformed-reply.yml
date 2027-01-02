@@ -1,0 +1,466 @@
+name: Proof-id-status-malformed-reply
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit
+        uses: actions/checkout@v4
+        with:
+          repository: openclaw/openclaw
+          ref: "704e213c677c28162d3d2953e6c158c76fe38ce2"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn } from "node:child_process";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          import { createRequire } from "node:module";
+
+          const [label, tree] = process.argv.slice(2);
+          const require = createRequire(path.resolve(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
+          console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
+
+          const KSrv = "iroh:" + "a".repeat(64);
+          const KGw = "ed25519:" + "b".repeat(64);
+          const validStatus = { status: { state: "on" }, link: { linked: true, hostname: "studio.example.test" } };
+          const validPeople = {
+            link: {
+              binding: { bindingSeq: 1, publishedBindingSeq: 1, kSrv: KSrv, kGw: KGw },
+              publication: { state: "published" },
+            },
+          };
+          const cases = [
+            { name: "valid", kind: "payload", status: validStatus, people: validPeople },
+            { name: "status-off", kind: "payload", status: { status: { state: "off" }, link: { linked: false } }, people: { link: {} } },
+            { name: "status-null", kind: "payload", status: null, people: { link: {} } },
+            { name: "status-empty-object", kind: "payload", status: {}, people: { link: {} } },
+            { name: "status-array", kind: "payload", status: [], people: { link: {} } },
+            { name: "status-missing-link", kind: "payload", status: { status: { state: "on" } }, people: { link: {} } },
+            { name: "status-missing-state", kind: "payload", status: { status: {}, link: { linked: false } }, people: { link: {} } },
+            { name: "status-linked-string", kind: "payload", status: { status: { state: "on" }, link: { linked: "yes" } }, people: { link: {} } },
+            { name: "status-missing-string", kind: "payload", status: { status: { state: "on", missing: "relayUrl" }, link: { linked: false } }, people: { link: {} } },
+            { name: "status-relay-string", kind: "payload", status: { status: { state: "on", tunnel: { relayOnline: "no" } }, link: { linked: false } }, people: { link: {} } },
+            { name: "status-pending-no-host", kind: "payload", status: { status: { state: "on" }, link: { linked: false, pendingUnlinks: [{ refused: "x" }] } }, people: { link: {} } },
+            { name: "status-protocol-no-offered", kind: "payload", status: { status: { state: "on" }, link: { linked: false }, protocol: { active: "v1" } }, people: { link: {} } },
+            { name: "status-upgrade-no-host", kind: "payload", status: { status: { state: "on" }, link: { linked: false }, upgrade: { state: "available" } }, people: { link: {} } },
+            { name: "status-setup-problem-number", kind: "payload", status: { status: { state: "on" }, link: { linked: false }, setupProblem: 42 }, people: { link: {} } },
+            { name: "people-null-reply", kind: "payload", status: validStatus, people: null },
+            { name: "people-empty-object", kind: "payload", status: validStatus, people: {} },
+            { name: "people-string-link", kind: "payload", status: validStatus, people: { link: "stale" } },
+            { name: "people-null-link", kind: "payload", status: validStatus, people: { link: null } },
+            { name: "people-bad-binding-key", kind: "payload", status: validStatus, people: { link: { binding: { bindingSeq: 1, publishedBindingSeq: 1, kSrv: "iroh:bad", kGw: KGw } } } },
+            { name: "people-bad-binding-seq", kind: "payload", status: validStatus, people: { link: { binding: { bindingSeq: "1", publishedBindingSeq: 1, kSrv: KSrv, kGw: KGw } } } },
+            { name: "people-bad-superseded", kind: "payload", status: validStatus, people: { link: { publication: { code: "binding_superseded", superseded: { bindingSeq: 1 } } } } },
+            { name: "status-rpc-error", kind: "error" },
+          ];
+
+          function startFixture(c) {
+            return new Promise((resolve) => {
+              const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
+              wss.on("listening", () => resolve(wss));
+              wss.on("connection", (ws) => {
+                ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
+                ws.on("message", (raw) => {
+                  let frame;
+                  try { frame = JSON.parse(raw.toString()); } catch { return; }
+                  if (frame.method === "connect") {
+                    ws.send(JSON.stringify({
+                      type: "res", id: frame.id, ok: true,
+                      payload: {
+                        type: "hello-ok", protocol: 4,
+                        server: { version: "fixture", connId: "conn-fixture" },
+                        features: { methods: [], events: ["connect.challenge"] },
+                        snapshot: {},
+                        auth: { role: "operator", scopes: ["operator.admin"] },
+                        policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },
+                      },
+                    }));
+                    return;
+                  }
+                  if (frame.method === "openclawId.status") {
+                    if (c.kind === "error") {
+                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel status failure" } }));
+                    } else {
+                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.status }));
+                    }
+                    return;
+                  }
+                  if (frame.method === "openclawId.people") {
+                    ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.people }));
+                  }
+                });
+              });
+            });
+          }
+
+          function runProc(args, env) {
+            return new Promise((resolve) => {
+              const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d) => (stdout += d));
+              child.stderr.on("data", (d) => (stderr += d));
+              const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+              child.stdin.end();
+              child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
+            });
+          }
+
+          const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+
+          async function runCase(c, mode) {
+            const wss = await startFixture(c);
+            const port = wss.address().port;
+            const home = fs.mkdtempSync(path.join(os.tmpdir(), "id-status-home-"));
+            const stateDir = path.join(home, ".openclaw");
+            fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(stateDir, 0o700);
+            const config = {
+              gateway: {
+                mode: "remote",
+                remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
+                auth: { mode: "token", token: "fixture" },
+              },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
+            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const base = [path.join(tree, "dist/entry.js"), "id", "status", "--timeout", "1500"];
+            const args = mode === "json" ? [...base, "--json"] : base;
+            const res = await runProc(args, env);
+            await new Promise((r) => wss.close(r));
+            fs.rmSync(home, { recursive: true, force: true });
+            console.log("================================================================");
+            console.log(`CASE ${c.name} mode=${mode}`);
+            console.log(`exit: ${res.code}`);
+            console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
+            if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
+          }
+
+          for (const c of cases) {
+            await runCase(c, "json");
+            await runCase(c, "human");
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact 704e213c677c
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "704e213c677c28162d3d2953e6c158c76fe38ce2"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="704e213c677c28162d3d2953e6c158c76fe38ce2") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof matrix on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . | tee /tmp/proof-out/base.log
+      - name: Upload BASE proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-id-status-malformed-reply
+          path: /tmp/proof-out
+          retention-days: 30
+
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "6d4bf4cebca645d071af216dcf9bd3eec6d93ec8"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn } from "node:child_process";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          import { createRequire } from "node:module";
+
+          const [label, tree] = process.argv.slice(2);
+          const require = createRequire(path.resolve(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
+          console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
+
+          const KSrv = "iroh:" + "a".repeat(64);
+          const KGw = "ed25519:" + "b".repeat(64);
+          const validStatus = { status: { state: "on" }, link: { linked: true, hostname: "studio.example.test" } };
+          const validPeople = {
+            link: {
+              binding: { bindingSeq: 1, publishedBindingSeq: 1, kSrv: KSrv, kGw: KGw },
+              publication: { state: "published" },
+            },
+          };
+          const cases = [
+            { name: "valid", kind: "payload", status: validStatus, people: validPeople },
+            { name: "status-off", kind: "payload", status: { status: { state: "off" }, link: { linked: false } }, people: { link: {} } },
+            { name: "status-null", kind: "payload", status: null, people: { link: {} } },
+            { name: "status-empty-object", kind: "payload", status: {}, people: { link: {} } },
+            { name: "status-array", kind: "payload", status: [], people: { link: {} } },
+            { name: "status-missing-link", kind: "payload", status: { status: { state: "on" } }, people: { link: {} } },
+            { name: "status-missing-state", kind: "payload", status: { status: {}, link: { linked: false } }, people: { link: {} } },
+            { name: "status-linked-string", kind: "payload", status: { status: { state: "on" }, link: { linked: "yes" } }, people: { link: {} } },
+            { name: "status-missing-string", kind: "payload", status: { status: { state: "on", missing: "relayUrl" }, link: { linked: false } }, people: { link: {} } },
+            { name: "status-relay-string", kind: "payload", status: { status: { state: "on", tunnel: { relayOnline: "no" } }, link: { linked: false } }, people: { link: {} } },
+            { name: "status-pending-no-host", kind: "payload", status: { status: { state: "on" }, link: { linked: false, pendingUnlinks: [{ refused: "x" }] } }, people: { link: {} } },
+            { name: "status-protocol-no-offered", kind: "payload", status: { status: { state: "on" }, link: { linked: false }, protocol: { active: "v1" } }, people: { link: {} } },
+            { name: "status-upgrade-no-host", kind: "payload", status: { status: { state: "on" }, link: { linked: false }, upgrade: { state: "available" } }, people: { link: {} } },
+            { name: "status-setup-problem-number", kind: "payload", status: { status: { state: "on" }, link: { linked: false }, setupProblem: 42 }, people: { link: {} } },
+            { name: "people-null-reply", kind: "payload", status: validStatus, people: null },
+            { name: "people-empty-object", kind: "payload", status: validStatus, people: {} },
+            { name: "people-string-link", kind: "payload", status: validStatus, people: { link: "stale" } },
+            { name: "people-null-link", kind: "payload", status: validStatus, people: { link: null } },
+            { name: "people-bad-binding-key", kind: "payload", status: validStatus, people: { link: { binding: { bindingSeq: 1, publishedBindingSeq: 1, kSrv: "iroh:bad", kGw: KGw } } } },
+            { name: "people-bad-binding-seq", kind: "payload", status: validStatus, people: { link: { binding: { bindingSeq: "1", publishedBindingSeq: 1, kSrv: KSrv, kGw: KGw } } } },
+            { name: "people-bad-superseded", kind: "payload", status: validStatus, people: { link: { publication: { code: "binding_superseded", superseded: { bindingSeq: 1 } } } } },
+            { name: "status-rpc-error", kind: "error" },
+          ];
+
+          function startFixture(c) {
+            return new Promise((resolve) => {
+              const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
+              wss.on("listening", () => resolve(wss));
+              wss.on("connection", (ws) => {
+                ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
+                ws.on("message", (raw) => {
+                  let frame;
+                  try { frame = JSON.parse(raw.toString()); } catch { return; }
+                  if (frame.method === "connect") {
+                    ws.send(JSON.stringify({
+                      type: "res", id: frame.id, ok: true,
+                      payload: {
+                        type: "hello-ok", protocol: 4,
+                        server: { version: "fixture", connId: "conn-fixture" },
+                        features: { methods: [], events: ["connect.challenge"] },
+                        snapshot: {},
+                        auth: { role: "operator", scopes: ["operator.admin"] },
+                        policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },
+                      },
+                    }));
+                    return;
+                  }
+                  if (frame.method === "openclawId.status") {
+                    if (c.kind === "error") {
+                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel status failure" } }));
+                    } else {
+                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.status }));
+                    }
+                    return;
+                  }
+                  if (frame.method === "openclawId.people") {
+                    ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.people }));
+                  }
+                });
+              });
+            });
+          }
+
+          function runProc(args, env) {
+            return new Promise((resolve) => {
+              const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d) => (stdout += d));
+              child.stderr.on("data", (d) => (stderr += d));
+              const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+              child.stdin.end();
+              child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
+            });
+          }
+
+          const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+
+          async function runCase(c, mode) {
+            const wss = await startFixture(c);
+            const port = wss.address().port;
+            const home = fs.mkdtempSync(path.join(os.tmpdir(), "id-status-home-"));
+            const stateDir = path.join(home, ".openclaw");
+            fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(stateDir, 0o700);
+            const config = {
+              gateway: {
+                mode: "remote",
+                remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
+                auth: { mode: "token", token: "fixture" },
+              },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
+            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const base = [path.join(tree, "dist/entry.js"), "id", "status", "--timeout", "1500"];
+            const args = mode === "json" ? [...base, "--json"] : base;
+            const res = await runProc(args, env);
+            await new Promise((r) => wss.close(r));
+            fs.rmSync(home, { recursive: true, force: true });
+            console.log("================================================================");
+            console.log(`CASE ${c.name} mode=${mode}`);
+            console.log(`exit: ${res.code}`);
+            console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
+            if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
+          }
+
+          for (const c of cases) {
+            await runCase(c, "json");
+            await runCase(c, "human");
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 6d4bf4cebca6
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "6d4bf4cebca645d071af216dcf9bd3eec6d93ec8"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="6d4bf4cebca645d071af216dcf9bd3eec6d93ec8") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof matrix on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . | tee /tmp/proof-out/head.log
+      - name: Upload HEAD proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-id-status-malformed-reply
+          path: /tmp/proof-out
+          retention-days: 30
+
+  vitest-red-green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "6d4bf4cebca645d071af216dcf9bd3eec6d93ec8"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run HEAD tests on HEAD sources (expect GREEN)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "6d4bf4cebca645d071af216dcf9bd3eec6d93ec8"
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/id-cli.commands.test.ts src/cli/id-cli-rebind.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run HEAD tests against BASE production file (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout 704e213c677c28162d3d2953e6c158c76fe38ce2 -- src/cli/id-cli.ts 2>/dev/null || {
+            git remote remove origin 2>/dev/null || true
+            git remote add origin https://github.com/openclaw/openclaw.git
+            git fetch --depth=1 origin 704e213c677c28162d3d2953e6c158c76fe38ce2
+            git checkout FETCH_HEAD -- src/cli/id-cli.ts
+          }
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/id-cli.commands.test.ts src/cli/id-cli-rebind.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code1=$?
+          set -e
+          tail -60 /tmp/vitest-base.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base.log
+          if [ "$code1" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-id-status-malformed-reply
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
