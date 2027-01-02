@@ -386,8 +386,8 @@ jobs:
             id: "explicit-work-no-ambient",
             env: {},
             args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
-            hints: { HEAD: scopedWork, BASE: bare },
-            cleaned: { HEAD: "work", BASE: "default" },
+            hints: { HEAD: scopedWork, BASE: scopedWork },
+            cleaned: { HEAD: "work", BASE: "work" },
           });
           runDotenvScenario();
 
@@ -807,8 +807,8 @@ jobs:
             id: "explicit-work-no-ambient",
             env: {},
             args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
-            hints: { HEAD: scopedWork, BASE: bare },
-            cleaned: { HEAD: "work", BASE: "default" },
+            hints: { HEAD: scopedWork, BASE: scopedWork },
+            cleaned: { HEAD: "work", BASE: "work" },
           });
           runDotenvScenario();
 

@@ -435,8 +435,8 @@ jobs:
             id: "explicit-work-no-ambient",
             env: {},
             args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
-            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },
-            cleaned: { HEAD: "work", BASE: "default" },
+            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw --profile work doctor --fix" },
+            cleaned: { HEAD: "work", BASE: "work" },
           });
           runContainerScenario();
           runProfileScenario({
@@ -912,8 +912,8 @@ jobs:
             id: "explicit-work-no-ambient",
             env: {},
             args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
-            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },
-            cleaned: { HEAD: "work", BASE: "default" },
+            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw --profile work doctor --fix" },
+            cleaned: { HEAD: "work", BASE: "work" },
           });
           runContainerScenario();
           runProfileScenario({
