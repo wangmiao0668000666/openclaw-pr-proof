@@ -42,7 +42,9 @@ jobs:
           import fs from "node:fs";
           import os from "node:os";
           import path from "node:path";
-          import { WebSocketServer } from "ws";
+          import { createRequire } from "node:module";
+          const require = createRequire(path.join(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
 
           const [label, tree] = process.argv.slice(2);
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
@@ -244,7 +246,9 @@ jobs:
           import fs from "node:fs";
           import os from "node:os";
           import path from "node:path";
-          import { WebSocketServer } from "ws";
+          import { createRequire } from "node:module";
+          const require = createRequire(path.join(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
 
           const [label, tree] = process.argv.slice(2);
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
