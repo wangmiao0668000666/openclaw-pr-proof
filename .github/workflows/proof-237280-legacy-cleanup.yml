@@ -1,0 +1,1039 @@
+name: Proof-237280-legacy-cleanup
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "0cd63d54c7160089c18abdb5d46bb9a994a5c75e"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+
+          process.umask(0o022);
+
+          const [label, treeDir, nodeBin] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`,
+          );
+
+          const TITLES = ["Usage cost cache", "Skill uploads", "Control UI assets"];
+
+          function shq(value) {
+            return `'${String(value).replaceAll("'", "'\\''")}'`;
+          }
+
+          function stripAnsi(s) {
+            return s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\x1b[()][A-Za-z0-9]/g, "")
+              .replace(/\r/g, "");
+          }
+
+          function makeHome(tag) {
+            const root = fs.realpathSync.native(
+              fs.mkdtempSync(path.join("/tmp", `oc-237280-${label}-${tag}-`)),
+            );
+            fs.chmodSync(root, 0o755);
+            const home = path.join(root, "home");
+            fs.mkdirSync(home, { mode: 0o700 });
+            return { root, home };
+          }
+
+          function seedProfile(stateDir, workspace) {
+            fs.mkdirSync(stateDir, { mode: 0o700, recursive: true });
+            fs.mkdirSync(workspace, { mode: 0o700, recursive: true });
+            fs.mkdirSync(path.join(stateDir, "tmp", "skill-uploads"), {
+              recursive: true,
+              mode: 0o700,
+            });
+            fs.writeFileSync(
+              path.join(stateDir, "tmp", "skill-uploads", "demo-upload.bin"),
+              "demo skill upload staging\n",
+            );
+            const sessions = path.join(stateDir, "agents", "main", "sessions");
+            fs.mkdirSync(sessions, { recursive: true, mode: 0o700 });
+            fs.writeFileSync(path.join(sessions, ".usage-cost-cache.json"), "{}\n");
+            const uiCache = path.join(stateDir, "cache", "control-ui-assets");
+            fs.mkdirSync(uiCache, { recursive: true, mode: 0o700 });
+            fs.writeFileSync(path.join(uiCache, "demo-asset.txt"), "demo control ui asset\n");
+            fs.writeFileSync(
+              path.join(stateDir, "openclaw.json"),
+              JSON.stringify(
+                {
+                  gateway: { mode: "local" },
+                  agents: {
+                    ownership: "explicit",
+                    defaults: { systemAgent: { agentId: "main" } },
+                    entries: { main: { workspace } },
+                  },
+                },
+                null,
+                2,
+              ) + "\n",
+            );
+          }
+
+          function artifacts(stateDir) {
+            return {
+              skillUploads: fs.existsSync(path.join(stateDir, "tmp", "skill-uploads")),
+              usageCostSidecar: fs.existsSync(
+                path.join(stateDir, "agents", "main", "sessions", ".usage-cost-cache.json"),
+              ),
+              controlUiAssets: fs.existsSync(path.join(stateDir, "cache", "control-ui-assets")),
+            };
+          }
+
+          function runPty(home, args, extraEnv = {}, columns = 85, pathPrefix = "") {
+            const env = {
+              PATH:
+                pathPrefix +
+                path.dirname(nodeBin) +
+                ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "xterm-256color",
+              ...extraEnv,
+            };
+            const envPairs = Object.entries(env)
+              .filter(([, value]) => value !== undefined)
+              .map(([key, value]) => `${key}=${shq(value)}`);
+            const nodeArgs = [nodeBin, entry, ...args].map(shq).join(" ");
+            const inner = `stty cols ${columns} rows 40; env -i ${envPairs.join(" ")} ${nodeArgs}`;
+            const r = spawnSync("script", ["-qec", inner, "/dev/null"], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: { PATH: process.env.PATH, LANG: "C.UTF-8" },
+              input: "",
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            return {
+              status: r.status,
+              signal: r.signal,
+              text: stripAnsi(r.stdout ?? ""),
+              args: `node dist/entry.js ${args.join(" ")}`,
+            };
+          }
+
+          function findTitleIndex(lines, title) {
+            return lines.findIndex((line) => line.includes(title) && /[─╮]/.test(line));
+          }
+
+          function printNotes(text) {
+            const lines = text.split("\n");
+            for (const title of TITLES) {
+              const idx = findTitleIndex(lines, title);
+              if (idx === -1) {
+                console.log(`[${title} note not found]`);
+                continue;
+              }
+              console.log(`[${title} note verbatim, 85 columns]`);
+              for (let i = idx; i < Math.min(lines.length, idx + 16); i++) {
+                console.log(lines[i]);
+                const plain = lines[i].replace(/[\u2500-\u257f]/g, "").trim();
+                if (i > idx && plain.startsWith("openclaw ")) {
+                  break;
+                }
+              }
+            }
+          }
+
+          function normalizeText(s) {
+            return s
+              .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function commandBlockAfterTitle(lines, title) {
+            const idx = findTitleIndex(lines, title);
+            if (idx === -1) {
+              return null;
+            }
+            for (let i = idx + 1; i < Math.min(lines.length, idx + 20); i++) {
+              const raw = lines[i];
+              if (raw.includes("│")) {
+                continue;
+              }
+              const trimmed = raw.replace(/[\u2500-\u257f]/g, "").trim();
+              if (trimmed.startsWith("openclaw ")) {
+                return { index: i, command: trimmed };
+              }
+            }
+            return null;
+          }
+
+          function inlineBacktickCommand(lines, title) {
+            const idx = findTitleIndex(lines, title);
+            if (idx === -1) {
+              return null;
+            }
+            const chunk = lines.slice(idx, Math.min(lines.length, idx + 14)).join("\n");
+            const match = chunk.match(/`(openclaw [^`]+)`/);
+            return match ? match[1] : null;
+          }
+
+          function extractPreviewCommand(text, expected) {
+            const lines = text.split("\n");
+            const found = {};
+            for (const title of TITLES) {
+              const block = commandBlockAfterTitle(lines, title);
+              if (block) {
+                found[title] = block.command;
+              } else {
+                const inline = inlineBacktickCommand(lines, title);
+                found[title] = inline ?? null;
+              }
+            }
+            return found;
+          }
+
+          function envLabel(envExtra) {
+            const keys = Object.keys(envExtra).filter(
+              (key) => envExtra[key] !== undefined && key !== "PATH" && key !== "HOME" && key !== "LANG" && key !== "TERM",
+            );
+            return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";
+          }
+
+          function hintToArgs(hint) {
+            return hint.replace(/^openclaw\s+/, "").split(/\s+/);
+          }
+
+          function assertHeadCommandsSingleLine(scenario, text, expected) {
+            const lines = text.split("\n");
+            for (const title of TITLES) {
+              const block = commandBlockAfterTitle(lines, title);
+              if (!block) {
+                console.error(`FAIL: HEAD ${scenario} missing standalone command block for ${title}`);
+                process.exit(1);
+              }
+              if (block.command !== expected) {
+                console.error(
+                  `FAIL: HEAD ${scenario} ${title} command mismatch: got ${JSON.stringify(block.command)} expected ${JSON.stringify(expected)}`,
+                );
+                process.exit(1);
+              }
+              const next = lines[block.index + 1] ?? "";
+              if (/^\s+/.test(next) && next.trim().length > 0) {
+                console.error(`FAIL: HEAD ${scenario} ${title} command continued on next line: ${JSON.stringify(next)}`);
+                process.exit(1);
+              }
+            }
+            const splitFragments = [
+              "openclaw --profile\ndefault",
+              "openclaw --profile default doctor\n",
+              "openclaw --container\ndemo",
+            ];
+            for (const fragment of splitFragments) {
+              if (text.includes(fragment)) {
+                console.error(`FAIL: HEAD ${scenario} transcript contains wrapped fragment ${JSON.stringify(fragment)}`);
+                process.exit(1);
+              }
+            }
+          }
+
+          function runProfileScenario(cfg) {
+            const { root, home } = makeHome(cfg.id);
+            const defaultDir = path.join(home, ".openclaw");
+            const workDir = path.join(home, ".openclaw-work");
+            seedProfile(defaultDir, path.join(defaultDir, "workspace"));
+            seedProfile(workDir, path.join(workDir, "workspace"));
+            const beforeDefault = artifacts(defaultDir);
+            const beforeWork = artifacts(workDir);
+            console.log(`\n----- SCENARIO ${cfg.id} PREVIEW (${label}) -----`);
+            console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}${cfg.args.join(" ")} (85-column PTY)`);
+            const r = runPty(home, cfg.args, cfg.env);
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=85`);
+            printNotes(r.text);
+            const expected = cfg.expected[label];
+            const found = extractPreviewCommand(r.text, expected);
+            console.log(
+              `ASSERTIONS preview: expected=${JSON.stringify(expected)} commands=${JSON.stringify(found)} allMatch=${TITLES.every((title) => found[title] === expected)}`,
+            );
+            if (label === "HEAD") {
+              assertHeadCommandsSingleLine(cfg.id, r.text, expected);
+            } else {
+              const norm = normalizeText(r.text);
+              if (!norm.includes(expected)) {
+                console.error(`FAIL: BASE ${cfg.id} missing expected inline command ${JSON.stringify(expected)}`);
+                process.exit(1);
+              }
+            }
+            const replayArgs = hintToArgs(expected);
+            const replayEnv = { ...cfg.env, OPENCLAW_SERVICE_REPAIR_POLICY: "external" };
+            console.log(
+              `$ (same shell) ${envLabel(cfg.env)}openclaw ${replayArgs.join(" ")} --non-interactive --no-color (85-column PTY)`,
+            );
+            const replay = runPty(home, [...replayArgs, "--non-interactive", "--no-color"], replayEnv);
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const afterDefault = artifacts(defaultDir);
+            const afterWork = artifacts(workDir);
+            console.log(
+              `ARTIFACTS BEFORE: default=${JSON.stringify(beforeDefault)} work=${JSON.stringify(beforeWork)}`,
+            );
+            console.log(
+              `ARTIFACTS AFTER: default=${JSON.stringify(afterDefault)} work=${JSON.stringify(afterWork)}`,
+            );
+            const cleanedName = cfg.cleaned[label];
+            const cleaned = cleanedName === "default" ? afterDefault : afterWork;
+            const untouched = cleanedName === "default" ? afterWork : afterDefault;
+            const untouchedBefore = cleanedName === "default" ? beforeWork : beforeDefault;
+            const cleanedAllGone =
+              !cleaned.skillUploads && !cleaned.usageCostSidecar && !cleaned.controlUiAssets;
+            const untouchedAllRemain =
+              untouched.skillUploads &&
+              untouched.usageCostSidecar &&
+              untouched.controlUiAssets &&
+              JSON.stringify(untouched) === JSON.stringify(untouchedBefore);
+            console.log(
+              `ASSERTIONS replay: cleanedProfile=${cleanedName} cleanedAllGone=${cleanedAllGone} untouchedAllRemain=${untouchedAllRemain}`,
+            );
+            if (!cleanedAllGone || !untouchedAllRemain) {
+              console.error(`FAIL: replay cleanup scope mismatch for ${cfg.id} on ${label}`);
+              process.exit(1);
+            }
+            fs.rmSync(root, { recursive: true, force: true });
+          }
+
+          function runContainerScenario() {
+            const fakeBin = fs.mkdtempSync(path.join("/tmp", `oc-237280-${label}-fakebin-`));
+            const fakeContainer = path.join(fakeBin, "demo-container");
+            const { root, home } = makeHome("container-demo");
+            const hostDefaultDir = path.join(home, ".openclaw");
+            seedProfile(hostDefaultDir, path.join(hostDefaultDir, "workspace"));
+            const containerState = path.join(fakeContainer, ".openclaw");
+            seedProfile(containerState, path.join(containerState, "workspace"));
+            const beforeContainer = artifacts(containerState);
+            const beforeHostDefault = artifacts(hostDefaultDir);
+            const dockerScript = `#!/usr/bin/env bash
+          set -euo pipefail
+          if [ "$1" = "inspect" ]; then
+            echo true
+            exit 0
+          fi
+          if [ "$1" = "exec" ]; then
+            shift
+            while [ "$#" -gt 0 ]; do
+              case "$1" in
+                -i|-t) shift ;;
+                -e) shift 2 ;;
+                *) break ;;
+              esac
+            done
+            container="$1"
+            shift
+            if [ "$1" = "openclaw" ]; then shift; fi
+            exec env HOME=${shq(fakeContainer)} OPENCLAW_CONTAINER_HINT="$container" OPENCLAW_CLI_CONTAINER_BYPASS=1 ${shq(nodeBin)} ${shq(entry)} "$@"
+          fi
+          echo "unexpected docker args: $*" >&2
+          exit 1
+          `;
+            fs.writeFileSync(path.join(fakeBin, "docker"), dockerScript, { mode: 0o755 });
+            fs.writeFileSync(path.join(fakeBin, "podman"), dockerScript, { mode: 0o755 });
+            console.log(`\n----- SCENARIO container-demo PREVIEW (${label}) -----`);
+            console.log(`$ HOME=<isolated> openclaw --container demo doctor --non-interactive --no-color (85-column PTY)`);
+            const r = runPty(
+              home,
+              ["--container", "demo", "doctor", "--non-interactive", "--no-color"],
+              {},
+              85,
+              `${fakeBin}:`,
+            );
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=85`);
+            printNotes(r.text);
+            const expected = label === "HEAD" ? "openclaw --container demo doctor --fix" : "openclaw doctor --fix";
+            const found = extractPreviewCommand(r.text, expected);
+            console.log(
+              `ASSERTIONS preview: expected=${JSON.stringify(expected)} commands=${JSON.stringify(found)} allMatch=${TITLES.every((title) => found[title] === expected)}`,
+            );
+            if (label === "HEAD") {
+              assertHeadCommandsSingleLine("container-demo", r.text, expected);
+            } else if (!normalizeText(r.text).includes(expected)) {
+              console.error(`FAIL: BASE container-demo missing expected inline command ${JSON.stringify(expected)}`);
+              process.exit(1);
+            }
+            const replayArgs = hintToArgs(expected);
+            console.log(`$ (same shell) openclaw ${replayArgs.join(" ")} --non-interactive --no-color (85-column PTY)`);
+            const replay = runPty(
+              home,
+              [...replayArgs, "--non-interactive", "--no-color"],
+              { OPENCLAW_SERVICE_REPAIR_POLICY: "external" },
+              85,
+              `${fakeBin}:`,
+            );
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const afterContainer = artifacts(containerState);
+            const afterHostDefault = artifacts(hostDefaultDir);
+            console.log(
+              `ARTIFACTS BEFORE: container=${JSON.stringify(beforeContainer)} hostDefault=${JSON.stringify(beforeHostDefault)}`,
+            );
+            console.log(
+              `ARTIFACTS AFTER: container=${JSON.stringify(afterContainer)} hostDefault=${JSON.stringify(afterHostDefault)}`,
+            );
+            const cleanedName = label === "HEAD" ? "container" : "hostDefault";
+            const cleaned = cleanedName === "container" ? afterContainer : afterHostDefault;
+            const untouched = cleanedName === "container" ? afterHostDefault : afterContainer;
+            const untouchedBefore = cleanedName === "container" ? beforeHostDefault : beforeContainer;
+            const cleanedAllGone =
+              !cleaned.skillUploads && !cleaned.usageCostSidecar && !cleaned.controlUiAssets;
+            const untouchedAllRemain =
+              untouched.skillUploads &&
+              untouched.usageCostSidecar &&
+              untouched.controlUiAssets &&
+              JSON.stringify(untouched) === JSON.stringify(untouchedBefore);
+            console.log(
+              `ASSERTIONS replay: cleanedTarget=${cleanedName} cleanedAllGone=${cleanedAllGone} untouchedAllRemain=${untouchedAllRemain}`,
+            );
+            if (!cleanedAllGone || !untouchedAllRemain) {
+              console.error(`FAIL: container replay cleanup scope mismatch on ${label}`);
+              process.exit(1);
+            }
+            fs.rmSync(root, { recursive: true, force: true });
+            fs.rmSync(fakeBin, { recursive: true, force: true });
+          }
+
+          runProfileScenario({
+            id: "explicit-default-ambient-work",
+            env: { OPENCLAW_PROFILE: "work" },
+            args: ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
+            expected: { HEAD: "openclaw --profile default doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "default", BASE: "work" },
+          });
+          runProfileScenario({
+            id: "explicit-work-no-ambient",
+            env: {},
+            args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
+            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "work", BASE: "default" },
+          });
+          runContainerScenario();
+          runProfileScenario({
+            id: "unscoped-no-profile",
+            env: {},
+            args: ["doctor", "--non-interactive", "--no-color"],
+            expected: { HEAD: "openclaw doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "default", BASE: "default" },
+          });
+
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 0cd63d54c716
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 0cd63d54c7160089c18abdb5d46bb9a994a5c75e
+          test "$(git rev-parse HEAD)" = "0cd63d54c7160089c18abdb5d46bb9a994a5c75e"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="0cd63d54c7160089c18abdb5d46bb9a994a5c75e") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" | tee /tmp/proof-head.log
+      - name: Upload HEAD proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-237280
+          path: /tmp/proof-head.log
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "bd7513beeb1b7e6baddba09e8c5a6a2e37394867"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+
+          process.umask(0o022);
+
+          const [label, treeDir, nodeBin] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`,
+          );
+
+          const TITLES = ["Usage cost cache", "Skill uploads", "Control UI assets"];
+
+          function shq(value) {
+            return `'${String(value).replaceAll("'", "'\\''")}'`;
+          }
+
+          function stripAnsi(s) {
+            return s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\x1b[()][A-Za-z0-9]/g, "")
+              .replace(/\r/g, "");
+          }
+
+          function makeHome(tag) {
+            const root = fs.realpathSync.native(
+              fs.mkdtempSync(path.join("/tmp", `oc-237280-${label}-${tag}-`)),
+            );
+            fs.chmodSync(root, 0o755);
+            const home = path.join(root, "home");
+            fs.mkdirSync(home, { mode: 0o700 });
+            return { root, home };
+          }
+
+          function seedProfile(stateDir, workspace) {
+            fs.mkdirSync(stateDir, { mode: 0o700, recursive: true });
+            fs.mkdirSync(workspace, { mode: 0o700, recursive: true });
+            fs.mkdirSync(path.join(stateDir, "tmp", "skill-uploads"), {
+              recursive: true,
+              mode: 0o700,
+            });
+            fs.writeFileSync(
+              path.join(stateDir, "tmp", "skill-uploads", "demo-upload.bin"),
+              "demo skill upload staging\n",
+            );
+            const sessions = path.join(stateDir, "agents", "main", "sessions");
+            fs.mkdirSync(sessions, { recursive: true, mode: 0o700 });
+            fs.writeFileSync(path.join(sessions, ".usage-cost-cache.json"), "{}\n");
+            const uiCache = path.join(stateDir, "cache", "control-ui-assets");
+            fs.mkdirSync(uiCache, { recursive: true, mode: 0o700 });
+            fs.writeFileSync(path.join(uiCache, "demo-asset.txt"), "demo control ui asset\n");
+            fs.writeFileSync(
+              path.join(stateDir, "openclaw.json"),
+              JSON.stringify(
+                {
+                  gateway: { mode: "local" },
+                  agents: {
+                    ownership: "explicit",
+                    defaults: { systemAgent: { agentId: "main" } },
+                    entries: { main: { workspace } },
+                  },
+                },
+                null,
+                2,
+              ) + "\n",
+            );
+          }
+
+          function artifacts(stateDir) {
+            return {
+              skillUploads: fs.existsSync(path.join(stateDir, "tmp", "skill-uploads")),
+              usageCostSidecar: fs.existsSync(
+                path.join(stateDir, "agents", "main", "sessions", ".usage-cost-cache.json"),
+              ),
+              controlUiAssets: fs.existsSync(path.join(stateDir, "cache", "control-ui-assets")),
+            };
+          }
+
+          function runPty(home, args, extraEnv = {}, columns = 85, pathPrefix = "") {
+            const env = {
+              PATH:
+                pathPrefix +
+                path.dirname(nodeBin) +
+                ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "xterm-256color",
+              ...extraEnv,
+            };
+            const envPairs = Object.entries(env)
+              .filter(([, value]) => value !== undefined)
+              .map(([key, value]) => `${key}=${shq(value)}`);
+            const nodeArgs = [nodeBin, entry, ...args].map(shq).join(" ");
+            const inner = `stty cols ${columns} rows 40; env -i ${envPairs.join(" ")} ${nodeArgs}`;
+            const r = spawnSync("script", ["-qec", inner, "/dev/null"], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: { PATH: process.env.PATH, LANG: "C.UTF-8" },
+              input: "",
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            return {
+              status: r.status,
+              signal: r.signal,
+              text: stripAnsi(r.stdout ?? ""),
+              args: `node dist/entry.js ${args.join(" ")}`,
+            };
+          }
+
+          function findTitleIndex(lines, title) {
+            return lines.findIndex((line) => line.includes(title) && /[─╮]/.test(line));
+          }
+
+          function printNotes(text) {
+            const lines = text.split("\n");
+            for (const title of TITLES) {
+              const idx = findTitleIndex(lines, title);
+              if (idx === -1) {
+                console.log(`[${title} note not found]`);
+                continue;
+              }
+              console.log(`[${title} note verbatim, 85 columns]`);
+              for (let i = idx; i < Math.min(lines.length, idx + 16); i++) {
+                console.log(lines[i]);
+                const plain = lines[i].replace(/[\u2500-\u257f]/g, "").trim();
+                if (i > idx && plain.startsWith("openclaw ")) {
+                  break;
+                }
+              }
+            }
+          }
+
+          function normalizeText(s) {
+            return s
+              .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function commandBlockAfterTitle(lines, title) {
+            const idx = findTitleIndex(lines, title);
+            if (idx === -1) {
+              return null;
+            }
+            for (let i = idx + 1; i < Math.min(lines.length, idx + 20); i++) {
+              const raw = lines[i];
+              if (raw.includes("│")) {
+                continue;
+              }
+              const trimmed = raw.replace(/[\u2500-\u257f]/g, "").trim();
+              if (trimmed.startsWith("openclaw ")) {
+                return { index: i, command: trimmed };
+              }
+            }
+            return null;
+          }
+
+          function inlineBacktickCommand(lines, title) {
+            const idx = findTitleIndex(lines, title);
+            if (idx === -1) {
+              return null;
+            }
+            const chunk = lines.slice(idx, Math.min(lines.length, idx + 14)).join("\n");
+            const match = chunk.match(/`(openclaw [^`]+)`/);
+            return match ? match[1] : null;
+          }
+
+          function extractPreviewCommand(text, expected) {
+            const lines = text.split("\n");
+            const found = {};
+            for (const title of TITLES) {
+              const block = commandBlockAfterTitle(lines, title);
+              if (block) {
+                found[title] = block.command;
+              } else {
+                const inline = inlineBacktickCommand(lines, title);
+                found[title] = inline ?? null;
+              }
+            }
+            return found;
+          }
+
+          function envLabel(envExtra) {
+            const keys = Object.keys(envExtra).filter(
+              (key) => envExtra[key] !== undefined && key !== "PATH" && key !== "HOME" && key !== "LANG" && key !== "TERM",
+            );
+            return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";
+          }
+
+          function hintToArgs(hint) {
+            return hint.replace(/^openclaw\s+/, "").split(/\s+/);
+          }
+
+          function assertHeadCommandsSingleLine(scenario, text, expected) {
+            const lines = text.split("\n");
+            for (const title of TITLES) {
+              const block = commandBlockAfterTitle(lines, title);
+              if (!block) {
+                console.error(`FAIL: HEAD ${scenario} missing standalone command block for ${title}`);
+                process.exit(1);
+              }
+              if (block.command !== expected) {
+                console.error(
+                  `FAIL: HEAD ${scenario} ${title} command mismatch: got ${JSON.stringify(block.command)} expected ${JSON.stringify(expected)}`,
+                );
+                process.exit(1);
+              }
+              const next = lines[block.index + 1] ?? "";
+              if (/^\s+/.test(next) && next.trim().length > 0) {
+                console.error(`FAIL: HEAD ${scenario} ${title} command continued on next line: ${JSON.stringify(next)}`);
+                process.exit(1);
+              }
+            }
+            const splitFragments = [
+              "openclaw --profile\ndefault",
+              "openclaw --profile default doctor\n",
+              "openclaw --container\ndemo",
+            ];
+            for (const fragment of splitFragments) {
+              if (text.includes(fragment)) {
+                console.error(`FAIL: HEAD ${scenario} transcript contains wrapped fragment ${JSON.stringify(fragment)}`);
+                process.exit(1);
+              }
+            }
+          }
+
+          function runProfileScenario(cfg) {
+            const { root, home } = makeHome(cfg.id);
+            const defaultDir = path.join(home, ".openclaw");
+            const workDir = path.join(home, ".openclaw-work");
+            seedProfile(defaultDir, path.join(defaultDir, "workspace"));
+            seedProfile(workDir, path.join(workDir, "workspace"));
+            const beforeDefault = artifacts(defaultDir);
+            const beforeWork = artifacts(workDir);
+            console.log(`\n----- SCENARIO ${cfg.id} PREVIEW (${label}) -----`);
+            console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}${cfg.args.join(" ")} (85-column PTY)`);
+            const r = runPty(home, cfg.args, cfg.env);
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=85`);
+            printNotes(r.text);
+            const expected = cfg.expected[label];
+            const found = extractPreviewCommand(r.text, expected);
+            console.log(
+              `ASSERTIONS preview: expected=${JSON.stringify(expected)} commands=${JSON.stringify(found)} allMatch=${TITLES.every((title) => found[title] === expected)}`,
+            );
+            if (label === "HEAD") {
+              assertHeadCommandsSingleLine(cfg.id, r.text, expected);
+            } else {
+              const norm = normalizeText(r.text);
+              if (!norm.includes(expected)) {
+                console.error(`FAIL: BASE ${cfg.id} missing expected inline command ${JSON.stringify(expected)}`);
+                process.exit(1);
+              }
+            }
+            const replayArgs = hintToArgs(expected);
+            const replayEnv = { ...cfg.env, OPENCLAW_SERVICE_REPAIR_POLICY: "external" };
+            console.log(
+              `$ (same shell) ${envLabel(cfg.env)}openclaw ${replayArgs.join(" ")} --non-interactive --no-color (85-column PTY)`,
+            );
+            const replay = runPty(home, [...replayArgs, "--non-interactive", "--no-color"], replayEnv);
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const afterDefault = artifacts(defaultDir);
+            const afterWork = artifacts(workDir);
+            console.log(
+              `ARTIFACTS BEFORE: default=${JSON.stringify(beforeDefault)} work=${JSON.stringify(beforeWork)}`,
+            );
+            console.log(
+              `ARTIFACTS AFTER: default=${JSON.stringify(afterDefault)} work=${JSON.stringify(afterWork)}`,
+            );
+            const cleanedName = cfg.cleaned[label];
+            const cleaned = cleanedName === "default" ? afterDefault : afterWork;
+            const untouched = cleanedName === "default" ? afterWork : afterDefault;
+            const untouchedBefore = cleanedName === "default" ? beforeWork : beforeDefault;
+            const cleanedAllGone =
+              !cleaned.skillUploads && !cleaned.usageCostSidecar && !cleaned.controlUiAssets;
+            const untouchedAllRemain =
+              untouched.skillUploads &&
+              untouched.usageCostSidecar &&
+              untouched.controlUiAssets &&
+              JSON.stringify(untouched) === JSON.stringify(untouchedBefore);
+            console.log(
+              `ASSERTIONS replay: cleanedProfile=${cleanedName} cleanedAllGone=${cleanedAllGone} untouchedAllRemain=${untouchedAllRemain}`,
+            );
+            if (!cleanedAllGone || !untouchedAllRemain) {
+              console.error(`FAIL: replay cleanup scope mismatch for ${cfg.id} on ${label}`);
+              process.exit(1);
+            }
+            fs.rmSync(root, { recursive: true, force: true });
+          }
+
+          function runContainerScenario() {
+            const fakeBin = fs.mkdtempSync(path.join("/tmp", `oc-237280-${label}-fakebin-`));
+            const fakeContainer = path.join(fakeBin, "demo-container");
+            const { root, home } = makeHome("container-demo");
+            const hostDefaultDir = path.join(home, ".openclaw");
+            seedProfile(hostDefaultDir, path.join(hostDefaultDir, "workspace"));
+            const containerState = path.join(fakeContainer, ".openclaw");
+            seedProfile(containerState, path.join(containerState, "workspace"));
+            const beforeContainer = artifacts(containerState);
+            const beforeHostDefault = artifacts(hostDefaultDir);
+            const dockerScript = `#!/usr/bin/env bash
+          set -euo pipefail
+          if [ "$1" = "inspect" ]; then
+            echo true
+            exit 0
+          fi
+          if [ "$1" = "exec" ]; then
+            shift
+            while [ "$#" -gt 0 ]; do
+              case "$1" in
+                -i|-t) shift ;;
+                -e) shift 2 ;;
+                *) break ;;
+              esac
+            done
+            container="$1"
+            shift
+            if [ "$1" = "openclaw" ]; then shift; fi
+            exec env HOME=${shq(fakeContainer)} OPENCLAW_CONTAINER_HINT="$container" OPENCLAW_CLI_CONTAINER_BYPASS=1 ${shq(nodeBin)} ${shq(entry)} "$@"
+          fi
+          echo "unexpected docker args: $*" >&2
+          exit 1
+          `;
+            fs.writeFileSync(path.join(fakeBin, "docker"), dockerScript, { mode: 0o755 });
+            fs.writeFileSync(path.join(fakeBin, "podman"), dockerScript, { mode: 0o755 });
+            console.log(`\n----- SCENARIO container-demo PREVIEW (${label}) -----`);
+            console.log(`$ HOME=<isolated> openclaw --container demo doctor --non-interactive --no-color (85-column PTY)`);
+            const r = runPty(
+              home,
+              ["--container", "demo", "doctor", "--non-interactive", "--no-color"],
+              {},
+              85,
+              `${fakeBin}:`,
+            );
+            console.log(`exit=${r.status} signal=${r.signal} ptyColumns=85`);
+            printNotes(r.text);
+            const expected = label === "HEAD" ? "openclaw --container demo doctor --fix" : "openclaw doctor --fix";
+            const found = extractPreviewCommand(r.text, expected);
+            console.log(
+              `ASSERTIONS preview: expected=${JSON.stringify(expected)} commands=${JSON.stringify(found)} allMatch=${TITLES.every((title) => found[title] === expected)}`,
+            );
+            if (label === "HEAD") {
+              assertHeadCommandsSingleLine("container-demo", r.text, expected);
+            } else if (!normalizeText(r.text).includes(expected)) {
+              console.error(`FAIL: BASE container-demo missing expected inline command ${JSON.stringify(expected)}`);
+              process.exit(1);
+            }
+            const replayArgs = hintToArgs(expected);
+            console.log(`$ (same shell) openclaw ${replayArgs.join(" ")} --non-interactive --no-color (85-column PTY)`);
+            const replay = runPty(
+              home,
+              [...replayArgs, "--non-interactive", "--no-color"],
+              { OPENCLAW_SERVICE_REPAIR_POLICY: "external" },
+              85,
+              `${fakeBin}:`,
+            );
+            console.log(`replayExit=${replay.status} signal=${replay.signal}`);
+            const afterContainer = artifacts(containerState);
+            const afterHostDefault = artifacts(hostDefaultDir);
+            console.log(
+              `ARTIFACTS BEFORE: container=${JSON.stringify(beforeContainer)} hostDefault=${JSON.stringify(beforeHostDefault)}`,
+            );
+            console.log(
+              `ARTIFACTS AFTER: container=${JSON.stringify(afterContainer)} hostDefault=${JSON.stringify(afterHostDefault)}`,
+            );
+            const cleanedName = label === "HEAD" ? "container" : "hostDefault";
+            const cleaned = cleanedName === "container" ? afterContainer : afterHostDefault;
+            const untouched = cleanedName === "container" ? afterHostDefault : afterContainer;
+            const untouchedBefore = cleanedName === "container" ? beforeHostDefault : beforeContainer;
+            const cleanedAllGone =
+              !cleaned.skillUploads && !cleaned.usageCostSidecar && !cleaned.controlUiAssets;
+            const untouchedAllRemain =
+              untouched.skillUploads &&
+              untouched.usageCostSidecar &&
+              untouched.controlUiAssets &&
+              JSON.stringify(untouched) === JSON.stringify(untouchedBefore);
+            console.log(
+              `ASSERTIONS replay: cleanedTarget=${cleanedName} cleanedAllGone=${cleanedAllGone} untouchedAllRemain=${untouchedAllRemain}`,
+            );
+            if (!cleanedAllGone || !untouchedAllRemain) {
+              console.error(`FAIL: container replay cleanup scope mismatch on ${label}`);
+              process.exit(1);
+            }
+            fs.rmSync(root, { recursive: true, force: true });
+            fs.rmSync(fakeBin, { recursive: true, force: true });
+          }
+
+          runProfileScenario({
+            id: "explicit-default-ambient-work",
+            env: { OPENCLAW_PROFILE: "work" },
+            args: ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
+            expected: { HEAD: "openclaw --profile default doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "default", BASE: "work" },
+          });
+          runProfileScenario({
+            id: "explicit-work-no-ambient",
+            env: {},
+            args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
+            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "work", BASE: "default" },
+          });
+          runContainerScenario();
+          runProfileScenario({
+            id: "unscoped-no-profile",
+            env: {},
+            args: ["doctor", "--non-interactive", "--no-color"],
+            expected: { HEAD: "openclaw doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "default", BASE: "default" },
+          });
+
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact bd7513beeb1b
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+          test "$(git rev-parse HEAD)" = "bd7513beeb1b7e6baddba09e8c5a6a2e37394867"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="bd7513beeb1b7e6baddba09e8c5a6a2e37394867") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" | tee /tmp/proof-base.log
+      - name: Upload BASE proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-237280
+          path: /tmp/proof-base.log
+          retention-days: 30
+
+  vitest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PR HEAD
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "0cd63d54c7160089c18abdb5d46bb9a994a5c75e"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run vitest on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run src/commands/doctor-usage-cost-cache.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log
+          node scripts/run-vitest.mjs run src/infra/session-cost-usage-cache.worker.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log
+      - name: Run source-comments check on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git fetch --depth=1 https://github.com/openclaw/openclaw.git bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+          pnpm check:source-comments --base bd7513beeb1b7e6baddba09e8c5a6a2e37394867 --no-merge-base
+      - name: Run extra repository checks on HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          pnpm check:test-mock-exports
+      - name: Run vitest on BASE with HEAD tests overlaid (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git reset --hard
+          git remote remove origin 2>/dev/null || true
+          git remote add origin https://github.com/openclaw/openclaw.git
+          git fetch --depth=1 origin bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+          git checkout -f --detach bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+          test "$(git rev-parse HEAD)" = "bd7513beeb1b7e6baddba09e8c5a6a2e37394867"
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 0cd63d54c7160089c18abdb5d46bb9a994a5c75e
+          git checkout 0cd63d54c7160089c18abdb5d46bb9a994a5c75e -- src/commands/doctor-usage-cost-cache.test.ts
+          git checkout 0cd63d54c7160089c18abdb5d46bb9a994a5c75e -- src/infra/session-cost-usage-cache.worker.test.ts
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          code=0
+          : > /tmp/vitest-base.log
+          node scripts/run-vitest.mjs run src/commands/doctor-usage-cost-cache.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1
+          node scripts/run-vitest.mjs run src/infra/session-cost-usage-cache.worker.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1
+          cat /tmp/vitest-base.log
+          echo "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log
+          if [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-237280
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
