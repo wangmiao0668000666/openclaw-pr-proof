@@ -1,0 +1,36 @@
+##### LABEL=BASE commit=ad5e4b2a1162a97688daa503af7fc15356f6f209 buildId=2026.12.24-ad5e4b2a1162-2027-01-02T03-18-06.249Z node=v24.24.0 #####
+
+----- SCENARIO 1 LINT JSON (BASE) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/sandbox/registry-files --json
+exit=1 signal=null
+finding.path=<ISOLATED_HOME>/.openclaw/sandbox/containers.json
+finding.fixHint="Run openclaw doctor --fix to archive retired registry files. Sandbox containers are recreated on demand; consult the archive for old container names before removing unused containers."
+ASSERTIONS: hintScoped=false (expected false) bareHint=true (expected true) pathIsDefault=true
+
+----- SCENARIO 2 DOCTOR PREVIEW (BASE) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --non-interactive --no-color
+exit=0 signal=null
+[stdout lines mentioning Sandbox / archive retired / retired registry]
+│  Run "openclaw doctor --fix" to apply these changes.  │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  signing and sandbox policy still apply.                                 │
+│  Run `openclaw --profile default doctor --fix --generate-gateway-token`  │
+◇  Sandbox ────────────────────────────────────────────────────────────────╮
+│  Retired sandbox registry files detected.                                │
+│  - containers monolithic: ~/.openclaw/sandbox/containers.json (retired)  │
+│  Run openclaw doctor --fix to archive retired registry files. Sandbox    │
+│  Disable unused skills: openclaw doctor --fix                            │
+ASSERTIONS: hasScoped=false (expected false) hasBare=true (expected true) previewDefaultFilesChanged=true previewWorkFilesChanged=false
+
+----- SCENARIO 3 REPLAY (BASE) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work OPENCLAW_SERVICE_REPAIR_POLICY=external node dist/entry.js doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+[replay stdout lines mentioning Sandbox / archive retired / Archived retired]
+◇  Sandbox ──────────────────────────────────────────────────────────────────────────────────╮
+│  sandbox registry: original bytes are preserved at                                         │
+│  <ISOLATED_HOME>/.openclaw-work/sandbox/containers.json.migrated.  │
+│  Sandbox containers are recreated on demand. Consult this archive for                      │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  signing and sandbox policy still apply.                                 │
+ASSERTIONS: defaultSourceExistsAfter=true defaultArchiveExists=false defaultArchiveBytesMatch=false workSourceExistsAfter=false workArchiveExists=true workRegistryUnchanged=false workProfileFilesUnchanged=false
+ALL ASSERTIONS PASSED

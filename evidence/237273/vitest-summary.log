@@ -1,0 +1,121 @@
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > archives browsers.json byte-for-byte (undefined) 101ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > archives browsers byte-for-byte (undefined) 8ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > archives containers byte-for-byte (true) 8ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > preserves broken source links when a byte-for-byte backup is impossible 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > refuses an uninspectable source path instead of treating it as absent 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > leaves current installations alone when retired registry paths are absent 2ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {} in the retired sandbox registry hint 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"work"} in the retired sandbox registry hint 2ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"default"} in the retired sandbox registry hint 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_CONTAINER_HINT":"demo"} in the retired sandbox registry hint 2ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  03:18:27
+   Duration  46.68s (transform 97%, worker 2%)
+
+[test] starting test/vitest/vitest.commands.config.ts
+[vitest] test runtime: Node 24.24.0
+
+ RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m48 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m11 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m6 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m9 │[0m ''
+ [38;5;240m  │[0m ─┬  
+ [38;5;240m  │[0m  ╰── module level directive may not be preserved
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m───╯[0m
+
+node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m12 │[0m ''
+ [38;5;240m   │[0m ─┬  
+ [38;5;240m   │[0m  ╰── module level directive may not be preserved
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[38;5;246m────╯[0m
+
+[vitest-workers] prepared 0df6f0cf7ef7 in 40166ms (17047 inputs, 28034 outputs)
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > archives browsers.json byte-for-byte (undefined) 64ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > archives browsers byte-for-byte (undefined) 9ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > archives containers byte-for-byte (true) 7ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > preserves broken source links when a byte-for-byte backup is impossible 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > refuses an uninspectable source path instead of treating it as absent 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > leaves current installations alone when retired registry paths are absent 2ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {} in the retired sandbox registry hint 3ms
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"work"} in the retired sandbox registry hint 2ms
+ × |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"default"} in the retired sandbox registry hint 7ms
+   → expected 'Run openclaw doctor --fix to archive …' to contain 'openclaw --profile default doctor --f…'
+ ✓ |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_CONTAINER_HINT":"demo"} in the retired sandbox registry hint 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |commands| src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_PROFILE":"default"} in the retired sandbox registry hint
+AssertionError: expected 'Run openclaw doctor --fix to archive …' to contain 'openclaw --profile default doctor --f…'
+
+Expected: "openclaw --profile default doctor --fix"
+Received: "Run openclaw doctor --fix to archive retired registry files. Sandbox containers are recreated on demand; consult the archive for old container names before removing unused containers."
+
+ ❯ src/commands/doctor-sandbox-retired-registry.test.ts:119:91
+    117|     vi.stubEnv("OPENCLAW_CONTAINER_HINT", extraEnv.OPENCLAW_CONTAINER_…
+    118|     try {
+    119|       expect(registry.legacySandboxRegistryInspectionToHealthFinding(i…
+       |                                                                                           ^
+    120|         expectedCommand,
+    121|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  03:20:56
+   Duration  43.44s (transform 98%, worker 1%)
+
+
+::error file=/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/src/commands/doctor-sandbox-retired-registry.test.ts,title=[commands] src/commands/doctor-sandbox-retired-registry.test.ts > keeps the CLI context {"OPENCLAW_PROFILE"%3A"default"} in the retired sandbox registry hint,line=119,column=91::AssertionError: expected 'Run openclaw doctor --fix to archive …' to contain 'openclaw --profile default doctor --f…'%0A%0AExpected: "openclaw --profile default doctor --fix"%0AReceived: "Run openclaw doctor --fix to archive retired registry files. Sandbox containers are recreated on demand; consult the archive for old container names before removing unused containers."%0A%0A ❯ src/commands/doctor-sandbox-retired-registry.test.ts:119:91%0A%0A
+[vitest-workers] verifying completed generation before cleanup
+[test] failed 1 Vitest shard in 45.98s
+[test] FAILED (exit 1)
+BASE_WITH_HEAD_TESTS_EXIT=1

@@ -1,0 +1,37 @@
+##### LABEL=HEAD commit=f81912c531c04ae2c9041d6d1f4d23995c0e8f4b buildId=2026.12.24-f81912c531c0-2027-01-02T03-18-28.598Z node=v24.24.0 #####
+
+----- SCENARIO 1 LINT JSON (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --lint --only core/doctor/sandbox/registry-files --json
+exit=1 signal=null
+finding.path=<ISOLATED_HOME>/.openclaw/sandbox/containers.json
+finding.fixHint="Run openclaw --profile default doctor --fix to archive retired registry files. Sandbox containers are recreated on demand; consult the archive for old container names before removing unused containers."
+ASSERTIONS: hintScoped=true (expected true) bareHint=false (expected false) pathIsDefault=true
+
+----- SCENARIO 2 DOCTOR PREVIEW (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work node dist/entry.js --profile default doctor --non-interactive --no-color
+exit=0 signal=null
+[stdout lines mentioning Sandbox / archive retired / retired registry]
+│  Run "openclaw doctor --fix" to apply these changes.  │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  signing and sandbox policy still apply.                                 │
+│  Run `openclaw --profile default doctor --fix --generate-gateway-token`  │
+◇  Sandbox ────────────────────────────────────────────────────────────────╮
+│  Retired sandbox registry files detected.                                │
+│  - containers monolithic: ~/.openclaw/sandbox/containers.json (retired)  │
+│  Run openclaw --profile default doctor --fix to archive retired          │
+│  registry files. Sandbox containers are recreated on demand; consult     │
+│  Disable unused skills: openclaw doctor --fix                            │
+ASSERTIONS: hasScoped=true (expected true) hasBare=false (expected false) previewDefaultFilesChanged=true previewWorkFilesChanged=false
+
+----- SCENARIO 3 REPLAY (HEAD) -----
+$ HOME=<isolated> OPENCLAW_PROFILE=work OPENCLAW_SERVICE_REPAIR_POLICY=external node dist/entry.js --profile default doctor --fix --non-interactive --no-color
+replayExit=0 signal=null
+[replay stdout lines mentioning Sandbox / archive retired / Archived retired]
+◇  Sandbox ─────────────────────────────────────────────────────────────────────────────╮
+│  sandbox registry: original bytes are preserved at                                    │
+│  <ISOLATED_HOME>/.openclaw/sandbox/containers.json.migrated.  │
+│  Sandbox containers are recreated on demand. Consult this archive for                 │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  signing and sandbox policy still apply.                                 │
+ASSERTIONS: defaultSourceExistsAfter=false defaultArchiveExists=true defaultArchiveBytesMatch=true workSourceExistsAfter=true workArchiveExists=false workRegistryUnchanged=true workProfileFilesUnchanged=true
+ALL ASSERTIONS PASSED
