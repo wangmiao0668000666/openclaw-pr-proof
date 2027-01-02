@@ -45,7 +45,7 @@ jobs:
           import { createRequire } from "node:module";
 
           const [label, tree] = process.argv.slice(2);
-          const require = createRequire(path.join(tree, "package.json"));
+          const require = createRequire(path.resolve(tree, "package.json"));
           const { WebSocketServer } = require("ws");
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
           console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
@@ -249,7 +249,7 @@ jobs:
           import { createRequire } from "node:module";
 
           const [label, tree] = process.argv.slice(2);
-          const require = createRequire(path.join(tree, "package.json"));
+          const require = createRequire(path.resolve(tree, "package.json"));
           const { WebSocketServer } = require("ws");
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
           console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
