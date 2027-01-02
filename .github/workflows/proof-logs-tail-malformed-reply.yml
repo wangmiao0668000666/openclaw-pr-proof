@@ -53,34 +53,43 @@ jobs:
           const valid = { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: ["valid line"] };
           const cases = [
             { name: "valid", kind: "payload", payload: valid },
-            { name: "minimal-file-lines", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: ["minimal line"] } },
+            { name: "valid-zero-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 0, size: 0, lines: ["zero cursor line"] } },
+            { name: "missing-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", size: 24, lines: ["missing cursor line"] } },
+            { name: "missing-size", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, lines: ["missing size line"] } },
+            { name: "missing-file", kind: "payload", payload: { cursor: 1, size: 24, lines: ["missing file line"] } },
+            { name: "string-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: "1", size: 24, lines: ["string cursor line"] } },
             { name: "journal-metadata", kind: "payload", payload: { sourceKind: "journal", localFallback: true, source: "journalctl --user --boot", service: { pid: 7, unit: "openclaw-gateway.service" }, lines: ["journal line"] } },
             { name: "string-cursor-journal", kind: "payload", payload: { sourceKind: "journal", cursor: "s=1", lines: ["journal cursor line"] } },
             { name: "null-reply", kind: "payload", payload: null },
             { name: "empty-object", kind: "payload", payload: {} },
             { name: "array-reply", kind: "payload", payload: [] },
-            { name: "lines-string", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: "one line" } },
-            { name: "lines-null", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: null } },
-            { name: "non-string-line", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: [123] } },
-            { name: "numeric-file", kind: "payload", payload: { file: 123, lines: [] } },
-            { name: "blank-file", kind: "payload", payload: { file: " ", lines: [] } },
-            { name: "negative-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: -1, lines: [] } },
-            { name: "fractional-size", kind: "payload", payload: { file: "/tmp/openclaw.log", size: 1.5, lines: [] } },
-            { name: "negative-skipped", kind: "payload", payload: { file: "/tmp/openclaw.log", skippedBytes: -1, lines: [] } },
-            { name: "string-truncated", kind: "payload", payload: { file: "/tmp/openclaw.log", truncated: "yes", lines: [] } },
-            { name: "string-reset", kind: "payload", payload: { file: "/tmp/openclaw.log", reset: "no", lines: [] } },
-            { name: "unknown-source-kind", kind: "payload", payload: { file: "/tmp/openclaw.log", sourceKind: "stream", lines: [] } },
-            { name: "numeric-source", kind: "payload", payload: { file: "/tmp/openclaw.log", source: 123, lines: [] } },
-            { name: "string-service", kind: "payload", payload: { file: "/tmp/openclaw.log", service: "unit", lines: [] } },
-            { name: "string-service-pid", kind: "payload", payload: { file: "/tmp/openclaw.log", service: { pid: "7" }, lines: [] } },
-            { name: "numeric-service-unit", kind: "payload", payload: { file: "/tmp/openclaw.log", service: { unit: 7 }, lines: [] } },
-            { name: "string-local-fallback", kind: "payload", payload: { file: "/tmp/openclaw.log", localFallback: "yes", lines: [] } },
+            { name: "lines-string", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: "one line" } },
+            { name: "lines-null", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: null } },
+            { name: "non-string-line", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: [123] } },
+            { name: "numeric-file", kind: "payload", payload: { file: 123, cursor: 1, size: 24, lines: [] } },
+            { name: "blank-file", kind: "payload", payload: { file: " ", cursor: 1, size: 24, lines: [] } },
+            { name: "negative-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: -1, size: 24, lines: [] } },
+            { name: "fractional-size", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 1.5, lines: [] } },
+            { name: "negative-skipped", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, skippedBytes: -1, lines: [] } },
+            { name: "string-truncated", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, truncated: "yes", lines: [] } },
+            { name: "string-reset", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, reset: "no", lines: [] } },
+            { name: "unknown-source-kind", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, sourceKind: "stream", lines: [] } },
+            { name: "numeric-source", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, source: 123, lines: [] } },
+            { name: "string-service", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, service: "unit", lines: [] } },
+            { name: "string-service-pid", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, service: { pid: "7" }, lines: [] } },
+            { name: "numeric-service-unit", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, service: { unit: 7 }, lines: [] } },
+            { name: "string-local-fallback", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, localFallback: "yes", lines: [] } },
+            { name: "follow-string-cursor-page", kind: "sequence", first: valid, payload: { file: "/tmp/openclaw.log", cursor: "1", size: 24, lines: ["malformed follow page"] } },
             { name: "rpc-error", kind: "error" },
           ];
 
           function startFixture(c) {
             return new Promise((resolve) => {
               const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
+              let polls = 0;
+              const cursors = [];
+              wss.pollCount = () => polls;
+              wss.pollCursors = () => cursors.slice();
               wss.on("listening", () => resolve(wss));
               wss.on("connection", (ws) => {
                 ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
@@ -102,8 +111,14 @@ jobs:
                     return;
                   }
                   if (frame.method === "logs.tail") {
+                    polls += 1;
+                    cursors.push(frame.params ? frame.params.cursor : undefined);
                     if (c.kind === "error") {
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel logs failure" } }));
+                    } else if (c.kind === "close" || (c.kind === "close-once" && polls === 1)) {
+                      ws.terminate();
+                    } else if (c.kind === "sequence") {
+                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: polls === 1 ? c.first : c.payload }));
                     } else {
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));
                     }
@@ -113,20 +128,63 @@ jobs:
             });
           }
 
-          function runProc(args, env) {
+          function runProc(args, env, timeoutMs = 30000) {
             return new Promise((resolve) => {
               const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
               let stdout = "";
               let stderr = "";
               child.stdout.on("data", (d) => (stdout += d));
               child.stderr.on("data", (d) => (stderr += d));
-              const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+              const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
               child.stdin.end();
               child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
             });
           }
 
           const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+
+          const journalCases = [
+            { name: "journal-fallback", kind: "close" },
+            {
+              name: "journal-recovery",
+              kind: "close-once",
+              payload: { file: "/tmp/openclaw.log", cursor: 10, size: 24, lines: ["rpc recovered line"] },
+            },
+          ];
+
+          async function runJournalCase(c, mode) {
+            const wss = await startFixture(c);
+            const port = wss.address().port;
+            const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "logs-state-"));
+            fs.chmodSync(stateDir, 0o700);
+            const config = {
+              gateway: { mode: "local", port },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
+            const env = {
+              ...process.env,
+              HOME: "/tmp/fake-home",
+              OPENCLAW_STATE_DIR: stateDir,
+              OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"),
+              XDG_CONFIG_HOME: "/tmp/fake-home/.config",
+              PATH: `/tmp/fake-bin:${process.env.PATH ?? ""}`,
+              NO_COLOR: "1",
+            };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const base = [path.join(tree, "dist/entry.js"), "logs", "--follow", "--interval", "50", "--timeout", "1500"];
+            const args = mode === "json" ? [...base, "--json"] : [...base, "--plain"];
+            const res = await runProc(args, env, 5000);
+            const polls = wss.pollCount();
+            const pollCursors = wss.pollCursors();
+            await new Promise((r) => wss.close(r));
+            fs.rmSync(stateDir, { recursive: true, force: true });
+            console.log("================================================================");
+            console.log(`CASE ${c.name} mode=${mode}`);
+            console.log(`exit: ${res.code}`);
+            console.log(`polls: ${polls} cursors: ${JSON.stringify(pollCursors)}`);
+            console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
+            if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
+          }
 
           async function runCase(c, mode) {
             const wss = await startFixture(c);
@@ -146,13 +204,21 @@ jobs:
             const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
             for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
             const base = [path.join(tree, "dist/entry.js"), "logs", "--timeout", "1500"];
-            const args = mode === "json" ? [...base, "--json"] : [...base, "--plain"];
-            const res = await runProc(args, env);
+            const args =
+              c.kind === "sequence"
+                ? [...base, "--follow", "--json", "--interval", "50"]
+                : mode === "json"
+                  ? [...base, "--json"]
+                  : [...base, "--plain"];
+            const res = await runProc(args, env, c.kind === "sequence" ? 4000 : 30000);
+            const polls = wss.pollCount();
+            const pollCursors = wss.pollCursors();
             await new Promise((r) => wss.close(r));
             fs.rmSync(home, { recursive: true, force: true });
             console.log("================================================================");
             console.log(`CASE ${c.name} mode=${mode}`);
             console.log(`exit: ${res.code}`);
+            console.log(`polls: ${polls} cursors: ${JSON.stringify(pollCursors)}`);
             console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
             if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
           }
@@ -160,6 +226,10 @@ jobs:
           for (const c of cases) {
             await runCase(c, "json");
             await runCase(c, "human");
+          }
+          for (const c of journalCases) {
+            await runJournalCase(c, "json");
+            await runJournalCase(c, "human");
           }
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
@@ -200,7 +270,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "ec295c95d29823ccde15a56d51bf2183c807d0ae"
+          ref: "5d83727d41086c626108e060b1acdc49a9d523e1"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -218,6 +288,48 @@ jobs:
           node -v
           pnpm -v
           pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Install isolated fake systemctl and journalctl for journal fallback proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fake-bin /tmp/fake-home/.config/systemd/user
+          cat > /tmp/fake-home/.config/systemd/user/openclaw-gateway.service <<'UNIT_EOF'
+          [Unit]
+          Description=fake
+          UNIT_EOF
+          cat > /tmp/fake-bin/systemctl <<'SCTL_EOF'
+          #!/usr/bin/env bash
+          set -e
+          args="$*"
+          case "$args" in
+            *" show "*)
+              echo "Id=openclaw-gateway.service"
+              echo "LoadState=loaded"
+              echo "ActiveState=active"
+              echo "SubState=running"
+              echo "MainPID=2557"
+              echo "ExecMainCode=0"
+              echo "ExecMainStatus=0"
+              ;;
+            *"status"*)
+              exit 0
+              ;;
+            *)
+              echo "unexpected systemctl args: $args" >&2
+              exit 1
+              ;;
+          esac
+          SCTL_EOF
+          cat > /tmp/fake-bin/journalctl <<'JCTL_EOF'
+          #!/usr/bin/env bash
+          set -e
+          if printf '%s' "$*" | grep -q -- "--after-cursor="; then
+            printf 'journal fallback line 2\n-- cursor: s=def\n'
+          else
+            printf 'journal fallback line\n-- cursor: s=abc\n'
+          fi
+          JCTL_EOF
+          chmod +x /tmp/fake-bin/systemctl /tmp/fake-bin/journalctl
       - name: Write proof driver outside checkout
         shell: bash
         run: |
@@ -239,34 +351,43 @@ jobs:
           const valid = { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: ["valid line"] };
           const cases = [
             { name: "valid", kind: "payload", payload: valid },
-            { name: "minimal-file-lines", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: ["minimal line"] } },
+            { name: "valid-zero-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 0, size: 0, lines: ["zero cursor line"] } },
+            { name: "missing-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", size: 24, lines: ["missing cursor line"] } },
+            { name: "missing-size", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, lines: ["missing size line"] } },
+            { name: "missing-file", kind: "payload", payload: { cursor: 1, size: 24, lines: ["missing file line"] } },
+            { name: "string-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: "1", size: 24, lines: ["string cursor line"] } },
             { name: "journal-metadata", kind: "payload", payload: { sourceKind: "journal", localFallback: true, source: "journalctl --user --boot", service: { pid: 7, unit: "openclaw-gateway.service" }, lines: ["journal line"] } },
             { name: "string-cursor-journal", kind: "payload", payload: { sourceKind: "journal", cursor: "s=1", lines: ["journal cursor line"] } },
             { name: "null-reply", kind: "payload", payload: null },
             { name: "empty-object", kind: "payload", payload: {} },
             { name: "array-reply", kind: "payload", payload: [] },
-            { name: "lines-string", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: "one line" } },
-            { name: "lines-null", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: null } },
-            { name: "non-string-line", kind: "payload", payload: { file: "/tmp/openclaw.log", lines: [123] } },
-            { name: "numeric-file", kind: "payload", payload: { file: 123, lines: [] } },
-            { name: "blank-file", kind: "payload", payload: { file: " ", lines: [] } },
-            { name: "negative-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: -1, lines: [] } },
-            { name: "fractional-size", kind: "payload", payload: { file: "/tmp/openclaw.log", size: 1.5, lines: [] } },
-            { name: "negative-skipped", kind: "payload", payload: { file: "/tmp/openclaw.log", skippedBytes: -1, lines: [] } },
-            { name: "string-truncated", kind: "payload", payload: { file: "/tmp/openclaw.log", truncated: "yes", lines: [] } },
-            { name: "string-reset", kind: "payload", payload: { file: "/tmp/openclaw.log", reset: "no", lines: [] } },
-            { name: "unknown-source-kind", kind: "payload", payload: { file: "/tmp/openclaw.log", sourceKind: "stream", lines: [] } },
-            { name: "numeric-source", kind: "payload", payload: { file: "/tmp/openclaw.log", source: 123, lines: [] } },
-            { name: "string-service", kind: "payload", payload: { file: "/tmp/openclaw.log", service: "unit", lines: [] } },
-            { name: "string-service-pid", kind: "payload", payload: { file: "/tmp/openclaw.log", service: { pid: "7" }, lines: [] } },
-            { name: "numeric-service-unit", kind: "payload", payload: { file: "/tmp/openclaw.log", service: { unit: 7 }, lines: [] } },
-            { name: "string-local-fallback", kind: "payload", payload: { file: "/tmp/openclaw.log", localFallback: "yes", lines: [] } },
+            { name: "lines-string", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: "one line" } },
+            { name: "lines-null", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: null } },
+            { name: "non-string-line", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, lines: [123] } },
+            { name: "numeric-file", kind: "payload", payload: { file: 123, cursor: 1, size: 24, lines: [] } },
+            { name: "blank-file", kind: "payload", payload: { file: " ", cursor: 1, size: 24, lines: [] } },
+            { name: "negative-cursor", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: -1, size: 24, lines: [] } },
+            { name: "fractional-size", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 1.5, lines: [] } },
+            { name: "negative-skipped", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, skippedBytes: -1, lines: [] } },
+            { name: "string-truncated", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, truncated: "yes", lines: [] } },
+            { name: "string-reset", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, reset: "no", lines: [] } },
+            { name: "unknown-source-kind", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, sourceKind: "stream", lines: [] } },
+            { name: "numeric-source", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, source: 123, lines: [] } },
+            { name: "string-service", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, service: "unit", lines: [] } },
+            { name: "string-service-pid", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, service: { pid: "7" }, lines: [] } },
+            { name: "numeric-service-unit", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, service: { unit: 7 }, lines: [] } },
+            { name: "string-local-fallback", kind: "payload", payload: { file: "/tmp/openclaw.log", cursor: 1, size: 24, localFallback: "yes", lines: [] } },
+            { name: "follow-string-cursor-page", kind: "sequence", first: valid, payload: { file: "/tmp/openclaw.log", cursor: "1", size: 24, lines: ["malformed follow page"] } },
             { name: "rpc-error", kind: "error" },
           ];
 
           function startFixture(c) {
             return new Promise((resolve) => {
               const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
+              let polls = 0;
+              const cursors = [];
+              wss.pollCount = () => polls;
+              wss.pollCursors = () => cursors.slice();
               wss.on("listening", () => resolve(wss));
               wss.on("connection", (ws) => {
                 ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
@@ -288,8 +409,14 @@ jobs:
                     return;
                   }
                   if (frame.method === "logs.tail") {
+                    polls += 1;
+                    cursors.push(frame.params ? frame.params.cursor : undefined);
                     if (c.kind === "error") {
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel logs failure" } }));
+                    } else if (c.kind === "close" || (c.kind === "close-once" && polls === 1)) {
+                      ws.terminate();
+                    } else if (c.kind === "sequence") {
+                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: polls === 1 ? c.first : c.payload }));
                     } else {
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));
                     }
@@ -299,20 +426,63 @@ jobs:
             });
           }
 
-          function runProc(args, env) {
+          function runProc(args, env, timeoutMs = 30000) {
             return new Promise((resolve) => {
               const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
               let stdout = "";
               let stderr = "";
               child.stdout.on("data", (d) => (stdout += d));
               child.stderr.on("data", (d) => (stderr += d));
-              const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+              const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
               child.stdin.end();
               child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
             });
           }
 
           const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+
+          const journalCases = [
+            { name: "journal-fallback", kind: "close" },
+            {
+              name: "journal-recovery",
+              kind: "close-once",
+              payload: { file: "/tmp/openclaw.log", cursor: 10, size: 24, lines: ["rpc recovered line"] },
+            },
+          ];
+
+          async function runJournalCase(c, mode) {
+            const wss = await startFixture(c);
+            const port = wss.address().port;
+            const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "logs-state-"));
+            fs.chmodSync(stateDir, 0o700);
+            const config = {
+              gateway: { mode: "local", port },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
+            const env = {
+              ...process.env,
+              HOME: "/tmp/fake-home",
+              OPENCLAW_STATE_DIR: stateDir,
+              OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"),
+              XDG_CONFIG_HOME: "/tmp/fake-home/.config",
+              PATH: `/tmp/fake-bin:${process.env.PATH ?? ""}`,
+              NO_COLOR: "1",
+            };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const base = [path.join(tree, "dist/entry.js"), "logs", "--follow", "--interval", "50", "--timeout", "1500"];
+            const args = mode === "json" ? [...base, "--json"] : [...base, "--plain"];
+            const res = await runProc(args, env, 5000);
+            const polls = wss.pollCount();
+            const pollCursors = wss.pollCursors();
+            await new Promise((r) => wss.close(r));
+            fs.rmSync(stateDir, { recursive: true, force: true });
+            console.log("================================================================");
+            console.log(`CASE ${c.name} mode=${mode}`);
+            console.log(`exit: ${res.code}`);
+            console.log(`polls: ${polls} cursors: ${JSON.stringify(pollCursors)}`);
+            console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
+            if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
+          }
 
           async function runCase(c, mode) {
             const wss = await startFixture(c);
@@ -332,13 +502,21 @@ jobs:
             const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
             for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
             const base = [path.join(tree, "dist/entry.js"), "logs", "--timeout", "1500"];
-            const args = mode === "json" ? [...base, "--json"] : [...base, "--plain"];
-            const res = await runProc(args, env);
+            const args =
+              c.kind === "sequence"
+                ? [...base, "--follow", "--json", "--interval", "50"]
+                : mode === "json"
+                  ? [...base, "--json"]
+                  : [...base, "--plain"];
+            const res = await runProc(args, env, c.kind === "sequence" ? 4000 : 30000);
+            const polls = wss.pollCount();
+            const pollCursors = wss.pollCursors();
             await new Promise((r) => wss.close(r));
             fs.rmSync(home, { recursive: true, force: true });
             console.log("================================================================");
             console.log(`CASE ${c.name} mode=${mode}`);
             console.log(`exit: ${res.code}`);
+            console.log(`polls: ${polls} cursors: ${JSON.stringify(pollCursors)}`);
             console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
             if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
           }
@@ -346,6 +524,10 @@ jobs:
           for (const c of cases) {
             await runCase(c, "json");
             await runCase(c, "human");
+          }
+          for (const c of journalCases) {
+            await runJournalCase(c, "json");
+            await runJournalCase(c, "human");
           }
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
@@ -355,7 +537,7 @@ jobs:
           set -euo pipefail
           cd src
           rm -rf dist
-          test "$(git rev-parse HEAD)" = "ec295c95d29823ccde15a56d51bf2183c807d0ae"
+          test "$(git rev-parse HEAD)" = "5d83727d41086c626108e060b1acdc49a9d523e1"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
@@ -363,7 +545,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="ec295c95d29823ccde15a56d51bf2183c807d0ae") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="5d83727d41086c626108e060b1acdc49a9d523e1") throw new Error("build-info commit mismatch: "+b.commit)'
       - name: Run proof matrix on HEAD dist
         shell: bash
         run: |
@@ -386,7 +568,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "ec295c95d29823ccde15a56d51bf2183c807d0ae"
+          ref: "5d83727d41086c626108e060b1acdc49a9d523e1"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -409,7 +591,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "ec295c95d29823ccde15a56d51bf2183c807d0ae"
+          test "$(git rev-parse HEAD)" = "5d83727d41086c626108e060b1acdc49a9d523e1"
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/logs-cli.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
       - name: Run HEAD tests against BASE production file (expect RED)
