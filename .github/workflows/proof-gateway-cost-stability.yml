@@ -1,0 +1,670 @@
+name: Proof-gateway-cost-stability-malformed-reply
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit
+        uses: actions/checkout@v4
+        with:
+          repository: openclaw/openclaw
+          ref: "6b636cd9179ae467b40e7da9e20a251a4ee483c5"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn } from "node:child_process";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          import { createRequire } from "node:module";
+
+          const [label, tree] = process.argv.slice(2);
+          const require = createRequire(path.resolve(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
+          console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
+
+          const emptyTotals = {
+            input: 0,
+            output: 0,
+            cacheRead: 0,
+            cacheWrite: 0,
+            totalTokens: 0,
+            totalCost: 0,
+            inputCost: 0,
+            outputCost: 0,
+            cacheReadCost: 0,
+            cacheWriteCost: 0,
+            missingCostEntries: 0,
+            cacheUnmeasuredInput: 0,
+          };
+
+          const cases = [
+            {
+              name: "usage-cost valid-empty",
+              method: "usage.cost",
+              kind: "payload",
+              payload: { updatedAt: 1, days: 7, daily: [], totals: emptyTotals },
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost empty-object",
+              method: "usage.cost",
+              kind: "payload",
+              payload: {},
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost null-reply",
+              method: "usage.cost",
+              kind: "payload",
+              payload: null,
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost array-reply",
+              method: "usage.cost",
+              kind: "payload",
+              payload: [],
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost bad-daily",
+              method: "usage.cost",
+              kind: "payload",
+              payload: { updatedAt: 1, days: 7, daily: "stale", totals: emptyTotals },
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost empty-totals",
+              method: "usage.cost",
+              kind: "payload",
+              payload: { updatedAt: 1, days: 7, daily: [], totals: {} },
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost rpc-error",
+              method: "usage.cost",
+              kind: "error",
+              message: "sentinel usage cost failure",
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "stability valid-empty",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: {
+                generatedAt: "2026-04-22T12:00:00.000Z",
+                capacity: 100,
+                count: 0,
+                dropped: 0,
+                events: [],
+                summary: { byType: {} },
+              },
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability empty-object",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: {},
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability null-reply",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: null,
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability array-reply",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: [],
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability missing-summary",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: { capacity: 100, count: 0, dropped: 0, events: [] },
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability bad-byType",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: { capacity: 100, count: 0, dropped: 0, events: [], summary: { byType: "stale" } },
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability rpc-error",
+              method: "diagnostics.stability",
+              kind: "error",
+              message: "sentinel stability failure",
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+          ];
+
+          function startFixture(c) {
+            return new Promise((resolve) => {
+              const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
+              const methods = [];
+              const replyOk = (ws, frame, payload) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload }));
+              };
+              const replyError = (ws, frame) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: c.message } }));
+              };
+              wss.on("listening", () => resolve({ wss, methods }));
+              wss.on("connection", (ws) => {
+                ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
+                ws.on("message", (raw) => {
+                  let frame;
+                  try { frame = JSON.parse(raw.toString()); } catch { return; }
+                  if (frame.method !== "connect") methods.push(frame.method);
+                  if (frame.method === "connect") {
+                    ws.send(JSON.stringify({
+                      type: "res", id: frame.id, ok: true,
+                      payload: {
+                        type: "hello-ok", protocol: 4,
+                        server: { version: "fixture", connId: "conn-fixture-1" },
+                        features: { methods: [], events: ["connect.challenge"] },
+                        snapshot: {},
+                        auth: { role: "operator", scopes: ["operator.admin"] },
+                        policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },
+                      },
+                    }));
+                    return;
+                  }
+                  if (frame.method === c.method) {
+                    if (c.kind === "error") {
+                      replyError(ws, frame);
+                      return;
+                    }
+                    replyOk(ws, frame, c.payload);
+                    return;
+                  }
+                  replyOk(ws, frame, { ok: true });
+                });
+              });
+            });
+          }
+
+          function runProc(args, env) {
+            return new Promise((resolve) => {
+              const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d) => (stdout += d));
+              child.stderr.on("data", (d) => (stderr += d));
+              const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+              child.stdin.end();
+              child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
+            });
+          }
+
+          const clean = (s) =>
+            s
+              .replace(/^openclaw: SECURITY WARNING:.*\n/gm, "")
+              .replace(/\[openclaw\] log directory unavailable[^\n]*/g, "")
+              .replace(/cost-stability-home-[A-Za-z0-9_-]+/g, "cost-stability-home-<redacted>")
+              .replace(/127\.0\.0\.1:\d+/g, "127.0.0.1:<port>")
+              .trim();
+
+          async function runCase(c, argv) {
+            const { wss, methods } = await startFixture(c);
+            const port = wss.address().port;
+            const home = fs.mkdtempSync(path.join(os.tmpdir(), "cost-stability-home-"));
+            const stateDir = path.join(home, ".openclaw");
+            fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(stateDir, 0o700);
+            const config = {
+              gateway: {
+                mode: "remote",
+                remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
+                auth: { mode: "token", token: "fixture" },
+              },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
+            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const args = [path.join(tree, "dist/entry.js"), "gateway", ...argv];
+            const res = await runProc(args, env);
+            await new Promise((r) => wss.close(r));
+            fs.rmSync(home, { recursive: true, force: true });
+            console.log("================================================================");
+            console.log(`CASE ${c.name} cmd=${JSON.stringify(argv)}`);
+            console.log(`exit: ${res.code}`);
+            console.log(`methods: ${JSON.stringify(methods)}`);
+            console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
+            if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
+          }
+
+          for (const c of cases) {
+            for (const argv of c.commands) {
+              await runCase(c, argv);
+            }
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact 6b636cd9179a
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "6b636cd9179ae467b40e7da9e20a251a4ee483c5"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="6b636cd9179ae467b40e7da9e20a251a4ee483c5") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof matrix on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . | tee /tmp/proof-out/base.log
+      - name: Upload BASE proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-gateway-cost-stability
+          path: /tmp/proof-out
+          retention-days: 30
+
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "26af23bc80f6b53031fdf32c8c3d551c546dc88a"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof driver outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'
+          #!/usr/bin/env node
+          import { spawn } from "node:child_process";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          import { createRequire } from "node:module";
+
+          const [label, tree] = process.argv.slice(2);
+          const require = createRequire(path.resolve(tree, "package.json"));
+          const { WebSocketServer } = require("ws");
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
+          console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
+
+          const emptyTotals = {
+            input: 0,
+            output: 0,
+            cacheRead: 0,
+            cacheWrite: 0,
+            totalTokens: 0,
+            totalCost: 0,
+            inputCost: 0,
+            outputCost: 0,
+            cacheReadCost: 0,
+            cacheWriteCost: 0,
+            missingCostEntries: 0,
+            cacheUnmeasuredInput: 0,
+          };
+
+          const cases = [
+            {
+              name: "usage-cost valid-empty",
+              method: "usage.cost",
+              kind: "payload",
+              payload: { updatedAt: 1, days: 7, daily: [], totals: emptyTotals },
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost empty-object",
+              method: "usage.cost",
+              kind: "payload",
+              payload: {},
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost null-reply",
+              method: "usage.cost",
+              kind: "payload",
+              payload: null,
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost array-reply",
+              method: "usage.cost",
+              kind: "payload",
+              payload: [],
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost bad-daily",
+              method: "usage.cost",
+              kind: "payload",
+              payload: { updatedAt: 1, days: 7, daily: "stale", totals: emptyTotals },
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost empty-totals",
+              method: "usage.cost",
+              kind: "payload",
+              payload: { updatedAt: 1, days: 7, daily: [], totals: {} },
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "usage-cost rpc-error",
+              method: "usage.cost",
+              kind: "error",
+              message: "sentinel usage cost failure",
+              commands: [["usage-cost", "--days", "7"], ["usage-cost", "--days", "7", "--json"]],
+            },
+            {
+              name: "stability valid-empty",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: {
+                generatedAt: "2026-04-22T12:00:00.000Z",
+                capacity: 100,
+                count: 0,
+                dropped: 0,
+                events: [],
+                summary: { byType: {} },
+              },
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability empty-object",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: {},
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability null-reply",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: null,
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability array-reply",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: [],
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability missing-summary",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: { capacity: 100, count: 0, dropped: 0, events: [] },
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability bad-byType",
+              method: "diagnostics.stability",
+              kind: "payload",
+              payload: { capacity: 100, count: 0, dropped: 0, events: [], summary: { byType: "stale" } },
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+            {
+              name: "stability rpc-error",
+              method: "diagnostics.stability",
+              kind: "error",
+              message: "sentinel stability failure",
+              commands: [["stability", "--limit", "5"], ["stability", "--limit", "5", "--json"]],
+            },
+          ];
+
+          function startFixture(c) {
+            return new Promise((resolve) => {
+              const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
+              const methods = [];
+              const replyOk = (ws, frame, payload) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload }));
+              };
+              const replyError = (ws, frame) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: c.message } }));
+              };
+              wss.on("listening", () => resolve({ wss, methods }));
+              wss.on("connection", (ws) => {
+                ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
+                ws.on("message", (raw) => {
+                  let frame;
+                  try { frame = JSON.parse(raw.toString()); } catch { return; }
+                  if (frame.method !== "connect") methods.push(frame.method);
+                  if (frame.method === "connect") {
+                    ws.send(JSON.stringify({
+                      type: "res", id: frame.id, ok: true,
+                      payload: {
+                        type: "hello-ok", protocol: 4,
+                        server: { version: "fixture", connId: "conn-fixture-1" },
+                        features: { methods: [], events: ["connect.challenge"] },
+                        snapshot: {},
+                        auth: { role: "operator", scopes: ["operator.admin"] },
+                        policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },
+                      },
+                    }));
+                    return;
+                  }
+                  if (frame.method === c.method) {
+                    if (c.kind === "error") {
+                      replyError(ws, frame);
+                      return;
+                    }
+                    replyOk(ws, frame, c.payload);
+                    return;
+                  }
+                  replyOk(ws, frame, { ok: true });
+                });
+              });
+            });
+          }
+
+          function runProc(args, env) {
+            return new Promise((resolve) => {
+              const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d) => (stdout += d));
+              child.stderr.on("data", (d) => (stderr += d));
+              const timer = setTimeout(() => child.kill("SIGKILL"), 30000);
+              child.stdin.end();
+              child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
+            });
+          }
+
+          const clean = (s) =>
+            s
+              .replace(/^openclaw: SECURITY WARNING:.*\n/gm, "")
+              .replace(/\[openclaw\] log directory unavailable[^\n]*/g, "")
+              .replace(/cost-stability-home-[A-Za-z0-9_-]+/g, "cost-stability-home-<redacted>")
+              .replace(/127\.0\.0\.1:\d+/g, "127.0.0.1:<port>")
+              .trim();
+
+          async function runCase(c, argv) {
+            const { wss, methods } = await startFixture(c);
+            const port = wss.address().port;
+            const home = fs.mkdtempSync(path.join(os.tmpdir(), "cost-stability-home-"));
+            const stateDir = path.join(home, ".openclaw");
+            fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(stateDir, 0o700);
+            const config = {
+              gateway: {
+                mode: "remote",
+                remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
+                auth: { mode: "token", token: "fixture" },
+              },
+            };
+            fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
+            const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
+            for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];
+            const args = [path.join(tree, "dist/entry.js"), "gateway", ...argv];
+            const res = await runProc(args, env);
+            await new Promise((r) => wss.close(r));
+            fs.rmSync(home, { recursive: true, force: true });
+            console.log("================================================================");
+            console.log(`CASE ${c.name} cmd=${JSON.stringify(argv)}`);
+            console.log(`exit: ${res.code}`);
+            console.log(`methods: ${JSON.stringify(methods)}`);
+            console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
+            if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
+          }
+
+          for (const c of cases) {
+            for (const argv of c.commands) {
+              await runCase(c, argv);
+            }
+          }
+          DRIVER_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 26af23bc80f6
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "26af23bc80f6b53031fdf32c8c3d551c546dc88a"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="26af23bc80f6b53031fdf32c8c3d551c546dc88a") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run proof matrix on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . | tee /tmp/proof-out/head.log
+      - name: Upload HEAD proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-gateway-cost-stability
+          path: /tmp/proof-out
+          retention-days: 30
+
+  vitest-red-green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "26af23bc80f6b53031fdf32c8c3d551c546dc88a"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run HEAD tests on HEAD sources (expect GREEN)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "26af23bc80f6b53031fdf32c8c3d551c546dc88a"
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/gateway-cli.coverage.test.ts src/cli/gateway-cli/register.option-collisions.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run HEAD tests against BASE production file (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout 6b636cd9179ae467b40e7da9e20a251a4ee483c5 -- src/cli/gateway-cli/register.ts 2>/dev/null || {
+            git remote remove origin 2>/dev/null || true
+            git remote add origin https://github.com/openclaw/openclaw.git
+            git fetch --depth=1 origin 6b636cd9179ae467b40e7da9e20a251a4ee483c5
+            git checkout FETCH_HEAD -- src/cli/gateway-cli/register.ts
+          }
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/gateway-cli.coverage.test.ts src/cli/gateway-cli/register.option-collisions.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code1=$?
+          set -e
+          tail -80 /tmp/vitest-base.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base.log
+          if [ "$code1" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-gateway-cost-stability
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
