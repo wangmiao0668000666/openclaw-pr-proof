@@ -50,6 +50,30 @@ jobs:
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
           console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
 
+          const ownInventory = {
+            pending: [
+              {
+                requestId: "own-request-1",
+                deviceId: "own-device",
+                displayName: "Own Device",
+                role: "operator",
+                scopes: ["operator.admin"],
+                ts: 1700000000000,
+                publicKey: "own-public-key",
+              },
+            ],
+            paired: [
+              {
+                deviceId: "own-device",
+                displayName: "Own Device",
+                roles: ["operator"],
+                scopes: ["operator.pairing", "operator.admin"],
+                tokens: [{ role: "operator", scopes: ["operator.admin"], createdAtMs: 1700000000000 }],
+                remoteIp: "127.0.0.1",
+              },
+            ],
+          };
+
           const cases = [
             { name: "valid-empty", kind: "payload", payload: { pending: [], paired: [] } },
             { name: "empty-object", kind: "payload", payload: {} },
@@ -59,26 +83,57 @@ jobs:
             { name: "pending-object", kind: "payload", payload: { pending: {}, paired: [] } },
             { name: "paired-string", kind: "payload", payload: { pending: [], paired: "stale" } },
             { name: "rpc-error", kind: "error" },
+            { name: "own-then-admin-empty-object", kind: "own-then-admin", adminPayload: {} },
+            {
+              name: "own-then-admin-paired-string",
+              kind: "own-then-admin",
+              adminPayload: { pending: [], paired: "stale" },
+            },
           ];
 
           function startFixture(c) {
             return new Promise((resolve) => {
               const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
-              wss.on("listening", () => resolve(wss));
+              const methods = [];
+              let connections = 0;
+              let listReads = 0;
+              const replyOk = (ws, frame, payload) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload }));
+              };
+              const replyError = (ws, frame) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel pair list failure" } }));
+              };
+              const helloAuth = (connectNo) => {
+                if (c.kind !== "own-then-admin") {
+                  return { role: "operator", scopes: ["operator.admin"] };
+                }
+                const adminConnection = connectNo > 1;
+                return {
+                  method: "device-token",
+                  deviceToken: "device-token-fixture",
+                  role: "operator",
+                  scopes: adminConnection ? ["operator.admin"] : ["operator.pairing"],
+                  roleAllowsAdmin: true,
+                };
+              };
+              wss.on("listening", () => resolve({ wss, methods }));
               wss.on("connection", (ws) => {
+                connections += 1;
+                const connectNo = connections;
                 ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
                 ws.on("message", (raw) => {
                   let frame;
                   try { frame = JSON.parse(raw.toString()); } catch { return; }
+                  if (frame.method !== "connect") methods.push(frame.method);
                   if (frame.method === "connect") {
                     ws.send(JSON.stringify({
                       type: "res", id: frame.id, ok: true,
                       payload: {
                         type: "hello-ok", protocol: 4,
-                        server: { version: "fixture", connId: "conn-fixture" },
+                        server: { version: "fixture", connId: `conn-fixture-${connectNo}` },
                         features: { methods: [], events: ["connect.challenge"] },
                         snapshot: {},
-                        auth: { role: "operator", scopes: ["operator.admin"] },
+                        auth: helloAuth(connectNo),
                         policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },
                       },
                     }));
@@ -86,14 +141,27 @@ jobs:
                   }
                   if (frame.method === "device.pair.list") {
                     if (c.kind === "error") {
-                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel pair list failure" } }));
-                    } else {
-                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));
+                      replyError(ws, frame);
+                      return;
                     }
+                    if (c.kind === "own-then-admin") {
+                      listReads += 1;
+                      replyOk(ws, frame, listReads === 1 ? ownInventory : c.adminPayload);
+                      return;
+                    }
+                    replyOk(ws, frame, c.payload);
+                    return;
+                  }
+                  if (frame.method === "device.pair.approve") {
+                    replyOk(ws, frame, { ok: true });
                     return;
                   }
                   if (frame.method === "device.token.rotate") {
-                    ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: { ok: true, entry: { token: "rotated" } } }));
+                    replyOk(ws, frame, { ok: true, entry: { token: "rotated" } });
+                    return;
+                  }
+                  if (frame.method === "device.pair.remove" || frame.method === "device.pair.reject" || frame.method === "device.token.revoke" || frame.method === "device.pair.rename") {
+                    replyOk(ws, frame, { ok: true });
                   }
                 });
               });
@@ -113,10 +181,16 @@ jobs:
             });
           }
 
-          const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+          const clean = (s) =>
+            s
+              .replace(/^openclaw: SECURITY WARNING:.*\n/gm, "")
+              .replace(/\[openclaw\] log directory unavailable[^\n]*/g, "")
+              .replace(/pair-list-home-[A-Za-z0-9_-]+/g, "pair-list-home-<redacted>")
+              .replace(/127\.0\.0\.1:\d+/g, "127.0.0.1:<port>")
+              .trim();
 
           async function runCase(c, argv, tag) {
-            const wss = await startFixture(c);
+            const { wss, methods } = await startFixture(c);
             const port = wss.address().port;
             const home = fs.mkdtempSync(path.join(os.tmpdir(), "pair-list-home-"));
             const stateDir = path.join(home, ".openclaw");
@@ -139,17 +213,25 @@ jobs:
             console.log("================================================================");
             console.log(`CASE ${c.name} cmd=${tag}`);
             console.log(`exit: ${res.code}`);
+            console.log(`methods: ${JSON.stringify(methods)}`);
             console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
             if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
           }
 
           for (const c of cases) {
+            if (c.kind === "own-then-admin") continue;
             await runCase(c, ["list"], "list-human");
             await runCase(c, ["list", "--json"], "list-json");
           }
           for (const c of cases.filter((x) => x.name === "empty-object" || x.name === "valid-empty")) {
             await runCase(c, ["clear", "--yes"], "clear-human");
             await runCase(c, ["rotate", "--device", "device-1", "--role", "operator", "--json"], "rotate-json");
+          }
+          for (const c of cases.filter((x) => x.kind === "own-then-admin")) {
+            await runCase(c, ["list"], "list-human");
+            await runCase(c, ["list", "--json"], "list-json");
+            await runCase(c, ["approve", "--latest"], "approve-latest-human");
+            await runCase(c, ["approve", "--latest", "--json"], "approve-latest-json");
           }
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
@@ -190,7 +272,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "b3e2408e77b7e645b019c9e58c43358fe8730b50"
+          ref: "4cbb33d886acc9f293bc7dccdf0b01f3fca1fa37"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -226,6 +308,30 @@ jobs:
           const buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));
           console.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);
 
+          const ownInventory = {
+            pending: [
+              {
+                requestId: "own-request-1",
+                deviceId: "own-device",
+                displayName: "Own Device",
+                role: "operator",
+                scopes: ["operator.admin"],
+                ts: 1700000000000,
+                publicKey: "own-public-key",
+              },
+            ],
+            paired: [
+              {
+                deviceId: "own-device",
+                displayName: "Own Device",
+                roles: ["operator"],
+                scopes: ["operator.pairing", "operator.admin"],
+                tokens: [{ role: "operator", scopes: ["operator.admin"], createdAtMs: 1700000000000 }],
+                remoteIp: "127.0.0.1",
+              },
+            ],
+          };
+
           const cases = [
             { name: "valid-empty", kind: "payload", payload: { pending: [], paired: [] } },
             { name: "empty-object", kind: "payload", payload: {} },
@@ -235,26 +341,57 @@ jobs:
             { name: "pending-object", kind: "payload", payload: { pending: {}, paired: [] } },
             { name: "paired-string", kind: "payload", payload: { pending: [], paired: "stale" } },
             { name: "rpc-error", kind: "error" },
+            { name: "own-then-admin-empty-object", kind: "own-then-admin", adminPayload: {} },
+            {
+              name: "own-then-admin-paired-string",
+              kind: "own-then-admin",
+              adminPayload: { pending: [], paired: "stale" },
+            },
           ];
 
           function startFixture(c) {
             return new Promise((resolve) => {
               const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });
-              wss.on("listening", () => resolve(wss));
+              const methods = [];
+              let connections = 0;
+              let listReads = 0;
+              const replyOk = (ws, frame, payload) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload }));
+              };
+              const replyError = (ws, frame) => {
+                ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel pair list failure" } }));
+              };
+              const helloAuth = (connectNo) => {
+                if (c.kind !== "own-then-admin") {
+                  return { role: "operator", scopes: ["operator.admin"] };
+                }
+                const adminConnection = connectNo > 1;
+                return {
+                  method: "device-token",
+                  deviceToken: "device-token-fixture",
+                  role: "operator",
+                  scopes: adminConnection ? ["operator.admin"] : ["operator.pairing"],
+                  roleAllowsAdmin: true,
+                };
+              };
+              wss.on("listening", () => resolve({ wss, methods }));
               wss.on("connection", (ws) => {
+                connections += 1;
+                const connectNo = connections;
                 ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));
                 ws.on("message", (raw) => {
                   let frame;
                   try { frame = JSON.parse(raw.toString()); } catch { return; }
+                  if (frame.method !== "connect") methods.push(frame.method);
                   if (frame.method === "connect") {
                     ws.send(JSON.stringify({
                       type: "res", id: frame.id, ok: true,
                       payload: {
                         type: "hello-ok", protocol: 4,
-                        server: { version: "fixture", connId: "conn-fixture" },
+                        server: { version: "fixture", connId: `conn-fixture-${connectNo}` },
                         features: { methods: [], events: ["connect.challenge"] },
                         snapshot: {},
-                        auth: { role: "operator", scopes: ["operator.admin"] },
+                        auth: helloAuth(connectNo),
                         policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },
                       },
                     }));
@@ -262,14 +399,27 @@ jobs:
                   }
                   if (frame.method === "device.pair.list") {
                     if (c.kind === "error") {
-                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel pair list failure" } }));
-                    } else {
-                      ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));
+                      replyError(ws, frame);
+                      return;
                     }
+                    if (c.kind === "own-then-admin") {
+                      listReads += 1;
+                      replyOk(ws, frame, listReads === 1 ? ownInventory : c.adminPayload);
+                      return;
+                    }
+                    replyOk(ws, frame, c.payload);
+                    return;
+                  }
+                  if (frame.method === "device.pair.approve") {
+                    replyOk(ws, frame, { ok: true });
                     return;
                   }
                   if (frame.method === "device.token.rotate") {
-                    ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: { ok: true, entry: { token: "rotated" } } }));
+                    replyOk(ws, frame, { ok: true, entry: { token: "rotated" } });
+                    return;
+                  }
+                  if (frame.method === "device.pair.remove" || frame.method === "device.pair.reject" || frame.method === "device.token.revoke" || frame.method === "device.pair.rename") {
+                    replyOk(ws, frame, { ok: true });
                   }
                 });
               });
@@ -289,10 +439,16 @@ jobs:
             });
           }
 
-          const clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").trim();
+          const clean = (s) =>
+            s
+              .replace(/^openclaw: SECURITY WARNING:.*\n/gm, "")
+              .replace(/\[openclaw\] log directory unavailable[^\n]*/g, "")
+              .replace(/pair-list-home-[A-Za-z0-9_-]+/g, "pair-list-home-<redacted>")
+              .replace(/127\.0\.0\.1:\d+/g, "127.0.0.1:<port>")
+              .trim();
 
           async function runCase(c, argv, tag) {
-            const wss = await startFixture(c);
+            const { wss, methods } = await startFixture(c);
             const port = wss.address().port;
             const home = fs.mkdtempSync(path.join(os.tmpdir(), "pair-list-home-"));
             const stateDir = path.join(home, ".openclaw");
@@ -315,11 +471,13 @@ jobs:
             console.log("================================================================");
             console.log(`CASE ${c.name} cmd=${tag}`);
             console.log(`exit: ${res.code}`);
+            console.log(`methods: ${JSON.stringify(methods)}`);
             console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);
             if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);
           }
 
           for (const c of cases) {
+            if (c.kind === "own-then-admin") continue;
             await runCase(c, ["list"], "list-human");
             await runCase(c, ["list", "--json"], "list-json");
           }
@@ -327,15 +485,21 @@ jobs:
             await runCase(c, ["clear", "--yes"], "clear-human");
             await runCase(c, ["rotate", "--device", "device-1", "--role", "operator", "--json"], "rotate-json");
           }
+          for (const c of cases.filter((x) => x.kind === "own-then-admin")) {
+            await runCase(c, ["list"], "list-human");
+            await runCase(c, ["list", "--json"], "list-json");
+            await runCase(c, ["approve", "--latest"], "approve-latest-human");
+            await runCase(c, ["approve", "--latest", "--json"], "approve-latest-json");
+          }
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact b3e2408e77b7
+      - name: Build HEAD dist at exact 4cbb33d886ac
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          test "$(git rev-parse HEAD)" = "b3e2408e77b7e645b019c9e58c43358fe8730b50"
+          test "$(git rev-parse HEAD)" = "4cbb33d886acc9f293bc7dccdf0b01f3fca1fa37"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
@@ -343,7 +507,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="b3e2408e77b7e645b019c9e58c43358fe8730b50") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="4cbb33d886acc9f293bc7dccdf0b01f3fca1fa37") throw new Error("build-info commit mismatch: "+b.commit)'
       - name: Run proof matrix on HEAD dist
         shell: bash
         run: |
@@ -366,7 +530,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "b3e2408e77b7e645b019c9e58c43358fe8730b50"
+          ref: "4cbb33d886acc9f293bc7dccdf0b01f3fca1fa37"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -389,7 +553,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "b3e2408e77b7e645b019c9e58c43358fe8730b50"
+          test "$(git rev-parse HEAD)" = "4cbb33d886acc9f293bc7dccdf0b01f3fca1fa37"
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/devices-cli.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
       - name: Run HEAD tests against BASE production file (expect RED)
