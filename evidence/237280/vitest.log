@@ -1,0 +1,1782 @@
+﻿2027-01-02T07:36:53.2890584Z Current runner version: '2.338.2'
+2027-01-02T07:36:53.2911696Z ##[group]Runner Image Provisioner
+2027-01-02T07:36:53.2912356Z Hosted Compute Agent
+2027-01-02T07:36:53.2912790Z Version: 20261111.635
+2027-01-02T07:36:53.2913232Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T07:36:53.2913689Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T07:36:53.2914220Z Worker ID: {d9aa6305-2197-4993-a100-231437bdab62}
+2027-01-02T07:36:53.2914658Z Region: centralus
+2027-01-02T07:36:53.2915035Z Cloud: Azure
+2027-01-02T07:36:53.2915396Z ##[endgroup]
+2027-01-02T07:36:53.2916257Z ##[group]Operating System
+2027-01-02T07:36:53.2916732Z Ubuntu
+2027-01-02T07:36:53.2917070Z 24.04.5
+2027-01-02T07:36:53.2917391Z LTS
+2027-01-02T07:36:53.2917811Z ##[endgroup]
+2027-01-02T07:36:53.2918167Z ##[group]Runner Image
+2027-01-02T07:36:53.2918608Z Image: ubuntu-24.04
+2027-01-02T07:36:53.2918972Z Version: 20261129.29.1
+2027-01-02T07:36:53.2919918Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T07:36:53.2920812Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T07:36:53.2921614Z ##[endgroup]
+2027-01-02T07:36:53.2922301Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T07:36:53.2924508Z Contents: read
+2027-01-02T07:36:53.2924885Z Metadata: read
+2027-01-02T07:36:53.2925226Z ##[endgroup]
+2027-01-02T07:36:53.2926867Z Secret source: Actions
+2027-01-02T07:36:53.2927440Z Cache mode: write
+2027-01-02T07:36:53.2928317Z Prepare workflow directory
+2027-01-02T07:36:53.3186188Z Prepare all required actions
+2027-01-02T07:36:53.3245874Z Getting action download info
+2027-01-02T07:36:53.6774920Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T07:36:53.8055436Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-02T07:36:53.9327158Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T07:36:54.1581405Z Complete job name: vitest
+2027-01-02T07:36:54.2159127Z ##[group]Run actions/checkout@v4
+2027-01-02T07:36:54.2159571Z with:
+2027-01-02T07:36:54.2159826Z   repository: wangmiao0668000666/openclaw
+2027-01-02T07:36:54.2160173Z   ref: 0cd63d54c7160089c18abdb5d46bb9a994a5c75e
+2027-01-02T07:36:54.2160497Z   fetch-depth: 1
+2027-01-02T07:36:54.2160736Z   path: src
+2027-01-02T07:36:54.2163335Z   token: ***
+2027-01-02T07:36:54.2163577Z   ssh-strict: true
+2027-01-02T07:36:54.2163820Z   ssh-user: git
+2027-01-02T07:36:54.2164070Z   persist-credentials: true
+2027-01-02T07:36:54.2164342Z   clean: true
+2027-01-02T07:36:54.2164596Z   sparse-checkout-cone-mode: true
+2027-01-02T07:36:54.2164887Z   fetch-tags: false
+2027-01-02T07:36:54.2165137Z   show-progress: true
+2027-01-02T07:36:54.2165390Z   lfs: false
+2027-01-02T07:36:54.2165622Z   submodules: false
+2027-01-02T07:36:54.2165874Z   set-safe-directory: true
+2027-01-02T07:36:54.2166158Z   allow-unsafe-pr-checkout: false
+2027-01-02T07:36:54.2166598Z ##[endgroup]
+2027-01-02T07:36:54.6206948Z Syncing repository: wangmiao0668000666/openclaw
+2027-01-02T07:36:54.6208622Z ##[group]Getting Git version info
+2027-01-02T07:36:54.6209592Z Working directory is '/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src'
+2027-01-02T07:36:54.6210803Z [command]/usr/bin/git version
+2027-01-02T07:36:54.6342875Z git version 2.56.1
+2027-01-02T07:36:54.6346164Z ##[endgroup]
+2027-01-02T07:36:54.6355838Z Temporarily overriding HOME='/home/runner/work/_temp/0dab09a1-e958-45aa-a171-27214ffdf4d6' before making global git config changes
+2027-01-02T07:36:54.6357445Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:36:54.6358782Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:36:54.6421987Z ##[group]Initializing the repository
+2027-01-02T07:36:54.6423991Z [command]/usr/bin/git init /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:36:54.6565392Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T07:36:54.6566855Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T07:36:54.6568221Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T07:36:54.6569089Z hint: call:
+2027-01-02T07:36:54.6569594Z hint:
+2027-01-02T07:36:54.6570215Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T07:36:54.6571248Z hint:
+2027-01-02T07:36:54.6572069Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T07:36:54.6573102Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T07:36:54.6578055Z hint:
+2027-01-02T07:36:54.6578517Z hint: 	git branch -m <name>
+2027-01-02T07:36:54.6578917Z hint:
+2027-01-02T07:36:54.6579444Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T07:36:54.6580121Z Initialized empty Git repository in /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+2027-01-02T07:36:54.6589320Z [command]/usr/bin/git remote add origin https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:36:54.6704269Z ##[endgroup]
+2027-01-02T07:36:54.6704812Z ##[group]Disabling automatic garbage collection
+2027-01-02T07:36:54.6708786Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T07:36:54.6753148Z ##[endgroup]
+2027-01-02T07:36:54.6753895Z ##[group]Setting up auth
+2027-01-02T07:36:54.6758574Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:36:54.6809906Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:36:54.7168247Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:36:54.7210935Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:36:54.7424576Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:36:54.7466176Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:36:54.7673756Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T07:36:54.7721591Z ##[endgroup]
+2027-01-02T07:36:54.7722207Z ##[group]Fetching the repository
+2027-01-02T07:36:54.7731846Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0cd63d54c7160089c18abdb5d46bb9a994a5c75e
+2027-01-02T07:37:26.9249073Z From https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:37:26.9249801Z  * branch                0cd63d54c7160089c18abdb5d46bb9a994a5c75e -> FETCH_HEAD
+2027-01-02T07:37:26.9254750Z ##[endgroup]
+2027-01-02T07:37:26.9255368Z ##[group]Determining the checkout info
+2027-01-02T07:37:26.9255951Z ##[endgroup]
+2027-01-02T07:37:26.9260733Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T07:37:26.9325332Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T07:37:26.9364620Z ##[group]Checking out the ref
+2027-01-02T07:37:26.9375595Z [command]/usr/bin/git checkout --progress --force 0cd63d54c7160089c18abdb5d46bb9a994a5c75e
+2027-01-02T07:37:27.9890010Z Updating files:  21% (15504/71981)
+2027-01-02T07:37:28.0206204Z Updating files:  22% (15836/71981)
+2027-01-02T07:37:28.0546477Z Updating files:  23% (16556/71981)
+2027-01-02T07:37:28.0897050Z Updating files:  24% (17276/71981)
+2027-01-02T07:37:28.1208399Z Updating files:  25% (17996/71981)
+2027-01-02T07:37:28.1567229Z Updating files:  26% (18716/71981)
+2027-01-02T07:37:28.1881057Z Updating files:  27% (19435/71981)
+2027-01-02T07:37:28.2226710Z Updating files:  28% (20155/71981)
+2027-01-02T07:37:28.2538870Z Updating files:  29% (20875/71981)
+2027-01-02T07:37:28.2866086Z Updating files:  30% (21595/71981)
+2027-01-02T07:37:28.3155377Z Updating files:  31% (22315/71981)
+2027-01-02T07:37:28.3444367Z Updating files:  32% (23034/71981)
+2027-01-02T07:37:28.3894700Z Updating files:  33% (23754/71981)
+2027-01-02T07:37:28.4321662Z Updating files:  34% (24474/71981)
+2027-01-02T07:37:28.4715592Z Updating files:  35% (25194/71981)
+2027-01-02T07:37:28.5147432Z Updating files:  36% (25914/71981)
+2027-01-02T07:37:28.5612659Z Updating files:  37% (26633/71981)
+2027-01-02T07:37:28.6000873Z Updating files:  38% (27353/71981)
+2027-01-02T07:37:28.6428223Z Updating files:  39% (28073/71981)
+2027-01-02T07:37:28.6868784Z Updating files:  40% (28793/71981)
+2027-01-02T07:37:28.7262758Z Updating files:  41% (29513/71981)
+2027-01-02T07:37:28.7621621Z Updating files:  42% (30233/71981)
+2027-01-02T07:37:28.7994867Z Updating files:  43% (30952/71981)
+2027-01-02T07:37:28.8390972Z Updating files:  44% (31672/71981)
+2027-01-02T07:37:28.8767985Z Updating files:  45% (32392/71981)
+2027-01-02T07:37:28.9174872Z Updating files:  46% (33112/71981)
+2027-01-02T07:37:28.9757361Z Updating files:  47% (33832/71981)
+2027-01-02T07:37:28.9899807Z Updating files:  47% (34427/71981)
+2027-01-02T07:37:29.0283879Z Updating files:  48% (34551/71981)
+2027-01-02T07:37:29.0629740Z Updating files:  49% (35271/71981)
+2027-01-02T07:37:29.0997490Z Updating files:  50% (35991/71981)
+2027-01-02T07:37:29.1416348Z Updating files:  51% (36711/71981)
+2027-01-02T07:37:29.1797183Z Updating files:  52% (37431/71981)
+2027-01-02T07:37:29.2159536Z Updating files:  53% (38150/71981)
+2027-01-02T07:37:29.2543020Z Updating files:  54% (38870/71981)
+2027-01-02T07:37:29.2899919Z Updating files:  55% (39590/71981)
+2027-01-02T07:37:29.3228405Z Updating files:  56% (40310/71981)
+2027-01-02T07:37:29.4551782Z Updating files:  57% (41030/71981)
+2027-01-02T07:37:29.5496390Z Updating files:  58% (41749/71981)
+2027-01-02T07:37:29.5911710Z Updating files:  59% (42469/71981)
+2027-01-02T07:37:29.6309433Z Updating files:  60% (43189/71981)
+2027-01-02T07:37:29.6740253Z Updating files:  61% (43909/71981)
+2027-01-02T07:37:29.7164103Z Updating files:  62% (44629/71981)
+2027-01-02T07:37:29.7586665Z Updating files:  63% (45349/71981)
+2027-01-02T07:37:29.8030553Z Updating files:  64% (46068/71981)
+2027-01-02T07:37:29.8459914Z Updating files:  65% (46788/71981)
+2027-01-02T07:37:29.8853455Z Updating files:  66% (47508/71981)
+2027-01-02T07:37:29.9222145Z Updating files:  67% (48228/71981)
+2027-01-02T07:37:29.9579877Z Updating files:  68% (48948/71981)
+2027-01-02T07:37:29.9751154Z Updating files:  69% (49667/71981)
+2027-01-02T07:37:29.9929005Z Updating files:  69% (50032/71981)
+2027-01-02T07:37:30.0306250Z Updating files:  70% (50387/71981)
+2027-01-02T07:37:30.0677935Z Updating files:  71% (51107/71981)
+2027-01-02T07:37:30.1021038Z Updating files:  72% (51827/71981)
+2027-01-02T07:37:30.1363397Z Updating files:  73% (52547/71981)
+2027-01-02T07:37:30.1651818Z Updating files:  74% (53266/71981)
+2027-01-02T07:37:30.1984672Z Updating files:  75% (53986/71981)
+2027-01-02T07:37:30.2558355Z Updating files:  76% (54706/71981)
+2027-01-02T07:37:30.2938081Z Updating files:  77% (55426/71981)
+2027-01-02T07:37:30.3269048Z Updating files:  78% (56146/71981)
+2027-01-02T07:37:30.3565047Z Updating files:  79% (56865/71981)
+2027-01-02T07:37:30.3924569Z Updating files:  80% (57585/71981)
+2027-01-02T07:37:30.4279789Z Updating files:  81% (58305/71981)
+2027-01-02T07:37:30.4609993Z Updating files:  82% (59025/71981)
+2027-01-02T07:37:30.5016264Z Updating files:  83% (59745/71981)
+2027-01-02T07:37:30.5541588Z Updating files:  84% (60465/71981)
+2027-01-02T07:37:30.6041756Z Updating files:  85% (61184/71981)
+2027-01-02T07:37:30.6553995Z Updating files:  86% (61904/71981)
+2027-01-02T07:37:30.6859731Z Updating files:  87% (62624/71981)
+2027-01-02T07:37:30.7211890Z Updating files:  88% (63344/71981)
+2027-01-02T07:37:30.7584334Z Updating files:  89% (64064/71981)
+2027-01-02T07:37:30.7943596Z Updating files:  90% (64783/71981)
+2027-01-02T07:37:30.8384116Z Updating files:  91% (65503/71981)
+2027-01-02T07:37:30.9795859Z Updating files:  92% (66223/71981)
+2027-01-02T07:37:31.0524238Z Updating files:  92% (66778/71981)
+2027-01-02T07:37:31.0820402Z Updating files:  93% (66943/71981)
+2027-01-02T07:37:31.1177354Z Updating files:  94% (67663/71981)
+2027-01-02T07:37:31.1590505Z Updating files:  95% (68382/71981)
+2027-01-02T07:37:31.1963569Z Updating files:  96% (69102/71981)
+2027-01-02T07:37:31.2334466Z Updating files:  97% (69822/71981)
+2027-01-02T07:37:31.2701696Z Updating files:  98% (70542/71981)
+2027-01-02T07:37:31.3037249Z Updating files:  99% (71262/71981)
+2027-01-02T07:37:31.3037565Z Updating files: 100% (71981/71981)
+2027-01-02T07:37:31.3037740Z Updating files: 100% (71981/71981), done.
+2027-01-02T07:37:31.3469004Z Note: switching to '0cd63d54c7160089c18abdb5d46bb9a994a5c75e'.
+2027-01-02T07:37:31.3547055Z 
+2027-01-02T07:37:31.3547527Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T07:37:31.3547993Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T07:37:31.3548396Z state without impacting any branches by switching back to a branch.
+2027-01-02T07:37:31.3548627Z 
+2027-01-02T07:37:31.3548819Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T07:37:31.3549263Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T07:37:31.3549503Z 
+2027-01-02T07:37:31.3549616Z   git switch -c <new-branch-name>
+2027-01-02T07:37:31.3549782Z 
+2027-01-02T07:37:31.3549868Z Or undo this operation with:
+2027-01-02T07:37:31.3550004Z 
+2027-01-02T07:37:31.3550077Z   git switch -
+2027-01-02T07:37:31.3550182Z 
+2027-01-02T07:37:31.3550353Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T07:37:31.3550607Z 
+2027-01-02T07:37:31.3550812Z HEAD is now at 0cd63d54c fix(doctor): keep the CLI context in legacy runtime cleanup hints
+2027-01-02T07:37:31.3606056Z ##[endgroup]
+2027-01-02T07:37:31.3661312Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T07:37:31.3698459Z 0cd63d54c7160089c18abdb5d46bb9a994a5c75e
+2027-01-02T07:37:31.3911257Z ##[group]Run actions/setup-node@v4
+2027-01-02T07:37:31.3911424Z with:
+2027-01-02T07:37:31.3911770Z   node-version: 24.24.0
+2027-01-02T07:37:31.3911914Z   always-auth: false
+2027-01-02T07:37:31.3912045Z   check-latest: false
+2027-01-02T07:37:31.3913364Z   token: ***
+2027-01-02T07:37:31.3913485Z ##[endgroup]
+2027-01-02T07:37:31.4973599Z Attempting to download 24.24.0...
+2027-01-02T07:37:31.5090021Z (node:2067) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:37:31.5090897Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:37:32.2109454Z Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+2027-01-02T07:37:32.7050203Z Extracting ...
+2027-01-02T07:37:32.7155018Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/da9ecb76-e98e-4578-970c-7eec8d1cbbe1 -f /home/runner/work/_temp/0311d538-4bc2-4a8d-a000-0ed0ddefd11d
+2027-01-02T07:37:33.7078674Z Adding to the cache ...
+2027-01-02T07:37:35.9738629Z ##[group]Environment details
+2027-01-02T07:37:36.1657991Z node: v24.24.0
+2027-01-02T07:37:36.1658252Z npm: 11.21.3
+2027-01-02T07:37:36.1658419Z yarn: 1.22.22
+2027-01-02T07:37:36.1658996Z ##[endgroup]
+2027-01-02T07:37:36.2074337Z ##[group]Run set -euo pipefail
+2027-01-02T07:37:36.2074636Z [36;1mset -euo pipefail[0m
+2027-01-02T07:37:36.2074785Z [36;1mcd src[0m
+2027-01-02T07:37:36.2074932Z [36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+2027-01-02T07:37:36.2075120Z [36;1mcorepack enable[0m
+2027-01-02T07:37:36.2075277Z [36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+2027-01-02T07:37:36.2075443Z [36;1mnode -v[0m
+2027-01-02T07:37:36.2075558Z [36;1mpnpm -v[0m
+2027-01-02T07:37:36.2075874Z [36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+2027-01-02T07:37:36.2118776Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:37:36.2119002Z ##[endgroup]
+2027-01-02T07:37:36.4346653Z Preparing pnpm@12.15.0 for immediate activation...
+2027-01-02T07:37:36.7633455Z v24.24.0
+2027-01-02T07:37:36.8109733Z Downloading the pnpm 12.15.0 binary for linux-x64...
+2027-01-02T07:37:37.3897332Z 12.15.0
+2027-01-02T07:37:37.4750090Z Scope: all 215 workspace projects
+2027-01-02T07:37:37.4952859Z . pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+2027-01-02T07:37:37.5255937Z . pnpm:devPreinstall: Done
+2027-01-02T07:37:37.5264421Z . preinstall$ node scripts/preinstall-package-manager-warning.mjs
+2027-01-02T07:37:37.5561623Z . preinstall: Done
+2027-01-02T07:37:37.6188237Z ? Verifying lockfile against supply-chain policies (1685 entries)...
+2027-01-02T07:37:37.8615979Z Packages are copied from the content-addressable store to the virtual store.
+2027-01-02T07:37:37.8616726Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2027-01-02T07:37:37.8617638Z   Virtual store is at:             node_modules/.pnpm
+2027-01-02T07:37:37.8967989Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 0.00 B/99.91 MB
+2027-01-02T07:37:37.9835934Z Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+2027-01-02T07:37:38.2505895Z Downloading @oxlint/binding-linux-x64-gnu@1.89.0: 0.00 B/6.38 MB
+2027-01-02T07:37:38.6635668Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 0.00 B/132.75 MB
+2027-01-02T07:37:38.9293416Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+2027-01-02T07:37:39.9169020Z Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+2027-01-02T07:37:39.9773545Z Downloading @trycua/cua-driver-linux-x64-gnu@0.37.0: 0.00 B/16.15 MB
+2027-01-02T07:37:40.8865062Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 0.00 B/77.99 MB
+2027-01-02T07:37:40.9125779Z Downloading @oxlint-tsgolint/linux-x64@7.0.2005: 0.00 B/7.83 MB
+2027-01-02T07:37:41.0500565Z Downloading @openai/codex@0.180.0-linux-x64: 0.00 B/163.48 MB
+2027-01-02T07:37:41.0937097Z Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+2027-01-02T07:37:41.8696785Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/13.83 MB
+2027-01-02T07:37:42.0428952Z Downloading jscpd-linux-x64-gnu@5.4.3: 0.00 B/10.38 MB
+2027-01-02T07:37:42.8012172Z ✓ Lockfile passes supply-chain policies (1685 entries in 5.2s)
+2027-01-02T07:37:42.8012739Z Lockfile is up to date, resolution step is skipped
+2027-01-02T07:37:42.8694991Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 0.00 B/37.29 MB
+2027-01-02T07:37:42.8733986Z Downloading @typescript/typescript-linux-x64@7.1.0-dev.20261028.1: 0.00 B/10.21 MB
+2027-01-02T07:37:43.9132788Z Progress: resolved 1418, reused 0, downloaded 792, added 768
+2027-01-02T07:37:45.1602156Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 61.25 MB/132.75 MB
+2027-01-02T07:37:46.2747956Z Progress: resolved 1418, reused 0, downloaded 864, added 859
+2027-01-02T07:37:47.5976957Z Progress: resolved 1418, reused 0, downloaded 896, added 896
+2027-01-02T07:37:48.9395096Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 81.75 MB/99.91 MB
+2027-01-02T07:37:50.9598916Z Progress: resolved 1418, reused 0, downloaded 1024, added 1024
+2027-01-02T07:37:51.9608187Z Progress: resolved 1418, reused 0, downloaded 1152, added 1135
+2027-01-02T07:37:56.5187570Z Progress: resolved 1418, reused 0, downloaded 1184, added 1184
+2027-01-02T07:37:57.6995195Z Progress: resolved 1418, reused 0, downloaded 1344, added 1340
+2027-01-02T07:38:00.9941342Z Progress: resolved 1418, reused 0, downloaded 1376, added 1376
+2027-01-02T07:38:03.5830901Z Progress: resolved 1418, reused 0, downloaded 1408, added 1405
+2027-01-02T07:38:06.5187855Z Progress: resolved 1418, reused 0, downloaded 1408, added 1408
+2027-01-02T07:38:07.5203604Z Downloading @openai/codex@0.180.0-linux-x64: 98.74 MB/163.48 MB
+2027-01-02T07:38:08.5378660Z Downloading @openai/codex@0.180.0-linux-x64: 163.48 MB/163.48 MB, done
+2027-01-02T07:38:10.9438776Z Progress: resolved 1418, reused 0, downloaded 1418, added 1417
+2027-01-02T07:38:10.9676279Z Packages: +1418
+2027-01-02T07:38:10.9676694Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T07:38:11.1476932Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418, done
+2027-01-02T07:38:11.1692953Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2027-01-02T07:38:11.2513112Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+2027-01-02T07:38:11.2705983Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2027-01-02T07:38:11.2706534Z .../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+2027-01-02T07:38:11.3515934Z .../node_modules/node-pty install: > Checking prebuilds...
+2027-01-02T07:38:11.3529734Z .../node_modules/node-pty install: Done
+2027-01-02T07:38:11.3530892Z .../node_modules/node-pty postinstall$ node scripts/post-install.js
+2027-01-02T07:38:11.3740988Z .../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+2027-01-02T07:38:11.3984247Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-x64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-x64-gnu.node
+2027-01-02T07:38:11.4103532Z .../node_modules/baileys preinstall$ node ./engine-requirements.js
+2027-01-02T07:38:11.4320269Z .../node_modules/node-pty postinstall: > Cleaning release folder...
+2027-01-02T07:38:11.4342616Z .../node_modules/node-pty postinstall: > Moving conpty.dll...
+2027-01-02T07:38:11.4352647Z .../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+2027-01-02T07:38:11.4377039Z .../node_modules/node-pty postinstall: Done
+2027-01-02T07:38:11.4602703Z .../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/node_modules/.pnpm/@tloncorp+tlon-skill-linux-x64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-x64/tlon
+2027-01-02T07:38:11.4642131Z .../node_modules/@tloncorp/tlon-skill postinstall: Done
+2027-01-02T07:38:11.4847507Z .../node_modules/baileys preinstall: Done
+2027-01-02T07:38:11.6723480Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+2027-01-02T07:38:11.6791367Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+2027-01-02T07:38:12.7137277Z Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+2027-01-02T07:38:12.7143382Z Run "pnpm approve" to review them.
+2027-01-02T07:38:12.7243998Z . postinstall$ node scripts/postinstall-bundled-plugins.mjs
+2027-01-02T07:38:12.7876024Z . postinstall: Done
+2027-01-02T07:38:12.7876316Z . prepare$ node scripts/prepare-git-hooks.mjs
+2027-01-02T07:38:15.0795463Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+2027-01-02T07:38:15.0812402Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+2027-01-02T07:38:15.0815533Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+2027-01-02T07:38:15.0817493Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+2027-01-02T07:38:15.0819516Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+2027-01-02T07:38:15.0820386Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+2027-01-02T07:38:15.0821947Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+2027-01-02T07:38:15.0823434Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+2027-01-02T07:38:15.0825200Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+2027-01-02T07:38:15.0827201Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+2027-01-02T07:38:15.0829038Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+2027-01-02T07:38:15.0830979Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+2027-01-02T07:38:15.0832571Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+2027-01-02T07:38:15.0838954Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+2027-01-02T07:38:15.0841279Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+2027-01-02T07:38:15.0842739Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+2027-01-02T07:38:15.0844252Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+2027-01-02T07:38:15.0845633Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+2027-01-02T07:38:15.0846860Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+2027-01-02T07:38:15.0848249Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+2027-01-02T07:38:15.0849564Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+2027-01-02T07:38:15.0850624Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+2027-01-02T07:38:15.0851863Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+2027-01-02T07:38:15.0854968Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+2027-01-02T07:38:15.0856757Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+2027-01-02T07:38:15.0858350Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+2027-01-02T07:38:15.0859767Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+2027-01-02T07:38:15.0861386Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+2027-01-02T07:38:15.0863145Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+2027-01-02T07:38:15.0864464Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+2027-01-02T07:38:15.0866002Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+2027-01-02T07:38:15.0867316Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+2027-01-02T07:38:15.0874111Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+2027-01-02T07:38:15.0875558Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+2027-01-02T07:38:15.0880107Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+2027-01-02T07:38:15.0882859Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+2027-01-02T07:38:15.0886075Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+2027-01-02T07:38:15.0887219Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+2027-01-02T07:38:15.0889056Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+2027-01-02T07:38:15.0892467Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+2027-01-02T07:38:15.0897481Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+2027-01-02T07:38:15.0899423Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+2027-01-02T07:38:15.0901600Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+2027-01-02T07:38:15.0903722Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+2027-01-02T07:38:15.0904875Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+2027-01-02T07:38:15.0906375Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+2027-01-02T07:38:15.0907932Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+2027-01-02T07:38:15.0909519Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+2027-01-02T07:38:15.0912144Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+2027-01-02T07:38:15.0914232Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+2027-01-02T07:38:15.0915791Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+2027-01-02T07:38:15.0917066Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+2027-01-02T07:38:15.7885042Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+2027-01-02T07:38:15.7889095Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+2027-01-02T07:38:15.8274181Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+2027-01-02T07:38:15.8276565Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+2027-01-02T07:38:15.8567964Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+2027-01-02T07:38:15.8570968Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+2027-01-02T07:38:15.8853760Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+2027-01-02T07:38:15.8855066Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+2027-01-02T07:38:15.9768078Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+2027-01-02T07:38:15.9770383Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+2027-01-02T07:38:15.9897483Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+2027-01-02T07:38:15.9909731Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+2027-01-02T07:38:16.0096563Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+2027-01-02T07:38:16.0098514Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+2027-01-02T07:38:16.8503559Z . prepare: [native-protocol] swift: generated
+2027-01-02T07:38:16.8686503Z . prepare: [native-protocol] kotlin: generated
+2027-01-02T07:38:16.8903399Z . prepare: Done
+2027-01-02T07:38:16.9072571Z 
+2027-01-02T07:38:16.9077091Z dependencies:
+2027-01-02T07:38:16.9077441Z + @agentclientprotocol/sdk 2.1.0
+2027-01-02T07:38:16.9077730Z + @anthropic-ai/sdk 0.137.0
+2027-01-02T07:38:16.9077963Z + @babel/generator 8.1.3
+2027-01-02T07:38:16.9078177Z + @babel/parser 8.1.3
+2027-01-02T07:38:16.9078382Z + @babel/traverse 8.1.3
+2027-01-02T07:38:16.9078581Z + @clack/core 1.6.0
+2027-01-02T07:38:16.9078811Z + @clack/prompts 1.9.0
+2027-01-02T07:38:16.9079083Z + @earendil-works/pi-tui 1.4.0
+2027-01-02T07:38:16.9079311Z + @google/genai 3.9.0
+2027-01-02T07:38:16.9079572Z + @grammyjs/transformer-throttler 1.2.1
+2027-01-02T07:38:16.9079854Z + @homebridge/ciao 1.4.0
+2027-01-02T07:38:16.9080101Z + @lydell/node-pty 1.2.0-beta.19
+2027-01-02T07:38:16.9080367Z + @modelcontextprotocol/client 2.6.0
+2027-01-02T07:38:16.9080643Z + @modelcontextprotocol/core 2.6.0
+2027-01-02T07:38:16.9080911Z + @modelcontextprotocol/node 2.1.2
+2027-01-02T07:38:16.9081177Z + @modelcontextprotocol/sdk 1.32.2
+2027-01-02T07:38:16.9081566Z + @modelcontextprotocol/server 2.6.0
+2027-01-02T07:38:16.9081812Z + @mozilla/readability 0.6.0
+2027-01-02T07:38:16.9082045Z + @openclaw/ai <- packages/ai
+2027-01-02T07:38:16.9082272Z + @openclaw/fs-safe 0.29.1
+2027-01-02T07:38:16.9082490Z + @openclaw/proc-safe 0.7.0
+2027-01-02T07:38:16.9082725Z + @openclaw/proxyline 0.4.3
+2027-01-02T07:38:16.9082950Z + @opentelemetry/api 1.9.1
+2027-01-02T07:38:16.9083215Z + @opentelemetry/semantic-conventions 1.44.0
+2027-01-02T07:38:16.9083474Z + @resvg/resvg-js 2.6.2
+2027-01-02T07:38:16.9083804Z + @silvia-odwyer/photon-node 0.3.4
+2027-01-02T07:38:16.9086455Z + @trycua/cua-driver 0.37.0
+2027-01-02T07:38:16.9086807Z + @types/pg 8.23.1
+2027-01-02T07:38:16.9087255Z + acorn 8.19.2
+2027-01-02T07:38:16.9087747Z + agentprofiles 0.2.0
+2027-01-02T07:38:16.9088066Z + chalk 6.0.1
+2027-01-02T07:38:16.9088398Z + chrome-devtools-mcp 1.12.0
+2027-01-02T07:38:16.9088735Z + clawpdf 0.3.4
+2027-01-02T07:38:16.9089111Z + commander 15.1.0
+2027-01-02T07:38:16.9089483Z + croner 10.0.1
+2027-01-02T07:38:16.9089796Z + diff 9.0.0
+2027-01-02T07:38:16.9090097Z + dotenv 18.0.10
+2027-01-02T07:38:16.9090401Z + esbuild 0.28.2
+2027-01-02T07:38:16.9090707Z + execa 10.2.1
+2027-01-02T07:38:16.9091125Z + express 5.3.0
+2027-01-02T07:38:16.9091545Z + fast-uri 4.2.4
+2027-01-02T07:38:16.9091869Z + file-type 22.3.0
+2027-01-02T07:38:16.9092231Z + grammy 1.48.0
+2027-01-02T07:38:16.9092836Z + hosted-git-info 10.1.1
+2027-01-02T07:38:16.9093181Z + htmlparser2 12.0.0
+2027-01-02T07:38:16.9102239Z + iconv-lite 0.7.3
+2027-01-02T07:38:16.9102594Z + ignore 7.0.17
+2027-01-02T07:38:16.9102887Z + import-meta-resolve 4.2.0
+2027-01-02T07:38:16.9103110Z + jiti 2.7.0
+2027-01-02T07:38:16.9103272Z + json5 2.2.3
+2027-01-02T07:38:16.9103466Z + jszip 3.10.2
+2027-01-02T07:38:16.9103634Z + kysely 0.29.9
+2027-01-02T07:38:16.9103822Z + linkedom 0.18.15
+2027-01-02T07:38:16.9104022Z + markdown-it-emoji 3.1.0
+2027-01-02T07:38:16.9104229Z + minimatch 10.2.6
+2027-01-02T07:38:16.9104422Z + music-metadata 12.8.5
+2027-01-02T07:38:16.9104632Z + node-edge-tts 1.2.12
+2027-01-02T07:38:16.9105290Z + npm 12.2.1
+2027-01-02T07:38:16.9105457Z + openai 7.68.0
+2027-01-02T07:38:16.9105633Z + p-limit 7.3.3
+2027-01-02T07:38:16.9105817Z + p-map 7.1.1
+2027-01-02T07:38:16.9106013Z + parse5 8.1.1
+2027-01-02T07:38:16.9106395Z + partial-json 0.1.7
+2027-01-02T07:38:16.9106582Z + pg 8.23.1
+2027-01-02T07:38:16.9106774Z + playwright-core 1.66.0
+2027-01-02T07:38:16.9107004Z + proxy-from-env 2.1.0
+2027-01-02T07:38:16.9107206Z + rastermill 0.4.2
+2027-01-02T07:38:16.9107375Z + semver 7.8.6
+2027-01-02T07:38:16.9107548Z + tslog 5.5.0
+2027-01-02T07:38:16.9107988Z + typebox 1.4.5
+2027-01-02T07:38:16.9108182Z + undici 8.14.1
+2027-01-02T07:38:16.9108366Z + web-push 3.6.7
+2027-01-02T07:38:16.9108570Z + web-tree-sitter 0.27.2
+2027-01-02T07:38:16.9108731Z + ws 8.23.4
+2027-01-02T07:38:16.9108841Z + yaml 2.9.1
+2027-01-02T07:38:16.9108954Z + zod 4.6.7
+2027-01-02T07:38:16.9109086Z + zod-to-json-schema 3.25.2
+2027-01-02T07:38:16.9109182Z 
+2027-01-02T07:38:16.9109262Z optionalDependencies:
+2027-01-02T07:38:16.9109454Z + @openclaw/beam-clean-linux-x64 0.3.2
+2027-01-02T07:38:16.9109643Z + sqlite-vec 0.1.9
+2027-01-02T07:38:16.9109719Z 
+2027-01-02T07:38:16.9109769Z devDependencies:
+2027-01-02T07:38:16.9109897Z + @babel/types 8.1.3
+2027-01-02T07:38:16.9110031Z + @copilotkit/aimock 1.48.1
+2027-01-02T07:38:16.9110174Z + @mdx-js/mdx 3.1.1
+2027-01-02T07:38:16.9110313Z + @mistralai/mistralai 3.5.0
+2027-01-02T07:38:16.9110469Z + @openclaw/crabline 0.2.4
+2027-01-02T07:38:16.9110700Z + @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
+2027-01-02T07:38:16.9111004Z + @openclaw/session-url-contract <- packages/session-url-contract
+2027-01-02T07:38:16.9111247Z + @opentelemetry/sdk-node 0.223.2
+2027-01-02T07:38:16.9111428Z + @pnpm/parse-overrides 1001.0.4
+2027-01-02T07:38:16.9111790Z + @shikijs/core 4.6.0
+2027-01-02T07:38:16.9111956Z + @shikijs/engine-javascript 4.6.0
+2027-01-02T07:38:16.9112141Z + @shikijs/engine-oniguruma 4.6.0
+2027-01-02T07:38:16.9112304Z + @sindresorhus/slugify 3.0.1
+2027-01-02T07:38:16.9112459Z + @types/express 5.0.6
+2027-01-02T07:38:16.9112617Z + @types/hosted-git-info 3.0.5
+2027-01-02T07:38:16.9112771Z + @types/jsdom 30.0.0
+2027-01-02T07:38:16.9112910Z + @types/markdown-it 14.2.0
+2027-01-02T07:38:16.9113054Z + @types/mdast 4.0.4
+2027-01-02T07:38:16.9113190Z + @types/node 26.6.11
+2027-01-02T07:38:16.9113325Z + @types/semver 7.8.0
+2027-01-02T07:38:16.9113471Z + @types/web-push 3.6.4
+2027-01-02T07:38:16.9113616Z + @types/ws 8.18.2
+2027-01-02T07:38:16.9113777Z + @vitest/browser-playwright 5.1.2
+2027-01-02T07:38:16.9113946Z + @vitest/coverage-v8 5.1.2
+2027-01-02T07:38:16.9114100Z + @zip.js/zip.js 2.28.0
+2027-01-02T07:38:16.9114232Z + acpx 0.28.0
+2027-01-02T07:38:16.9114349Z + ajv 8.20.0
+2027-01-02T07:38:16.9114482Z + apache-arrow 21.2.0
+2027-01-02T07:38:16.9114608Z + baileys 7.0.1
+2027-01-02T07:38:16.9114722Z + entities 9.0.0
+2027-01-02T07:38:16.9114847Z + fast-check 5.0.1
+2027-01-02T07:38:16.9114977Z + highlight.js 11.12.0
+2027-01-02T07:38:16.9115104Z + ipaddr.js 2.5.0
+2027-01-02T07:38:16.9115219Z + jscpd 5.4.3
+2027-01-02T07:38:16.9115335Z + jsdom 30.1.3
+2027-01-02T07:38:16.9115456Z + libdeflate 0.1.0
+2027-01-02T07:38:16.9115585Z + markdown-it 15.0.3
+2027-01-02T07:38:16.9115723Z + markdown-it-anchor 10.1.0
+2027-01-02T07:38:16.9115856Z + marked 18.3.0
+2027-01-02T07:38:16.9115972Z + minipass 7.1.3
+2027-01-02T07:38:16.9116091Z + nostr-tools 2.26.1
+2027-01-02T07:38:16.9116210Z + oxfmt 0.74.0
+2027-01-02T07:38:16.9116318Z + oxlint 1.89.0
+2027-01-02T07:38:16.9116445Z + oxlint-tsgolint 7.0.2005
+2027-01-02T07:38:16.9116578Z + pako 3.0.3
+2027-01-02T07:38:16.9116697Z + playwright 1.66.0
+2027-01-02T07:38:16.9116819Z + postcss 8.5.33
+2027-01-02T07:38:16.9116967Z + postcss-selector-parser 7.2.1
+2027-01-02T07:38:16.9117111Z + qrcode 1.5.4
+2027-01-02T07:38:16.9117226Z + shiki 4.6.0
+2027-01-02T07:38:16.9117350Z + signal-utils 0.21.1
+2027-01-02T07:38:16.9117469Z + sigstore 5.0.1
+2027-01-02T07:38:16.9117598Z + string-width 8.3.0
+2027-01-02T07:38:16.9117725Z + stylelint 18.2.0
+2027-01-02T07:38:16.9118021Z + stylelint-config-recommended 19.1.0
+2027-01-02T07:38:16.9118174Z + tar 8.1.12
+2027-01-02T07:38:16.9118293Z + tinyglobby 0.2.17
+2027-01-02T07:38:16.9118425Z + tree-sitter-bash 0.25.1
+2027-01-02T07:38:16.9118553Z + tsdown 0.23.4
+2027-01-02T07:38:16.9118691Z + tsrs 0.18.0-ts7.1.0-dev.20260929
+2027-01-02T07:38:16.9118829Z + tsx 4.23.15
+2027-01-02T07:38:16.9118969Z + typescript 7.1.0-dev.20261028.1
+2027-01-02T07:38:16.9119107Z + unrun 0.3.1
+2027-01-02T07:38:16.9119216Z + vite 8.3.7
+2027-01-02T07:38:16.9119324Z + vitest 5.1.2
+2027-01-02T07:38:16.9119394Z 
+2027-01-02T07:38:16.9765405Z Done in 39.5s using pnpm v12.15.0
+2027-01-02T07:38:17.1410979Z ##[group]Run set -euo pipefail
+2027-01-02T07:38:17.1411229Z [36;1mset -euo pipefail[0m
+2027-01-02T07:38:17.1411391Z [36;1mcd src[0m
+2027-01-02T07:38:17.1411702Z [36;1mexport OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1[0m
+2027-01-02T07:38:17.1412136Z [36;1mnode scripts/run-vitest.mjs run src/commands/doctor-usage-cost-cache.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log[0m
+2027-01-02T07:38:17.1412720Z [36;1mnode scripts/run-vitest.mjs run src/infra/session-cost-usage-cache.worker.test.ts --maxWorkers=1 | tee -a /tmp/vitest-head.log[0m
+2027-01-02T07:38:17.1453341Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:38:17.1453559Z ##[endgroup]
+2027-01-02T07:38:18.5837304Z [test] starting test/vitest/vitest.commands.config.ts
+2027-01-02T07:38:18.5939496Z [vitest] test runtime: Node 24.24.0
+2027-01-02T07:38:19.2796088Z 
+2027-01-02T07:38:19.2797507Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:38:19.2797782Z 
+2027-01-02T07:38:39.7655735Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:38:39.7656844Z 
+2027-01-02T07:38:43.8249817Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:38:43.8250529Z 
+2027-01-02T07:39:04.8935210Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+2027-01-02T07:39:04.8936970Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+2027-01-02T07:39:04.8937394Z     [38;5;246m│[0m
+2027-01-02T07:39:04.8937548Z  [38;5;246m48 │[0m ''
+2027-01-02T07:39:04.8937696Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:39:04.8937936Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:39:04.8938147Z  [38;5;240m   │[0m 
+2027-01-02T07:39:04.8938540Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:39:04.8938851Z [38;5;246m────╯[0m
+2027-01-02T07:39:04.8938938Z 
+2027-01-02T07:39:04.8940230Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+2027-01-02T07:39:04.8941667Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+2027-01-02T07:39:04.8944770Z     [38;5;246m│[0m
+2027-01-02T07:39:04.8945272Z  [38;5;246m11 │[0m ''
+2027-01-02T07:39:04.8945595Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:39:04.8946000Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:39:04.8946352Z  [38;5;240m   │[0m 
+2027-01-02T07:39:04.8946944Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:39:04.8947462Z [38;5;246m────╯[0m
+2027-01-02T07:39:04.8947594Z 
+2027-01-02T07:39:04.8949812Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+2027-01-02T07:39:04.8952226Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+2027-01-02T07:39:04.8952891Z    [38;5;246m│[0m
+2027-01-02T07:39:04.8953116Z  [38;5;246m6 │[0m ''
+2027-01-02T07:39:04.8953350Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:39:04.8953721Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:39:04.8954059Z  [38;5;240m  │[0m 
+2027-01-02T07:39:04.8954630Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:39:04.8955172Z [38;5;246m───╯[0m
+2027-01-02T07:39:04.8955288Z 
+2027-01-02T07:39:04.8956960Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+2027-01-02T07:39:04.8958849Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+2027-01-02T07:39:04.8959530Z    [38;5;246m│[0m
+2027-01-02T07:39:04.8959746Z  [38;5;246m9 │[0m ''
+2027-01-02T07:39:04.8959980Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:39:04.8960342Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:39:04.8960669Z  [38;5;240m  │[0m 
+2027-01-02T07:39:04.8961248Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:39:04.8961877Z [38;5;246m───╯[0m
+2027-01-02T07:39:04.8961990Z 
+2027-01-02T07:39:04.8963674Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+2027-01-02T07:39:04.8965578Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+2027-01-02T07:39:04.8966271Z     [38;5;246m│[0m
+2027-01-02T07:39:04.8966492Z  [38;5;246m12 │[0m ''
+2027-01-02T07:39:04.8966721Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:39:04.8967101Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:39:04.8967433Z  [38;5;240m   │[0m 
+2027-01-02T07:39:04.8968003Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:39:04.8968505Z [38;5;246m────╯[0m
+2027-01-02T07:39:04.8968620Z 
+2027-01-02T07:39:08.7974712Z [vitest-workers] prepared 3a83696502dd in 45918ms (17116 inputs, 28141 outputs)
+2027-01-02T07:39:26.3712111Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports the obsolete Control UI cache and removes only that cache on repair, recording failures 41ms
+2027-01-02T07:39:26.3713380Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > removes only rebuildable usage-cost cache sidecars 10ms
+2027-01-02T07:39:26.3722863Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports legacy skill-upload staging without deleting it unless repair is enabled 8ms
+2027-01-02T07:39:26.3723762Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports skill-upload inspection failures (repair=false) 5ms
+2027-01-02T07:39:26.3724423Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports skill-upload inspection failures (repair=true) 6ms
+2027-01-02T07:39:26.3725097Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > removes a legacy staging symlink without touching its target 5ms
+2027-01-02T07:39:29.1822878Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > cleans obsolete rows under real Doctor custody without warning on clean stores 2723ms
+2027-01-02T07:39:30.5867031Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > continues retired-row cleanup after an agent failure (failure=write) 1418ms
+2027-01-02T07:39:32.0115719Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > continues retired-row cleanup after an agent failure (failure=inspection) 1423ms
+2027-01-02T07:39:32.0117645Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > unreadable agent root 7ms
+2027-01-02T07:39:32.0118758Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > unreadable temp entry 5ms
+2027-01-02T07:39:32.0119797Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > missing agent root 4ms
+2027-01-02T07:39:32.0120823Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > disappearing temp entry 5ms
+2027-01-02T07:39:34.1966411Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports retired usage-cost rows as work without writing, and none once repaired 2165ms
+2027-01-02T07:39:35.7623148Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports a pre-redactor config audit entry as work without writing, and none once repaired 1524ms
+2027-01-02T07:39:37.3019373Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports a legacy usage-cost sidecar as work without writing, and none once repaired 1581ms
+2027-01-02T07:39:38.7250221Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports legacy skill-upload staging as work without writing, and none once repaired 1423ms
+2027-01-02T07:39:40.1644311Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports the obsolete Control UI cache as work without writing, and none once repaired 1432ms
+2027-01-02T07:39:42.6314255Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > leaves an agent database no connection holds unopened, and the cleanup still owns it 2474ms
+2027-01-02T07:39:43.3623007Z stderr | unknown test
+2027-01-02T07:39:43.3624474Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > leaves clean agent databases unopened for writing, so a held write lock is not waited on 767ms
+2027-01-02T07:39:43.3625950Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=undefined) in legacy runtime cleanup notes 6ms
+2027-01-02T07:39:43.3627282Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=default) in legacy runtime cleanup notes 6ms
+2027-01-02T07:39:43.3628512Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=work) in legacy runtime cleanup notes 6ms
+2027-01-02T07:39:43.3630087Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=work, inherited=work) in legacy runtime cleanup notes 6ms
+2027-01-02T07:39:43.3631671Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=default, inherited=default) in legacy runtime cleanup notes 5ms
+2027-01-02T07:39:43.3632847Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=default, inherited=work) in legacy runtime cleanup notes 5ms
+2027-01-02T07:39:43.3633822Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > names the container in legacy runtime cleanup notes 5ms
+2027-01-02T07:39:43.3635212Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.databaseProcessRole
+2027-01-02T07:39:43.3636229Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.agentDatabaseBorrowers
+2027-01-02T07:39:43.3637252Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.agentDatabaseReaders
+2027-01-02T07:39:43.3638867Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDatabaseLifecycle
+2027-01-02T07:39:43.3639904Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+2027-01-02T07:39:43.3640900Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateSnapshotOwners
+2027-01-02T07:39:43.3641992Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateReadWorkers
+2027-01-02T07:39:43.3642947Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.agentDatabaseLifecycle
+2027-01-02T07:39:43.3643930Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sqliteWorkerBroker
+2027-01-02T07:39:43.3645095Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sharedStateWorkerOwner
+2027-01-02T07:39:43.3646127Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.github-publication
+2027-01-02T07:39:43.3647212Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+2027-01-02T07:39:43.3648192Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+2027-01-02T07:39:43.3649084Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.pluginStatePublication
+2027-01-02T07:39:43.3649993Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+2027-01-02T07:39:43.3650753Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+2027-01-02T07:39:43.3651304Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+2027-01-02T07:39:43.3652025Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.pluginStateNamespaceOwner
+2027-01-02T07:39:43.3652284Z 
+2027-01-02T07:39:43.4640077Z 
+2027-01-02T07:39:43.4642174Z  Test Files  1 passed (1)
+2027-01-02T07:39:43.4642585Z       Tests  27 passed (27)
+2027-01-02T07:39:43.4642823Z    Start at  07:38:19
+2027-01-02T07:39:43.4645499Z    Duration  84.14s (transform 74%, tests 20%, import 3%, worker 2%)
+2027-01-02T07:39:43.4663034Z 
+2027-01-02T07:39:43.5261959Z [vitest-workers] verifying completed generation before cleanup
+2027-01-02T07:39:46.0459157Z [test] passed 1 Vitest shard in 88.10s
+2027-01-02T07:39:47.2282939Z [test] starting test/vitest/vitest.infra.config.ts
+2027-01-02T07:39:47.2302654Z [vitest] test runtime: Node 24.24.0
+2027-01-02T07:39:47.8255037Z 
+2027-01-02T07:39:47.8256192Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:39:47.8256806Z 
+2027-01-02T07:40:07.0018671Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:40:07.0020256Z 
+2027-01-02T07:40:11.1204415Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:40:11.1205107Z 
+2027-01-02T07:40:31.5826226Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+2027-01-02T07:40:31.5828332Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+2027-01-02T07:40:31.5829022Z     [38;5;246m│[0m
+2027-01-02T07:40:31.5829250Z  [38;5;246m48 │[0m ''
+2027-01-02T07:40:31.5829424Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:40:31.5829674Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:40:31.5829890Z  [38;5;240m   │[0m 
+2027-01-02T07:40:31.5830255Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:40:31.5830576Z [38;5;246m────╯[0m
+2027-01-02T07:40:31.5830660Z 
+2027-01-02T07:40:31.5831882Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+2027-01-02T07:40:31.5832999Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+2027-01-02T07:40:31.5833647Z     [38;5;246m│[0m
+2027-01-02T07:40:31.5833852Z  [38;5;246m11 │[0m ''
+2027-01-02T07:40:31.5834001Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:40:31.5834232Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:40:31.5834462Z  [38;5;240m   │[0m 
+2027-01-02T07:40:31.5834872Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:40:31.5835178Z [38;5;246m────╯[0m
+2027-01-02T07:40:31.5835255Z 
+2027-01-02T07:40:31.5836179Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+2027-01-02T07:40:31.5837225Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+2027-01-02T07:40:31.5839799Z    [38;5;246m│[0m
+2027-01-02T07:40:31.5840004Z  [38;5;246m6 │[0m ''
+2027-01-02T07:40:31.5840216Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:40:31.5840542Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:40:31.5840832Z  [38;5;240m  │[0m 
+2027-01-02T07:40:31.5842018Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:40:31.5842498Z [38;5;246m───╯[0m
+2027-01-02T07:40:31.5843124Z 
+2027-01-02T07:40:31.5844978Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+2027-01-02T07:40:31.5846756Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+2027-01-02T07:40:31.5847396Z    [38;5;246m│[0m
+2027-01-02T07:40:31.5847646Z  [38;5;246m9 │[0m ''
+2027-01-02T07:40:31.5847871Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:40:31.5848216Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:40:31.5848535Z  [38;5;240m  │[0m 
+2027-01-02T07:40:31.5849097Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:40:31.5849580Z [38;5;246m───╯[0m
+2027-01-02T07:40:31.5849695Z 
+2027-01-02T07:40:31.5851295Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+2027-01-02T07:40:31.5853223Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+2027-01-02T07:40:31.5853855Z     [38;5;246m│[0m
+2027-01-02T07:40:31.5854076Z  [38;5;246m12 │[0m ''
+2027-01-02T07:40:31.5854309Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:40:31.5854641Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:40:31.5854969Z  [38;5;240m   │[0m 
+2027-01-02T07:40:31.5855484Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:40:31.5855931Z [38;5;246m────╯[0m
+2027-01-02T07:40:31.5856042Z 
+2027-01-02T07:40:34.9429210Z [vitest-workers] prepared 9ea88b0be423 in 44013ms (17116 inputs, 28141 outputs)
+2027-01-02T07:40:52.8907515Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > bounds prune writer batches and recovers partial cleanup after restart without changing live totals 4301ms
+2027-01-02T07:40:55.3629548Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes and loads usage without executing cache SQL on the caller 2488ms
+2027-01-02T07:40:57.3639840Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > leaves an empty usage store absent until a transcript needs a rollup 2001ms
+2027-01-02T07:40:58.7054242Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes file-backed usage before its database exists 1341ms
+2027-01-02T07:41:00.7716091Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > waits for another session's refresh before filling its own detail cache 2067ms
+2027-01-02T07:41:03.6075716Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > serves fresh and partial usage while refresh waits for its host writer 2833ms
+2027-01-02T07:41:06.1893775Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > offers current totals before waiting for a stale session to refresh 2581ms
+2027-01-02T07:41:08.6281053Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (queued) 2441ms
+2027-01-02T07:41:11.0584846Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (direct) 2431ms
+2027-01-02T07:41:13.2857195Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (long) 2228ms
+2027-01-02T07:41:15.5963585Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (details) 2310ms
+2027-01-02T07:41:17.7626742Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (mixed) 2167ms
+2027-01-02T07:41:20.0046912Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (busy) 2242ms
+2027-01-02T07:41:50.0190454Z [vitest] still running with no output for 30000ms.
+2027-01-02T07:41:51.9945947Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (timeout) 31990ms
+2027-01-02T07:41:53.3498682Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (doctor) 1355ms
+2027-01-02T07:41:55.7095963Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes surviving queued transcripts and prunes a disappeared transcript (survivor: false) 2359ms
+2027-01-02T07:41:57.8525844Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes surviving queued transcripts and prunes a disappeared transcript (survivor: true) 2144ms
+2027-01-02T07:41:59.4435108Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > propagates an original host pricing error through exact report replay 1591ms
+2027-01-02T07:42:01.6486373Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > keeps the Doctor record until a lost compressed archive is readable again (sibling failure: false) 2205ms
+2027-01-02T07:42:04.1311380Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > keeps the Doctor record until a lost compressed archive is readable again (sibling failure: true) 2482ms
+2027-01-02T07:42:05.8798487Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > rechecks a projected zero for an empty compressed archive 1749ms
+2027-01-02T07:42:08.0147757Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > retires prior archive rollup warnings on retry and readable replacement 2134ms
+2027-01-02T07:42:10.1956341Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > records failed rollups and clears health after retry 2182ms
+2027-01-02T07:42:12.4423827Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > retains a late host write failure after cancellation and releases the lock only after settlement 2198ms
+2027-01-02T07:42:15.4605222Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > settles canceled refresh cleanup without waiting for its admitted successor 3160ms
+2027-01-02T07:42:15.5851401Z 
+2027-01-02T07:42:15.5854446Z  Test Files  1 passed (1)
+2027-01-02T07:42:15.5855467Z       Tests  25 passed (25)
+2027-01-02T07:42:15.5855992Z    Start at  07:39:47
+2027-01-02T07:42:15.5858527Z    Duration  147.74s (tests 59%, transform 39%, import 1%)
+2027-01-02T07:42:15.5875170Z 
+2027-01-02T07:42:15.6420663Z [vitest-workers] verifying completed generation before cleanup
+2027-01-02T07:42:18.2642611Z [test] passed 1 Vitest shard in 151.66s
+2027-01-02T07:42:18.3072011Z ##[group]Run set -euo pipefail
+2027-01-02T07:42:18.3072260Z [36;1mset -euo pipefail[0m
+2027-01-02T07:42:18.3072446Z [36;1mcd src[0m
+2027-01-02T07:42:18.3072804Z [36;1mgit fetch --depth=1 https://github.com/openclaw/openclaw.git bd7513beeb1b7e6baddba09e8c5a6a2e37394867[0m
+2027-01-02T07:42:18.3073305Z [36;1mpnpm check:source-comments --base bd7513beeb1b7e6baddba09e8c5a6a2e37394867 --no-merge-base[0m
+2027-01-02T07:42:18.3113418Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:42:18.3113624Z ##[endgroup]
+2027-01-02T07:42:54.8009167Z From https://github.com/openclaw/openclaw
+2027-01-02T07:42:54.8009909Z  * branch                bd7513beeb1b7e6baddba09e8c5a6a2e37394867 -> FETCH_HEAD
+2027-01-02T07:42:54.8613146Z $ node --import ./scripts/tsx.mjs scripts/check-source-comments.mts --base bd7513beeb1b7e6baddba09e8c5a6a2e37394867 --no-merge-base
+2027-01-02T07:42:55.6207863Z ##[group]Run set -euo pipefail
+2027-01-02T07:42:55.6208073Z [36;1mset -euo pipefail[0m
+2027-01-02T07:42:55.6208202Z [36;1mcd src[0m
+2027-01-02T07:42:55.6208332Z [36;1mpnpm check:test-mock-exports[0m
+2027-01-02T07:42:55.6245235Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:42:55.6245437Z ##[endgroup]
+2027-01-02T07:42:55.6905716Z $ node --import ./scripts/tsx.mjs scripts/check-test-mock-exports.mts
+2027-01-02T07:42:56.4803729Z Mock factory ratchet OK: 5565 grandfathered factories.
+2027-01-02T07:42:56.5090712Z ##[group]Run set -euo pipefail
+2027-01-02T07:42:56.5090927Z [36;1mset -euo pipefail[0m
+2027-01-02T07:42:56.5091058Z [36;1mcd src[0m
+2027-01-02T07:42:56.5091176Z [36;1mgit reset --hard[0m
+2027-01-02T07:42:56.5091336Z [36;1mgit remote remove origin 2>/dev/null || true[0m
+2027-01-02T07:42:56.5091861Z [36;1mgit remote add origin https://github.com/openclaw/openclaw.git[0m
+2027-01-02T07:42:56.5092314Z [36;1mgit fetch --depth=1 origin bd7513beeb1b7e6baddba09e8c5a6a2e37394867[0m
+2027-01-02T07:42:56.5092609Z [36;1mgit checkout -f --detach bd7513beeb1b7e6baddba09e8c5a6a2e37394867[0m
+2027-01-02T07:42:56.5092891Z [36;1mtest "$(git rev-parse HEAD)" = "bd7513beeb1b7e6baddba09e8c5a6a2e37394867"[0m
+2027-01-02T07:42:56.5093267Z [36;1mgit fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 0cd63d54c7160089c18abdb5d46bb9a994a5c75e[0m
+2027-01-02T07:42:56.5093710Z [36;1mgit checkout 0cd63d54c7160089c18abdb5d46bb9a994a5c75e -- src/commands/doctor-usage-cost-cache.test.ts[0m
+2027-01-02T07:42:56.5094134Z [36;1mgit checkout 0cd63d54c7160089c18abdb5d46bb9a994a5c75e -- src/infra/session-cost-usage-cache.worker.test.ts[0m
+2027-01-02T07:42:56.5094427Z [36;1mgit status --short[0m
+2027-01-02T07:42:56.5094596Z [36;1mexport OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1[0m
+2027-01-02T07:42:56.5094769Z [36;1mcode=0[0m
+2027-01-02T07:42:56.5094895Z [36;1m: > /tmp/vitest-base.log[0m
+2027-01-02T07:42:56.5095222Z [36;1mnode scripts/run-vitest.mjs run src/commands/doctor-usage-cost-cache.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1[0m
+2027-01-02T07:42:56.5095738Z [36;1mnode scripts/run-vitest.mjs run src/infra/session-cost-usage-cache.worker.test.ts --maxWorkers=1 >> /tmp/vitest-base.log 2>&1 || code=1[0m
+2027-01-02T07:42:56.5096078Z [36;1mcat /tmp/vitest-base.log[0m
+2027-01-02T07:42:56.5096283Z [36;1mecho "BASE_WITH_HEAD_TESTS_EXIT=$code" | tee -a /tmp/vitest-base.log[0m
+2027-01-02T07:42:56.5096582Z [36;1mif [ "$code" -eq 0 ]; then echo "ERROR: expected BASE with HEAD tests to fail"; exit 1; fi[0m
+2027-01-02T07:42:56.5133827Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:42:56.5134020Z ##[endgroup]
+2027-01-02T07:42:56.6932466Z HEAD is now at 0cd63d54c fix(doctor): keep the CLI context in legacy runtime cleanup hints
+2027-01-02T07:43:29.4624268Z From https://github.com/openclaw/openclaw
+2027-01-02T07:43:29.4624863Z  * branch                bd7513beeb1b7e6baddba09e8c5a6a2e37394867 -> FETCH_HEAD
+2027-01-02T07:43:29.5526491Z Warning: you are leaving 1 commit behind, not connected to
+2027-01-02T07:43:29.5526906Z any of your branches:
+2027-01-02T07:43:29.5527046Z 
+2027-01-02T07:43:29.5527292Z   0cd63d54c fix(doctor): keep the CLI context in legacy runtime cleanup hints
+2027-01-02T07:43:29.5527561Z 
+2027-01-02T07:43:29.5527809Z If you want to keep it by creating a new branch, this may be a good time
+2027-01-02T07:43:29.5528129Z to do so with:
+2027-01-02T07:43:29.5528242Z 
+2027-01-02T07:43:29.5528370Z  git branch <new-branch-name> 0cd63d54c
+2027-01-02T07:43:29.5528568Z 
+2027-01-02T07:43:29.5530695Z HEAD is now at bd7513bee fix(chat): keep steering progress next to the message instead of covering the conversation (#239091)
+2027-01-02T07:44:04.7994044Z From https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:44:04.7994456Z  * branch                  0cd63d54c7160089c18abdb5d46bb9a994a5c75e -> FETCH_HEAD
+2027-01-02T07:44:05.0261277Z M  src/commands/doctor-usage-cost-cache.test.ts
+2027-01-02T07:44:05.0261884Z M  src/infra/session-cost-usage-cache.worker.test.ts
+2027-01-02T07:47:53.8493093Z [test] starting test/vitest/vitest.commands.config.ts
+2027-01-02T07:47:53.8495183Z [vitest] test runtime: Node 24.24.0
+2027-01-02T07:47:53.8497943Z 
+2027-01-02T07:47:53.8498237Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:47:53.8499593Z 
+2027-01-02T07:47:53.8501398Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:47:53.8502480Z 
+2027-01-02T07:47:53.8503571Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:47:53.8504567Z 
+2027-01-02T07:47:53.8506161Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8508085Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+2027-01-02T07:47:53.8508740Z     [38;5;246m│[0m
+2027-01-02T07:47:53.8508947Z  [38;5;246m48 │[0m ''
+2027-01-02T07:47:53.8509106Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:47:53.8509357Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8509590Z  [38;5;240m   │[0m 
+2027-01-02T07:47:53.8510094Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8510575Z [38;5;246m────╯[0m
+2027-01-02T07:47:53.8510690Z 
+2027-01-02T07:47:53.8512469Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8514201Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+2027-01-02T07:47:53.8514711Z     [38;5;246m│[0m
+2027-01-02T07:47:53.8514904Z  [38;5;246m11 │[0m ''
+2027-01-02T07:47:53.8515068Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:47:53.8515300Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8515511Z  [38;5;240m   │[0m 
+2027-01-02T07:47:53.8515873Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8516186Z [38;5;246m────╯[0m
+2027-01-02T07:47:53.8516263Z 
+2027-01-02T07:47:53.8517209Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8518274Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+2027-01-02T07:47:53.8518971Z    [38;5;246m│[0m
+2027-01-02T07:47:53.8519116Z  [38;5;246m6 │[0m ''
+2027-01-02T07:47:53.8519270Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:47:53.8519498Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8519707Z  [38;5;240m  │[0m 
+2027-01-02T07:47:53.8520064Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8520374Z [38;5;246m───╯[0m
+2027-01-02T07:47:53.8520447Z 
+2027-01-02T07:47:53.8521730Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8522853Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+2027-01-02T07:47:53.8523271Z    [38;5;246m│[0m
+2027-01-02T07:47:53.8523442Z  [38;5;246m9 │[0m ''
+2027-01-02T07:47:53.8523591Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:47:53.8523816Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8524025Z  [38;5;240m  │[0m 
+2027-01-02T07:47:53.8524368Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8524674Z [38;5;246m───╯[0m
+2027-01-02T07:47:53.8524755Z 
+2027-01-02T07:47:53.8525755Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8526907Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+2027-01-02T07:47:53.8527324Z     [38;5;246m│[0m
+2027-01-02T07:47:53.8527467Z  [38;5;246m12 │[0m ''
+2027-01-02T07:47:53.8527617Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:47:53.8527872Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8528088Z  [38;5;240m   │[0m 
+2027-01-02T07:47:53.8528450Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8528762Z [38;5;246m────╯[0m
+2027-01-02T07:47:53.8528840Z 
+2027-01-02T07:47:53.8529024Z [vitest-workers] prepared 8a9c74beb225 in 46618ms (17116 inputs, 28141 outputs)
+2027-01-02T07:47:53.8529683Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports the obsolete Control UI cache and removes only that cache on repair, recording failures 40ms
+2027-01-02T07:47:53.8530434Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > removes only rebuildable usage-cost cache sidecars 11ms
+2027-01-02T07:47:53.8531169Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports legacy skill-upload staging without deleting it unless repair is enabled 8ms
+2027-01-02T07:47:53.8532073Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports skill-upload inspection failures (repair=false) 7ms
+2027-01-02T07:47:53.8532779Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > reports skill-upload inspection failures (repair=true) 7ms
+2027-01-02T07:47:53.8533482Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > removes a legacy staging symlink without touching its target 7ms
+2027-01-02T07:47:53.8534417Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > cleans obsolete rows under real Doctor custody without warning on clean stores 2902ms
+2027-01-02T07:47:53.8535233Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > continues retired-row cleanup after an agent failure (failure=write) 1621ms
+2027-01-02T07:47:53.8536222Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > continues retired-row cleanup after an agent failure (failure=inspection) 1554ms
+2027-01-02T07:47:53.8536858Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > unreadable agent root 8ms
+2027-01-02T07:47:53.8537392Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > unreadable temp entry 9ms
+2027-01-02T07:47:53.8537927Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > missing agent root 6ms
+2027-01-02T07:47:53.8538467Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy usage-cost cache cleanup > disappearing temp entry 6ms
+2027-01-02T07:47:53.8539152Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports retired usage-cost rows as work without writing, and none once repaired 2297ms
+2027-01-02T07:47:53.8539974Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports a pre-redactor config audit entry as work without writing, and none once repaired 1642ms
+2027-01-02T07:47:53.8540789Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports a legacy usage-cost sidecar as work without writing, and none once repaired 1575ms
+2027-01-02T07:47:53.8541894Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports legacy skill-upload staging as work without writing, and none once repaired 1583ms
+2027-01-02T07:47:53.8542721Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > reports the obsolete Control UI cache as work without writing, and none once repaired 1551ms
+2027-01-02T07:47:53.8543551Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > leaves an agent database no connection holds unopened, and the cleanup still owns it 2808ms
+2027-01-02T07:47:53.8543985Z stderr | unknown test
+2027-01-02T07:47:53.8544337Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.databaseProcessRole
+2027-01-02T07:47:53.8544853Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.agentDatabaseBorrowers
+2027-01-02T07:47:53.8545365Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.agentDatabaseReaders
+2027-01-02T07:47:53.8545868Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDatabaseLifecycle
+2027-01-02T07:47:53.8546394Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+2027-01-02T07:47:53.8546904Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateSnapshotOwners
+2027-01-02T07:47:53.8547388Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateReadWorkers
+2027-01-02T07:47:53.8547882Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.agentDatabaseLifecycle
+2027-01-02T07:47:53.8548392Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sqliteWorkerBroker
+2027-01-02T07:47:53.8548889Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sharedStateWorkerOwner
+2027-01-02T07:47:53.8549445Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.github-publication
+2027-01-02T07:47:53.8550195Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+2027-01-02T07:47:53.8550782Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+2027-01-02T07:47:53.8551311Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.pluginStatePublication
+2027-01-02T07:47:53.8552135Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+2027-01-02T07:47:53.8552779Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+2027-01-02T07:47:53.8553349Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+2027-01-02T07:47:53.8553870Z [sqlite-test-lifecycle] src/commands/doctor-usage-cost-cache.test.ts: retiring openclaw.pluginStateNamespaceOwner
+2027-01-02T07:47:53.8554128Z 
+2027-01-02T07:47:53.8554588Z  ✓ |commands| src/commands/doctor-usage-cost-cache.test.ts > legacy runtime file pending check > leaves clean agent databases unopened for writing, so a held write lock is not waited on 825ms
+2027-01-02T07:47:53.8555370Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=undefined) in legacy runtime cleanup notes 13ms
+2027-01-02T07:47:53.8555879Z    → expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8556035Z 
+2027-01-02T07:47:53.8556089Z Received:
+2027-01-02T07:47:53.8556159Z 
+2027-01-02T07:47:53.8556237Z   1st vi.fn() call:
+2027-01-02T07:47:53.8556313Z 
+2027-01-02T07:47:53.8556364Z   [
+2027-01-02T07:47:53.8556647Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8556934Z -   "Skill uploads",
+2027-01-02T07:47:53.8557216Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8557477Z +   "Usage cost cache",
+2027-01-02T07:47:53.8557606Z   ]
+2027-01-02T07:47:53.8557666Z 
+2027-01-02T07:47:53.8557721Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8557795Z 
+2027-01-02T07:47:53.8557843Z   [
+2027-01-02T07:47:53.8558107Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8558624Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8558962Z     "Skill uploads",
+2027-01-02T07:47:53.8559086Z   ]
+2027-01-02T07:47:53.8559143Z 
+2027-01-02T07:47:53.8559198Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8559272Z 
+2027-01-02T07:47:53.8559318Z   [
+2027-01-02T07:47:53.8559585Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8559854Z -   "Skill uploads",
+2027-01-02T07:47:53.8560329Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-ChufGu/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8560746Z +   "Control UI assets",
+2027-01-02T07:47:53.8560878Z   ]
+2027-01-02T07:47:53.8560938Z 
+2027-01-02T07:47:53.8560942Z 
+2027-01-02T07:47:53.8561001Z Number of calls: 3
+2027-01-02T07:47:53.8561076Z 
+2027-01-02T07:47:53.8561630Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=default) in legacy runtime cleanup notes 7ms
+2027-01-02T07:47:53.8562173Z    → expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8562319Z 
+2027-01-02T07:47:53.8562368Z Received:
+2027-01-02T07:47:53.8562436Z 
+2027-01-02T07:47:53.8562486Z   1st vi.fn() call:
+2027-01-02T07:47:53.8562563Z 
+2027-01-02T07:47:53.8562610Z   [
+2027-01-02T07:47:53.8562997Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8563260Z -   "Skill uploads",
+2027-01-02T07:47:53.8563530Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8563783Z +   "Usage cost cache",
+2027-01-02T07:47:53.8563907Z   ]
+2027-01-02T07:47:53.8563969Z 
+2027-01-02T07:47:53.8564022Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8564094Z 
+2027-01-02T07:47:53.8564141Z   [
+2027-01-02T07:47:53.8564401Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8564995Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8565321Z     "Skill uploads",
+2027-01-02T07:47:53.8565633Z   ]
+2027-01-02T07:47:53.8565695Z 
+2027-01-02T07:47:53.8565746Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8565821Z 
+2027-01-02T07:47:53.8565874Z   [
+2027-01-02T07:47:53.8566133Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8566393Z -   "Skill uploads",
+2027-01-02T07:47:53.8566858Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-Kdk9DN/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8567267Z +   "Control UI assets",
+2027-01-02T07:47:53.8567395Z   ]
+2027-01-02T07:47:53.8567455Z 
+2027-01-02T07:47:53.8567458Z 
+2027-01-02T07:47:53.8567518Z Number of calls: 3
+2027-01-02T07:47:53.8567590Z 
+2027-01-02T07:47:53.8567993Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=work) in legacy runtime cleanup notes 7ms
+2027-01-02T07:47:53.8568471Z    → expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8568617Z 
+2027-01-02T07:47:53.8568664Z Received:
+2027-01-02T07:47:53.8568731Z 
+2027-01-02T07:47:53.8568791Z   1st vi.fn() call:
+2027-01-02T07:47:53.8568863Z 
+2027-01-02T07:47:53.8568911Z   [
+2027-01-02T07:47:53.8569173Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8569434Z -   "Skill uploads",
+2027-01-02T07:47:53.8569703Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8569961Z +   "Usage cost cache",
+2027-01-02T07:47:53.8570085Z   ]
+2027-01-02T07:47:53.8570142Z 
+2027-01-02T07:47:53.8570195Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8570269Z 
+2027-01-02T07:47:53.8570314Z   [
+2027-01-02T07:47:53.8570578Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8571080Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8571406Z     "Skill uploads",
+2027-01-02T07:47:53.8571676Z   ]
+2027-01-02T07:47:53.8571737Z 
+2027-01-02T07:47:53.8571789Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8571864Z 
+2027-01-02T07:47:53.8571909Z   [
+2027-01-02T07:47:53.8572169Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8572432Z -   "Skill uploads",
+2027-01-02T07:47:53.8572899Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-kOEGke/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8573306Z +   "Control UI assets",
+2027-01-02T07:47:53.8573434Z   ]
+2027-01-02T07:47:53.8573493Z 
+2027-01-02T07:47:53.8573496Z 
+2027-01-02T07:47:53.8573557Z Number of calls: 3
+2027-01-02T07:47:53.8573631Z 
+2027-01-02T07:47:53.8574016Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=work, inherited=work) in legacy runtime cleanup notes 7ms
+2027-01-02T07:47:53.8574484Z    → expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8575208Z 
+2027-01-02T07:47:53.8575257Z Received:
+2027-01-02T07:47:53.8575323Z 
+2027-01-02T07:47:53.8575372Z   1st vi.fn() call:
+2027-01-02T07:47:53.8575447Z 
+2027-01-02T07:47:53.8575495Z   [
+2027-01-02T07:47:53.8575757Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8576019Z -   "Skill uploads",
+2027-01-02T07:47:53.8576288Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8576540Z +   "Usage cost cache",
+2027-01-02T07:47:53.8576663Z   ]
+2027-01-02T07:47:53.8576722Z 
+2027-01-02T07:47:53.8576774Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8576940Z 
+2027-01-02T07:47:53.8576990Z   [
+2027-01-02T07:47:53.8577251Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8577754Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8578082Z     "Skill uploads",
+2027-01-02T07:47:53.8578207Z   ]
+2027-01-02T07:47:53.8578263Z 
+2027-01-02T07:47:53.8578315Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8578387Z 
+2027-01-02T07:47:53.8578435Z   [
+2027-01-02T07:47:53.8578696Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8578955Z -   "Skill uploads",
+2027-01-02T07:47:53.8579422Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-bn1gzw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8579832Z +   "Control UI assets",
+2027-01-02T07:47:53.8579966Z   ]
+2027-01-02T07:47:53.8580025Z 
+2027-01-02T07:47:53.8580029Z 
+2027-01-02T07:47:53.8580084Z Number of calls: 3
+2027-01-02T07:47:53.8580158Z 
+2027-01-02T07:47:53.8580551Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=default, inherited=default) in legacy runtime cleanup notes 6ms
+2027-01-02T07:47:53.8581033Z    → expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8581176Z 
+2027-01-02T07:47:53.8581227Z Received:
+2027-01-02T07:47:53.8581291Z 
+2027-01-02T07:47:53.8581341Z   1st vi.fn() call:
+2027-01-02T07:47:53.8581417Z 
+2027-01-02T07:47:53.8581621Z   [
+2027-01-02T07:47:53.8581882Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8582145Z -   "Skill uploads",
+2027-01-02T07:47:53.8582413Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8582666Z +   "Usage cost cache",
+2027-01-02T07:47:53.8582794Z   ]
+2027-01-02T07:47:53.8582855Z 
+2027-01-02T07:47:53.8582906Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8582981Z 
+2027-01-02T07:47:53.8583028Z   [
+2027-01-02T07:47:53.8583288Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8583790Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8584120Z     "Skill uploads",
+2027-01-02T07:47:53.8584240Z   ]
+2027-01-02T07:47:53.8584300Z 
+2027-01-02T07:47:53.8584351Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8584423Z 
+2027-01-02T07:47:53.8584470Z   [
+2027-01-02T07:47:53.8584729Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8584988Z -   "Skill uploads",
+2027-01-02T07:47:53.8585453Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-8I2fCd/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8585866Z +   "Control UI assets",
+2027-01-02T07:47:53.8585992Z   ]
+2027-01-02T07:47:53.8586049Z 
+2027-01-02T07:47:53.8586052Z 
+2027-01-02T07:47:53.8586111Z Number of calls: 3
+2027-01-02T07:47:53.8586187Z 
+2027-01-02T07:47:53.8586574Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=default, inherited=work) in legacy runtime cleanup notes 6ms
+2027-01-02T07:47:53.8587178Z    → expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8587326Z 
+2027-01-02T07:47:53.8587378Z Received:
+2027-01-02T07:47:53.8587442Z 
+2027-01-02T07:47:53.8587494Z   1st vi.fn() call:
+2027-01-02T07:47:53.8587566Z 
+2027-01-02T07:47:53.8587613Z   [
+2027-01-02T07:47:53.8587873Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8588132Z -   "Skill uploads",
+2027-01-02T07:47:53.8588490Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8588744Z +   "Usage cost cache",
+2027-01-02T07:47:53.8588868Z   ]
+2027-01-02T07:47:53.8588927Z 
+2027-01-02T07:47:53.8588979Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8589054Z 
+2027-01-02T07:47:53.8589098Z   [
+2027-01-02T07:47:53.8589360Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8589866Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8590192Z     "Skill uploads",
+2027-01-02T07:47:53.8590313Z   ]
+2027-01-02T07:47:53.8590372Z 
+2027-01-02T07:47:53.8590422Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8590496Z 
+2027-01-02T07:47:53.8590541Z   [
+2027-01-02T07:47:53.8590802Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8591064Z -   "Skill uploads",
+2027-01-02T07:47:53.8591677Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-cRF46s/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8592086Z +   "Control UI assets",
+2027-01-02T07:47:53.8592212Z   ]
+2027-01-02T07:47:53.8592272Z 
+2027-01-02T07:47:53.8592275Z 
+2027-01-02T07:47:53.8592336Z Number of calls: 3
+2027-01-02T07:47:53.8592411Z 
+2027-01-02T07:47:53.8592694Z  × |commands| src/commands/doctor-usage-cost-cache.test.ts > names the container in legacy runtime cleanup notes 7ms
+2027-01-02T07:47:53.8593082Z    → expected "vi.fn()" to be called 3 times, but got 0 times
+2027-01-02T07:47:53.8593221Z 
+2027-01-02T07:47:53.8593348Z ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+2027-01-02T07:47:53.8593445Z 
+2027-01-02T07:47:53.8593786Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=undefined) in legacy runtime cleanup notes
+2027-01-02T07:47:53.8594294Z AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8594475Z 
+2027-01-02T07:47:53.8594524Z Received:
+2027-01-02T07:47:53.8594591Z 
+2027-01-02T07:47:53.8594641Z   1st vi.fn() call:
+2027-01-02T07:47:53.8594718Z 
+2027-01-02T07:47:53.8594769Z   [
+2027-01-02T07:47:53.8595031Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8595303Z -   "Skill uploads",
+2027-01-02T07:47:53.8595572Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8595824Z +   "Usage cost cache",
+2027-01-02T07:47:53.8595949Z   ]
+2027-01-02T07:47:53.8596010Z 
+2027-01-02T07:47:53.8596062Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8596133Z 
+2027-01-02T07:47:53.8596182Z   [
+2027-01-02T07:47:53.8596440Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8596944Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8597268Z     "Skill uploads",
+2027-01-02T07:47:53.8597389Z   ]
+2027-01-02T07:47:53.8597457Z 
+2027-01-02T07:47:53.8597510Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8597582Z 
+2027-01-02T07:47:53.8597629Z   [
+2027-01-02T07:47:53.8597888Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8598257Z -   "Skill uploads",
+2027-01-02T07:47:53.8598716Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-ChufGu/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8599127Z +   "Control UI assets",
+2027-01-02T07:47:53.8599254Z   ]
+2027-01-02T07:47:53.8599310Z 
+2027-01-02T07:47:53.8599317Z 
+2027-01-02T07:47:53.8599373Z Number of calls: 3
+2027-01-02T07:47:53.8599448Z 
+2027-01-02T07:47:53.8599599Z  ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+2027-01-02T07:47:53.8599961Z      66|   expect(fs.readFile(file, "utf8")).resolves.toBe(expected);
+2027-01-02T07:47:53.8600230Z      67| const noted = (message: string | RegExp, title: string) =>
+2027-01-02T07:47:53.8600462Z      68|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:47:53.8600635Z        |                ^
+2027-01-02T07:47:53.8600888Z      69|     typeof message === "string" ? expect.stringContaining(message) : e…
+2027-01-02T07:47:53.8601115Z      70|     title,
+2027-01-02T07:47:53.8601318Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+2027-01-02T07:47:53.8601580Z 
+2027-01-02T07:47:53.8601729Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+2027-01-02T07:47:53.8601823Z 
+2027-01-02T07:47:53.8602162Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=default) in legacy runtime cleanup notes
+2027-01-02T07:47:53.8602665Z AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8602841Z 
+2027-01-02T07:47:53.8602894Z Received:
+2027-01-02T07:47:53.8602958Z 
+2027-01-02T07:47:53.8603022Z   1st vi.fn() call:
+2027-01-02T07:47:53.8603095Z 
+2027-01-02T07:47:53.8603144Z   [
+2027-01-02T07:47:53.8603410Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8603674Z -   "Skill uploads",
+2027-01-02T07:47:53.8603947Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8604205Z +   "Usage cost cache",
+2027-01-02T07:47:53.8604330Z   ]
+2027-01-02T07:47:53.8604389Z 
+2027-01-02T07:47:53.8604439Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8604513Z 
+2027-01-02T07:47:53.8604558Z   [
+2027-01-02T07:47:53.8604817Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8605319Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8605640Z     "Skill uploads",
+2027-01-02T07:47:53.8605760Z   ]
+2027-01-02T07:47:53.8605818Z 
+2027-01-02T07:47:53.8605871Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8605946Z 
+2027-01-02T07:47:53.8605991Z   [
+2027-01-02T07:47:53.8606254Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8606512Z -   "Skill uploads",
+2027-01-02T07:47:53.8606973Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-Kdk9DN/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8607387Z +   "Control UI assets",
+2027-01-02T07:47:53.8607513Z   ]
+2027-01-02T07:47:53.8607572Z 
+2027-01-02T07:47:53.8607576Z 
+2027-01-02T07:47:53.8607634Z Number of calls: 3
+2027-01-02T07:47:53.8607706Z 
+2027-01-02T07:47:53.8607856Z  ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+2027-01-02T07:47:53.8608118Z      66|   expect(fs.readFile(file, "utf8")).resolves.toBe(expected);
+2027-01-02T07:47:53.8608381Z      67| const noted = (message: string | RegExp, title: string) =>
+2027-01-02T07:47:53.8608611Z      68|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:47:53.8608782Z        |                ^
+2027-01-02T07:47:53.8609024Z      69|     typeof message === "string" ? expect.stringContaining(message) : e…
+2027-01-02T07:47:53.8609237Z      70|     title,
+2027-01-02T07:47:53.8609439Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+2027-01-02T07:47:53.8609686Z 
+2027-01-02T07:47:53.8609792Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+2027-01-02T07:47:53.8609883Z 
+2027-01-02T07:47:53.8610213Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=undefined, inherited=work) in legacy runtime cleanup notes
+2027-01-02T07:47:53.8610707Z AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8610882Z 
+2027-01-02T07:47:53.8610930Z Received:
+2027-01-02T07:47:53.8610996Z 
+2027-01-02T07:47:53.8611047Z   1st vi.fn() call:
+2027-01-02T07:47:53.8611123Z 
+2027-01-02T07:47:53.8611172Z   [
+2027-01-02T07:47:53.8611689Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8611957Z -   "Skill uploads",
+2027-01-02T07:47:53.8612225Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8612477Z +   "Usage cost cache",
+2027-01-02T07:47:53.8612610Z   ]
+2027-01-02T07:47:53.8612671Z 
+2027-01-02T07:47:53.8612725Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8612799Z 
+2027-01-02T07:47:53.8612847Z   [
+2027-01-02T07:47:53.8613111Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8613620Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8613947Z     "Skill uploads",
+2027-01-02T07:47:53.8614070Z   ]
+2027-01-02T07:47:53.8614127Z 
+2027-01-02T07:47:53.8614180Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8614252Z 
+2027-01-02T07:47:53.8614300Z   [
+2027-01-02T07:47:53.8614565Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8614826Z -   "Skill uploads",
+2027-01-02T07:47:53.8615297Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-kOEGke/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8615716Z +   "Control UI assets",
+2027-01-02T07:47:53.8615844Z   ]
+2027-01-02T07:47:53.8615905Z 
+2027-01-02T07:47:53.8615908Z 
+2027-01-02T07:47:53.8615965Z Number of calls: 3
+2027-01-02T07:47:53.8616040Z 
+2027-01-02T07:47:53.8616184Z  ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+2027-01-02T07:47:53.8616452Z      66|   expect(fs.readFile(file, "utf8")).resolves.toBe(expected);
+2027-01-02T07:47:53.8616715Z      67| const noted = (message: string | RegExp, title: string) =>
+2027-01-02T07:47:53.8616939Z      68|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:47:53.8617107Z        |                ^
+2027-01-02T07:47:53.8617352Z      69|     typeof message === "string" ? expect.stringContaining(message) : e…
+2027-01-02T07:47:53.8617572Z      70|     title,
+2027-01-02T07:47:53.8617773Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+2027-01-02T07:47:53.8617904Z 
+2027-01-02T07:47:53.8618012Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+2027-01-02T07:47:53.8618109Z 
+2027-01-02T07:47:53.8618427Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=work, inherited=work) in legacy runtime cleanup notes
+2027-01-02T07:47:53.8618910Z AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8619083Z 
+2027-01-02T07:47:53.8619134Z Received:
+2027-01-02T07:47:53.8619198Z 
+2027-01-02T07:47:53.8619251Z   1st vi.fn() call:
+2027-01-02T07:47:53.8619326Z 
+2027-01-02T07:47:53.8619373Z   [
+2027-01-02T07:47:53.8619638Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8619901Z -   "Skill uploads",
+2027-01-02T07:47:53.8620179Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8620437Z +   "Usage cost cache",
+2027-01-02T07:47:53.8620562Z   ]
+2027-01-02T07:47:53.8620621Z 
+2027-01-02T07:47:53.8620671Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8620746Z 
+2027-01-02T07:47:53.8620905Z   [
+2027-01-02T07:47:53.8621167Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8621834Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8622162Z     "Skill uploads",
+2027-01-02T07:47:53.8622283Z   ]
+2027-01-02T07:47:53.8622341Z 
+2027-01-02T07:47:53.8622391Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8622466Z 
+2027-01-02T07:47:53.8622513Z   [
+2027-01-02T07:47:53.8622773Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8623125Z -   "Skill uploads",
+2027-01-02T07:47:53.8623593Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-bn1gzw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8624004Z +   "Control UI assets",
+2027-01-02T07:47:53.8624133Z   ]
+2027-01-02T07:47:53.8624200Z 
+2027-01-02T07:47:53.8624203Z 
+2027-01-02T07:47:53.8624264Z Number of calls: 3
+2027-01-02T07:47:53.8624339Z 
+2027-01-02T07:47:53.8624489Z  ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+2027-01-02T07:47:53.8624749Z      66|   expect(fs.readFile(file, "utf8")).resolves.toBe(expected);
+2027-01-02T07:47:53.8625010Z      67| const noted = (message: string | RegExp, title: string) =>
+2027-01-02T07:47:53.8625236Z      68|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:47:53.8625402Z        |                ^
+2027-01-02T07:47:53.8625641Z      69|     typeof message === "string" ? expect.stringContaining(message) : e…
+2027-01-02T07:47:53.8625863Z      70|     title,
+2027-01-02T07:47:53.8626064Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+2027-01-02T07:47:53.8626199Z 
+2027-01-02T07:47:53.8626301Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+2027-01-02T07:47:53.8626395Z 
+2027-01-02T07:47:53.8626728Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=default, inherited=default) in legacy runtime cleanup notes
+2027-01-02T07:47:53.8627225Z AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8627399Z 
+2027-01-02T07:47:53.8627447Z Received:
+2027-01-02T07:47:53.8627512Z 
+2027-01-02T07:47:53.8627562Z   1st vi.fn() call:
+2027-01-02T07:47:53.8627638Z 
+2027-01-02T07:47:53.8627686Z   [
+2027-01-02T07:47:53.8627951Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8628213Z -   "Skill uploads",
+2027-01-02T07:47:53.8628485Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8628746Z +   "Usage cost cache",
+2027-01-02T07:47:53.8628872Z   ]
+2027-01-02T07:47:53.8628931Z 
+2027-01-02T07:47:53.8628983Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8629055Z 
+2027-01-02T07:47:53.8629103Z   [
+2027-01-02T07:47:53.8629363Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8629871Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8630198Z     "Skill uploads",
+2027-01-02T07:47:53.8630320Z   ]
+2027-01-02T07:47:53.8630429Z 
+2027-01-02T07:47:53.8630483Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8630558Z 
+2027-01-02T07:47:53.8630606Z   [
+2027-01-02T07:47:53.8630870Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8631133Z -   "Skill uploads",
+2027-01-02T07:47:53.8631785Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-8I2fCd/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8632197Z +   "Control UI assets",
+2027-01-02T07:47:53.8632326Z   ]
+2027-01-02T07:47:53.8632387Z 
+2027-01-02T07:47:53.8632390Z 
+2027-01-02T07:47:53.8632446Z Number of calls: 3
+2027-01-02T07:47:53.8632521Z 
+2027-01-02T07:47:53.8632836Z  ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+2027-01-02T07:47:53.8633098Z      66|   expect(fs.readFile(file, "utf8")).resolves.toBe(expected);
+2027-01-02T07:47:53.8633360Z      67| const noted = (message: string | RegExp, title: string) =>
+2027-01-02T07:47:53.8633584Z      68|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:47:53.8633751Z        |                ^
+2027-01-02T07:47:53.8633987Z      69|     typeof message === "string" ? expect.stringContaining(message) : e…
+2027-01-02T07:47:53.8634202Z      70|     title,
+2027-01-02T07:47:53.8634400Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+2027-01-02T07:47:53.8634530Z 
+2027-01-02T07:47:53.8634728Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+2027-01-02T07:47:53.8634819Z 
+2027-01-02T07:47:53.8635143Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > keeps the selected CLI profile (selected=default, inherited=work) in legacy runtime cleanup notes
+2027-01-02T07:47:53.8635633Z AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+2027-01-02T07:47:53.8635813Z 
+2027-01-02T07:47:53.8635864Z Received:
+2027-01-02T07:47:53.8635928Z 
+2027-01-02T07:47:53.8635982Z   1st vi.fn() call:
+2027-01-02T07:47:53.8636058Z 
+2027-01-02T07:47:53.8636106Z   [
+2027-01-02T07:47:53.8636369Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8636633Z -   "Skill uploads",
+2027-01-02T07:47:53.8636902Z +   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8637157Z +   "Usage cost cache",
+2027-01-02T07:47:53.8637283Z   ]
+2027-01-02T07:47:53.8637351Z 
+2027-01-02T07:47:53.8637408Z   2nd vi.fn() call:
+2027-01-02T07:47:53.8637485Z 
+2027-01-02T07:47:53.8637532Z   [
+2027-01-02T07:47:53.8637797Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8638300Z +   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+2027-01-02T07:47:53.8638629Z     "Skill uploads",
+2027-01-02T07:47:53.8638751Z   ]
+2027-01-02T07:47:53.8638812Z 
+2027-01-02T07:47:53.8638862Z   3rd vi.fn() call:
+2027-01-02T07:47:53.8638937Z 
+2027-01-02T07:47:53.8638985Z   [
+2027-01-02T07:47:53.8639245Z -   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+2027-01-02T07:47:53.8639501Z -   "Skill uploads",
+2027-01-02T07:47:53.8639965Z +   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-cRF46s/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
+2027-01-02T07:47:53.8640375Z +   "Control UI assets",
+2027-01-02T07:47:53.8640611Z   ]
+2027-01-02T07:47:53.8640954Z 
+2027-01-02T07:47:53.8640957Z 
+2027-01-02T07:47:53.8641045Z Number of calls: 3
+2027-01-02T07:47:53.8641181Z 
+2027-01-02T07:47:53.8641389Z  ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+2027-01-02T07:47:53.8641976Z      66|   expect(fs.readFile(file, "utf8")).resolves.toBe(expected);
+2027-01-02T07:47:53.8642377Z      67| const noted = (message: string | RegExp, title: string) =>
+2027-01-02T07:47:53.8642683Z      68|   expect(note).toHaveBeenCalledWith(
+2027-01-02T07:47:53.8642999Z        |                ^
+2027-01-02T07:47:53.8643363Z      69|     typeof message === "string" ? expect.stringContaining(message) : e…
+2027-01-02T07:47:53.8643703Z      70|     title,
+2027-01-02T07:47:53.8644013Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+2027-01-02T07:47:53.8657229Z 
+2027-01-02T07:47:53.8657450Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+2027-01-02T07:47:53.8657594Z 
+2027-01-02T07:47:53.8658000Z  FAIL  |commands| src/commands/doctor-usage-cost-cache.test.ts > names the container in legacy runtime cleanup notes
+2027-01-02T07:47:53.8658615Z AssertionError: expected "vi.fn()" to be called 3 times, but got 0 times
+2027-01-02T07:47:53.8658962Z  ❯ src/commands/doctor-usage-cost-cache.test.ts:467:28
+2027-01-02T07:47:53.8659189Z     465|     OPENCLAW_CONTAINER_HINT: "demo",
+2027-01-02T07:47:53.8659527Z     466|   });
+2027-01-02T07:47:53.8659708Z     467|   expect(noteCommandBlock).toHaveBeenCalledTimes(3);
+2027-01-02T07:47:53.8659916Z        |                            ^
+2027-01-02T07:47:53.8660120Z     468|   for (const call of noteCommandBlock.mock.calls) {
+2027-01-02T07:47:53.8660390Z     469|     expect(call[0]).toBe("openclaw --container demo doctor --fix");
+2027-01-02T07:47:53.8660552Z 
+2027-01-02T07:47:53.8660665Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+2027-01-02T07:47:53.8660754Z 
+2027-01-02T07:47:53.8660758Z 
+2027-01-02T07:47:53.8660819Z  Test Files  1 failed (1)
+2027-01-02T07:47:53.8661076Z       Tests  7 failed | 20 passed (27)
+2027-01-02T07:47:53.8661238Z    Start at  07:44:06
+2027-01-02T07:47:53.8661590Z    Duration  73.99s (transform 71%, tests 25%, import 3%, worker 1%)
+2027-01-02T07:47:53.8661780Z 
+2027-01-02T07:47:53.8661783Z 
+2027-01-02T07:47:53.8683972Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
++   "Usage cost cache",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
++   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+    "Skill uploads",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-ChufGu/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
++   "Control UI assets",
+  ]
+
+
+Number of calls: 3
+
+ ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+
+
+2027-01-02T07:47:53.8691306Z 
+2027-01-02T07:47:53.8696224Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
++   "Usage cost cache",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
++   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+    "Skill uploads",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-Kdk9DN/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
++   "Control UI assets",
+  ]
+
+
+Number of calls: 3
+
+ ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+
+
+2027-01-02T07:47:53.8698992Z 
+2027-01-02T07:47:53.8703461Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
++   "Usage cost cache",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
++   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+    "Skill uploads",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-kOEGke/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
++   "Control UI assets",
+  ]
+
+
+Number of calls: 3
+
+ ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+
+
+2027-01-02T07:47:53.8705740Z 
+2027-01-02T07:47:53.8710116Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
++   "Usage cost cache",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
++   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+    "Skill uploads",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-bn1gzw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
++   "Control UI assets",
+  ]
+
+
+Number of calls: 3
+
+ ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+
+
+2027-01-02T07:47:53.8712453Z 
+2027-01-02T07:47:53.8716678Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
++   "Usage cost cache",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
++   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+    "Skill uploads",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-8I2fCd/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
++   "Control UI assets",
+  ]
+
+
+Number of calls: 3
+
+ ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+
+
+2027-01-02T07:47:53.8718980Z 
+2027-01-02T07:47:53.8723301Z ##[error]AssertionError: expected "vi.fn()" to be called with arguments: [ Array(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to remove it.",
++   "Usage cost cache",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
++   "Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard it; active uploads now live in SQLite and must be retried.",
+    "Skill uploads",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   StringContaining "Run the following command to discard it; active uploads now live in SQLite",
+-   "Skill uploads",
++   "Obsolete Control UI asset cache remains at /tmp/oc-vt-xPm02u/openclaw-skill-upload-doctor-cRF46s/cache/control-ui-assets. Run `openclaw doctor --fix` to remove it.",
++   "Control UI assets",
+  ]
+
+
+Number of calls: 3
+
+ ❯ noted src/commands/doctor-usage-cost-cache.test.ts:68:16
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:441:5
+
+
+2027-01-02T07:47:53.8725673Z 
+2027-01-02T07:47:53.8726376Z ##[error]AssertionError: expected "vi.fn()" to be called 3 times, but got 0 times
+ ❯ src/commands/doctor-usage-cost-cache.test.ts:467:28
+
+
+2027-01-02T07:47:53.8727045Z [vitest-workers] verifying completed generation before cleanup
+2027-01-02T07:47:53.8727301Z [test] failed 1 Vitest shard in 78.21s
+2027-01-02T07:47:53.8727481Z [test] FAILED (exit 1)
+2027-01-02T07:47:53.8727674Z [test] starting test/vitest/vitest.infra.config.ts
+2027-01-02T07:47:53.8727889Z [vitest] test runtime: Node 24.24.0
+2027-01-02T07:47:53.8727992Z 
+2027-01-02T07:47:53.8728134Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:47:53.8728299Z 
+2027-01-02T07:47:53.8729160Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:47:53.8729710Z 
+2027-01-02T07:47:53.8730453Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+2027-01-02T07:47:53.8730999Z 
+2027-01-02T07:47:53.8732076Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8733255Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+2027-01-02T07:47:53.8733681Z     [38;5;246m│[0m
+2027-01-02T07:47:53.8733837Z  [38;5;246m48 │[0m ''
+2027-01-02T07:47:53.8733992Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:47:53.8734238Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8734455Z  [38;5;240m   │[0m 
+2027-01-02T07:47:53.8734817Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8735133Z [38;5;246m────╯[0m
+2027-01-02T07:47:53.8735212Z 
+2027-01-02T07:47:53.8736217Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8737342Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+2027-01-02T07:47:53.8737854Z     [38;5;246m│[0m
+2027-01-02T07:47:53.8738002Z  [38;5;246m11 │[0m ''
+2027-01-02T07:47:53.8738155Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:47:53.8738386Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8738602Z  [38;5;240m   │[0m 
+2027-01-02T07:47:53.8738951Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8739261Z [38;5;246m────╯[0m
+2027-01-02T07:47:53.8739339Z 
+2027-01-02T07:47:53.8740282Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8741352Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+2027-01-02T07:47:53.8741829Z    [38;5;246m│[0m
+2027-01-02T07:47:53.8741972Z  [38;5;246m6 │[0m ''
+2027-01-02T07:47:53.8742125Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:47:53.8742357Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8742568Z  [38;5;240m  │[0m 
+2027-01-02T07:47:53.8742919Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8743226Z [38;5;246m───╯[0m
+2027-01-02T07:47:53.8743302Z 
+2027-01-02T07:47:53.8744413Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8745562Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+2027-01-02T07:47:53.8745981Z     [38;5;246m│[0m
+2027-01-02T07:47:53.8746128Z  [38;5;246m12 │[0m ''
+2027-01-02T07:47:53.8746281Z  [38;5;240m   │[0m ─┬  
+2027-01-02T07:47:53.8746512Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8746723Z  [38;5;240m   │[0m 
+2027-01-02T07:47:53.8747079Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8747387Z [38;5;246m────╯[0m
+2027-01-02T07:47:53.8747465Z 
+2027-01-02T07:47:53.8748440Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+2027-01-02T07:47:53.8749564Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+2027-01-02T07:47:53.8749978Z    [38;5;246m│[0m
+2027-01-02T07:47:53.8750120Z  [38;5;246m9 │[0m ''
+2027-01-02T07:47:53.8750271Z  [38;5;240m  │[0m ─┬  
+2027-01-02T07:47:53.8750502Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+2027-01-02T07:47:53.8750714Z  [38;5;240m  │[0m 
+2027-01-02T07:47:53.8751056Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+2027-01-02T07:47:53.8751364Z [38;5;246m───╯[0m
+2027-01-02T07:47:53.8751565Z 
+2027-01-02T07:47:53.8751745Z [vitest-workers] prepared 67e5faa2966d in 46741ms (17116 inputs, 28141 outputs)
+2027-01-02T07:47:53.8752454Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > bounds prune writer batches and recovers partial cleanup after restart without changing live totals 4636ms
+2027-01-02T07:47:53.8753138Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes and loads usage without executing cache SQL on the caller 2649ms
+2027-01-02T07:47:53.8753756Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > leaves an empty usage store absent until a transcript needs a rollup 2148ms
+2027-01-02T07:47:53.8754348Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes file-backed usage before its database exists 1443ms
+2027-01-02T07:47:53.8754943Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > waits for another session's refresh before filling its own detail cache 2177ms
+2027-01-02T07:47:53.8755555Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > serves fresh and partial usage while refresh waits for its host writer 2948ms
+2027-01-02T07:47:53.8756167Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > offers current totals before waiting for a stale session to refresh 2638ms
+2027-01-02T07:47:53.8756804Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (queued) 2364ms
+2027-01-02T07:47:53.8757461Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (direct) 2452ms
+2027-01-02T07:47:53.8758273Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (long) 2469ms
+2027-01-02T07:47:53.8758928Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (details) 2464ms
+2027-01-02T07:47:53.8759582Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (mixed) 2246ms
+2027-01-02T07:47:53.8760233Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (busy) 2485ms
+2027-01-02T07:47:53.8760643Z [vitest] still running with no output for 30000ms.
+2027-01-02T07:47:53.8761128Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (timeout) 32175ms
+2027-01-02T07:47:53.8761862Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > reports the survivor as incomplete when another transcript disappears (doctor) 1482ms
+2027-01-02T07:47:53.8762565Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes surviving queued transcripts and prunes a disappeared transcript (survivor: false) 2579ms
+2027-01-02T07:47:53.8763287Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > refreshes surviving queued transcripts and prunes a disappeared transcript (survivor: true) 2405ms
+2027-01-02T07:47:53.8763954Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > propagates an original host pricing error through exact report replay 1761ms
+2027-01-02T07:47:53.8764647Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > keeps the Doctor record until a lost compressed archive is readable again (sibling failure: false) 2386ms
+2027-01-02T07:47:53.8765370Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > keeps the Doctor record until a lost compressed archive is readable again (sibling failure: true) 2659ms
+2027-01-02T07:47:53.8766042Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > rechecks a projected zero for an empty compressed archive 1915ms
+2027-01-02T07:47:53.8766648Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > retires prior archive rollup warnings on retry and readable replacement 2198ms
+2027-01-02T07:47:53.8767232Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > records failed rollups and clears health after retry 2160ms
+2027-01-02T07:47:53.8767980Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > retains a late host write failure after cancellation and releases the lock only after settlement 2264ms
+2027-01-02T07:47:53.8768659Z  ✓ |infra| src/infra/session-cost-usage-cache.worker.test.ts > settles canceled refresh cleanup without waiting for its admitted successor 3259ms
+2027-01-02T07:47:53.8768959Z 
+2027-01-02T07:47:53.8769024Z  Test Files  1 passed (1)
+2027-01-02T07:47:53.8769175Z       Tests  25 passed (25)
+2027-01-02T07:47:53.8769321Z    Start at  07:45:25
+2027-01-02T07:47:53.8769512Z    Duration  145.27s (tests 62%, transform 36%, import 1%)
+2027-01-02T07:47:53.8769652Z 
+2027-01-02T07:47:53.8769792Z [vitest-workers] verifying completed generation before cleanup
+2027-01-02T07:47:53.8770029Z [test] passed 1 Vitest shard in 149.38s
+2027-01-02T07:47:53.8770212Z BASE_WITH_HEAD_TESTS_EXIT=1
+2027-01-02T07:47:53.8828819Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T07:47:53.8829013Z with:
+2027-01-02T07:47:53.8829132Z   name: vitest-237280
+2027-01-02T07:47:53.8829288Z   path: /tmp/vitest-head.log
+/tmp/vitest-base.log
+
+2027-01-02T07:47:53.8829466Z   retention-days: 30
+2027-01-02T07:47:53.8829599Z   if-no-files-found: warn
+2027-01-02T07:47:53.8829738Z   compression-level: 6
+2027-01-02T07:47:53.8829865Z   overwrite: false
+2027-01-02T07:47:53.8830001Z   include-hidden-files: false
+2027-01-02T07:47:53.8830145Z ##[endgroup]
+2027-01-02T07:47:54.0135392Z (node:3977) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:47:54.0135970Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:47:54.0180350Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T07:47:54.0206884Z The least common ancestor is /tmp. This will be the root directory of the artifact
+2027-01-02T07:47:54.0207603Z With the provided path, there will be 2 files uploaded
+2027-01-02T07:47:54.0208206Z Artifact name is valid!
+2027-01-02T07:47:54.0208472Z Root directory input is valid!
+2027-01-02T07:47:54.2778535Z Beginning upload of artifact content to blob storage
+2027-01-02T07:47:54.2938143Z (node:3977) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T07:47:54.4315112Z Uploaded bytes 6765
+2027-01-02T07:47:54.4726320Z Finished uploading artifact content to blob storage!
+2027-01-02T07:47:54.4727492Z SHA256 digest of uploaded artifact zip is 8aec62d028069f64fd31303b3cff18131b36bd6fe510a40a586cb3e2ad32788c
+2027-01-02T07:47:54.4728197Z Finalizing artifact upload
+2027-01-02T07:47:54.7903147Z Artifact vitest-237280.zip successfully finalized. Artifact ID 18453468129
+2027-01-02T07:47:54.7903882Z Artifact vitest-237280 has been successfully uploaded! Final size is 6765 bytes. Artifact ID is 18453468129
+2027-01-02T07:47:54.7908588Z Artifact download URL: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53267111428/artifacts/18453468129
+2027-01-02T07:47:54.8090869Z Post job cleanup.
+2027-01-02T07:47:54.9052034Z (node:3989) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:47:54.9052803Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:47:54.9187501Z Post job cleanup.
+2027-01-02T07:47:54.9939142Z [command]/usr/bin/git version
+2027-01-02T07:47:54.9982290Z git version 2.56.1
+2027-01-02T07:47:55.0024882Z Temporarily overriding HOME='/home/runner/work/_temp/bc6c06e5-82cc-471f-bcda-c45e34c2af03' before making global git config changes
+2027-01-02T07:47:55.0025854Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:47:55.0030972Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:47:55.0102016Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:47:55.0165232Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:47:55.0635135Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:47:55.0693115Z http.https://github.com/.extraheader
+2027-01-02T07:47:55.0702816Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T07:47:55.0783439Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:47:55.1187476Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:47:55.1272156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:47:55.1745218Z Cleaning up orphan processes
+2027-01-02T07:47:55.2039181Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

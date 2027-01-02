@@ -1,0 +1,1321 @@
+﻿2027-01-02T07:36:54.3610995Z Current runner version: '2.338.2'
+2027-01-02T07:36:54.3635270Z ##[group]Runner Image Provisioner
+2027-01-02T07:36:54.3636258Z Hosted Compute Agent
+2027-01-02T07:36:54.3636912Z Version: 20261111.635
+2027-01-02T07:36:54.3637538Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T07:36:54.3638351Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T07:36:54.3639452Z Worker ID: {cfb1b889-88f2-495a-ae13-4ffa6d9c214a}
+2027-01-02T07:36:54.3640431Z Region: westus
+2027-01-02T07:36:54.3641005Z Cloud: Azure
+2027-01-02T07:36:54.3641562Z ##[endgroup]
+2027-01-02T07:36:54.3643474Z ##[group]Operating System
+2027-01-02T07:36:54.3644132Z Ubuntu
+2027-01-02T07:36:54.3644783Z 24.04.5
+2027-01-02T07:36:54.3645329Z LTS
+2027-01-02T07:36:54.3645849Z ##[endgroup]
+2027-01-02T07:36:54.3646809Z ##[group]Runner Image
+2027-01-02T07:36:54.3647435Z Image: ubuntu-24.04
+2027-01-02T07:36:54.3648028Z Version: 20261129.29.1
+2027-01-02T07:36:54.3649696Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T07:36:54.3651373Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T07:36:54.3652367Z ##[endgroup]
+2027-01-02T07:36:54.3653576Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T07:36:54.3655749Z Contents: read
+2027-01-02T07:36:54.3656464Z Metadata: read
+2027-01-02T07:36:54.3657053Z ##[endgroup]
+2027-01-02T07:36:54.3659353Z Secret source: Actions
+2027-01-02T07:36:54.3660385Z Cache mode: write
+2027-01-02T07:36:54.3661455Z Prepare workflow directory
+2027-01-02T07:36:54.4035019Z Prepare all required actions
+2027-01-02T07:36:54.4122310Z Getting action download info
+2027-01-02T07:36:54.8678456Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T07:36:55.0177901Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2027-01-02T07:36:55.1084078Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T07:36:55.3305387Z Complete job name: dist-base
+2027-01-02T07:36:55.4251041Z ##[group]Run actions/checkout@v4
+2027-01-02T07:36:55.4252079Z with:
+2027-01-02T07:36:55.4252596Z   repository: wangmiao0668000666/openclaw
+2027-01-02T07:36:55.4253276Z   ref: bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+2027-01-02T07:36:55.4253912Z   fetch-depth: 1
+2027-01-02T07:36:55.4254367Z   path: src
+2027-01-02T07:36:55.4258672Z   token: ***
+2027-01-02T07:36:55.4259314Z   ssh-strict: true
+2027-01-02T07:36:55.4259792Z   ssh-user: git
+2027-01-02T07:36:55.4260258Z   persist-credentials: true
+2027-01-02T07:36:55.4260774Z   clean: true
+2027-01-02T07:36:55.4261272Z   sparse-checkout-cone-mode: true
+2027-01-02T07:36:55.4261823Z   fetch-tags: false
+2027-01-02T07:36:55.4262291Z   show-progress: true
+2027-01-02T07:36:55.4262784Z   lfs: false
+2027-01-02T07:36:55.4263235Z   submodules: false
+2027-01-02T07:36:55.4263719Z   set-safe-directory: true
+2027-01-02T07:36:55.4264263Z   allow-unsafe-pr-checkout: false
+2027-01-02T07:36:55.4265168Z ##[endgroup]
+2027-01-02T07:36:55.7228074Z Syncing repository: wangmiao0668000666/openclaw
+2027-01-02T07:36:55.7230586Z ##[group]Getting Git version info
+2027-01-02T07:36:55.7231542Z Working directory is '/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src'
+2027-01-02T07:36:55.7232775Z [command]/usr/bin/git version
+2027-01-02T07:36:55.7362070Z git version 2.56.1
+2027-01-02T07:36:55.7386366Z ##[endgroup]
+2027-01-02T07:36:55.7403752Z Temporarily overriding HOME='/home/runner/work/_temp/bfd80735-09b5-40c9-a02a-7e324188657a' before making global git config changes
+2027-01-02T07:36:55.7406547Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:36:55.7410852Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:36:55.7471598Z ##[group]Initializing the repository
+2027-01-02T07:36:55.7477882Z [command]/usr/bin/git init /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:36:55.7602973Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T07:36:55.7604928Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T07:36:55.7606570Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T07:36:55.7607937Z hint: call:
+2027-01-02T07:36:55.7608904Z hint:
+2027-01-02T07:36:55.7609890Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T07:36:55.7611015Z hint:
+2027-01-02T07:36:55.7612015Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T07:36:55.7613723Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T07:36:55.7615166Z hint:
+2027-01-02T07:36:55.7616399Z hint: 	git branch -m <name>
+2027-01-02T07:36:55.7617356Z hint:
+2027-01-02T07:36:55.7618961Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T07:36:55.7621189Z Initialized empty Git repository in /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+2027-01-02T07:36:55.7631983Z [command]/usr/bin/git remote add origin https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:36:55.7698456Z ##[endgroup]
+2027-01-02T07:36:55.7700442Z ##[group]Disabling automatic garbage collection
+2027-01-02T07:36:55.7703078Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T07:36:55.7752157Z ##[endgroup]
+2027-01-02T07:36:55.7754160Z ##[group]Setting up auth
+2027-01-02T07:36:55.7763286Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:36:55.7821199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:36:55.8289450Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:36:55.8339461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:36:55.8591947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:36:55.8637507Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:36:55.8885395Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T07:36:55.8937324Z ##[endgroup]
+2027-01-02T07:36:55.8939912Z ##[group]Fetching the repository
+2027-01-02T07:36:55.8951301Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+2027-01-02T07:37:30.1633145Z From https://github.com/wangmiao0668000666/openclaw
+2027-01-02T07:37:30.1634607Z  * branch                bd7513beeb1b7e6baddba09e8c5a6a2e37394867 -> FETCH_HEAD
+2027-01-02T07:37:30.1638946Z ##[endgroup]
+2027-01-02T07:37:30.1641652Z ##[group]Determining the checkout info
+2027-01-02T07:37:30.1642781Z ##[endgroup]
+2027-01-02T07:37:30.1648953Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T07:37:30.1724872Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T07:37:30.1765518Z ##[group]Checking out the ref
+2027-01-02T07:37:30.1778124Z [command]/usr/bin/git checkout --progress --force bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+2027-01-02T07:37:31.2657132Z Updating files:  14% (10306/71981)
+2027-01-02T07:37:31.3100424Z Updating files:  15% (10798/71981)
+2027-01-02T07:37:31.3557243Z Updating files:  16% (11517/71981)
+2027-01-02T07:37:31.3983911Z Updating files:  17% (12237/71981)
+2027-01-02T07:37:31.4551846Z Updating files:  18% (12957/71981)
+2027-01-02T07:37:31.5001538Z Updating files:  19% (13677/71981)
+2027-01-02T07:37:31.5444135Z Updating files:  20% (14397/71981)
+2027-01-02T07:37:31.5895982Z Updating files:  21% (15117/71981)
+2027-01-02T07:37:31.6326878Z Updating files:  22% (15836/71981)
+2027-01-02T07:37:31.6792965Z Updating files:  23% (16556/71981)
+2027-01-02T07:37:31.7273412Z Updating files:  24% (17276/71981)
+2027-01-02T07:37:31.7705652Z Updating files:  25% (17996/71981)
+2027-01-02T07:37:31.8191254Z Updating files:  26% (18716/71981)
+2027-01-02T07:37:31.8620548Z Updating files:  27% (19435/71981)
+2027-01-02T07:37:31.9087259Z Updating files:  28% (20155/71981)
+2027-01-02T07:37:31.9545505Z Updating files:  29% (20875/71981)
+2027-01-02T07:37:31.9994382Z Updating files:  30% (21595/71981)
+2027-01-02T07:37:32.0406205Z Updating files:  31% (22315/71981)
+2027-01-02T07:37:32.0853547Z Updating files:  32% (23034/71981)
+2027-01-02T07:37:32.1456146Z Updating files:  33% (23754/71981)
+2027-01-02T07:37:32.2022069Z Updating files:  34% (24474/71981)
+2027-01-02T07:37:32.2315007Z Updating files:  35% (25194/71981)
+2027-01-02T07:37:32.2554871Z Updating files:  35% (25601/71981)
+2027-01-02T07:37:32.3140012Z Updating files:  36% (25914/71981)
+2027-01-02T07:37:32.3771725Z Updating files:  37% (26633/71981)
+2027-01-02T07:37:32.4255019Z Updating files:  38% (27353/71981)
+2027-01-02T07:37:32.4812701Z Updating files:  39% (28073/71981)
+2027-01-02T07:37:32.5364126Z Updating files:  40% (28793/71981)
+2027-01-02T07:37:32.5893305Z Updating files:  41% (29513/71981)
+2027-01-02T07:37:32.6378142Z Updating files:  42% (30233/71981)
+2027-01-02T07:37:32.6889480Z Updating files:  43% (30952/71981)
+2027-01-02T07:37:32.7429246Z Updating files:  44% (31672/71981)
+2027-01-02T07:37:32.7937152Z Updating files:  45% (32392/71981)
+2027-01-02T07:37:32.8457747Z Updating files:  46% (33112/71981)
+2027-01-02T07:37:32.8996789Z Updating files:  47% (33832/71981)
+2027-01-02T07:37:32.9446068Z Updating files:  48% (34551/71981)
+2027-01-02T07:37:32.9913904Z Updating files:  49% (35271/71981)
+2027-01-02T07:37:33.0412658Z Updating files:  50% (35991/71981)
+2027-01-02T07:37:33.0976480Z Updating files:  51% (36711/71981)
+2027-01-02T07:37:33.1499722Z Updating files:  52% (37431/71981)
+2027-01-02T07:37:33.1994880Z Updating files:  53% (38150/71981)
+2027-01-02T07:37:33.2314770Z Updating files:  54% (38870/71981)
+2027-01-02T07:37:33.2512192Z Updating files:  54% (39344/71981)
+2027-01-02T07:37:33.3002548Z Updating files:  55% (39590/71981)
+2027-01-02T07:37:33.3459918Z Updating files:  56% (40310/71981)
+2027-01-02T07:37:33.3950634Z Updating files:  57% (41030/71981)
+2027-01-02T07:37:33.4589829Z Updating files:  58% (41749/71981)
+2027-01-02T07:37:33.5147185Z Updating files:  59% (42469/71981)
+2027-01-02T07:37:33.5679343Z Updating files:  60% (43189/71981)
+2027-01-02T07:37:33.6254030Z Updating files:  61% (43909/71981)
+2027-01-02T07:37:33.6826332Z Updating files:  62% (44629/71981)
+2027-01-02T07:37:33.7403113Z Updating files:  63% (45349/71981)
+2027-01-02T07:37:33.7989550Z Updating files:  64% (46068/71981)
+2027-01-02T07:37:33.8541863Z Updating files:  65% (46788/71981)
+2027-01-02T07:37:33.9070906Z Updating files:  66% (47508/71981)
+2027-01-02T07:37:33.9593162Z Updating files:  67% (48228/71981)
+2027-01-02T07:37:34.0122567Z Updating files:  68% (48948/71981)
+2027-01-02T07:37:34.0635436Z Updating files:  69% (49667/71981)
+2027-01-02T07:37:34.1164105Z Updating files:  70% (50387/71981)
+2027-01-02T07:37:34.1683886Z Updating files:  71% (51107/71981)
+2027-01-02T07:37:34.2180622Z Updating files:  72% (51827/71981)
+2027-01-02T07:37:34.2313904Z Updating files:  73% (52547/71981)
+2027-01-02T07:37:34.2691482Z Updating files:  73% (52769/71981)
+2027-01-02T07:37:34.3094719Z Updating files:  74% (53266/71981)
+2027-01-02T07:37:34.3540877Z Updating files:  75% (53986/71981)
+2027-01-02T07:37:34.4047981Z Updating files:  76% (54706/71981)
+2027-01-02T07:37:34.4508386Z Updating files:  77% (55426/71981)
+2027-01-02T07:37:34.4979784Z Updating files:  78% (56146/71981)
+2027-01-02T07:37:34.5377234Z Updating files:  79% (56865/71981)
+2027-01-02T07:37:34.5871567Z Updating files:  80% (57585/71981)
+2027-01-02T07:37:34.6379409Z Updating files:  81% (58305/71981)
+2027-01-02T07:37:34.6831095Z Updating files:  82% (59025/71981)
+2027-01-02T07:37:34.7405204Z Updating files:  83% (59745/71981)
+2027-01-02T07:37:34.8172171Z Updating files:  84% (60465/71981)
+2027-01-02T07:37:34.8843422Z Updating files:  85% (61184/71981)
+2027-01-02T07:37:34.9548062Z Updating files:  86% (61904/71981)
+2027-01-02T07:37:35.0062511Z Updating files:  87% (62624/71981)
+2027-01-02T07:37:35.0464833Z Updating files:  88% (63344/71981)
+2027-01-02T07:37:35.0985709Z Updating files:  89% (64064/71981)
+2027-01-02T07:37:35.1464046Z Updating files:  90% (64783/71981)
+2027-01-02T07:37:35.2057966Z Updating files:  91% (65503/71981)
+2027-01-02T07:37:35.2314335Z Updating files:  92% (66223/71981)
+2027-01-02T07:37:35.4740689Z Updating files:  92% (66548/71981)
+2027-01-02T07:37:35.5160316Z Updating files:  93% (66943/71981)
+2027-01-02T07:37:35.5642209Z Updating files:  94% (67663/71981)
+2027-01-02T07:37:35.6212796Z Updating files:  95% (68382/71981)
+2027-01-02T07:37:35.6720243Z Updating files:  96% (69102/71981)
+2027-01-02T07:37:35.7236465Z Updating files:  97% (69822/71981)
+2027-01-02T07:37:35.7736095Z Updating files:  98% (70542/71981)
+2027-01-02T07:37:35.8214021Z Updating files:  99% (71262/71981)
+2027-01-02T07:37:35.8214622Z Updating files: 100% (71981/71981)
+2027-01-02T07:37:35.8215173Z Updating files: 100% (71981/71981), done.
+2027-01-02T07:37:35.8856794Z Note: switching to 'bd7513beeb1b7e6baddba09e8c5a6a2e37394867'.
+2027-01-02T07:37:35.8857348Z 
+2027-01-02T07:37:35.8857724Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T07:37:35.8858631Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T07:37:35.8860311Z state without impacting any branches by switching back to a branch.
+2027-01-02T07:37:35.8861061Z 
+2027-01-02T07:37:35.8861412Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T07:37:35.8862240Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T07:37:35.8862725Z 
+2027-01-02T07:37:35.8862915Z   git switch -c <new-branch-name>
+2027-01-02T07:37:35.8863269Z 
+2027-01-02T07:37:35.8863705Z Or undo this operation with:
+2027-01-02T07:37:35.8864002Z 
+2027-01-02T07:37:35.8864165Z   git switch -
+2027-01-02T07:37:35.8864381Z 
+2027-01-02T07:37:35.8864775Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T07:37:35.8865349Z 
+2027-01-02T07:37:35.8866032Z HEAD is now at bd7513bee fix(chat): keep steering progress next to the message instead of covering the conversation (#239091)
+2027-01-02T07:37:35.8978599Z ##[endgroup]
+2027-01-02T07:37:35.9034385Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T07:37:35.9069139Z bd7513beeb1b7e6baddba09e8c5a6a2e37394867
+2027-01-02T07:37:35.9336014Z ##[group]Run actions/setup-node@v4
+2027-01-02T07:37:35.9336321Z with:
+2027-01-02T07:37:35.9336553Z   node-version: 24.24.0
+2027-01-02T07:37:35.9336793Z   always-auth: false
+2027-01-02T07:37:35.9337024Z   check-latest: false
+2027-01-02T07:37:35.9340599Z   token: ***
+2027-01-02T07:37:35.9340817Z ##[endgroup]
+2027-01-02T07:37:36.0824673Z Attempting to download 24.24.0...
+2027-01-02T07:37:36.0981600Z (node:2308) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:37:36.0982923Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:37:36.7785270Z Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+2027-01-02T07:37:37.1819182Z Extracting ...
+2027-01-02T07:37:37.1972828Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/d5971982-9a3d-40a5-9518-6a5b5744e1b2 -f /home/runner/work/_temp/cebb45c0-3804-49e0-994f-de0c9231cc9a
+2027-01-02T07:37:38.4586591Z Adding to the cache ...
+2027-01-02T07:37:40.3599078Z ##[group]Environment details
+2027-01-02T07:37:40.6165522Z node: v24.24.0
+2027-01-02T07:37:40.6166230Z npm: 11.21.3
+2027-01-02T07:37:40.6166716Z yarn: 1.22.22
+2027-01-02T07:37:40.6168323Z ##[endgroup]
+2027-01-02T07:37:40.6404306Z ##[group]Run set -euo pipefail
+2027-01-02T07:37:40.6404745Z [36;1mset -euo pipefail[0m
+2027-01-02T07:37:40.6405026Z [36;1mcd src[0m
+2027-01-02T07:37:40.6405316Z [36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+2027-01-02T07:37:40.6405682Z [36;1mcorepack enable[0m
+2027-01-02T07:37:40.6405978Z [36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+2027-01-02T07:37:40.6406301Z [36;1mnode -v[0m
+2027-01-02T07:37:40.6406513Z [36;1mpnpm -v[0m
+2027-01-02T07:37:40.6407129Z [36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+2027-01-02T07:37:40.6459837Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:37:40.6460267Z ##[endgroup]
+2027-01-02T07:37:40.7823493Z Preparing pnpm@12.15.0 for immediate activation...
+2027-01-02T07:37:41.2578175Z v24.24.0
+2027-01-02T07:37:41.3217727Z Downloading the pnpm 12.15.0 binary for linux-x64...
+2027-01-02T07:37:42.0347525Z 12.15.0
+2027-01-02T07:37:42.1488577Z Scope: all 215 workspace projects
+2027-01-02T07:37:42.1902489Z . pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+2027-01-02T07:37:42.2219088Z . pnpm:devPreinstall: Done
+2027-01-02T07:37:42.2230304Z . preinstall$ node scripts/preinstall-package-manager-warning.mjs
+2027-01-02T07:37:42.2617052Z . preinstall: Done
+2027-01-02T07:37:42.3291955Z ? Verifying lockfile against supply-chain policies (1685 entries)...
+2027-01-02T07:37:42.6831440Z Packages are copied from the content-addressable store to the virtual store.
+2027-01-02T07:37:42.6832754Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2027-01-02T07:37:42.6833707Z   Virtual store is at:             node_modules/.pnpm
+2027-01-02T07:37:42.7492082Z Downloading @oxlint/binding-linux-x64-gnu@1.89.0: 0.00 B/6.38 MB
+2027-01-02T07:37:42.9197277Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 0.00 B/37.29 MB
+2027-01-02T07:37:43.0360772Z Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+2027-01-02T07:37:43.2938960Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/13.83 MB
+2027-01-02T07:37:43.3155957Z Downloading @trycua/cua-driver-linux-x64-gnu@0.37.0: 0.00 B/16.15 MB
+2027-01-02T07:37:43.7630456Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 0.00 B/132.75 MB
+2027-01-02T07:37:43.9251015Z Downloading @typescript/typescript-linux-x64@7.1.0-dev.20261028.1: 0.00 B/10.21 MB
+2027-01-02T07:37:44.9854607Z Progress: resolved 1418, reused 0, downloaded 352, added 350
+2027-01-02T07:37:45.9189847Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 0.00 B/99.91 MB
+2027-01-02T07:37:46.9224483Z Progress: resolved 1418, reused 0, downloaded 480, added 478
+2027-01-02T07:37:47.6190286Z Downloading @openai/codex@0.180.0-linux-x64: 0.00 B/163.48 MB
+2027-01-02T07:37:48.1724831Z ✓ Lockfile passes supply-chain policies (1685 entries in 5.8s)
+2027-01-02T07:37:48.1775423Z Lockfile is up to date, resolution step is skipped
+2027-01-02T07:37:48.2150632Z Downloading jscpd-linux-x64-gnu@5.4.3: 0.00 B/10.38 MB
+2027-01-02T07:37:48.2191891Z Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+2027-01-02T07:37:48.2531318Z Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+2027-01-02T07:37:48.4050511Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+2027-01-02T07:37:48.4103538Z Downloading @oxlint-tsgolint/linux-x64@7.0.2005: 0.00 B/7.83 MB
+2027-01-02T07:37:48.5280522Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 0.00 B/77.99 MB
+2027-01-02T07:37:49.5240818Z Progress: resolved 1418, reused 0, downloaded 704, added 675
+2027-01-02T07:37:50.5392743Z Progress: resolved 1418, reused 0, downloaded 852, added 832
+2027-01-02T07:37:51.5372742Z Progress: resolved 1418, reused 0, downloaded 960, added 957
+2027-01-02T07:37:52.5389085Z Progress: resolved 1418, reused 0, downloaded 1089, added 1088
+2027-01-02T07:37:53.6234823Z Progress: resolved 1418, reused 0, downloaded 1152, added 1150
+2027-01-02T07:37:54.6380783Z Progress: resolved 1418, reused 0, downloaded 1228, added 1216
+2027-01-02T07:37:55.6289710Z Progress: resolved 1418, reused 0, downloaded 1335, added 1312
+2027-01-02T07:37:56.6869545Z Progress: resolved 1418, reused 0, downloaded 1401, added 1376
+2027-01-02T07:37:57.8260242Z Progress: resolved 1418, reused 0, downloaded 1405, added 1376
+2027-01-02T07:37:59.0610025Z Downloading @openai/codex@0.180.0-linux-x64: 97.22 MB/163.48 MB
+2027-01-02T07:38:00.0603039Z Downloading @openai/codex@0.180.0-linux-x64: 126.14 MB/163.48 MB
+2027-01-02T07:38:01.2019303Z Downloading onnxruntime-node@1.31.1: 102.05 MB/115.39 MB
+2027-01-02T07:38:02.3083046Z Progress: resolved 1418, reused 0, downloaded 1418, added 1414
+2027-01-02T07:38:02.6659923Z Packages: +1418
+2027-01-02T07:38:02.6660634Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T07:38:02.9762187Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418, done
+2027-01-02T07:38:02.9986916Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2027-01-02T07:38:03.2172479Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2027-01-02T07:38:03.2730237Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+2027-01-02T07:38:03.3041508Z .../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+2027-01-02T07:38:03.4630704Z .../node_modules/node-pty install: > Checking prebuilds...
+2027-01-02T07:38:03.4649870Z .../node_modules/node-pty install: Done
+2027-01-02T07:38:03.4650775Z .../node_modules/node-pty postinstall$ node scripts/post-install.js
+2027-01-02T07:38:03.4840581Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-x64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-x64-gnu.node
+2027-01-02T07:38:03.5313560Z .../node_modules/node-pty postinstall: > Cleaning release folder...
+2027-01-02T07:38:03.5316197Z .../node_modules/node-pty postinstall: > Moving conpty.dll...
+2027-01-02T07:38:03.5317519Z .../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+2027-01-02T07:38:03.5349069Z .../node_modules/node-pty postinstall: Done
+2027-01-02T07:38:03.7650764Z .../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+2027-01-02T07:38:03.7824149Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+2027-01-02T07:38:03.7850361Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+2027-01-02T07:38:03.8411610Z .../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/node_modules/.pnpm/@tloncorp+tlon-skill-linux-x64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-x64/tlon
+2027-01-02T07:38:03.8441074Z .../node_modules/@tloncorp/tlon-skill postinstall: Done
+2027-01-02T07:38:04.0150424Z .../node_modules/baileys preinstall$ node ./engine-requirements.js
+2027-01-02T07:38:04.0786607Z .../node_modules/baileys preinstall: Done
+2027-01-02T07:38:05.4040118Z Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+2027-01-02T07:38:05.4040760Z Run "pnpm approve" to review them.
+2027-01-02T07:38:05.4147136Z . postinstall$ node scripts/postinstall-bundled-plugins.mjs
+2027-01-02T07:38:05.4863141Z . postinstall: Done
+2027-01-02T07:38:05.4863841Z . prepare$ node scripts/prepare-git-hooks.mjs
+2027-01-02T07:38:08.8257219Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+2027-01-02T07:38:08.8269017Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+2027-01-02T07:38:08.8273713Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+2027-01-02T07:38:08.8276964Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+2027-01-02T07:38:08.8279842Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+2027-01-02T07:38:08.8282190Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+2027-01-02T07:38:08.8288303Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+2027-01-02T07:38:08.8290238Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+2027-01-02T07:38:08.8293926Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+2027-01-02T07:38:08.8296302Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+2027-01-02T07:38:08.8301190Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+2027-01-02T07:38:08.8303740Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+2027-01-02T07:38:08.8306288Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+2027-01-02T07:38:08.8310493Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+2027-01-02T07:38:08.8312481Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+2027-01-02T07:38:08.8314709Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+2027-01-02T07:38:08.8317447Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+2027-01-02T07:38:08.8319983Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+2027-01-02T07:38:08.8322855Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+2027-01-02T07:38:08.8325439Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+2027-01-02T07:38:08.8327662Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+2027-01-02T07:38:08.8330838Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+2027-01-02T07:38:08.8332933Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+2027-01-02T07:38:08.8335053Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+2027-01-02T07:38:08.8339571Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+2027-01-02T07:38:08.8349345Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+2027-01-02T07:38:08.8351523Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+2027-01-02T07:38:08.8353582Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+2027-01-02T07:38:08.8355653Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+2027-01-02T07:38:08.8361203Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+2027-01-02T07:38:08.8364231Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+2027-01-02T07:38:08.8367189Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+2027-01-02T07:38:08.8369484Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+2027-01-02T07:38:08.8371637Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+2027-01-02T07:38:08.8375012Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+2027-01-02T07:38:08.8377505Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+2027-01-02T07:38:08.8381486Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+2027-01-02T07:38:08.8384625Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+2027-01-02T07:38:08.8388302Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+2027-01-02T07:38:08.8391502Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+2027-01-02T07:38:08.8395470Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+2027-01-02T07:38:08.8398904Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+2027-01-02T07:38:08.8402639Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+2027-01-02T07:38:08.8406082Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+2027-01-02T07:38:08.8409064Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+2027-01-02T07:38:08.8411801Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+2027-01-02T07:38:08.8416057Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+2027-01-02T07:38:08.8420362Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+2027-01-02T07:38:08.8424173Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+2027-01-02T07:38:08.8427136Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+2027-01-02T07:38:08.8430203Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+2027-01-02T07:38:08.8433101Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+2027-01-02T07:38:09.8636578Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+2027-01-02T07:38:09.8642485Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+2027-01-02T07:38:09.9399390Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+2027-01-02T07:38:09.9401794Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+2027-01-02T07:38:09.9866482Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+2027-01-02T07:38:09.9868589Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+2027-01-02T07:38:10.0315684Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+2027-01-02T07:38:10.0318377Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+2027-01-02T07:38:10.1451836Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+2027-01-02T07:38:10.1460085Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+2027-01-02T07:38:10.1636945Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+2027-01-02T07:38:10.1639797Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+2027-01-02T07:38:10.1928093Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+2027-01-02T07:38:10.1931366Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+2027-01-02T07:38:11.3712905Z . prepare: [native-protocol] swift: generated
+2027-01-02T07:38:11.3835737Z . prepare: [native-protocol] kotlin: generated
+2027-01-02T07:38:11.3988274Z . prepare: Done
+2027-01-02T07:38:11.4101485Z 
+2027-01-02T07:38:11.4101881Z dependencies:
+2027-01-02T07:38:11.4102452Z + @agentclientprotocol/sdk 2.1.0
+2027-01-02T07:38:11.4102961Z + @anthropic-ai/sdk 0.137.0
+2027-01-02T07:38:11.4103396Z + @babel/generator 8.1.3
+2027-01-02T07:38:11.4103835Z + @babel/parser 8.1.3
+2027-01-02T07:38:11.4104232Z + @babel/traverse 8.1.3
+2027-01-02T07:38:11.4104592Z + @clack/core 1.6.0
+2027-01-02T07:38:11.4104951Z + @clack/prompts 1.9.0
+2027-01-02T07:38:11.4105389Z + @earendil-works/pi-tui 1.4.0
+2027-01-02T07:38:11.4105849Z + @google/genai 3.9.0
+2027-01-02T07:38:11.4106309Z + @grammyjs/transformer-throttler 1.2.1
+2027-01-02T07:38:11.4106782Z + @homebridge/ciao 1.4.0
+2027-01-02T07:38:11.4107245Z + @lydell/node-pty 1.2.0-beta.19
+2027-01-02T07:38:11.4107674Z + @modelcontextprotocol/client 2.6.0
+2027-01-02T07:38:11.4108138Z + @modelcontextprotocol/core 2.6.0
+2027-01-02T07:38:11.4108679Z + @modelcontextprotocol/node 2.1.2
+2027-01-02T07:38:11.4109381Z + @modelcontextprotocol/sdk 1.32.2
+2027-01-02T07:38:11.4109896Z + @modelcontextprotocol/server 2.6.0
+2027-01-02T07:38:11.4110395Z + @mozilla/readability 0.6.0
+2027-01-02T07:38:11.4110858Z + @openclaw/ai <- packages/ai
+2027-01-02T07:38:11.4111291Z + @openclaw/fs-safe 0.29.1
+2027-01-02T07:38:11.4111716Z + @openclaw/proc-safe 0.7.0
+2027-01-02T07:38:11.4112147Z + @openclaw/proxyline 0.4.3
+2027-01-02T07:38:11.4112571Z + @opentelemetry/api 1.9.1
+2027-01-02T07:38:11.4113099Z + @opentelemetry/semantic-conventions 1.44.0
+2027-01-02T07:38:11.4113605Z + @resvg/resvg-js 2.6.2
+2027-01-02T07:38:11.4114055Z + @silvia-odwyer/photon-node 0.3.4
+2027-01-02T07:38:11.4114511Z + @trycua/cua-driver 0.37.0
+2027-01-02T07:38:11.4115248Z + @types/pg 8.23.1
+2027-01-02T07:38:11.4115602Z + acorn 8.19.2
+2027-01-02T07:38:11.4119593Z + agentprofiles 0.2.0
+2027-01-02T07:38:11.4119945Z + chalk 6.0.1
+2027-01-02T07:38:11.4120325Z + chrome-devtools-mcp 1.12.0
+2027-01-02T07:38:11.4120716Z + clawpdf 0.3.4
+2027-01-02T07:38:11.4121062Z + commander 15.1.0
+2027-01-02T07:38:11.4121391Z + croner 10.0.1
+2027-01-02T07:38:11.4121712Z + diff 9.0.0
+2027-01-02T07:38:11.4122032Z + dotenv 18.0.10
+2027-01-02T07:38:11.4122488Z + esbuild 0.28.2
+2027-01-02T07:38:11.4122838Z + execa 10.2.1
+2027-01-02T07:38:11.4123233Z + express 5.3.0
+2027-01-02T07:38:11.4123623Z + fast-uri 4.2.4
+2027-01-02T07:38:11.4124041Z + file-type 22.3.0
+2027-01-02T07:38:11.4124441Z + grammy 1.48.0
+2027-01-02T07:38:11.4124876Z + hosted-git-info 10.1.1
+2027-01-02T07:38:11.4125331Z + htmlparser2 12.0.0
+2027-01-02T07:38:11.4125765Z + iconv-lite 0.7.3
+2027-01-02T07:38:11.4126161Z + ignore 7.0.17
+2027-01-02T07:38:11.4126593Z + import-meta-resolve 4.2.0
+2027-01-02T07:38:11.4127038Z + jiti 2.7.0
+2027-01-02T07:38:11.4127397Z + json5 2.2.3
+2027-01-02T07:38:11.4127786Z + jszip 3.10.2
+2027-01-02T07:38:11.4128152Z + kysely 0.29.9
+2027-01-02T07:38:11.4128935Z + linkedom 0.18.15
+2027-01-02T07:38:11.4129703Z + markdown-it-emoji 3.1.0
+2027-01-02T07:38:11.4130290Z + minimatch 10.2.6
+2027-01-02T07:38:11.4130707Z + music-metadata 12.8.5
+2027-01-02T07:38:11.4131116Z + node-edge-tts 1.2.12
+2027-01-02T07:38:11.4131484Z + npm 12.2.1
+2027-01-02T07:38:11.4132344Z + openai 7.68.0
+2027-01-02T07:38:11.4132692Z + p-limit 7.3.3
+2027-01-02T07:38:11.4133022Z + p-map 7.1.1
+2027-01-02T07:38:11.4133375Z + parse5 8.1.1
+2027-01-02T07:38:11.4133870Z + partial-json 0.1.7
+2027-01-02T07:38:11.4134234Z + pg 8.23.1
+2027-01-02T07:38:11.4134589Z + playwright-core 1.66.0
+2027-01-02T07:38:11.4134989Z + proxy-from-env 2.1.0
+2027-01-02T07:38:11.4135371Z + rastermill 0.4.2
+2027-01-02T07:38:11.4135695Z + semver 7.8.6
+2027-01-02T07:38:11.4136012Z + tslog 5.5.0
+2027-01-02T07:38:11.4136320Z + typebox 1.4.5
+2027-01-02T07:38:11.4136636Z + undici 8.14.1
+2027-01-02T07:38:11.4136960Z + web-push 3.6.7
+2027-01-02T07:38:11.4137282Z + web-tree-sitter 0.27.2
+2027-01-02T07:38:11.4137513Z + ws 8.23.4
+2027-01-02T07:38:11.4137705Z + yaml 2.9.1
+2027-01-02T07:38:11.4137895Z + zod 4.6.7
+2027-01-02T07:38:11.4138459Z + zod-to-json-schema 3.25.2
+2027-01-02T07:38:11.4138952Z 
+2027-01-02T07:38:11.4139181Z optionalDependencies:
+2027-01-02T07:38:11.4139759Z + @openclaw/beam-clean-linux-x64 0.3.2
+2027-01-02T07:38:11.4140331Z + sqlite-vec 0.1.9
+2027-01-02T07:38:11.4140573Z 
+2027-01-02T07:38:11.4140733Z devDependencies:
+2027-01-02T07:38:11.4140976Z + @babel/types 8.1.3
+2027-01-02T07:38:11.4141235Z + @copilotkit/aimock 1.48.1
+2027-01-02T07:38:11.4141499Z + @mdx-js/mdx 3.1.1
+2027-01-02T07:38:11.4141742Z + @mistralai/mistralai 3.5.0
+2027-01-02T07:38:11.4142010Z + @openclaw/crabline 0.2.4
+2027-01-02T07:38:11.4142410Z + @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
+2027-01-02T07:38:11.4142934Z + @openclaw/session-url-contract <- packages/session-url-contract
+2027-01-02T07:38:11.4143359Z + @opentelemetry/sdk-node 0.223.2
+2027-01-02T07:38:11.4143685Z + @pnpm/parse-overrides 1001.0.4
+2027-01-02T07:38:11.4143958Z + @shikijs/core 4.6.0
+2027-01-02T07:38:11.4144233Z + @shikijs/engine-javascript 4.6.0
+2027-01-02T07:38:11.4144547Z + @shikijs/engine-oniguruma 4.6.0
+2027-01-02T07:38:11.4144831Z + @sindresorhus/slugify 3.0.1
+2027-01-02T07:38:11.4145096Z + @types/express 5.0.6
+2027-01-02T07:38:11.4145372Z + @types/hosted-git-info 3.0.5
+2027-01-02T07:38:11.4145649Z + @types/jsdom 30.0.0
+2027-01-02T07:38:11.4145893Z + @types/markdown-it 14.2.0
+2027-01-02T07:38:11.4146151Z + @types/mdast 4.0.4
+2027-01-02T07:38:11.4146384Z + @types/node 26.6.11
+2027-01-02T07:38:11.4146617Z + @types/semver 7.8.0
+2027-01-02T07:38:11.4146850Z + @types/web-push 3.6.4
+2027-01-02T07:38:11.4147093Z + @types/ws 8.18.2
+2027-01-02T07:38:11.4147360Z + @vitest/browser-playwright 5.1.2
+2027-01-02T07:38:11.4147655Z + @vitest/coverage-v8 5.1.2
+2027-01-02T07:38:11.4147908Z + @zip.js/zip.js 2.28.0
+2027-01-02T07:38:11.4148157Z + acpx 0.28.0
+2027-01-02T07:38:11.4148385Z + ajv 8.20.0
+2027-01-02T07:38:11.4148600Z + apache-arrow 21.2.0
+2027-01-02T07:38:11.4149190Z + baileys 7.0.1
+2027-01-02T07:38:11.4149414Z + entities 9.0.0
+2027-01-02T07:38:11.4149644Z + fast-check 5.0.1
+2027-01-02T07:38:11.4149883Z + highlight.js 11.12.0
+2027-01-02T07:38:11.4150129Z + ipaddr.js 2.5.0
+2027-01-02T07:38:11.4150337Z + jscpd 5.4.3
+2027-01-02T07:38:11.4150532Z + jsdom 30.1.3
+2027-01-02T07:38:11.4150766Z + libdeflate 0.1.0
+2027-01-02T07:38:11.4150986Z + markdown-it 15.0.3
+2027-01-02T07:38:11.4151228Z + markdown-it-anchor 10.1.0
+2027-01-02T07:38:11.4151464Z + marked 18.3.0
+2027-01-02T07:38:11.4151663Z + minipass 7.1.3
+2027-01-02T07:38:11.4151882Z + nostr-tools 2.26.1
+2027-01-02T07:38:11.4152096Z + oxfmt 0.74.0
+2027-01-02T07:38:11.4152291Z + oxlint 1.89.0
+2027-01-02T07:38:11.4152517Z + oxlint-tsgolint 7.0.2005
+2027-01-02T07:38:11.4152751Z + pako 3.0.3
+2027-01-02T07:38:11.4152962Z + playwright 1.66.0
+2027-01-02T07:38:11.4153172Z + postcss 8.5.33
+2027-01-02T07:38:11.4153431Z + postcss-selector-parser 7.2.1
+2027-01-02T07:38:11.4153688Z + qrcode 1.5.4
+2027-01-02T07:38:11.4153879Z + shiki 4.6.0
+2027-01-02T07:38:11.4154090Z + signal-utils 0.21.1
+2027-01-02T07:38:11.4154305Z + sigstore 5.0.1
+2027-01-02T07:38:11.4154520Z + string-width 8.3.0
+2027-01-02T07:38:11.4154743Z + stylelint 18.2.0
+2027-01-02T07:38:11.4155022Z + stylelint-config-recommended 19.1.0
+2027-01-02T07:38:11.4155669Z + tar 8.1.12
+2027-01-02T07:38:11.4156316Z + tinyglobby 0.2.17
+2027-01-02T07:38:11.4156773Z + tree-sitter-bash 0.25.1
+2027-01-02T07:38:11.4157226Z + tsdown 0.23.4
+2027-01-02T07:38:11.4157568Z + tsrs 0.18.0-ts7.1.0-dev.20260929
+2027-01-02T07:38:11.4157828Z + tsx 4.23.15
+2027-01-02T07:38:11.4158089Z + typescript 7.1.0-dev.20261028.1
+2027-01-02T07:38:11.4158339Z + unrun 0.3.1
+2027-01-02T07:38:11.4158536Z + vite 8.3.7
+2027-01-02T07:38:11.4159196Z + vitest 5.1.2
+2027-01-02T07:38:11.4159387Z 
+2027-01-02T07:38:11.4537549Z Done in 29.3s using pnpm v12.15.0
+2027-01-02T07:38:11.5336766Z ##[group]Run mkdir -p /tmp/proof-driver
+2027-01-02T07:38:11.5337721Z [36;1mmkdir -p /tmp/proof-driver[0m
+2027-01-02T07:38:11.5338081Z [36;1mcat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'[0m
+2027-01-02T07:38:11.5338497Z [36;1mimport { spawnSync } from "node:child_process";[0m
+2027-01-02T07:38:11.5339127Z [36;1mimport fs from "node:fs";[0m
+2027-01-02T07:38:11.5339411Z [36;1mimport path from "node:path";[0m
+2027-01-02T07:38:11.5339673Z [36;1m[0m
+2027-01-02T07:38:11.5339892Z [36;1mprocess.umask(0o022);[0m
+2027-01-02T07:38:11.5340132Z [36;1m[0m
+2027-01-02T07:38:11.5340421Z [36;1mconst [label, treeDir, nodeBin] = process.argv.slice(2);[0m
+2027-01-02T07:38:11.5341029Z [36;1mconst buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));[0m
+2027-01-02T07:38:11.5341613Z [36;1mconst entry = path.join(treeDir, "dist", "entry.js");[0m
+2027-01-02T07:38:11.5341954Z [36;1mconsole.log([0m
+2027-01-02T07:38:11.5342613Z [36;1m  `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`,[0m
+2027-01-02T07:38:11.5343268Z [36;1m);[0m
+2027-01-02T07:38:11.5343453Z [36;1m[0m
+2027-01-02T07:38:11.5343774Z [36;1mconst TITLES = ["Usage cost cache", "Skill uploads", "Control UI assets"];[0m
+2027-01-02T07:38:11.5344168Z [36;1m[0m
+2027-01-02T07:38:11.5344362Z [36;1mfunction shq(value) {[0m
+2027-01-02T07:38:11.5344675Z [36;1m  return `'${String(value).replaceAll("'", "'\\''")}'`;[0m
+2027-01-02T07:38:11.5345009Z [36;1m}[0m
+2027-01-02T07:38:11.5345191Z [36;1m[0m
+2027-01-02T07:38:11.5345388Z [36;1mfunction stripAnsi(s) {[0m
+2027-01-02T07:38:11.5345638Z [36;1m  return s[0m
+2027-01-02T07:38:11.5345906Z [36;1m    .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")[0m
+2027-01-02T07:38:11.5346263Z [36;1m    .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")[0m
+2027-01-02T07:38:11.5346592Z [36;1m    .replace(/\x1b[()][A-Za-z0-9]/g, "")[0m
+2027-01-02T07:38:11.5346900Z [36;1m    .replace(/\r/g, "");[0m
+2027-01-02T07:38:11.5347143Z [36;1m}[0m
+2027-01-02T07:38:11.5347325Z [36;1m[0m
+2027-01-02T07:38:11.5347535Z [36;1mfunction makeHome(tag) {[0m
+2027-01-02T07:38:11.5347818Z [36;1m  const root = fs.realpathSync.native([0m
+2027-01-02T07:38:11.5348228Z [36;1m    fs.mkdtempSync(path.join("/tmp", `oc-237280-${label}-${tag}-`)),[0m
+2027-01-02T07:38:11.5348601Z [36;1m  );[0m
+2027-01-02T07:38:11.5349063Z [36;1m  fs.chmodSync(root, 0o755);[0m
+2027-01-02T07:38:11.5349429Z [36;1m  const home = path.join(root, "home");[0m
+2027-01-02T07:38:11.5349747Z [36;1m  fs.mkdirSync(home, { mode: 0o700 });[0m
+2027-01-02T07:38:11.5350031Z [36;1m  return { root, home };[0m
+2027-01-02T07:38:11.5350268Z [36;1m}[0m
+2027-01-02T07:38:11.5350454Z [36;1m[0m
+2027-01-02T07:38:11.5350690Z [36;1mfunction seedProfile(stateDir, workspace) {[0m
+2027-01-02T07:38:11.5351083Z [36;1m  fs.mkdirSync(stateDir, { mode: 0o700, recursive: true });[0m
+2027-01-02T07:38:11.5351586Z [36;1m  fs.mkdirSync(workspace, { mode: 0o700, recursive: true });[0m
+2027-01-02T07:38:11.5352044Z [36;1m  fs.mkdirSync(path.join(stateDir, "tmp", "skill-uploads"), {[0m
+2027-01-02T07:38:11.5352414Z [36;1m    recursive: true,[0m
+2027-01-02T07:38:11.5352651Z [36;1m    mode: 0o700,[0m
+2027-01-02T07:38:11.5352869Z [36;1m  });[0m
+2027-01-02T07:38:11.5353073Z [36;1m  fs.writeFileSync([0m
+2027-01-02T07:38:11.5353417Z [36;1m    path.join(stateDir, "tmp", "skill-uploads", "demo-upload.bin"),[0m
+2027-01-02T07:38:11.5354071Z [36;1m    "demo skill upload staging\n",[0m
+2027-01-02T07:38:11.5354338Z [36;1m  );[0m
+2027-01-02T07:38:11.5354648Z [36;1m  const sessions = path.join(stateDir, "agents", "main", "sessions");[0m
+2027-01-02T07:38:11.5355110Z [36;1m  fs.mkdirSync(sessions, { recursive: true, mode: 0o700 });[0m
+2027-01-02T07:38:11.5355585Z [36;1m  fs.writeFileSync(path.join(sessions, ".usage-cost-cache.json"), "{}\n");[0m
+2027-01-02T07:38:11.5356247Z [36;1m  const uiCache = path.join(stateDir, "cache", "control-ui-assets");[0m
+2027-01-02T07:38:11.5356700Z [36;1m  fs.mkdirSync(uiCache, { recursive: true, mode: 0o700 });[0m
+2027-01-02T07:38:11.5357202Z [36;1m  fs.writeFileSync(path.join(uiCache, "demo-asset.txt"), "demo control ui asset\n");[0m
+2027-01-02T07:38:11.5357644Z [36;1m  fs.writeFileSync([0m
+2027-01-02T07:38:11.5357918Z [36;1m    path.join(stateDir, "openclaw.json"),[0m
+2027-01-02T07:38:11.5358222Z [36;1m    JSON.stringify([0m
+2027-01-02T07:38:11.5358456Z [36;1m      {[0m
+2027-01-02T07:38:11.5358678Z [36;1m        gateway: { mode: "local" },[0m
+2027-01-02T07:38:11.5359159Z [36;1m        agents: {[0m
+2027-01-02T07:38:11.5359404Z [36;1m          ownership: "explicit",[0m
+2027-01-02T07:38:11.5359735Z [36;1m          defaults: { systemAgent: { agentId: "main" } },[0m
+2027-01-02T07:38:11.5360086Z [36;1m          entries: { main: { workspace } },[0m
+2027-01-02T07:38:11.5360364Z [36;1m        },[0m
+2027-01-02T07:38:11.5360564Z [36;1m      },[0m
+2027-01-02T07:38:11.5360760Z [36;1m      null,[0m
+2027-01-02T07:38:11.5360962Z [36;1m      2,[0m
+2027-01-02T07:38:11.5361156Z [36;1m    ) + "\n",[0m
+2027-01-02T07:38:11.5361361Z [36;1m  );[0m
+2027-01-02T07:38:11.5361544Z [36;1m}[0m
+2027-01-02T07:38:11.5361723Z [36;1m[0m
+2027-01-02T07:38:11.5361924Z [36;1mfunction artifacts(stateDir) {[0m
+2027-01-02T07:38:11.5362189Z [36;1m  return {[0m
+2027-01-02T07:38:11.5362542Z [36;1m    skillUploads: fs.existsSync(path.join(stateDir, "tmp", "skill-uploads")),[0m
+2027-01-02T07:38:11.5362989Z [36;1m    usageCostSidecar: fs.existsSync([0m
+2027-01-02T07:38:11.5363414Z [36;1m      path.join(stateDir, "agents", "main", "sessions", ".usage-cost-cache.json"),[0m
+2027-01-02T07:38:11.5363826Z [36;1m    ),[0m
+2027-01-02T07:38:11.5364194Z [36;1m    controlUiAssets: fs.existsSync(path.join(stateDir, "cache", "control-ui-assets")),[0m
+2027-01-02T07:38:11.5364629Z [36;1m  };[0m
+2027-01-02T07:38:11.5364814Z [36;1m}[0m
+2027-01-02T07:38:11.5364997Z [36;1m[0m
+2027-01-02T07:38:11.5365319Z [36;1mfunction runPty(home, args, extraEnv = {}, columns = 85, pathPrefix = "") {[0m
+2027-01-02T07:38:11.5365718Z [36;1m  const env = {[0m
+2027-01-02T07:38:11.5365940Z [36;1m    PATH:[0m
+2027-01-02T07:38:11.5366151Z [36;1m      pathPrefix +[0m
+2027-01-02T07:38:11.5366402Z [36;1m      path.dirname(nodeBin) +[0m
+2027-01-02T07:38:11.5366768Z [36;1m      ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",[0m
+2027-01-02T07:38:11.5367130Z [36;1m    HOME: home,[0m
+2027-01-02T07:38:11.5367362Z [36;1m    LANG: "C.UTF-8",[0m
+2027-01-02T07:38:11.5367607Z [36;1m    TERM: "xterm-256color",[0m
+2027-01-02T07:38:11.5367860Z [36;1m    ...extraEnv,[0m
+2027-01-02T07:38:11.5368077Z [36;1m  };[0m
+2027-01-02T07:38:11.5368301Z [36;1m  const envPairs = Object.entries(env)[0m
+2027-01-02T07:38:11.5368624Z [36;1m    .filter(([, value]) => value !== undefined)[0m
+2027-01-02T07:38:11.5369165Z [36;1m    .map(([key, value]) => `${key}=${shq(value)}`);[0m
+2027-01-02T07:38:11.5369570Z [36;1m  const nodeArgs = [nodeBin, entry, ...args].map(shq).join(" ");[0m
+2027-01-02T07:38:11.5370093Z [36;1m  const inner = `stty cols ${columns} rows 40; env -i ${envPairs.join(" ")} ${nodeArgs}`;[0m
+2027-01-02T07:38:11.5370615Z [36;1m  const r = spawnSync("script", ["-qec", inner, "/dev/null"], {[0m
+2027-01-02T07:38:11.5370974Z [36;1m    encoding: "utf8",[0m
+2027-01-02T07:38:11.5371215Z [36;1m    timeout: 240000,[0m
+2027-01-02T07:38:11.5371507Z [36;1m    env: { PATH: process.env.PATH, LANG: "C.UTF-8" },[0m
+2027-01-02T07:38:11.5371976Z [36;1m    input: "",[0m
+2027-01-02T07:38:11.5372212Z [36;1m    maxBuffer: 32 * 1024 * 1024,[0m
+2027-01-02T07:38:11.5372467Z [36;1m  });[0m
+2027-01-02T07:38:11.5372668Z [36;1m  return {[0m
+2027-01-02T07:38:11.5372881Z [36;1m    status: r.status,[0m
+2027-01-02T07:38:11.5373121Z [36;1m    signal: r.signal,[0m
+2027-01-02T07:38:11.5373383Z [36;1m    text: stripAnsi(r.stdout ?? ""),[0m
+2027-01-02T07:38:11.5373829Z [36;1m    args: `node dist/entry.js ${args.join(" ")}`,[0m
+2027-01-02T07:38:11.5374128Z [36;1m  };[0m
+2027-01-02T07:38:11.5374311Z [36;1m}[0m
+2027-01-02T07:38:11.5374489Z [36;1m[0m
+2027-01-02T07:38:11.5374715Z [36;1mfunction findTitleIndex(lines, title) {[0m
+2027-01-02T07:38:11.5375162Z [36;1m  return lines.findIndex((line) => line.includes(title) && /[─╮]/.test(line));[0m
+2027-01-02T07:38:11.5375562Z [36;1m}[0m
+2027-01-02T07:38:11.5375740Z [36;1m[0m
+2027-01-02T07:38:11.5375933Z [36;1mfunction printNotes(text) {[0m
+2027-01-02T07:38:11.5376219Z [36;1m  const lines = text.split("\n");[0m
+2027-01-02T07:38:11.5376506Z [36;1m  for (const title of TITLES) {[0m
+2027-01-02T07:38:11.5376814Z [36;1m    const idx = findTitleIndex(lines, title);[0m
+2027-01-02T07:38:11.5377114Z [36;1m    if (idx === -1) {[0m
+2027-01-02T07:38:11.5377394Z [36;1m      console.log(`[${title} note not found]`);[0m
+2027-01-02T07:38:11.5377692Z [36;1m      continue;[0m
+2027-01-02T07:38:11.5377907Z [36;1m    }[0m
+2027-01-02T07:38:11.5378178Z [36;1m    console.log(`[${title} note verbatim, 85 columns]`);[0m
+2027-01-02T07:38:11.5378595Z [36;1m    for (let i = idx; i < Math.min(lines.length, idx + 16); i++) {[0m
+2027-01-02T07:38:11.5379231Z [36;1m      console.log(lines[i]);[0m
+2027-01-02T07:38:11.5379585Z [36;1m      const plain = lines[i].replace(/[\u2500-\u257f]/g, "").trim();[0m
+2027-01-02T07:38:11.5379990Z [36;1m      if (i > idx && plain.startsWith("openclaw ")) {[0m
+2027-01-02T07:38:11.5380299Z [36;1m        break;[0m
+2027-01-02T07:38:11.5380519Z [36;1m      }[0m
+2027-01-02T07:38:11.5380710Z [36;1m    }[0m
+2027-01-02T07:38:11.5380902Z [36;1m  }[0m
+2027-01-02T07:38:11.5381086Z [36;1m}[0m
+2027-01-02T07:38:11.5381263Z [36;1m[0m
+2027-01-02T07:38:11.5381462Z [36;1mfunction normalizeText(s) {[0m
+2027-01-02T07:38:11.5381718Z [36;1m  return s[0m
+2027-01-02T07:38:11.5381941Z [36;1m    .replace(/[│┌┐└┘├┤─╮╯╭╰]/g, " ")[0m
+2027-01-02T07:38:11.5382214Z [36;1m    .replace(/\s+/g, " ")[0m
+2027-01-02T07:38:11.5382455Z [36;1m    .trim();[0m
+2027-01-02T07:38:11.5382663Z [36;1m}[0m
+2027-01-02T07:38:11.5382843Z [36;1m[0m
+2027-01-02T07:38:11.5383096Z [36;1mfunction commandBlockAfterTitle(lines, title) {[0m
+2027-01-02T07:38:11.5383452Z [36;1m  const idx = findTitleIndex(lines, title);[0m
+2027-01-02T07:38:11.5383747Z [36;1m  if (idx === -1) {[0m
+2027-01-02T07:38:11.5383981Z [36;1m    return null;[0m
+2027-01-02T07:38:11.5384200Z [36;1m  }[0m
+2027-01-02T07:38:11.5384483Z [36;1m  for (let i = idx + 1; i < Math.min(lines.length, idx + 20); i++) {[0m
+2027-01-02T07:38:11.5384850Z [36;1m    const raw = lines[i];[0m
+2027-01-02T07:38:11.5385110Z [36;1m    if (raw.includes("│")) {[0m
+2027-01-02T07:38:11.5385362Z [36;1m      continue;[0m
+2027-01-02T07:38:11.5385574Z [36;1m    }[0m
+2027-01-02T07:38:11.5385858Z [36;1m    const trimmed = raw.replace(/[\u2500-\u257f]/g, "").trim();[0m
+2027-01-02T07:38:11.5386243Z [36;1m    if (trimmed.startsWith("openclaw ")) {[0m
+2027-01-02T07:38:11.5386574Z [36;1m      return { index: i, command: trimmed };[0m
+2027-01-02T07:38:11.5386859Z [36;1m    }[0m
+2027-01-02T07:38:11.5387042Z [36;1m  }[0m
+2027-01-02T07:38:11.5387232Z [36;1m  return null;[0m
+2027-01-02T07:38:11.5387440Z [36;1m}[0m
+2027-01-02T07:38:11.5387615Z [36;1m[0m
+2027-01-02T07:38:11.5387853Z [36;1mfunction inlineBacktickCommand(lines, title) {[0m
+2027-01-02T07:38:11.5388206Z [36;1m  const idx = findTitleIndex(lines, title);[0m
+2027-01-02T07:38:11.5388495Z [36;1m  if (idx === -1) {[0m
+2027-01-02T07:38:11.5388934Z [36;1m    return null;[0m
+2027-01-02T07:38:11.5389317Z [36;1m  }[0m
+2027-01-02T07:38:11.5389652Z [36;1m  const chunk = lines.slice(idx, Math.min(lines.length, idx + 14)).join("\n");[0m
+2027-01-02T07:38:11.5390113Z [36;1m  const match = chunk.match(/`(openclaw [^`]+)`/);[0m
+2027-01-02T07:38:11.5390448Z [36;1m  return match ? match[1] : null;[0m
+2027-01-02T07:38:11.5390712Z [36;1m}[0m
+2027-01-02T07:38:11.5390890Z [36;1m[0m
+2027-01-02T07:38:11.5391145Z [36;1mfunction extractPreviewCommand(text, expected) {[0m
+2027-01-02T07:38:11.5391600Z [36;1m  const lines = text.split("\n");[0m
+2027-01-02T07:38:11.5391881Z [36;1m  const found = {};[0m
+2027-01-02T07:38:11.5392130Z [36;1m  for (const title of TITLES) {[0m
+2027-01-02T07:38:11.5392467Z [36;1m    const block = commandBlockAfterTitle(lines, title);[0m
+2027-01-02T07:38:11.5392805Z [36;1m    if (block) {[0m
+2027-01-02T07:38:11.5393050Z [36;1m      found[title] = block.command;[0m
+2027-01-02T07:38:11.5393321Z [36;1m    } else {[0m
+2027-01-02T07:38:11.5393619Z [36;1m      const inline = inlineBacktickCommand(lines, title);[0m
+2027-01-02T07:38:11.5393997Z [36;1m      found[title] = inline ?? null;[0m
+2027-01-02T07:38:11.5394268Z [36;1m    }[0m
+2027-01-02T07:38:11.5394458Z [36;1m  }[0m
+2027-01-02T07:38:11.5394651Z [36;1m  return found;[0m
+2027-01-02T07:38:11.5394867Z [36;1m}[0m
+2027-01-02T07:38:11.5395042Z [36;1m[0m
+2027-01-02T07:38:11.5395243Z [36;1mfunction envLabel(envExtra) {[0m
+2027-01-02T07:38:11.5395560Z [36;1m  const keys = Object.keys(envExtra).filter([0m
+2027-01-02T07:38:11.5396060Z [36;1m    (key) => envExtra[key] !== undefined && key !== "PATH" && key !== "HOME" && key !== "LANG" && key !== "TERM",[0m
+2027-01-02T07:38:11.5396517Z [36;1m  );[0m
+2027-01-02T07:38:11.5396885Z [36;1m  return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";[0m
+2027-01-02T07:38:11.5397301Z [36;1m}[0m
+2027-01-02T07:38:11.5397483Z [36;1m[0m
+2027-01-02T07:38:11.5397687Z [36;1mfunction hintToArgs(hint) {[0m
+2027-01-02T07:38:11.5398026Z [36;1m  return hint.replace(/^openclaw\s+/, "").split(/\s+/);[0m
+2027-01-02T07:38:11.5398348Z [36;1m}[0m
+2027-01-02T07:38:11.5398525Z [36;1m[0m
+2027-01-02T07:38:11.5399015Z [36;1mfunction assertHeadCommandsSingleLine(scenario, text, expected) {[0m
+2027-01-02T07:38:11.5399428Z [36;1m  const lines = text.split("\n");[0m
+2027-01-02T07:38:11.5399715Z [36;1m  for (const title of TITLES) {[0m
+2027-01-02T07:38:11.5400050Z [36;1m    const block = commandBlockAfterTitle(lines, title);[0m
+2027-01-02T07:38:11.5400382Z [36;1m    if (!block) {[0m
+2027-01-02T07:38:11.5400879Z [36;1m      console.error(`FAIL: HEAD ${scenario} missing standalone command block for ${title}`);[0m
+2027-01-02T07:38:11.5401331Z [36;1m      process.exit(1);[0m
+2027-01-02T07:38:11.5401566Z [36;1m    }[0m
+2027-01-02T07:38:11.5401784Z [36;1m    if (block.command !== expected) {[0m
+2027-01-02T07:38:11.5402072Z [36;1m      console.error([0m
+2027-01-02T07:38:11.5402621Z [36;1m        `FAIL: HEAD ${scenario} ${title} command mismatch: got ${JSON.stringify(block.command)} expected ${JSON.stringify(expected)}`,[0m
+2027-01-02T07:38:11.5403195Z [36;1m      );[0m
+2027-01-02T07:38:11.5403408Z [36;1m      process.exit(1);[0m
+2027-01-02T07:38:11.5403645Z [36;1m    }[0m
+2027-01-02T07:38:11.5403886Z [36;1m    const next = lines[block.index + 1] ?? "";[0m
+2027-01-02T07:38:11.5404250Z [36;1m    if (/^\s+/.test(next) && next.trim().length > 0) {[0m
+2027-01-02T07:38:11.5404806Z [36;1m      console.error(`FAIL: HEAD ${scenario} ${title} command continued on next line: ${JSON.stringify(next)}`);[0m
+2027-01-02T07:38:11.5405315Z [36;1m      process.exit(1);[0m
+2027-01-02T07:38:11.5405553Z [36;1m    }[0m
+2027-01-02T07:38:11.5405749Z [36;1m  }[0m
+2027-01-02T07:38:11.5405959Z [36;1m  const splitFragments = [[0m
+2027-01-02T07:38:11.5406249Z [36;1m    "openclaw --profile\ndefault",[0m
+2027-01-02T07:38:11.5406569Z [36;1m    "openclaw --profile default doctor\n",[0m
+2027-01-02T07:38:11.5406885Z [36;1m    "openclaw --container\ndemo",[0m
+2027-01-02T07:38:11.5407297Z [36;1m  ];[0m
+2027-01-02T07:38:11.5407531Z [36;1m  for (const fragment of splitFragments) {[0m
+2027-01-02T07:38:11.5407845Z [36;1m    if (text.includes(fragment)) {[0m
+2027-01-02T07:38:11.5408486Z [36;1m      console.error(`FAIL: HEAD ${scenario} transcript contains wrapped fragment ${JSON.stringify(fragment)}`);[0m
+2027-01-02T07:38:11.5409372Z [36;1m      process.exit(1);[0m
+2027-01-02T07:38:11.5409625Z [36;1m    }[0m
+2027-01-02T07:38:11.5410051Z [36;1m  }[0m
+2027-01-02T07:38:11.5410251Z [36;1m}[0m
+2027-01-02T07:38:11.5410432Z [36;1m[0m
+2027-01-02T07:38:11.5410647Z [36;1mfunction runProfileScenario(cfg) {[0m
+2027-01-02T07:38:11.5410965Z [36;1m  const { root, home } = makeHome(cfg.id);[0m
+2027-01-02T07:38:11.5411315Z [36;1m  const defaultDir = path.join(home, ".openclaw");[0m
+2027-01-02T07:38:11.5411701Z [36;1m  const workDir = path.join(home, ".openclaw-work");[0m
+2027-01-02T07:38:11.5412137Z [36;1m  seedProfile(defaultDir, path.join(defaultDir, "workspace"));[0m
+2027-01-02T07:38:11.5412586Z [36;1m  seedProfile(workDir, path.join(workDir, "workspace"));[0m
+2027-01-02T07:38:11.5412970Z [36;1m  const beforeDefault = artifacts(defaultDir);[0m
+2027-01-02T07:38:11.5413308Z [36;1m  const beforeWork = artifacts(workDir);[0m
+2027-01-02T07:38:11.5413705Z [36;1m  console.log(`\n----- SCENARIO ${cfg.id} PREVIEW (${label}) -----`);[0m
+2027-01-02T07:38:11.5414253Z [36;1m  console.log(`$ HOME=<isolated> ${envLabel(cfg.env)}${cfg.args.join(" ")} (85-column PTY)`);[0m
+2027-01-02T07:38:11.5414736Z [36;1m  const r = runPty(home, cfg.args, cfg.env);[0m
+2027-01-02T07:38:11.5415137Z [36;1m  console.log(`exit=${r.status} signal=${r.signal} ptyColumns=85`);[0m
+2027-01-02T07:38:11.5415520Z [36;1m  printNotes(r.text);[0m
+2027-01-02T07:38:11.5415794Z [36;1m  const expected = cfg.expected[label];[0m
+2027-01-02T07:38:11.5416164Z [36;1m  const found = extractPreviewCommand(r.text, expected);[0m
+2027-01-02T07:38:11.5416508Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5417143Z [36;1m    `ASSERTIONS preview: expected=${JSON.stringify(expected)} commands=${JSON.stringify(found)} allMatch=${TITLES.every((title) => found[title] === expected)}`,[0m
+2027-01-02T07:38:11.5417809Z [36;1m  );[0m
+2027-01-02T07:38:11.5418010Z [36;1m  if (label === "HEAD") {[0m
+2027-01-02T07:38:11.5418356Z [36;1m    assertHeadCommandsSingleLine(cfg.id, r.text, expected);[0m
+2027-01-02T07:38:11.5418907Z [36;1m  } else {[0m
+2027-01-02T07:38:11.5419207Z [36;1m    const norm = normalizeText(r.text);[0m
+2027-01-02T07:38:11.5419515Z [36;1m    if (!norm.includes(expected)) {[0m
+2027-01-02T07:38:11.5420009Z [36;1m      console.error(`FAIL: BASE ${cfg.id} missing expected inline command ${JSON.stringify(expected)}`);[0m
+2027-01-02T07:38:11.5420497Z [36;1m      process.exit(1);[0m
+2027-01-02T07:38:11.5420732Z [36;1m    }[0m
+2027-01-02T07:38:11.5420920Z [36;1m  }[0m
+2027-01-02T07:38:11.5421156Z [36;1m  const replayArgs = hintToArgs(expected);[0m
+2027-01-02T07:38:11.5421610Z [36;1m  const replayEnv = { ...cfg.env, OPENCLAW_SERVICE_REPAIR_POLICY: "external" };[0m
+2027-01-02T07:38:11.5422019Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5422497Z [36;1m    `$ (same shell) ${envLabel(cfg.env)}openclaw ${replayArgs.join(" ")} --non-interactive --no-color (85-column PTY)`,[0m
+2027-01-02T07:38:11.5423011Z [36;1m  );[0m
+2027-01-02T07:38:11.5423395Z [36;1m  const replay = runPty(home, [...replayArgs, "--non-interactive", "--no-color"], replayEnv);[0m
+2027-01-02T07:38:11.5423972Z [36;1m  console.log(`replayExit=${replay.status} signal=${replay.signal}`);[0m
+2027-01-02T07:38:11.5424406Z [36;1m  const afterDefault = artifacts(defaultDir);[0m
+2027-01-02T07:38:11.5424745Z [36;1m  const afterWork = artifacts(workDir);[0m
+2027-01-02T07:38:11.5425041Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5425484Z [36;1m    `ARTIFACTS BEFORE: default=${JSON.stringify(beforeDefault)} work=${JSON.stringify(beforeWork)}`,[0m
+2027-01-02T07:38:11.5425958Z [36;1m  );[0m
+2027-01-02T07:38:11.5426297Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5426718Z [36;1m    `ARTIFACTS AFTER: default=${JSON.stringify(afterDefault)} work=${JSON.stringify(afterWork)}`,[0m
+2027-01-02T07:38:11.5427176Z [36;1m  );[0m
+2027-01-02T07:38:11.5427405Z [36;1m  const cleanedName = cfg.cleaned[label];[0m
+2027-01-02T07:38:11.5427816Z [36;1m  const cleaned = cleanedName === "default" ? afterDefault : afterWork;[0m
+2027-01-02T07:38:11.5428422Z [36;1m  const untouched = cleanedName === "default" ? afterWork : afterDefault;[0m
+2027-01-02T07:38:11.5429155Z [36;1m  const untouchedBefore = cleanedName === "default" ? beforeWork : beforeDefault;[0m
+2027-01-02T07:38:11.5429588Z [36;1m  const cleanedAllGone =[0m
+2027-01-02T07:38:11.5430008Z [36;1m    !cleaned.skillUploads && !cleaned.usageCostSidecar && !cleaned.controlUiAssets;[0m
+2027-01-02T07:38:11.5430457Z [36;1m  const untouchedAllRemain =[0m
+2027-01-02T07:38:11.5430739Z [36;1m    untouched.skillUploads &&[0m
+2027-01-02T07:38:11.5431041Z [36;1m    untouched.usageCostSidecar &&[0m
+2027-01-02T07:38:11.5431340Z [36;1m    untouched.controlUiAssets &&[0m
+2027-01-02T07:38:11.5431723Z [36;1m    JSON.stringify(untouched) === JSON.stringify(untouchedBefore);[0m
+2027-01-02T07:38:11.5432093Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5432644Z [36;1m    `ASSERTIONS replay: cleanedProfile=${cleanedName} cleanedAllGone=${cleanedAllGone} untouchedAllRemain=${untouchedAllRemain}`,[0m
+2027-01-02T07:38:11.5433232Z [36;1m  );[0m
+2027-01-02T07:38:11.5433483Z [36;1m  if (!cleanedAllGone || !untouchedAllRemain) {[0m
+2027-01-02T07:38:11.5433948Z [36;1m    console.error(`FAIL: replay cleanup scope mismatch for ${cfg.id} on ${label}`);[0m
+2027-01-02T07:38:11.5434372Z [36;1m    process.exit(1);[0m
+2027-01-02T07:38:11.5434601Z [36;1m  }[0m
+2027-01-02T07:38:11.5434858Z [36;1m  fs.rmSync(root, { recursive: true, force: true });[0m
+2027-01-02T07:38:11.5435167Z [36;1m}[0m
+2027-01-02T07:38:11.5435351Z [36;1m[0m
+2027-01-02T07:38:11.5435569Z [36;1mfunction runContainerScenario() {[0m
+2027-01-02T07:38:11.5436000Z [36;1m  const fakeBin = fs.mkdtempSync(path.join("/tmp", `oc-237280-${label}-fakebin-`));[0m
+2027-01-02T07:38:11.5436517Z [36;1m  const fakeContainer = path.join(fakeBin, "demo-container");[0m
+2027-01-02T07:38:11.5436976Z [36;1m  const { root, home } = makeHome("container-demo");[0m
+2027-01-02T07:38:11.5437369Z [36;1m  const hostDefaultDir = path.join(home, ".openclaw");[0m
+2027-01-02T07:38:11.5437844Z [36;1m  seedProfile(hostDefaultDir, path.join(hostDefaultDir, "workspace"));[0m
+2027-01-02T07:38:11.5438336Z [36;1m  const containerState = path.join(fakeContainer, ".openclaw");[0m
+2027-01-02T07:38:11.5438998Z [36;1m  seedProfile(containerState, path.join(containerState, "workspace"));[0m
+2027-01-02T07:38:11.5439470Z [36;1m  const beforeContainer = artifacts(containerState);[0m
+2027-01-02T07:38:11.5439878Z [36;1m  const beforeHostDefault = artifacts(hostDefaultDir);[0m
+2027-01-02T07:38:11.5440252Z [36;1m  const dockerScript = `#!/usr/bin/env bash[0m
+2027-01-02T07:38:11.5440568Z [36;1mset -euo pipefail[0m
+2027-01-02T07:38:11.5440824Z [36;1mif [ "$1" = "inspect" ]; then[0m
+2027-01-02T07:38:11.5441080Z [36;1m  echo true[0m
+2027-01-02T07:38:11.5441289Z [36;1m  exit 0[0m
+2027-01-02T07:38:11.5441483Z [36;1mfi[0m
+2027-01-02T07:38:11.5441684Z [36;1mif [ "$1" = "exec" ]; then[0m
+2027-01-02T07:38:11.5441927Z [36;1m  shift[0m
+2027-01-02T07:38:11.5442133Z [36;1m  while [ "$#" -gt 0 ]; do[0m
+2027-01-02T07:38:11.5442381Z [36;1m    case "$1" in[0m
+2027-01-02T07:38:11.5442613Z [36;1m      -i|-t) shift ;;[0m
+2027-01-02T07:38:11.5442860Z [36;1m      -e) shift 2 ;;[0m
+2027-01-02T07:38:11.5443097Z [36;1m      *) break ;;[0m
+2027-01-02T07:38:11.5443325Z [36;1m    esac[0m
+2027-01-02T07:38:11.5443520Z [36;1m  done[0m
+2027-01-02T07:38:11.5443722Z [36;1m  container="$1"[0m
+2027-01-02T07:38:11.5443943Z [36;1m  shift[0m
+2027-01-02T07:38:11.5444169Z [36;1m  if [ "$1" = "openclaw" ]; then shift; fi[0m
+2027-01-02T07:38:11.5444947Z [36;1m  exec env HOME=${shq(fakeContainer)} OPENCLAW_CONTAINER_HINT="$container" OPENCLAW_CLI_CONTAINER_BYPASS=1 ${shq(nodeBin)} ${shq(entry)} "$@"[0m
+2027-01-02T07:38:11.5445548Z [36;1mfi[0m
+2027-01-02T07:38:11.5445766Z [36;1mecho "unexpected docker args: $*" >&2[0m
+2027-01-02T07:38:11.5446046Z [36;1mexit 1[0m
+2027-01-02T07:38:11.5446243Z [36;1m`;[0m
+2027-01-02T07:38:11.5446587Z [36;1m  fs.writeFileSync(path.join(fakeBin, "docker"), dockerScript, { mode: 0o755 });[0m
+2027-01-02T07:38:11.5447241Z [36;1m  console.log(`\n----- SCENARIO container-demo PREVIEW (${label}) -----`);[0m
+2027-01-02T07:38:11.5447895Z [36;1m  console.log(`$ HOME=<isolated> openclaw --container demo doctor --non-interactive --no-color (85-column PTY)`);[0m
+2027-01-02T07:38:11.5448429Z [36;1m  const r = runPty([0m
+2027-01-02T07:38:11.5448662Z [36;1m    home,[0m
+2027-01-02T07:38:11.5449219Z [36;1m    ["--container", "demo", "doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T07:38:11.5449586Z [36;1m    {},[0m
+2027-01-02T07:38:11.5449787Z [36;1m    85,[0m
+2027-01-02T07:38:11.5449985Z [36;1m    `${fakeBin}:`,[0m
+2027-01-02T07:38:11.5450209Z [36;1m  );[0m
+2027-01-02T07:38:11.5450514Z [36;1m  console.log(`exit=${r.status} signal=${r.signal} ptyColumns=85`);[0m
+2027-01-02T07:38:11.5450900Z [36;1m  printNotes(r.text);[0m
+2027-01-02T07:38:11.5451361Z [36;1m  const expected = label === "HEAD" ? "openclaw --container demo doctor --fix" : "openclaw doctor --fix";[0m
+2027-01-02T07:38:11.5451936Z [36;1m  const found = extractPreviewCommand(r.text, expected);[0m
+2027-01-02T07:38:11.5452288Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5452931Z [36;1m    `ASSERTIONS preview: expected=${JSON.stringify(expected)} commands=${JSON.stringify(found)} allMatch=${TITLES.every((title) => found[title] === expected)}`,[0m
+2027-01-02T07:38:11.5453604Z [36;1m  );[0m
+2027-01-02T07:38:11.5453809Z [36;1m  if (label === "HEAD") {[0m
+2027-01-02T07:38:11.5454201Z [36;1m    assertHeadCommandsSingleLine("container-demo", r.text, expected);[0m
+2027-01-02T07:38:11.5454675Z [36;1m  } else if (!normalizeText(r.text).includes(expected)) {[0m
+2027-01-02T07:38:11.5455260Z [36;1m    console.error(`FAIL: BASE container-demo missing expected inline command ${JSON.stringify(expected)}`);[0m
+2027-01-02T07:38:11.5455776Z [36;1m    process.exit(1);[0m
+2027-01-02T07:38:11.5456013Z [36;1m  }[0m
+2027-01-02T07:38:11.5456258Z [36;1m  const replayArgs = hintToArgs(expected);[0m
+2027-01-02T07:38:11.5456804Z [36;1m  console.log(`$ (same shell) openclaw ${replayArgs.join(" ")} --non-interactive --no-color (85-column PTY)`);[0m
+2027-01-02T07:38:11.5457323Z [36;1m  const replay = runPty([0m
+2027-01-02T07:38:11.5457570Z [36;1m    home,[0m
+2027-01-02T07:38:11.5457841Z [36;1m    [...replayArgs, "--non-interactive", "--no-color"],[0m
+2027-01-02T07:38:11.5458225Z [36;1m    { OPENCLAW_SERVICE_REPAIR_POLICY: "external" },[0m
+2027-01-02T07:38:11.5458533Z [36;1m    85,[0m
+2027-01-02T07:38:11.5458942Z [36;1m    `${fakeBin}:`,[0m
+2027-01-02T07:38:11.5459190Z [36;1m  );[0m
+2027-01-02T07:38:11.5459515Z [36;1m  console.log(`replayExit=${replay.status} signal=${replay.signal}`);[0m
+2027-01-02T07:38:11.5459968Z [36;1m  const afterContainer = artifacts(containerState);[0m
+2027-01-02T07:38:11.5460361Z [36;1m  const afterHostDefault = artifacts(hostDefaultDir);[0m
+2027-01-02T07:38:11.5460690Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5461201Z [36;1m    `ARTIFACTS BEFORE: container=${JSON.stringify(beforeContainer)} hostDefault=${JSON.stringify(beforeHostDefault)}`,[0m
+2027-01-02T07:38:11.5461743Z [36;1m  );[0m
+2027-01-02T07:38:11.5461942Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5462433Z [36;1m    `ARTIFACTS AFTER: container=${JSON.stringify(afterContainer)} hostDefault=${JSON.stringify(afterHostDefault)}`,[0m
+2027-01-02T07:38:11.5462962Z [36;1m  );[0m
+2027-01-02T07:38:11.5463260Z [36;1m  const cleanedName = label === "HEAD" ? "container" : "hostDefault";[0m
+2027-01-02T07:38:11.5463778Z [36;1m  const cleaned = cleanedName === "container" ? afterContainer : afterHostDefault;[0m
+2027-01-02T07:38:11.5464481Z [36;1m  const untouched = cleanedName === "container" ? afterHostDefault : afterContainer;[0m
+2027-01-02T07:38:11.5465093Z [36;1m  const untouchedBefore = cleanedName === "container" ? beforeHostDefault : beforeContainer;[0m
+2027-01-02T07:38:11.5465563Z [36;1m  const cleanedAllGone =[0m
+2027-01-02T07:38:11.5465981Z [36;1m    !cleaned.skillUploads && !cleaned.usageCostSidecar && !cleaned.controlUiAssets;[0m
+2027-01-02T07:38:11.5466534Z [36;1m  const untouchedAllRemain =[0m
+2027-01-02T07:38:11.5466824Z [36;1m    untouched.skillUploads &&[0m
+2027-01-02T07:38:11.5467123Z [36;1m    untouched.usageCostSidecar &&[0m
+2027-01-02T07:38:11.5467425Z [36;1m    untouched.controlUiAssets &&[0m
+2027-01-02T07:38:11.5467806Z [36;1m    JSON.stringify(untouched) === JSON.stringify(untouchedBefore);[0m
+2027-01-02T07:38:11.5468179Z [36;1m  console.log([0m
+2027-01-02T07:38:11.5468903Z [36;1m    `ASSERTIONS replay: cleanedTarget=${cleanedName} cleanedAllGone=${cleanedAllGone} untouchedAllRemain=${untouchedAllRemain}`,[0m
+2027-01-02T07:38:11.5469515Z [36;1m  );[0m
+2027-01-02T07:38:11.5469764Z [36;1m  if (!cleanedAllGone || !untouchedAllRemain) {[0m
+2027-01-02T07:38:11.5470213Z [36;1m    console.error(`FAIL: container replay cleanup scope mismatch on ${label}`);[0m
+2027-01-02T07:38:11.5470636Z [36;1m    process.exit(1);[0m
+2027-01-02T07:38:11.5470869Z [36;1m  }[0m
+2027-01-02T07:38:11.5471126Z [36;1m  fs.rmSync(root, { recursive: true, force: true });[0m
+2027-01-02T07:38:11.5471513Z [36;1m  fs.rmSync(fakeBin, { recursive: true, force: true });[0m
+2027-01-02T07:38:11.5471831Z [36;1m}[0m
+2027-01-02T07:38:11.5472012Z [36;1m[0m
+2027-01-02T07:38:11.5472212Z [36;1mrunProfileScenario({[0m
+2027-01-02T07:38:11.5472496Z [36;1m  id: "explicit-default-ambient-work",[0m
+2027-01-02T07:38:11.5472822Z [36;1m  env: { OPENCLAW_PROFILE: "work" },[0m
+2027-01-02T07:38:11.5473230Z [36;1m  args: ["--profile", "default", "doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T07:38:11.5473828Z [36;1m  expected: { HEAD: "openclaw --profile default doctor --fix", BASE: "openclaw doctor --fix" },[0m
+2027-01-02T07:38:11.5474330Z [36;1m  cleaned: { HEAD: "default", BASE: "work" },[0m
+2027-01-02T07:38:11.5474620Z [36;1m});[0m
+2027-01-02T07:38:11.5474826Z [36;1mrunProfileScenario({[0m
+2027-01-02T07:38:11.5475097Z [36;1m  id: "explicit-work-no-ambient",[0m
+2027-01-02T07:38:11.5475384Z [36;1m  env: {},[0m
+2027-01-02T07:38:11.5475701Z [36;1m  args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T07:38:11.5476260Z [36;1m  expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },[0m
+2027-01-02T07:38:11.5476751Z [36;1m  cleaned: { HEAD: "work", BASE: "default" },[0m
+2027-01-02T07:38:11.5477033Z [36;1m});[0m
+2027-01-02T07:38:11.5477236Z [36;1mrunContainerScenario();[0m
+2027-01-02T07:38:11.5477497Z [36;1mrunProfileScenario({[0m
+2027-01-02T07:38:11.5477754Z [36;1m  id: "unscoped-no-profile",[0m
+2027-01-02T07:38:11.5478008Z [36;1m  env: {},[0m
+2027-01-02T07:38:11.5478279Z [36;1m  args: ["doctor", "--non-interactive", "--no-color"],[0m
+2027-01-02T07:38:11.5478877Z [36;1m  expected: { HEAD: "openclaw doctor --fix", BASE: "openclaw doctor --fix" },[0m
+2027-01-02T07:38:11.5479332Z [36;1m  cleaned: { HEAD: "default", BASE: "default" },[0m
+2027-01-02T07:38:11.5479630Z [36;1m});[0m
+2027-01-02T07:38:11.5479813Z [36;1m[0m
+2027-01-02T07:38:11.5480033Z [36;1mconsole.log("ALL ASSERTIONS PASSED");[0m
+2027-01-02T07:38:11.5480317Z [36;1mPROOF_EOF[0m
+2027-01-02T07:38:11.5480568Z [36;1mnode --check /tmp/proof-driver/proof.mjs[0m
+2027-01-02T07:38:11.5523494Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:38:11.5523851Z ##[endgroup]
+2027-01-02T07:38:11.5907282Z ##[group]Run set -euo pipefail
+2027-01-02T07:38:11.5907651Z [36;1mset -euo pipefail[0m
+2027-01-02T07:38:11.5907899Z [36;1mcd src[0m
+2027-01-02T07:38:11.5908292Z [36;1mrm -rf dist[0m
+2027-01-02T07:38:11.5908649Z [36;1mgit checkout -f --detach bd7513beeb1b7e6baddba09e8c5a6a2e37394867[0m
+2027-01-02T07:38:11.5909461Z [36;1mtest "$(git rev-parse HEAD)" = "bd7513beeb1b7e6baddba09e8c5a6a2e37394867"[0m
+2027-01-02T07:38:11.5909979Z [36;1mtest -z "$(git status --porcelain)"[0m
+2027-01-02T07:38:11.5910322Z [36;1mexport OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1[0m
+2027-01-02T07:38:11.5910691Z [36;1mexport OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0[0m
+2027-01-02T07:38:11.5911054Z [36;1mexport OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120[0m
+2027-01-02T07:38:11.5911366Z [36;1munset GIT_COMMIT[0m
+2027-01-02T07:38:11.5911735Z [36;1mnode --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup[0m
+2027-01-02T07:38:11.5912218Z [36;1mnode scripts/copy-bundled-plugin-metadata.mjs[0m
+2027-01-02T07:38:11.5912588Z [36;1mcat dist/build-info.json[0m
+2027-01-02T07:38:11.5913327Z [36;1mnode -e 'const b=require("./dist/build-info.json"); if(b.commit!=="bd7513beeb1b7e6baddba09e8c5a6a2e37394867") throw new Error("build-info commit mismatch: "+b.commit)'[0m
+2027-01-02T07:38:11.5957408Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:38:11.5957776Z ##[endgroup]
+2027-01-02T07:38:13.6805372Z HEAD is now at bd7513bee fix(chat): keep steering progress next to the message instead of covering the conversation (#239091)
+2027-01-02T07:38:21.7221507Z [build-all] runtime:scripts:check
+2027-01-02T07:38:25.4989244Z [build-all] runtime:scripts:check done in 3.78s
+2027-01-02T07:38:25.4989934Z [build-all] protocol-validators
+2027-01-02T07:38:25.5882954Z [build-all] protocol-validators done in 89ms
+2027-01-02T07:38:25.5883515Z [build-all] tsdown
+2027-01-02T07:38:32.9406806Z [tsdown-build] invocation 1/2 finished in 1.1s
+2027-01-02T07:39:02.9503469Z [tsdown-build] still running pid=2894; no output for 30s
+2027-01-02T07:39:06.7271812Z extensions/browser/src/browser/page-function-runtime.ts (12:31) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+2027-01-02T07:39:06.7274452Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m extensions/browser/src/browser/page-function-runtime.ts:12:32 [38;5;246m][0m
+2027-01-02T07:39:06.7275404Z     [38;5;246m│[0m
+2027-01-02T07:39:06.7281555Z  [38;5;246m12 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mk[0m[38;5;249mn[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m"[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m;[0m[38;5;249m\[0m[38;5;249mn[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mn[0m[38;5;249mS[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+2027-01-02T07:39:06.7285363Z  [38;5;240m   │[0m                                ──┬─  
+2027-01-02T07:39:06.7285931Z  [38;5;240m   │[0m                                  ╰─── Use of direct `eval` here.
+2027-01-02T07:39:06.7286368Z  [38;5;240m   │[0m 
+2027-01-02T07:39:06.7288029Z  [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+2027-01-02T07:39:06.7289264Z [38;5;246m────╯[0m
+2027-01-02T07:39:06.7289425Z 
+2027-01-02T07:39:31.6385557Z [tsdown-build] invocation 2/2 finished in 58.7s
+2027-01-02T07:39:31.8058560Z [build-all] tsdown done in 1m 6.2s
+2027-01-02T07:39:31.8059937Z [build-all] external-plugins:local-dist
+2027-01-02T07:39:34.2494969Z [plugin-npm-runtime-build] build assets diffs: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts curated
+2027-01-02T07:39:35.0145251Z [plugin-npm-runtime-build] build assets diffs-language-pack: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts full
+2027-01-02T07:39:35.9387882Z [plugin-npm-runtime-build] build assets discord: node --import ../../scripts/tsx.mjs ../../scripts/build-discord-activity-sdk.mts
+2027-01-02T07:39:38.2545892Z [plugin-npm-runtime-build] build assets nostr: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr
+2027-01-02T07:39:41.6772750Z [plugin-npm-runtime-build] build assets whatsapp: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp
+2027-01-02T07:39:43.5889976Z [external-plugin-local-dist] built 105 plugins in 11329ms
+2027-01-02T07:39:43.6881216Z [build-all] external-plugins:local-dist done in 11.9s
+2027-01-02T07:39:43.6882039Z [build-all] check-cli-bootstrap-imports
+2027-01-02T07:39:44.3197262Z agents/identity-file.worker.js: 218 evaluated modules (budget 220)
+2027-01-02T07:39:44.4470390Z extensions/codex/catalog-page.worker.js: 74 evaluated modules (budget 100)
+2027-01-02T07:39:44.4486717Z CLI bootstrap import guard passed.
+2027-01-02T07:39:44.4642954Z [build-all] check-cli-bootstrap-imports done in 776ms
+2027-01-02T07:39:44.4643633Z [build-all] runtime-postbuild
+2027-01-02T07:39:52.3477301Z [plugin-control-plane-loads] verified 59 built modules with native require and checked doctor closures
+2027-01-02T07:39:52.5457206Z runtime-postbuild: 15 phases completed in 6233ms (slowest: built plugin control-plane loads 3345ms)
+2027-01-02T07:39:52.5966990Z [build-all] runtime-postbuild done in 8.13s
+2027-01-02T07:39:52.5967813Z [build-all] build-stamp
+2027-01-02T07:39:52.7475011Z [build-all] build-stamp done in 151ms
+2027-01-02T07:39:52.7475667Z [build-all] runtime-postbuild-stamp
+2027-01-02T07:39:52.8626780Z [build-all] runtime-postbuild-stamp done in 115ms
+2027-01-02T07:39:52.8704057Z [build-all] write-cli-startup-metadata
+2027-01-02T07:40:00.8011692Z [build-all] write-cli-startup-metadata done in 7.94s
+2027-01-02T07:40:00.8016099Z [build-all] phase timings: total 1m 39.1s; slowest tsdown 1m 6.2s; external-plugins:local-dist 11.9s; runtime-postbuild 8.13s; write-cli-startup-metadata 7.94s; runtime:scripts:check 3.78s; check-cli-bootstrap-imports 776ms; build-stamp 151ms; runtime-postbuild-stamp 115ms; protocol-validators 89ms
+2027-01-02T07:40:02.5303559Z {
+2027-01-02T07:40:02.5304169Z   "version": "2026.12.27",
+2027-01-02T07:40:02.5304857Z   "commit": "bd7513beeb1b7e6baddba09e8c5a6a2e37394867",
+2027-01-02T07:40:02.5305536Z   "builtAt": "2027-01-02T07:38:14.765Z",
+2027-01-02T07:40:02.5306200Z   "modelCatalogUpdatedAt": "2027-01-02T05:40:00.000Z",
+2027-01-02T07:40:02.5306978Z   "buildId": "2026.12.27-bd7513beeb1b-2027-01-02T07-38-14.765Z"
+2027-01-02T07:40:02.5307608Z }
+2027-01-02T07:40:02.5636427Z ##[group]Run set -euo pipefail
+2027-01-02T07:40:02.5636863Z [36;1mset -euo pipefail[0m
+2027-01-02T07:40:02.5637213Z [36;1mcd src[0m
+2027-01-02T07:40:02.5637807Z [36;1mnode /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" | tee /tmp/proof-base.log[0m
+2027-01-02T07:40:02.5682137Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:40:02.5682646Z ##[endgroup]
+2027-01-02T07:40:02.6127365Z ##### LABEL=BASE commit=bd7513beeb1b7e6baddba09e8c5a6a2e37394867 buildId=2026.12.27-bd7513beeb1b-2027-01-02T07-38-14.765Z node=v24.24.0 #####
+2027-01-02T07:40:02.6150831Z 
+2027-01-02T07:40:02.6152089Z ----- SCENARIO explicit-default-ambient-work PREVIEW (BASE) -----
+2027-01-02T07:40:02.6154544Z $ HOME=<isolated> OPENCLAW_PROFILE=work --profile default doctor --non-interactive --no-color (85-column PTY)
+2027-01-02T07:40:19.5667867Z exit=0 signal=null ptyColumns=85
+2027-01-02T07:40:19.5671808Z [Usage cost cache note verbatim, 85 columns]
+2027-01-02T07:40:19.5681846Z ◇  Usage cost cache ────────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5684907Z │                                                                               │
+2027-01-02T07:40:19.5687333Z │  1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to  │
+2027-01-02T07:40:19.5689342Z │  remove it.                                                                   │
+2027-01-02T07:40:19.5691503Z │                                                                               │
+2027-01-02T07:40:19.5693057Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:19.5693878Z │
+2027-01-02T07:40:19.5695476Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5697191Z │                                                                               │
+2027-01-02T07:40:19.5698459Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:40:19.5700246Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:40:19.5701472Z │                                                                               │
+2027-01-02T07:40:19.5702629Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:19.5703341Z │
+2027-01-02T07:40:19.5704346Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5705475Z │                                                                              │
+2027-01-02T07:40:19.5706248Z [Skill uploads note verbatim, 85 columns]
+2027-01-02T07:40:19.5707384Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5708483Z │                                                                               │
+2027-01-02T07:40:19.5709869Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:40:19.5711210Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:40:19.5712272Z │                                                                               │
+2027-01-02T07:40:19.5713293Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:19.5713886Z │
+2027-01-02T07:40:19.5714655Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5715601Z │                                                                              │
+2027-01-02T07:40:19.5716554Z │  Obsolete Control UI asset cache remains at                                  │
+2027-01-02T07:40:19.5718065Z │  ~/.openclaw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove  │
+2027-01-02T07:40:19.5719176Z │  it.                                                                         │
+2027-01-02T07:40:19.5719754Z │                                                                              │
+2027-01-02T07:40:19.5720815Z ├──────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:19.5721213Z Doctor: Legacy cron
+2027-01-02T07:40:19.5721448Z Doctor: Sandbox
+2027-01-02T07:40:19.5721748Z [Control UI assets note verbatim, 85 columns]
+2027-01-02T07:40:19.5722347Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5722894Z │                                                                              │
+2027-01-02T07:40:19.5723568Z │  Obsolete Control UI asset cache remains at                                  │
+2027-01-02T07:40:19.5724501Z │  ~/.openclaw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove  │
+2027-01-02T07:40:19.5725103Z │  it.                                                                         │
+2027-01-02T07:40:19.5725597Z │                                                                              │
+2027-01-02T07:40:19.5726148Z ├──────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:19.5726535Z Doctor: Legacy cron
+2027-01-02T07:40:19.5726764Z Doctor: Sandbox
+2027-01-02T07:40:19.5727007Z Doctor: Codex bwrap sandbox
+2027-01-02T07:40:19.5727284Z Doctor: Gateway services
+2027-01-02T07:40:19.5727530Z │
+2027-01-02T07:40:19.5727963Z ◇  Gateway ──────────────────────────────────────────────────────────╮
+2027-01-02T07:40:19.5728465Z │                                                                    │
+2027-01-02T07:40:19.5729249Z │  service management skipped: non-default state dir or config path  │
+2027-01-02T07:40:19.5729798Z │                                                                    │
+2027-01-02T07:40:19.5730908Z ASSERTIONS preview: expected="openclaw doctor --fix" commands={"Usage cost cache":"openclaw doctor --fix","Skill uploads":"openclaw doctor --fix","Control UI assets":"openclaw doctor --fix"} allMatch=true
+2027-01-02T07:40:19.5732098Z $ (same shell) OPENCLAW_PROFILE=work openclaw doctor --fix --non-interactive --no-color (85-column PTY)
+2027-01-02T07:40:43.2430063Z replayExit=0 signal=null
+2027-01-02T07:40:43.2432321Z ARTIFACTS BEFORE: default={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true} work={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true}
+2027-01-02T07:40:43.2435952Z ARTIFACTS AFTER: default={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true} work={"skillUploads":false,"usageCostSidecar":false,"controlUiAssets":false}
+2027-01-02T07:40:43.2438428Z ASSERTIONS replay: cleanedProfile=work cleanedAllGone=true untouchedAllRemain=true
+2027-01-02T07:40:43.2520689Z 
+2027-01-02T07:40:43.2521589Z ----- SCENARIO explicit-work-no-ambient PREVIEW (BASE) -----
+2027-01-02T07:40:43.2522983Z $ HOME=<isolated> --profile work doctor --non-interactive --no-color (85-column PTY)
+2027-01-02T07:40:59.8936428Z exit=0 signal=null ptyColumns=85
+2027-01-02T07:40:59.8937775Z [Usage cost cache note verbatim, 85 columns]
+2027-01-02T07:40:59.8940338Z ◇  Usage cost cache ────────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8942699Z │                                                                               │
+2027-01-02T07:40:59.8944942Z │  1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to  │
+2027-01-02T07:40:59.8947097Z │  remove it.                                                                   │
+2027-01-02T07:40:59.8949035Z │                                                                               │
+2027-01-02T07:40:59.8950268Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:59.8951097Z │
+2027-01-02T07:40:59.8952217Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8953510Z │                                                                               │
+2027-01-02T07:40:59.8954971Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:40:59.8956563Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:40:59.8958294Z │                                                                               │
+2027-01-02T07:40:59.8959672Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:59.8960308Z │
+2027-01-02T07:40:59.8961207Z ◇  Control UI assets ────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8962311Z │                                                                            │
+2027-01-02T07:40:59.8963093Z [Skill uploads note verbatim, 85 columns]
+2027-01-02T07:40:59.8964111Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8965111Z │                                                                               │
+2027-01-02T07:40:59.8966172Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:40:59.8967427Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:40:59.8968547Z │                                                                               │
+2027-01-02T07:40:59.8969729Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:59.8970305Z │
+2027-01-02T07:40:59.8971049Z ◇  Control UI assets ────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8971982Z │                                                                            │
+2027-01-02T07:40:59.8972928Z │  Obsolete Control UI asset cache remains at                                │
+2027-01-02T07:40:59.8974344Z │  ~/.openclaw-work/cache/control-ui-assets. Run `openclaw doctor --fix` to  │
+2027-01-02T07:40:59.8974996Z │  remove it.                                                                │
+2027-01-02T07:40:59.8975497Z │                                                                            │
+2027-01-02T07:40:59.8976042Z ├────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:59.8976624Z Doctor: Legacy cron
+2027-01-02T07:40:59.8976969Z Doctor: Sandbox
+2027-01-02T07:40:59.8977268Z [Control UI assets note verbatim, 85 columns]
+2027-01-02T07:40:59.8977843Z ◇  Control UI assets ────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8978370Z │                                                                            │
+2027-01-02T07:40:59.8979160Z │  Obsolete Control UI asset cache remains at                                │
+2027-01-02T07:40:59.8980140Z │  ~/.openclaw-work/cache/control-ui-assets. Run `openclaw doctor --fix` to  │
+2027-01-02T07:40:59.8980745Z │  remove it.                                                                │
+2027-01-02T07:40:59.8981230Z │                                                                            │
+2027-01-02T07:40:59.8981770Z ├────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:40:59.8982115Z Doctor: Legacy cron
+2027-01-02T07:40:59.8982331Z Doctor: Sandbox
+2027-01-02T07:40:59.8982593Z Doctor: Codex bwrap sandbox
+2027-01-02T07:40:59.8982887Z Doctor: Gateway services
+2027-01-02T07:40:59.8983131Z │
+2027-01-02T07:40:59.8983545Z ◇  Gateway ──────────────────────────────────────────────────────────╮
+2027-01-02T07:40:59.8984030Z │                                                                    │
+2027-01-02T07:40:59.8984566Z │  service management skipped: non-default state dir or config path  │
+2027-01-02T07:40:59.8985092Z │                                                                    │
+2027-01-02T07:40:59.8986155Z ASSERTIONS preview: expected="openclaw doctor --fix" commands={"Usage cost cache":"openclaw doctor --fix","Skill uploads":"openclaw doctor --fix","Control UI assets":"openclaw doctor --fix"} allMatch=true
+2027-01-02T07:40:59.8987200Z $ (same shell) openclaw doctor --fix --non-interactive --no-color (85-column PTY)
+2027-01-02T07:41:23.1402844Z replayExit=0 signal=null
+2027-01-02T07:41:23.1409961Z ARTIFACTS BEFORE: default={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true} work={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true}
+2027-01-02T07:41:23.1413953Z ARTIFACTS AFTER: default={"skillUploads":false,"usageCostSidecar":false,"controlUiAssets":false} work={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true}
+2027-01-02T07:41:23.1417172Z ASSERTIONS replay: cleanedProfile=default cleanedAllGone=true untouchedAllRemain=true
+2027-01-02T07:41:23.1470847Z 
+2027-01-02T07:41:23.1471410Z ----- SCENARIO container-demo PREVIEW (BASE) -----
+2027-01-02T07:41:23.1472807Z $ HOME=<isolated> openclaw --container demo doctor --non-interactive --no-color (85-column PTY)
+2027-01-02T07:41:40.9716250Z exit=0 signal=null ptyColumns=85
+2027-01-02T07:41:40.9718524Z [Usage cost cache note verbatim, 85 columns]
+2027-01-02T07:41:40.9720847Z ◇  Usage cost cache ────────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9722593Z │                                                                               │
+2027-01-02T07:41:40.9724759Z │  1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to  │
+2027-01-02T07:41:40.9726453Z │  remove it.                                                                   │
+2027-01-02T07:41:40.9727988Z │                                                                               │
+2027-01-02T07:41:40.9729955Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:41:40.9731009Z │
+2027-01-02T07:41:40.9732492Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9733367Z │                                                                               │
+2027-01-02T07:41:40.9734121Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:41:40.9734917Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:41:40.9735616Z │                                                                               │
+2027-01-02T07:41:40.9736877Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:41:40.9737599Z │
+2027-01-02T07:41:40.9738603Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9739518Z │                                                                              │
+2027-01-02T07:41:40.9739960Z [Skill uploads note verbatim, 85 columns]
+2027-01-02T07:41:40.9740617Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9741233Z │                                                                               │
+2027-01-02T07:41:40.9741972Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:41:40.9743479Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:41:40.9744977Z │                                                                               │
+2027-01-02T07:41:40.9745699Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:41:40.9746097Z │
+2027-01-02T07:41:40.9746562Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9747110Z │                                                                              │
+2027-01-02T07:41:40.9747674Z │  Obsolete Control UI asset cache remains at                                  │
+2027-01-02T07:41:40.9748363Z │  ~/.openclaw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove  │
+2027-01-02T07:41:40.9749273Z │  it.                                                                         │
+2027-01-02T07:41:40.9749789Z │                                                                              │
+2027-01-02T07:41:40.9750351Z ├──────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:41:40.9750715Z Doctor: Legacy cron
+2027-01-02T07:41:40.9750944Z Doctor: Sandbox
+2027-01-02T07:41:40.9751241Z [Control UI assets note verbatim, 85 columns]
+2027-01-02T07:41:40.9752055Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9752666Z │                                                                              │
+2027-01-02T07:41:40.9753300Z │  Obsolete Control UI asset cache remains at                                  │
+2027-01-02T07:41:40.9753955Z │  ~/.openclaw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove  │
+2027-01-02T07:41:40.9754539Z │  it.                                                                         │
+2027-01-02T07:41:40.9755026Z │                                                                              │
+2027-01-02T07:41:40.9755583Z ├──────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:41:40.9755936Z Doctor: Legacy cron
+2027-01-02T07:41:40.9756151Z Doctor: Sandbox
+2027-01-02T07:41:40.9756391Z Doctor: Codex bwrap sandbox
+2027-01-02T07:41:40.9756655Z Doctor: Gateway services
+2027-01-02T07:41:40.9757046Z │
+2027-01-02T07:41:40.9757479Z ◇  Gateway ──────────────────────────────────────────────────────────╮
+2027-01-02T07:41:40.9757965Z │                                                                    │
+2027-01-02T07:41:40.9758498Z │  service management skipped: non-default state dir or config path  │
+2027-01-02T07:41:40.9759436Z │                                                                    │
+2027-01-02T07:41:40.9760643Z ASSERTIONS preview: expected="openclaw doctor --fix" commands={"Usage cost cache":"openclaw doctor --fix","Skill uploads":"openclaw doctor --fix","Control UI assets":"openclaw doctor --fix"} allMatch=true
+2027-01-02T07:41:40.9761704Z $ (same shell) openclaw doctor --fix --non-interactive --no-color (85-column PTY)
+2027-01-02T07:42:04.6881385Z replayExit=0 signal=null
+2027-01-02T07:42:04.6883358Z ARTIFACTS BEFORE: container={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true} hostDefault={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true}
+2027-01-02T07:42:04.6886887Z ARTIFACTS AFTER: container={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true} hostDefault={"skillUploads":false,"usageCostSidecar":false,"controlUiAssets":false}
+2027-01-02T07:42:04.6889099Z ASSERTIONS replay: cleanedTarget=hostDefault cleanedAllGone=true untouchedAllRemain=true
+2027-01-02T07:42:04.6965011Z 
+2027-01-02T07:42:04.6965470Z ----- SCENARIO unscoped-no-profile PREVIEW (BASE) -----
+2027-01-02T07:42:04.6966146Z $ HOME=<isolated> doctor --non-interactive --no-color (85-column PTY)
+2027-01-02T07:42:21.6209895Z exit=0 signal=null ptyColumns=85
+2027-01-02T07:42:21.6214965Z [Usage cost cache note verbatim, 85 columns]
+2027-01-02T07:42:21.6217338Z ◇  Usage cost cache ────────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6219207Z │                                                                               │
+2027-01-02T07:42:21.6220913Z │  1 rebuildable usage-cost cache file remains. Run `openclaw doctor --fix` to  │
+2027-01-02T07:42:21.6222529Z │  remove it.                                                                   │
+2027-01-02T07:42:21.6230700Z │                                                                               │
+2027-01-02T07:42:21.6232506Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:42:21.6233686Z │
+2027-01-02T07:42:21.6234842Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6235876Z │                                                                               │
+2027-01-02T07:42:21.6236946Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:42:21.6238624Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:42:21.6240150Z │                                                                               │
+2027-01-02T07:42:21.6240868Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:42:21.6241660Z │
+2027-01-02T07:42:21.6242260Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6242872Z │                                                                              │
+2027-01-02T07:42:21.6243297Z [Skill uploads note verbatim, 85 columns]
+2027-01-02T07:42:21.6244017Z ◇  Skill uploads ───────────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6244735Z │                                                                               │
+2027-01-02T07:42:21.6245439Z │  Legacy skill-upload staging remains. Run `openclaw doctor --fix` to discard  │
+2027-01-02T07:42:21.6246154Z │  it; active uploads now live in SQLite and must be retried.                   │
+2027-01-02T07:42:21.6247004Z │                                                                               │
+2027-01-02T07:42:21.6247698Z ├───────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:42:21.6248057Z │
+2027-01-02T07:42:21.6248557Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6249467Z │                                                                              │
+2027-01-02T07:42:21.6250064Z │  Obsolete Control UI asset cache remains at                                  │
+2027-01-02T07:42:21.6250743Z │  ~/.openclaw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove  │
+2027-01-02T07:42:21.6251339Z │  it.                                                                         │
+2027-01-02T07:42:21.6251833Z │                                                                              │
+2027-01-02T07:42:21.6252390Z ├──────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:42:21.6252755Z Doctor: Legacy cron
+2027-01-02T07:42:21.6252984Z Doctor: Sandbox
+2027-01-02T07:42:21.6253284Z [Control UI assets note verbatim, 85 columns]
+2027-01-02T07:42:21.6253862Z ◇  Control UI assets ──────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6254679Z │                                                                              │
+2027-01-02T07:42:21.6255270Z │  Obsolete Control UI asset cache remains at                                  │
+2027-01-02T07:42:21.6255940Z │  ~/.openclaw/cache/control-ui-assets. Run `openclaw doctor --fix` to remove  │
+2027-01-02T07:42:21.6256538Z │  it.                                                                         │
+2027-01-02T07:42:21.6257030Z │                                                                              │
+2027-01-02T07:42:21.6257585Z ├──────────────────────────────────────────────────────────────────────────────╯
+2027-01-02T07:42:21.6257956Z Doctor: Legacy cron
+2027-01-02T07:42:21.6258173Z Doctor: Sandbox
+2027-01-02T07:42:21.6258405Z Doctor: Codex bwrap sandbox
+2027-01-02T07:42:21.6258676Z Doctor: Gateway services
+2027-01-02T07:42:21.6259601Z │
+2027-01-02T07:42:21.6260094Z ◇  Gateway ──────────────────────────────────────────────────────────╮
+2027-01-02T07:42:21.6260802Z │                                                                    │
+2027-01-02T07:42:21.6261362Z │  service management skipped: non-default state dir or config path  │
+2027-01-02T07:42:21.6261883Z │                                                                    │
+2027-01-02T07:42:21.6262940Z ASSERTIONS preview: expected="openclaw doctor --fix" commands={"Usage cost cache":"openclaw doctor --fix","Skill uploads":"openclaw doctor --fix","Control UI assets":"openclaw doctor --fix"} allMatch=true
+2027-01-02T07:42:21.6264014Z $ (same shell) openclaw doctor --fix --non-interactive --no-color (85-column PTY)
+2027-01-02T07:42:47.5755691Z replayExit=0 signal=null
+2027-01-02T07:42:47.5757519Z ARTIFACTS BEFORE: default={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true} work={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true}
+2027-01-02T07:42:47.5759961Z ARTIFACTS AFTER: default={"skillUploads":false,"usageCostSidecar":false,"controlUiAssets":false} work={"skillUploads":true,"usageCostSidecar":true,"controlUiAssets":true}
+2027-01-02T07:42:47.5761584Z ASSERTIONS replay: cleanedProfile=default cleanedAllGone=true untouchedAllRemain=true
+2027-01-02T07:42:47.5798230Z ALL ASSERTIONS PASSED
+2027-01-02T07:42:47.5911969Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T07:42:47.5912289Z with:
+2027-01-02T07:42:47.5912515Z   name: proof-base-237280
+2027-01-02T07:42:47.5912777Z   path: /tmp/proof-base.log
+2027-01-02T07:42:47.5913026Z   retention-days: 30
+2027-01-02T07:42:47.5913251Z   if-no-files-found: warn
+2027-01-02T07:42:47.5913490Z   compression-level: 6
+2027-01-02T07:42:47.5913712Z   overwrite: false
+2027-01-02T07:42:47.5913935Z   include-hidden-files: false
+2027-01-02T07:42:47.5914186Z ##[endgroup]
+2027-01-02T07:42:47.7697741Z (node:5250) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:42:47.7699552Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:42:47.7749542Z With the provided path, there will be 1 file uploaded
+2027-01-02T07:42:47.7769565Z Artifact name is valid!
+2027-01-02T07:42:47.7773297Z Root directory input is valid!
+2027-01-02T07:42:48.1625410Z Beginning upload of artifact content to blob storage
+2027-01-02T07:42:48.1837468Z (node:5250) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T07:42:48.4522207Z Uploaded bytes 1459
+2027-01-02T07:42:48.5276344Z Finished uploading artifact content to blob storage!
+2027-01-02T07:42:48.5278100Z SHA256 digest of uploaded artifact zip is 07c1b99bcd9b08734a8fd8ee5759deaaf2a40e37a359a2237ebdde6ec7ea0ff1
+2027-01-02T07:42:48.5279555Z Finalizing artifact upload
+2027-01-02T07:42:48.8860090Z Artifact proof-base-237280.zip successfully finalized. Artifact ID 18453920640
+2027-01-02T07:42:48.8878913Z Artifact proof-base-237280 has been successfully uploaded! Final size is 1459 bytes. Artifact ID is 18453920640
+2027-01-02T07:42:48.8881885Z Artifact download URL: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53267111428/artifacts/18453920640
+2027-01-02T07:42:48.9125985Z Post job cleanup.
+2027-01-02T07:42:49.0447869Z (node:5263) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:42:49.0449829Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:42:49.0704915Z Post job cleanup.
+2027-01-02T07:42:49.1859970Z [command]/usr/bin/git version
+2027-01-02T07:42:49.1921956Z git version 2.56.1
+2027-01-02T07:42:49.1972411Z Temporarily overriding HOME='/home/runner/work/_temp/f83bd650-b551-4801-91d6-ca33a7b8a989' before making global git config changes
+2027-01-02T07:42:49.1974994Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:42:49.1980560Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+2027-01-02T07:42:49.2032896Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:42:49.2100235Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:42:49.2528485Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:42:49.2563852Z http.https://github.com/.extraheader
+2027-01-02T07:42:49.2578015Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T07:42:49.2628101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:42:49.3030314Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:42:49.3081378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:42:49.3620371Z Cleaning up orphan processes
+2027-01-02T07:42:49.4044413Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
