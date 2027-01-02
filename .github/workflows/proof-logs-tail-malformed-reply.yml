@@ -117,6 +117,10 @@ jobs:
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel logs failure" } }));
                     } else if (c.kind === "close" || (c.kind === "close-once" && polls === 1)) {
                       ws.terminate();
+                    } else if (c.kind === "close-once-then-error") {
+                      if (polls === 1) ws.terminate();
+                      else if (polls === 2) ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));
+                      else ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "stop after recovery" } }));
                     } else if (c.kind === "sequence") {
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: polls === 1 ? c.first : c.payload }));
                     } else {
@@ -147,7 +151,7 @@ jobs:
             { name: "journal-fallback", kind: "close" },
             {
               name: "journal-recovery",
-              kind: "close-once",
+              kind: "close-once-then-error",
               payload: { file: "/tmp/openclaw.log", cursor: 10, size: 24, lines: ["rpc recovered line"] },
             },
           ];
@@ -320,16 +324,31 @@ jobs:
               ;;
           esac
           SCTL_EOF
+          cat > /tmp/fake-bin/busctl <<'BUSCTL_EOF'
+          #!/usr/bin/env bash
+          set -e
+          args="$*"
+          case "$args" in
+            *"get-property"*"Version"*)
+              echo 's "255"'
+              ;;
+            *)
+              echo "unexpected busctl args: $args" >&2
+              exit 1
+              ;;
+          esac
+          BUSCTL_EOF
           cat > /tmp/fake-bin/journalctl <<'JCTL_EOF'
           #!/usr/bin/env bash
           set -e
           if printf '%s' "$*" | grep -q -- "--after-cursor="; then
-            printf 'journal fallback line 2\n-- cursor: s=def\n'
+            echo "stop after first journal page" >&2
+            exit 1
           else
             printf 'journal fallback line\n-- cursor: s=abc\n'
           fi
           JCTL_EOF
-          chmod +x /tmp/fake-bin/systemctl /tmp/fake-bin/journalctl
+          chmod +x /tmp/fake-bin/systemctl /tmp/fake-bin/busctl /tmp/fake-bin/journalctl
       - name: Write proof driver outside checkout
         shell: bash
         run: |
@@ -415,6 +434,10 @@ jobs:
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel logs failure" } }));
                     } else if (c.kind === "close" || (c.kind === "close-once" && polls === 1)) {
                       ws.terminate();
+                    } else if (c.kind === "close-once-then-error") {
+                      if (polls === 1) ws.terminate();
+                      else if (polls === 2) ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));
+                      else ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "stop after recovery" } }));
                     } else if (c.kind === "sequence") {
                       ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: polls === 1 ? c.first : c.payload }));
                     } else {
@@ -445,7 +468,7 @@ jobs:
             { name: "journal-fallback", kind: "close" },
             {
               name: "journal-recovery",
-              kind: "close-once",
+              kind: "close-once-then-error",
               payload: { file: "/tmp/openclaw.log", cursor: 10, size: 24, lines: ["rpc recovered line"] },
             },
           ];
