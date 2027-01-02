@@ -129,7 +129,7 @@ jobs:
                 remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
                 auth: { mode: "token", token: "fixture" },
               },
-              channels: { whatsapp: {} },
+              channels: { whatsapp: { enabled: true } },
             };
             fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
             const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
@@ -303,7 +303,7 @@ jobs:
                 remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },
                 auth: { mode: "token", token: "fixture" },
               },
-              channels: { whatsapp: {} },
+              channels: { whatsapp: { enabled: true } },
             };
             fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));
             const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };
