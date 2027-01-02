@@ -330,7 +330,7 @@ jobs:
           args="$*"
           case "$args" in
             *"get-property"*"Version"*)
-              echo 's "255"'
+              echo 's 255'
               ;;
             *)
               echo "unexpected busctl args: $args" >&2
