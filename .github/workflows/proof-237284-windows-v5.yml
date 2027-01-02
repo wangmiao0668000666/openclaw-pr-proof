@@ -1,0 +1,523 @@
+name: Proof-237284-windows-v5
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  windows-head:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "5f3dcbabd8ff1f602e5edb5837a4722966e7afed"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof scripts outside checkout
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/proof-driver"
+          cat > "$RUNNER_TEMP/proof-driver/seed.mts" <<'SEED_EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [checkout, home, stateDir, pluginId] = process.argv.slice(2);
+          const env: NodeJS.ProcessEnv = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir };
+          if (process.platform === "win32") {
+            env.USERPROFILE = home;
+            env.OPENCLAW_HOME = home;
+          }
+          delete env.OPENCLAW_PROFILE;
+          delete env.OPENCLAW_CONFIG_PATH;
+          delete env.OPENCLAW_CONTAINER_HINT;
+
+          fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+          const workspace = path.join(stateDir, "workspace");
+          fs.mkdirSync(workspace, { recursive: true, mode: 0o700 });
+          const packageDir = path.join(stateDir, "extensions", pluginId);
+          const staleHostDir = path.join(packageDir, "node_modules", "openclaw");
+          fs.mkdirSync(staleHostDir, { recursive: true, mode: 0o700 });
+          fs.writeFileSync(
+            path.join(packageDir, "package.json"),
+            JSON.stringify(
+              {
+                name: `@clawemail/${pluginId}`,
+                version: "2026.7.1",
+                peerDependencies: { openclaw: ">=2026.7.1" },
+                openclaw: { extensions: ["./index.js"] },
+              },
+              null,
+              2,
+            ) + "\n",
+          );
+          fs.writeFileSync(path.join(packageDir, "index.js"), "export default {};\n");
+          fs.writeFileSync(
+            path.join(packageDir, "openclaw.plugin.json"),
+            JSON.stringify({ id: pluginId, configSchema: { type: "object" } }, null, 2) + "\n",
+          );
+          fs.writeFileSync(
+            path.join(staleHostDir, "package.json"),
+            JSON.stringify({ name: "openclaw", version: "2026.7.1-beta.2" }, null, 2) + "\n",
+          );
+          fs.writeFileSync(
+            path.join(stateDir, "openclaw.json"),
+            JSON.stringify(
+              {
+                gateway: { mode: "local" },
+                agents: {
+                  ownership: "explicit",
+                  defaults: { systemAgent: { agentId: "main" } },
+                  entries: { main: { workspace } },
+                },
+              },
+              null,
+              2,
+            ) + "\n",
+          );
+
+          const { seedInstalledPluginIndex } = await import(
+            pathToFileURL(path.join(checkout, "src/plugins/test-helpers/installed-plugin-index.ts")).href
+          );
+          await seedInstalledPluginIndex(
+            { [pluginId]: { source: "clawhub", installPath: packageDir } },
+            { stateDir, env, candidates: [] },
+          );
+          console.log(JSON.stringify({ stateDir, packageDir, staleHostDir }));
+          SEED_EOF
+          cat > "$RUNNER_TEMP/proof-driver/proof.mjs" <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+          import { pathToFileURL } from "node:url";
+
+          const [label, treeDir, , seedScript, checkoutDir] = process.argv.slice(2);
+          const nodeBin = process.execPath;
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          const checkoutReal = fs.realpathSync.native(checkoutDir);
+          const hostRoot = fs.realpathSync.native(checkoutReal);
+          console.log(
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} platform=win32 hostRoot=<checkout> #####`,
+          );
+
+          const shimDir = fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMP || ".", "oc-237284-shim-"));
+          fs.writeFileSync(
+            path.join(shimDir, "openclaw.cmd"),
+            `@echo off\r\n"${nodeBin}" "${entry}" %*\r\n`,
+          );
+
+          function stripAnsi(s) {
+            return s
+              .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
+              .replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "")
+              .replace(/\r/g, "");
+          }
+
+          function makeHome(tag) {
+            const root = fs.realpathSync.native(
+              fs.mkdtempSync(path.join(process.env.TEMP || process.env.TMP || ".", `oc-237284-${label}-${tag}-`)),
+            );
+            const home = path.join(root, "home");
+            fs.mkdirSync(home, { recursive: true });
+            return { root, home };
+          }
+
+          function seedState(home, stateDir, pluginId = "email") {
+            const r = spawnSync(
+              nodeBin,
+              [
+                "--import",
+                pathToFileURL(path.join(checkoutDir, "scripts", "tsx.mjs")).href,
+                seedScript,
+                checkoutDir,
+                home,
+                stateDir,
+                pluginId,
+              ],
+              {
+                encoding: "utf8",
+                timeout: 240000,
+                cwd: checkoutDir,
+                env: {
+                  ...process.env,
+                  HOME: home,
+                  USERPROFILE: home,
+                  OPENCLAW_HOME: home,
+                  OPENCLAW_STATE_DIR: stateDir,
+                  OPENCLAW_PROFILE: undefined,
+                  OPENCLAW_CONFIG_PATH: undefined,
+                  OPENCLAW_CONTAINER_HINT: undefined,
+                },
+              },
+            );
+            if (r.status !== 0) {
+              console.error("SEED FAILED:", r.stderr, r.stdout);
+              process.exit(1);
+            }
+            return JSON.parse(r.stdout.trim().split("\n").pop());
+          }
+
+          function baseEnv(home, extraEnv = {}) {
+            const env = {
+              ...process.env,
+              HOME: home,
+              USERPROFILE: home,
+              OPENCLAW_HOME: home,
+              OPENCLAW_PROFILE: undefined,
+              OPENCLAW_STATE_DIR: undefined,
+              OPENCLAW_CONFIG_PATH: undefined,
+              OPENCLAW_CONTAINER_HINT: undefined,
+              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+              PATH: `${shimDir};${path.dirname(nodeBin)};${process.env.PATH ?? ""}`,
+              NO_COLOR: "1",
+            };
+            for (const [key, value] of Object.entries(extraEnv)) {
+              if (value === undefined) {
+                delete env[key];
+              } else {
+                env[key] = value;
+              }
+            }
+            return env;
+          }
+
+          function runCli(home, args, extraEnv = {}) {
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: baseEnv(home, extraEnv),
+              input: "",
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            return { status: r.status, signal: r.signal, text: stripAnsi(r.stdout ?? "") };
+          }
+
+          function extractNoteBox(out) {
+            const lines = out.split("\n");
+            const idx = lines.findIndex((line) => line.includes("Plugin registry") && /[─╮]/.test(line));
+            if (idx === -1) {
+              return { note: null, after: [] };
+            }
+            const block = [];
+            let end = lines.length;
+            for (let i = idx; i < lines.length; i++) {
+              block.push(lines[i]);
+              if (i > idx && /[├└]/.test(lines[i]) && /[─╯]/.test(lines[i])) {
+                end = i + 1;
+                break;
+              }
+            }
+            const after = [];
+            for (let i = end; i < lines.length; i++) {
+              if (lines[i].trim() === "") {
+                if (after.length > 0) {
+                  break;
+                }
+                continue;
+              }
+              after.push(lines[i]);
+            }
+            return { note: block.join("\n"), after };
+          }
+
+          function linkState(packageDir) {
+            const linkPath = path.join(packageDir, "node_modules", "openclaw");
+            let lstat = null;
+            try {
+              lstat = fs.lstatSync(linkPath);
+            } catch {}
+            let real = null;
+            try {
+              real = fs.realpathSync.native(linkPath);
+            } catch {}
+            return {
+              isSymlink: Boolean(lstat?.isSymbolicLink()),
+              pointsToHost: real !== null && real.toLowerCase() === hostRoot.toLowerCase(),
+            };
+          }
+
+          function redact(text, home) {
+            return text
+              .replaceAll(home, "<ISOLATED_HOME>")
+              .replaceAll(checkoutDir, "<checkout>")
+              .replaceAll(checkoutReal, "<checkout>");
+          }
+
+          function parseShellBlock(lines) {
+            const psIndex = lines.findIndex((line) => line.trim() === "PowerShell:");
+            const cmdIndex = lines.findIndex((line) => line.trim() === "Command Prompt:");
+            if (psIndex === -1 || cmdIndex === -1 || cmdIndex !== psIndex + 2) {
+              return null;
+            }
+            return {
+              powershell: lines[psIndex + 1].trim(),
+              commandPrompt: lines[cmdIndex + 1].trim(),
+            };
+          }
+
+          function replayPowerShell(home, hint, callerProfile, callerStateDir) {
+            const script = [
+              `$env:OPENCLAW_PROFILE = '${callerProfile}'`,
+              callerStateDir ? `$env:OPENCLAW_STATE_DIR = '${callerStateDir}'` : "$env:OPENCLAW_STATE_DIR = $null",
+              hint,
+              `Write-Output "REPLAY_EXIT=$LASTEXITCODE"`,
+              `Write-Output "PROFILE_AFTER=$env:OPENCLAW_PROFILE"`,
+              `Write-Output "STATE_AFTER=$env:OPENCLAW_STATE_DIR"`,
+            ].join("\n");
+            const r = spawnSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", script], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: baseEnv(home),
+              input: "",
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            const out = stripAnsi(`${r.stdout ?? ""}\n${r.stderr ?? ""}`);
+            const exit = out.match(/REPLAY_EXIT=(-?\d+)/);
+            const after = out.match(/PROFILE_AFTER=([^\n\r]*)/);
+            const stateAfter = out.match(/STATE_AFTER=([^\n\r]*)/);
+            return {
+              status: r.status,
+              command: `pwsh -NoProfile -Command "$env:OPENCLAW_PROFILE='${callerProfile}'; ...; ${hint}; ..."`,
+              replayExit: exit ? Number(exit[1]) : null,
+              profileAfter: after ? after[1].trim() : null,
+              stateAfter: stateAfter ? stateAfter[1].trim() : null,
+              tail: out.trim().split("\n").slice(-6).join("\n"),
+            };
+          }
+
+          function replayCommandPrompt(home, hint, callerProfile, callerStateDir) {
+            const lines = [
+              "@echo off",
+              `set OPENCLAW_PROFILE=${callerProfile}`,
+              callerStateDir ? `set OPENCLAW_STATE_DIR=${callerStateDir}` : "set OPENCLAW_STATE_DIR=",
+              hint,
+              "echo REPLAY_EXIT=%ERRORLEVEL%",
+              "echo PROFILE_AFTER=%OPENCLAW_PROFILE%",
+              "echo STATE_AFTER=%OPENCLAW_STATE_DIR%",
+            ];
+            const r = spawnSync("cmd.exe", ["/d", "/q"], {
+              encoding: "utf8",
+              timeout: 240000,
+              env: baseEnv(home),
+              input: `${lines.join("\r\n")}\r\nexit /b 0\r\n`,
+              maxBuffer: 32 * 1024 * 1024,
+            });
+            const out = stripAnsi(`${r.stdout ?? ""}\n${r.stderr ?? ""}`);
+            const exit = out.match(/REPLAY_EXIT=(-?\d+)/);
+            const after = out.match(/PROFILE_AFTER=([^\n\r]*)/);
+            const stateAfter = out.match(/STATE_AFTER=([^\n\r]*)/);
+            return {
+              status: r.status,
+              command: `cmd.exe: set OPENCLAW_PROFILE=${callerProfile} & ${hint}`,
+              replayExit: exit ? Number(exit[1]) : null,
+              profileAfter: after ? after[1].trim() : null,
+              stateAfter: stateAfter ? stateAfter[1].trim() : null,
+              tail: out.trim().split("\n").slice(-6).join("\n"),
+            };
+          }
+
+          function runStateOverrideScenario(shell) {
+            const fx = makeHome(`state-override-${shell}`);
+            const defaultDir = path.join(fx.home, ".openclaw");
+            const workDir = path.join(fx.home, ".openclaw-work");
+            const customWork = path.join(fx.home, "custom-work");
+            const def = seedState(fx.home, defaultDir);
+            const work = seedState(fx.home, workDir);
+            const custom = seedState(fx.home, customWork);
+            fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);
+            const beforeDefault = linkState(def.packageDir);
+            const beforeFallback = linkState(work.packageDir);
+            const beforeCustom = linkState(custom.packageDir);
+            console.log(`\n----- SCENARIO command-scoped-state-override-${shell} PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=work OPENCLAW_STATE_DIR=<ISOLATED_HOME>/.openclaw-work openclaw doctor --non-interactive --no-color (native Windows)`,
+            );
+            console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);
+            const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "work",
+              OPENCLAW_STATE_DIR: workDir,
+            });
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
+            const shells = parseShellBlock(after);
+            console.log(`ASSERTIONS preview: shellsParsed=${shells !== null}`);
+            if (!shells) {
+              console.error(`FAIL: Windows state-override hint missing PowerShell/Command Prompt block`);
+              process.exit(1);
+            }
+            console.log(
+              `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,
+            );
+            const hint = shell === "powershell" ? shells.powershell : shells.commandPrompt;
+            const replay =
+              shell === "powershell"
+                ? replayPowerShell(fx.home, hint, "work", workDir)
+                : replayCommandPrompt(fx.home, hint, "work", workDir);
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);
+            console.log(`PROFILE_AFTER=${replay.profileAfter}`);
+            console.log(`STATE_AFTER=${redact(replay.stateAfter ?? "", fx.home)}`);
+            const defaultAfter = linkState(def.packageDir);
+            const fallbackAfter = linkState(work.packageDir);
+            const customAfter = linkState(custom.packageDir);
+            console.log(
+              `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,
+            );
+            console.log(
+              `ASSERTIONS replay: shell=${shell} hint=${JSON.stringify(redact(hint, fx.home))} cleanedTarget=workFallback cleanedPointsToHost=${fallbackAfter.pointsToHost} cleanedIsSymlink=${fallbackAfter.isSymlink} workDotenvPointsToHost=${customAfter.pointsToHost} workDotenvIsSymlink=${customAfter.isSymlink} defaultPointsToHost=${defaultAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === "work"} callerStateDirPreserved=${(replay.stateAfter ?? "").toLowerCase() === workDir.toLowerCase()}`,
+            );
+            if (!fallbackAfter.pointsToHost || !fallbackAfter.isSymlink) {
+              console.error(`FAIL: ${shell} state-override replay did not relink the inspected workFallback`);
+              process.exit(1);
+            }
+            if (customAfter.pointsToHost || defaultAfter.pointsToHost) {
+              console.error(`FAIL: ${shell} state-override replay relinked an unexpected state dir`);
+              process.exit(1);
+            }
+            if (replay.profileAfter !== "work") {
+              console.error(`FAIL: ${shell} state-override replay did not preserve the caller OPENCLAW_PROFILE`);
+              process.exit(1);
+            }
+            if ((replay.stateAfter ?? "").toLowerCase() !== workDir.toLowerCase()) {
+              console.error(`FAIL: ${shell} state-override replay did not restore the caller OPENCLAW_STATE_DIR`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          function runNamedProfileDotenvScenario(shell) {
+            const fx = makeHome(`named-profile-dotenv-${shell}`);
+            const defaultDir = path.join(fx.home, ".openclaw");
+            const workDir = path.join(fx.home, ".openclaw-work");
+            const customWork = path.join(fx.home, "custom-work");
+            const def = seedState(fx.home, defaultDir);
+            const work = seedState(fx.home, workDir);
+            const custom = seedState(fx.home, customWork);
+            fs.writeFileSync(path.join(workDir, ".env"), `OPENCLAW_STATE_DIR=${customWork}\n`);
+            const beforeDefault = linkState(def.packageDir);
+            const beforeFallback = linkState(work.packageDir);
+            const beforeCustom = linkState(custom.packageDir);
+            console.log(`\n----- SCENARIO named-profile-dotenv-${shell} PREVIEW (${label}) -----`);
+            console.log(
+              `$ HOME=<isolated> OPENCLAW_PROFILE=work openclaw doctor --non-interactive --no-color (native Windows)`,
+            );
+            console.log(`# ~/.openclaw-work/.env contains: OPENCLAW_STATE_DIR=<ISOLATED_HOME>/custom-work`);
+            const r = runCli(fx.home, ["doctor", "--non-interactive", "--no-color"], {
+              OPENCLAW_PROFILE: "work",
+            });
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const { note, after } = extractNoteBox(r.text);
+            console.log("[Plugin registry note verbatim, isolated home path replaced]");
+            console.log(note ? redact(note, fx.home) : "[Plugin registry note not found]");
+            if (after.length > 0) {
+              console.log("[Command block printed after the note]");
+              for (const line of after) {
+                console.log(redact(line, fx.home));
+              }
+            }
+            const shells = parseShellBlock(after);
+            console.log(`ASSERTIONS preview: shellsParsed=${shells !== null}`);
+            if (!shells) {
+              console.error(`FAIL: Windows named-profile hint missing PowerShell/Command Prompt block`);
+              process.exit(1);
+            }
+            console.log(
+              `LINK BEFORE: default=${JSON.stringify(beforeDefault)} workFallback=${JSON.stringify(beforeFallback)} workDotenv=${JSON.stringify(beforeCustom)}`,
+            );
+            const hint = shell === "powershell" ? shells.powershell : shells.commandPrompt;
+            const callerProfile = "default";
+            const replay =
+              shell === "powershell"
+                ? replayPowerShell(fx.home, hint, callerProfile)
+                : replayCommandPrompt(fx.home, hint, callerProfile);
+            console.log(`$ (same shell) ${replay.command}`);
+            console.log(`replayExit=${replay.replayExit} wrapperExit=${replay.status}`);
+            console.log(`PROFILE_AFTER=${replay.profileAfter}`);
+            const defaultAfter = linkState(def.packageDir);
+            const fallbackAfter = linkState(work.packageDir);
+            const customAfter = linkState(custom.packageDir);
+            console.log(
+              `LINK AFTER: default=${JSON.stringify(defaultAfter)} workFallback=${JSON.stringify(fallbackAfter)} workDotenv=${JSON.stringify(customAfter)}`,
+            );
+            console.log(
+              `ASSERTIONS replay: shell=${shell} hint=${JSON.stringify(hint)} callerProfile=${callerProfile} cleanedTarget=workDotenv cleanedPointsToHost=${customAfter.pointsToHost} cleanedIsSymlink=${customAfter.isSymlink} fallbackPointsToHost=${fallbackAfter.pointsToHost} defaultPointsToHost=${defaultAfter.pointsToHost} callerProfilePreserved=${replay.profileAfter === callerProfile}`,
+            );
+            if (!customAfter.pointsToHost || !customAfter.isSymlink) {
+              console.error(`FAIL: ${shell} replay did not relink the named-profile dotenv state dir`);
+              process.exit(1);
+            }
+            if (fallbackAfter.pointsToHost || defaultAfter.pointsToHost) {
+              console.error(`FAIL: ${shell} replay relinked an unexpected state dir`);
+              process.exit(1);
+            }
+            if (replay.profileAfter !== callerProfile) {
+              console.error(`FAIL: ${shell} replay did not preserve the caller OPENCLAW_PROFILE`);
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          runStateOverrideScenario("powershell");
+          runStateOverrideScenario("commandPrompt");
+          runNamedProfileDotenvScenario("powershell");
+          runNamedProfileDotenvScenario("commandPrompt");
+
+          console.log("ALL WINDOWS ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check "$RUNNER_TEMP/proof-driver/proof.mjs"
+      - name: Build HEAD dist at exact 5f3dcbabd8ff
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          git checkout -f --detach 5f3dcbabd8ff1f602e5edb5837a4722966e7afed
+          test "$(git rev-parse HEAD)" = "5f3dcbabd8ff1f602e5edb5837a4722966e7afed"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="5f3dcbabd8ff1f602e5edb5837a4722966e7afed") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run Windows proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node "$RUNNER_TEMP/proof-driver/proof.mjs" HEAD . node "$RUNNER_TEMP/proof-driver/seed.mts" "$(pwd)" | tee /tmp/proof-win.log
+      - name: Upload Windows proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-win-237284
+          path: /tmp/proof-win.log
+          retention-days: 30
