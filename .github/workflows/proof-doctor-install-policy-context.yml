@@ -1,0 +1,535 @@
+name: Proof-doctor-install-policy-context
+'on':
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  dist-head:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "68d5fdcb0d115d898939fc83fc9f97d805340260"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof script outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+
+          const [label, treeDir, nodeBin] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`,
+          );
+
+          function makeFixture(tag, policyMode) {
+            const root = fs.realpathSync.native(fs.mkdtempSync(path.join("/tmp", `oc-install-policy-${label}-${tag}-`)));
+            fs.chmodSync(root, 0o700);
+            const home = path.join(root, "home");
+            const defaultDir = path.join(home, ".openclaw");
+            const workDir = path.join(home, ".openclaw-work");
+            fs.mkdirSync(defaultDir, { recursive: true, mode: 0o700 });
+            fs.mkdirSync(workDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(home, 0o700);
+            let defaultCfg;
+            if (policyMode === "error") {
+              defaultCfg = { security: { installPolicy: { enabled: true } } };
+            } else {
+              const scriptPath = path.join(root, "policy.cjs");
+              fs.writeFileSync(
+                scriptPath,
+                '#!/bin/sh\nprintf \'%s\' \'{"protocolVersion":1,"decision":"allow"}\'\n',
+                "utf8",
+              );
+              fs.chmodSync(scriptPath, 0o700);
+              defaultCfg = {
+                security: {
+                  installPolicy: {
+                    enabled: true,
+                    exec: { source: "exec", command: scriptPath, trustedDirs: [root] },
+                  },
+                },
+              };
+            }
+            const workCfg = { gateway: { mode: "local", port: 18789 } };
+            fs.writeFileSync(path.join(defaultDir, "openclaw.json"), JSON.stringify(defaultCfg, null, 2) + "\n");
+            fs.writeFileSync(path.join(workDir, "openclaw.json"), JSON.stringify(workCfg, null, 2) + "\n");
+            return { root, home, defaultDir, workDir };
+          }
+
+          function runCli(home, args, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              COLUMNS: "200",
+              NO_COLOR: "1",
+              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+              ...extraEnv,
+            };
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 180000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+
+          function normalizeText(s) {
+            return (s || "")
+              .replace(/[\u2500-\u257f]/g, " ")
+              .replace(/\s+/g, " ");
+          }
+
+          const scoped = "openclaw --profile default doctor --deep";
+          const barePattern = /openclaw doctor --deep/;
+          const expectScoped = label === "HEAD";
+
+          function assertHint(expectScoped, scopedHit, bareHit, what) {
+            console.log(
+              `ASSERTIONS(${what}): scoped=${scopedHit} (expected ${expectScoped}) bare=${bareHit} (expected ${!expectScoped})`,
+            );
+            if (expectScoped) {
+              if (!scopedHit || bareHit) {
+                console.error(`FAIL: HEAD ${what} missing scoped command or still prints bare command`);
+                process.exit(1);
+              }
+            } else if (!bareHit || scopedHit) {
+              console.error(`FAIL: BASE ${what} did not reproduce the bare command`);
+              process.exit(1);
+            }
+          }
+
+          // Scenario 1: policy enabled with missing exec (repairHint error finding)
+          {
+            const fx = makeFixture("error", "error");
+            const workBefore = fs.readFileSync(path.join(fx.workDir, "openclaw.json"), "utf8");
+            const r = runCli(
+              fx.home,
+              ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
+              { OPENCLAW_PROFILE: "work" },
+            );
+            console.log(`\n----- SCENARIO 1 ERROR BRANCH (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = normalizeText((r.stdout || "") + "\n" + (r.stderr || "")).replaceAll(fx.home, "<ISOLATED_HOME>");
+            const hintLines = out.split(/(?=Next step:|- )/).filter((l) => l.includes("installPolicy") && l.includes("doctor --deep"));
+            for (const l of hintLines) console.log(l.trim());
+            const hintText = hintLines.join("\n");
+            const scopedHit = hintText.includes(scoped);
+            const bareHit = barePattern.test(hintText) && !hintText.includes(scoped);
+            assertHint(expectScoped, scopedHit, bareHit, "error-branch repairHint");
+            const workAfter = fs.readFileSync(path.join(fx.workDir, "openclaw.json"), "utf8");
+            console.log(`workProfileConfigUnchanged=${workBefore === workAfter}`);
+            if (workBefore !== workAfter) {
+              console.error("FAIL: doctor modified the work profile config");
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          // Scenario 2: static checks pass hint without --deep
+          {
+            const fx = makeFixture("static", "static");
+            const r = runCli(
+              fx.home,
+              ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
+              { OPENCLAW_PROFILE: "work" },
+            );
+            console.log(`\n----- SCENARIO 2 STATIC PASS HINT (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = normalizeText((r.stdout || "") + "\n" + (r.stderr || "")).replaceAll(fx.home, "<ISOLATED_HOME>");
+            const hintLines = out.split(/(?=Static checks passed)/).filter((l) => l.includes("Static checks passed"));
+            for (const l of hintLines) console.log(l.trim().slice(0, 300));
+            const hintText = hintLines.join("\n");
+            const scopedHit = hintText.includes(scoped);
+            const bareHit = barePattern.test(hintText) && !hintText.includes(scoped);
+            assertHint(expectScoped, scopedHit, bareHit, "static-pass hint");
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          // Scenario 3: inherited-only profile (no --profile flag) stays bare
+          {
+            const fx = makeFixture("inherited", "error");
+            const r = runCli(
+              fx.home,
+              ["doctor", "--non-interactive", "--no-color"],
+              { OPENCLAW_PROFILE: "work" },
+            );
+            console.log(`\n----- SCENARIO 3 INHERITED-ONLY PROFILE (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = normalizeText((r.stdout || "") + "\n" + (r.stderr || "")).replaceAll(fx.home, "<ISOLATED_HOME>");
+            const hintLines = out.split(/(?=Next step:|- )/).filter((l) => l.includes("installPolicy") && l.includes("doctor --deep"));
+            for (const l of hintLines) console.log(l.trim());
+            const hintText = hintLines.join("\n");
+            const scopedHit = hintText.includes(scoped);
+            const bareHit = barePattern.test(hintText);
+            console.log(
+              `ASSERTIONS(inherited-only): scoped=${scopedHit} (expected false) bare=${bareHit} (expected true)`,
+            );
+            if (scopedHit || !bareHit) {
+              console.error("FAIL: inherited-only profile should keep the bare command on both BASE and HEAD");
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build HEAD dist at exact 68d5fdcb0d11
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "68d5fdcb0d115d898939fc83fc9f97d805340260"
+          test -z "$(git status --porcelain)"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="68d5fdcb0d115d898939fc83fc9f97d805340260") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run install policy context proof on HEAD dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs HEAD . "$(command -v node)" | tee /tmp/proof-out/head.log
+      - name: Upload HEAD proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-head-doctor-install-policy-context
+          path: /tmp/proof-out
+          retention-days: 30
+
+  dist-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout BASE exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "a61a51492ea92a37544140002f7462a1309f1ccc"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Write proof script outside checkout
+        shell: bash
+        run: |
+          mkdir -p /tmp/proof-driver /tmp/proof-out
+          cat > /tmp/proof-driver/proof.mjs <<'PROOF_EOF'
+          import { spawnSync } from "node:child_process";
+          import fs from "node:fs";
+          import path from "node:path";
+
+          const [label, treeDir, nodeBin] = process.argv.slice(2);
+          const buildInfo = JSON.parse(fs.readFileSync(path.join(treeDir, "dist", "build-info.json"), "utf8"));
+          const entry = path.join(treeDir, "dist", "entry.js");
+          console.log(
+            `##### LABEL=${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${spawnSync(nodeBin, ["-v"], { encoding: "utf8" }).stdout.trim()} #####`,
+          );
+
+          function makeFixture(tag, policyMode) {
+            const root = fs.realpathSync.native(fs.mkdtempSync(path.join("/tmp", `oc-install-policy-${label}-${tag}-`)));
+            fs.chmodSync(root, 0o700);
+            const home = path.join(root, "home");
+            const defaultDir = path.join(home, ".openclaw");
+            const workDir = path.join(home, ".openclaw-work");
+            fs.mkdirSync(defaultDir, { recursive: true, mode: 0o700 });
+            fs.mkdirSync(workDir, { recursive: true, mode: 0o700 });
+            fs.chmodSync(home, 0o700);
+            let defaultCfg;
+            if (policyMode === "error") {
+              defaultCfg = { security: { installPolicy: { enabled: true } } };
+            } else {
+              const scriptPath = path.join(root, "policy.cjs");
+              fs.writeFileSync(
+                scriptPath,
+                '#!/bin/sh\nprintf \'%s\' \'{"protocolVersion":1,"decision":"allow"}\'\n',
+                "utf8",
+              );
+              fs.chmodSync(scriptPath, 0o700);
+              defaultCfg = {
+                security: {
+                  installPolicy: {
+                    enabled: true,
+                    exec: { source: "exec", command: scriptPath, trustedDirs: [root] },
+                  },
+                },
+              };
+            }
+            const workCfg = { gateway: { mode: "local", port: 18789 } };
+            fs.writeFileSync(path.join(defaultDir, "openclaw.json"), JSON.stringify(defaultCfg, null, 2) + "\n");
+            fs.writeFileSync(path.join(workDir, "openclaw.json"), JSON.stringify(workCfg, null, 2) + "\n");
+            return { root, home, defaultDir, workDir };
+          }
+
+          function runCli(home, args, extraEnv = {}) {
+            const env = {
+              PATH: path.dirname(nodeBin) + ":/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              HOME: home,
+              LANG: "C.UTF-8",
+              TERM: "dumb",
+              COLUMNS: "200",
+              NO_COLOR: "1",
+              OPENCLAW_SERVICE_REPAIR_POLICY: "external",
+              ...extraEnv,
+            };
+            const r = spawnSync(nodeBin, [entry, ...args], {
+              encoding: "utf8",
+              timeout: 180000,
+              input: "",
+              env,
+            });
+            return { ...r, args: `node dist/entry.js ${args.join(" ")}` };
+          }
+
+          function normalizeText(s) {
+            return (s || "")
+              .replace(/[\u2500-\u257f]/g, " ")
+              .replace(/\s+/g, " ");
+          }
+
+          const scoped = "openclaw --profile default doctor --deep";
+          const barePattern = /openclaw doctor --deep/;
+          const expectScoped = label === "HEAD";
+
+          function assertHint(expectScoped, scopedHit, bareHit, what) {
+            console.log(
+              `ASSERTIONS(${what}): scoped=${scopedHit} (expected ${expectScoped}) bare=${bareHit} (expected ${!expectScoped})`,
+            );
+            if (expectScoped) {
+              if (!scopedHit || bareHit) {
+                console.error(`FAIL: HEAD ${what} missing scoped command or still prints bare command`);
+                process.exit(1);
+              }
+            } else if (!bareHit || scopedHit) {
+              console.error(`FAIL: BASE ${what} did not reproduce the bare command`);
+              process.exit(1);
+            }
+          }
+
+          // Scenario 1: policy enabled with missing exec (repairHint error finding)
+          {
+            const fx = makeFixture("error", "error");
+            const workBefore = fs.readFileSync(path.join(fx.workDir, "openclaw.json"), "utf8");
+            const r = runCli(
+              fx.home,
+              ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
+              { OPENCLAW_PROFILE: "work" },
+            );
+            console.log(`\n----- SCENARIO 1 ERROR BRANCH (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = normalizeText((r.stdout || "") + "\n" + (r.stderr || "")).replaceAll(fx.home, "<ISOLATED_HOME>");
+            const hintLines = out.split(/(?=Next step:|- )/).filter((l) => l.includes("installPolicy") && l.includes("doctor --deep"));
+            for (const l of hintLines) console.log(l.trim());
+            const hintText = hintLines.join("\n");
+            const scopedHit = hintText.includes(scoped);
+            const bareHit = barePattern.test(hintText) && !hintText.includes(scoped);
+            assertHint(expectScoped, scopedHit, bareHit, "error-branch repairHint");
+            const workAfter = fs.readFileSync(path.join(fx.workDir, "openclaw.json"), "utf8");
+            console.log(`workProfileConfigUnchanged=${workBefore === workAfter}`);
+            if (workBefore !== workAfter) {
+              console.error("FAIL: doctor modified the work profile config");
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          // Scenario 2: static checks pass hint without --deep
+          {
+            const fx = makeFixture("static", "static");
+            const r = runCli(
+              fx.home,
+              ["--profile", "default", "doctor", "--non-interactive", "--no-color"],
+              { OPENCLAW_PROFILE: "work" },
+            );
+            console.log(`\n----- SCENARIO 2 STATIC PASS HINT (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = normalizeText((r.stdout || "") + "\n" + (r.stderr || "")).replaceAll(fx.home, "<ISOLATED_HOME>");
+            const hintLines = out.split(/(?=Static checks passed)/).filter((l) => l.includes("Static checks passed"));
+            for (const l of hintLines) console.log(l.trim().slice(0, 300));
+            const hintText = hintLines.join("\n");
+            const scopedHit = hintText.includes(scoped);
+            const bareHit = barePattern.test(hintText) && !hintText.includes(scoped);
+            assertHint(expectScoped, scopedHit, bareHit, "static-pass hint");
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          // Scenario 3: inherited-only profile (no --profile flag) stays bare
+          {
+            const fx = makeFixture("inherited", "error");
+            const r = runCli(
+              fx.home,
+              ["doctor", "--non-interactive", "--no-color"],
+              { OPENCLAW_PROFILE: "work" },
+            );
+            console.log(`\n----- SCENARIO 3 INHERITED-ONLY PROFILE (${label}) -----`);
+            console.log(`$ HOME=<isolated> OPENCLAW_PROFILE=work ${r.args}`);
+            console.log(`exit=${r.status} signal=${r.signal}`);
+            const out = normalizeText((r.stdout || "") + "\n" + (r.stderr || "")).replaceAll(fx.home, "<ISOLATED_HOME>");
+            const hintLines = out.split(/(?=Next step:|- )/).filter((l) => l.includes("installPolicy") && l.includes("doctor --deep"));
+            for (const l of hintLines) console.log(l.trim());
+            const hintText = hintLines.join("\n");
+            const scopedHit = hintText.includes(scoped);
+            const bareHit = barePattern.test(hintText);
+            console.log(
+              `ASSERTIONS(inherited-only): scoped=${scopedHit} (expected false) bare=${bareHit} (expected true)`,
+            );
+            if (scopedHit || !bareHit) {
+              console.error("FAIL: inherited-only profile should keep the bare command on both BASE and HEAD");
+              process.exit(1);
+            }
+            fs.rmSync(fx.root, { recursive: true, force: true });
+          }
+
+          console.log("ALL ASSERTIONS PASSED");
+          PROOF_EOF
+          node --check /tmp/proof-driver/proof.mjs
+      - name: Build BASE dist at exact a61a51492ea9
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          rm -rf dist
+          test "$(git rev-parse HEAD)" = "a61a51492ea92a37544140002f7462a1309f1ccc"
+          export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+          export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
+          export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
+          unset GIT_COMMIT
+          node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
+          node scripts/copy-bundled-plugin-metadata.mjs
+          cat dist/build-info.json
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="a61a51492ea92a37544140002f7462a1309f1ccc") throw new Error("build-info commit mismatch: "+b.commit)'
+      - name: Run install policy context proof on BASE dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          node /tmp/proof-driver/proof.mjs BASE . "$(command -v node)" | tee /tmp/proof-out/base.log
+      - name: Upload BASE proof log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-base-doctor-install-policy-context
+          path: /tmp/proof-out
+          retention-days: 30
+
+  vitest-red-green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout HEAD exact commit from fork
+        uses: actions/checkout@v4
+        with:
+          repository: wangmiao0668000666/openclaw
+          ref: "68d5fdcb0d115d898939fc83fc9f97d805340260"
+          fetch-depth: 1
+          path: src
+      - name: Setup Node 24.24.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Enable corepack and install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          corepack enable
+          corepack prepare pnpm@12.15.0 --activate
+          node -v
+          pnpm -v
+          pnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile
+      - name: Run HEAD tests on HEAD sources (expect GREEN)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          test "$(git rev-parse HEAD)" = "68d5fdcb0d115d898939fc83fc9f97d805340260"
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.commands.config.ts src/commands/doctor-install-policy.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
+      - name: Run HEAD tests against BASE production file (expect RED)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          git checkout a61a51492ea92a37544140002f7462a1309f1ccc -- src/commands/doctor-install-policy.ts 2>/dev/null || {
+            git remote remove origin 2>/dev/null || true
+            git remote add origin https://github.com/openclaw/openclaw.git
+            git fetch --depth=1 origin a61a51492ea92a37544140002f7462a1309f1ccc
+            git checkout FETCH_HEAD -- src/commands/doctor-install-policy.ts
+          }
+          git status --short
+          export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
+          set +e
+          node scripts/run-vitest.mjs run --config test/vitest/vitest.commands.config.ts src/commands/doctor-install-policy.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1
+          code1=$?
+          set -e
+          tail -60 /tmp/vitest-base.log
+          echo "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base.log
+          if [ "$code1" -eq 0 ]; then
+            echo "ERROR: expected BASE test run to fail"
+            exit 1
+          fi
+      - name: Upload vitest logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-doctor-install-policy-context
+          path: |
+            /tmp/vitest-head.log
+            /tmp/vitest-base.log
+          retention-days: 30
