@@ -361,7 +361,6 @@ jobs:
           exit 1
           `;
             fs.writeFileSync(path.join(fakeBin, "docker"), dockerScript, { mode: 0o755 });
-            fs.writeFileSync(path.join(fakeBin, "podman"), dockerScript, { mode: 0o755 });
             console.log(`\n----- SCENARIO container-demo PREVIEW (${label}) -----`);
             console.log(`$ HOME=<isolated> openclaw --container demo doctor --non-interactive --no-color (85-column PTY)`);
             const r = runPty(
@@ -435,8 +434,8 @@ jobs:
             id: "explicit-work-no-ambient",
             env: {},
             args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
-            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw --profile work doctor --fix" },
-            cleaned: { HEAD: "work", BASE: "work" },
+            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "work", BASE: "default" },
           });
           runContainerScenario();
           runProfileScenario({
@@ -838,7 +837,6 @@ jobs:
           exit 1
           `;
             fs.writeFileSync(path.join(fakeBin, "docker"), dockerScript, { mode: 0o755 });
-            fs.writeFileSync(path.join(fakeBin, "podman"), dockerScript, { mode: 0o755 });
             console.log(`\n----- SCENARIO container-demo PREVIEW (${label}) -----`);
             console.log(`$ HOME=<isolated> openclaw --container demo doctor --non-interactive --no-color (85-column PTY)`);
             const r = runPty(
@@ -912,8 +910,8 @@ jobs:
             id: "explicit-work-no-ambient",
             env: {},
             args: ["--profile", "work", "doctor", "--non-interactive", "--no-color"],
-            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw --profile work doctor --fix" },
-            cleaned: { HEAD: "work", BASE: "work" },
+            expected: { HEAD: "openclaw --profile work doctor --fix", BASE: "openclaw doctor --fix" },
+            cleaned: { HEAD: "work", BASE: "default" },
           });
           runContainerScenario();
           runProfileScenario({
