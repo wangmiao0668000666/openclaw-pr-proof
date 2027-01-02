@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "1ab79a0cc1d57396d1307cac7ee8407d9f00d191"
+          ref: "e3a2fc72498c36a150be778c57f4379cad2a510a"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -255,14 +255,32 @@ jobs:
             return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";
           }
 
+          function parseHintCommand(hint) {
+            const envPrefix = {};
+            let rest = hint;
+            if (rest.startsWith("env ")) {
+              rest = rest.slice(4);
+              while (!rest.startsWith("openclaw ")) {
+                const match = rest.match(/^([A-Za-z_][A-Za-z0-9_]*)=(\S+)\s+/);
+                if (!match) {
+                  break;
+                }
+                envPrefix[match[1]] = match[2];
+                rest = rest.slice(match[0].length);
+              }
+            }
+            return { envPrefix, args: rest.replace(/^openclaw\s+/, "").split(/\s+/) };
+          }
+
           function assertReplay(label, scenario, fx, hint, cleanedProfile, replayEnv) {
-            const replayArgs = hint.replace(/^openclaw\s+/, "").split(/\s+/);
+            const { envPrefix, args: replayArgs } = parseHintCommand(hint);
             const replay = runCli(fx.home, [...replayArgs, "--non-interactive", "--no-color"], {
               ...replayEnv,
+              ...envPrefix,
               OPENCLAW_SERVICE_REPAIR_POLICY: "external",
             });
             console.log(
-              `$ (same shell) ${envLabel(replayEnv)}openclaw ${replayArgs.join(" ")} --non-interactive --no-color`,
+              `$ (same shell) ${envLabel(replayEnv)}${hint} --non-interactive --no-color`,
             );
             console.log(`replayExit=${replay.status} signal=${replay.signal}`);
             const defaultAfter = linkState(fx.defaultPackageDir);
@@ -305,7 +323,7 @@ jobs:
               console.error(`FAIL: hint mismatch for ${cfg.id} on ${label}`);
               process.exit(1);
             }
-            assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.env);
+            assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.replayEnv ?? cfg.env);
             fs.rmSync(fx.root, { recursive: true, force: true });
           }
 
@@ -359,6 +377,7 @@ jobs:
 
           const scopedDefault = "openclaw --profile default doctor --fix";
           const scopedWork = "openclaw --profile work doctor --fix";
+          const envWork = "env OPENCLAW_PROFILE=work openclaw doctor --fix";
           const bare = "openclaw doctor --fix";
 
           runProfilesScenario({
@@ -374,6 +393,21 @@ jobs:
             args: ["doctor", "--non-interactive", "--no-color"],
             hints: { HEAD: bare, BASE: bare },
             cleaned: { HEAD: "default", BASE: "default" },
+          });
+          runProfilesScenario({
+            id: "env-work-invocation-only",
+            env: { OPENCLAW_PROFILE: "work" },
+            replayEnv: {},
+            args: ["doctor", "--non-interactive", "--no-color"],
+            hints: { HEAD: envWork, BASE: scopedWork },
+            cleaned: { HEAD: "work", BASE: "work" },
+          });
+          runProfilesScenario({
+            id: "inherited-work-exported",
+            env: { OPENCLAW_PROFILE: "work" },
+            args: ["doctor", "--non-interactive", "--no-color"],
+            hints: { HEAD: envWork, BASE: scopedWork },
+            cleaned: { HEAD: "work", BASE: "work" },
           });
           runProfilesScenario({
             id: "unscoped-no-profile",
@@ -394,14 +428,14 @@ jobs:
           console.log("ALL ASSERTIONS PASSED");
           PROOF_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact 1ab79a0cc1d5
+      - name: Build HEAD dist at exact e3a2fc72498c
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          git checkout -f --detach 1ab79a0cc1d57396d1307cac7ee8407d9f00d191
-          test "$(git rev-parse HEAD)" = "1ab79a0cc1d57396d1307cac7ee8407d9f00d191"
+          git checkout -f --detach e3a2fc72498c36a150be778c57f4379cad2a510a
+          test "$(git rev-parse HEAD)" = "e3a2fc72498c36a150be778c57f4379cad2a510a"
           test -z "$(git status --porcelain)"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
@@ -410,7 +444,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="1ab79a0cc1d57396d1307cac7ee8407d9f00d191") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="e3a2fc72498c36a150be778c57f4379cad2a510a") throw new Error("build-info commit mismatch: "+b.commit)'
       - name: Run proof on HEAD dist
         shell: bash
         run: |
@@ -676,14 +710,32 @@ jobs:
             return keys.length === 0 ? "" : keys.map((key) => `${key}=${envExtra[key]}`).join(" ") + " ";
           }
 
+          function parseHintCommand(hint) {
+            const envPrefix = {};
+            let rest = hint;
+            if (rest.startsWith("env ")) {
+              rest = rest.slice(4);
+              while (!rest.startsWith("openclaw ")) {
+                const match = rest.match(/^([A-Za-z_][A-Za-z0-9_]*)=(\S+)\s+/);
+                if (!match) {
+                  break;
+                }
+                envPrefix[match[1]] = match[2];
+                rest = rest.slice(match[0].length);
+              }
+            }
+            return { envPrefix, args: rest.replace(/^openclaw\s+/, "").split(/\s+/) };
+          }
+
           function assertReplay(label, scenario, fx, hint, cleanedProfile, replayEnv) {
-            const replayArgs = hint.replace(/^openclaw\s+/, "").split(/\s+/);
+            const { envPrefix, args: replayArgs } = parseHintCommand(hint);
             const replay = runCli(fx.home, [...replayArgs, "--non-interactive", "--no-color"], {
               ...replayEnv,
+              ...envPrefix,
               OPENCLAW_SERVICE_REPAIR_POLICY: "external",
             });
             console.log(
-              `$ (same shell) ${envLabel(replayEnv)}openclaw ${replayArgs.join(" ")} --non-interactive --no-color`,
+              `$ (same shell) ${envLabel(replayEnv)}${hint} --non-interactive --no-color`,
             );
             console.log(`replayExit=${replay.status} signal=${replay.signal}`);
             const defaultAfter = linkState(fx.defaultPackageDir);
@@ -726,7 +778,7 @@ jobs:
               console.error(`FAIL: hint mismatch for ${cfg.id} on ${label}`);
               process.exit(1);
             }
-            assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.env);
+            assertReplay(label, cfg.id, fx, hint, cfg.cleaned[label], cfg.replayEnv ?? cfg.env);
             fs.rmSync(fx.root, { recursive: true, force: true });
           }
 
@@ -780,6 +832,7 @@ jobs:
 
           const scopedDefault = "openclaw --profile default doctor --fix";
           const scopedWork = "openclaw --profile work doctor --fix";
+          const envWork = "env OPENCLAW_PROFILE=work openclaw doctor --fix";
           const bare = "openclaw doctor --fix";
 
           runProfilesScenario({
@@ -795,6 +848,21 @@ jobs:
             args: ["doctor", "--non-interactive", "--no-color"],
             hints: { HEAD: bare, BASE: bare },
             cleaned: { HEAD: "default", BASE: "default" },
+          });
+          runProfilesScenario({
+            id: "env-work-invocation-only",
+            env: { OPENCLAW_PROFILE: "work" },
+            replayEnv: {},
+            args: ["doctor", "--non-interactive", "--no-color"],
+            hints: { HEAD: envWork, BASE: scopedWork },
+            cleaned: { HEAD: "work", BASE: "work" },
+          });
+          runProfilesScenario({
+            id: "inherited-work-exported",
+            env: { OPENCLAW_PROFILE: "work" },
+            args: ["doctor", "--non-interactive", "--no-color"],
+            hints: { HEAD: envWork, BASE: scopedWork },
+            cleaned: { HEAD: "work", BASE: "work" },
           });
           runProfilesScenario({
             id: "unscoped-no-profile",
@@ -854,7 +922,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "1ab79a0cc1d57396d1307cac7ee8407d9f00d191"
+          ref: "e3a2fc72498c36a150be778c57f4379cad2a510a"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -897,8 +965,8 @@ jobs:
           git fetch --depth=1 origin da52422bce50f9c3c20711679865079267188a64
           git checkout -f --detach da52422bce50f9c3c20711679865079267188a64
           test "$(git rev-parse HEAD)" = "da52422bce50f9c3c20711679865079267188a64"
-          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git 1ab79a0cc1d57396d1307cac7ee8407d9f00d191
-          git checkout 1ab79a0cc1d57396d1307cac7ee8407d9f00d191 -- src/commands/doctor-plugin-host-links.test.ts
+          git fetch --depth=1 https://github.com/wangmiao0668000666/openclaw.git e3a2fc72498c36a150be778c57f4379cad2a510a
+          git checkout e3a2fc72498c36a150be778c57f4379cad2a510a -- src/commands/doctor-plugin-host-links.test.ts
           git status --short
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           code=0
