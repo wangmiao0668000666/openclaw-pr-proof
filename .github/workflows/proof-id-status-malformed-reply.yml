@@ -210,7 +210,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "09181fb89c31f1950d1b873ed10e213a3a0f456c"
+          ref: "b0680614d3268d604c684e82b52dbf416990810e"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -369,13 +369,13 @@ jobs:
           }
           DRIVER_EOF
           node --check /tmp/proof-driver/proof.mjs
-      - name: Build HEAD dist at exact 09181fb89c31
+      - name: Build HEAD dist at exact b0680614d326
         shell: bash
         run: |
           set -euo pipefail
           cd src
           rm -rf dist
-          test "$(git rev-parse HEAD)" = "09181fb89c31f1950d1b873ed10e213a3a0f456c"
+          test "$(git rev-parse HEAD)" = "b0680614d3268d604c684e82b52dbf416990810e"
           export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
           export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
           export OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120
@@ -383,7 +383,7 @@ jobs:
           node --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup
           node scripts/copy-bundled-plugin-metadata.mjs
           cat dist/build-info.json
-          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="09181fb89c31f1950d1b873ed10e213a3a0f456c") throw new Error("build-info commit mismatch: "+b.commit)'
+          node -e 'const b=require("./dist/build-info.json"); if(b.commit!=="b0680614d3268d604c684e82b52dbf416990810e") throw new Error("build-info commit mismatch: "+b.commit)'
       - name: Run proof matrix on HEAD dist
         shell: bash
         run: |
@@ -406,7 +406,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: wangmiao0668000666/openclaw
-          ref: "09181fb89c31f1950d1b873ed10e213a3a0f456c"
+          ref: "b0680614d3268d604c684e82b52dbf416990810e"
           fetch-depth: 1
           path: src
       - name: Setup Node 24.24.0
@@ -429,7 +429,7 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          test "$(git rev-parse HEAD)" = "09181fb89c31f1950d1b873ed10e213a3a0f456c"
+          test "$(git rev-parse HEAD)" = "b0680614d3268d604c684e82b52dbf416990810e"
           export OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1
           node scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/id-cli.commands.test.ts src/cli/id-cli-rebind.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log
       - name: Run HEAD tests against BASE production file (expect RED)
