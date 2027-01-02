@@ -1,0 +1,827 @@
+dist-head	Set up job	﻿2027-01-02T15:11:23.6966433Z Current runner version: '2.338.2'
+dist-head	Set up job	2027-01-02T15:11:23.6992435Z ##[group]Runner Image Provisioner
+dist-head	Set up job	2027-01-02T15:11:23.6993452Z Hosted Compute Agent
+dist-head	Set up job	2027-01-02T15:11:23.6994094Z Version: 20261111.635
+dist-head	Set up job	2027-01-02T15:11:23.6994799Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+dist-head	Set up job	2027-01-02T15:11:23.6995621Z Build Date: 2026-11-11T01:49:01Z
+dist-head	Set up job	2027-01-02T15:11:23.6996310Z Worker ID: {e59efc7f-228f-4141-98a5-aaffdb242b9a}
+dist-head	Set up job	2027-01-02T15:11:23.6997054Z Region: westus
+dist-head	Set up job	2027-01-02T15:11:23.6997633Z Cloud: Azure
+dist-head	Set up job	2027-01-02T15:11:23.6998221Z ##[endgroup]
+dist-head	Set up job	2027-01-02T15:11:23.6999745Z ##[group]Operating System
+dist-head	Set up job	2027-01-02T15:11:23.7000418Z Ubuntu
+dist-head	Set up job	2027-01-02T15:11:23.7001329Z 24.04.5
+dist-head	Set up job	2027-01-02T15:11:23.7002071Z LTS
+dist-head	Set up job	2027-01-02T15:11:23.7002675Z ##[endgroup]
+dist-head	Set up job	2027-01-02T15:11:23.7003285Z ##[group]Runner Image
+dist-head	Set up job	2027-01-02T15:11:23.7003908Z Image: ubuntu-24.04
+dist-head	Set up job	2027-01-02T15:11:23.7004472Z Version: 20261129.29.1
+dist-head	Set up job	2027-01-02T15:11:23.7005598Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+dist-head	Set up job	2027-01-02T15:11:23.7007436Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+dist-head	Set up job	2027-01-02T15:11:23.7008429Z ##[endgroup]
+dist-head	Set up job	2027-01-02T15:11:23.7009588Z ##[group]GITHUB_TOKEN Permissions
+dist-head	Set up job	2027-01-02T15:11:23.7012064Z Contents: read
+dist-head	Set up job	2027-01-02T15:11:23.7013050Z Metadata: read
+dist-head	Set up job	2027-01-02T15:11:23.7013737Z ##[endgroup]
+dist-head	Set up job	2027-01-02T15:11:23.7015868Z Secret source: Actions
+dist-head	Set up job	2027-01-02T15:11:23.7016960Z Cache mode: write
+dist-head	Set up job	2027-01-02T15:11:23.7017709Z Prepare workflow directory
+dist-head	Set up job	2027-01-02T15:11:23.7367659Z Prepare all required actions
+dist-head	Set up job	2027-01-02T15:11:23.7438523Z Getting action download info
+dist-head	Set up job	2027-01-02T15:11:24.1988581Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+dist-head	Set up job	2027-01-02T15:11:24.3446673Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+dist-head	Set up job	2027-01-02T15:11:24.4349836Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+dist-head	Set up job	2027-01-02T15:11:24.6545954Z Complete job name: dist-head
+dist-head	Checkout HEAD exact commit	﻿2027-01-02T15:11:24.7463563Z ##[group]Run actions/checkout@v4
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7464490Z with:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7464971Z   repository: wangmiao0668000666/openclaw
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7465597Z   ref: 54f68ce1608afe71fbef32964486ed5d59a1a431
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7466188Z   fetch-depth: 1
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7466625Z   path: src
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7470592Z   token: ***
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7471183Z   ssh-strict: true
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7471614Z   ssh-user: git
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7472054Z   persist-credentials: true
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7472531Z   clean: true
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7472979Z   sparse-checkout-cone-mode: true
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7473517Z   fetch-tags: false
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7473953Z   show-progress: true
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7474389Z   lfs: false
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7474790Z   submodules: false
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7475235Z   set-safe-directory: true
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7475737Z   allow-unsafe-pr-checkout: false
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:24.7476527Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0176249Z Syncing repository: wangmiao0668000666/openclaw
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0178284Z ##[group]Getting Git version info
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0179171Z Working directory is '/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src'
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0180315Z [command]/usr/bin/git version
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0303305Z git version 2.56.1
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0329468Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0345767Z Temporarily overriding HOME='/home/runner/work/_temp/accbe9e3-7e99-4bd6-af60-cc3690cd7ef3' before making global git config changes
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0347363Z Adding repository directory to the temporary git global config as a safe directory
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0352070Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0408318Z ##[group]Initializing the repository
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0414113Z [command]/usr/bin/git init /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0535157Z hint: Using 'master' as the name for the initial branch. This default branch name
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0537210Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0539031Z hint: to use in all of your new repositories, which will suppress this warning,
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0540445Z hint: call:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0541462Z hint:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0542391Z hint: 	git config --global init.defaultBranch <name>
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0543480Z hint:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0544613Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0546344Z hint: 'development'. The just-created branch can be renamed via this command:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0547697Z hint:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0548590Z hint: 	git branch -m <name>
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0549506Z hint:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0551029Z hint: Disable this message with "git config set advice.defaultBranchName false"
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0565861Z Initialized empty Git repository in /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0580216Z [command]/usr/bin/git remote add origin https://github.com/wangmiao0668000666/openclaw
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0651229Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0652065Z ##[group]Disabling automatic garbage collection
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0656862Z [command]/usr/bin/git config --local gc.auto 0
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0694799Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0696028Z ##[group]Setting up auth
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0703274Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.0749063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1182396Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1242816Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1496608Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1542021Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1786487Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1834953Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1835803Z ##[group]Fetching the repository
+dist-head	Checkout HEAD exact commit	2027-01-02T15:11:25.1847405Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 54f68ce1608afe71fbef32964486ed5d59a1a431
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.2999399Z From https://github.com/wangmiao0668000666/openclaw
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3000527Z  * branch                54f68ce1608afe71fbef32964486ed5d59a1a431 -> FETCH_HEAD
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3042965Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3043872Z ##[group]Determining the checkout info
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3044845Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3045451Z [command]/usr/bin/git sparse-checkout disable
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3099096Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3141756Z ##[group]Checking out the ref
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:00.3154297Z [command]/usr/bin/git checkout --progress --force 54f68ce1608afe71fbef32964486ed5d59a1a431
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.4140334Z Updating files:  14% (10172/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.4584752Z Updating files:  15% (10809/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.5044399Z Updating files:  16% (11529/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.5476541Z Updating files:  17% (12250/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.6049250Z Updating files:  18% (12970/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.6506137Z Updating files:  19% (13691/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.6951157Z Updating files:  20% (14411/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.7407582Z Updating files:  21% (15132/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.7840719Z Updating files:  22% (15853/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.8316807Z Updating files:  23% (16573/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.8805399Z Updating files:  24% (17294/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.9238930Z Updating files:  25% (18014/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:01.9731477Z Updating files:  26% (18735/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.0166915Z Updating files:  27% (19455/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.0688954Z Updating files:  28% (20176/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.1142959Z Updating files:  29% (20896/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.1591882Z Updating files:  30% (21617/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.1992561Z Updating files:  31% (22338/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.2398172Z Updating files:  32% (23058/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.3017681Z Updating files:  33% (23779/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.3617634Z Updating files:  34% (24499/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.3689237Z Updating files:  35% (25220/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.4152381Z Updating files:  35% (25296/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.4742481Z Updating files:  36% (25940/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.5380344Z Updating files:  37% (26661/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.5891283Z Updating files:  38% (27381/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.6464556Z Updating files:  39% (28102/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.7027960Z Updating files:  40% (28822/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.7567788Z Updating files:  41% (29543/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.8065061Z Updating files:  42% (30264/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.8600657Z Updating files:  43% (30984/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.9152861Z Updating files:  44% (31705/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:02.9666942Z Updating files:  45% (32425/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.0201353Z Updating files:  46% (33146/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.0767870Z Updating files:  47% (33866/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.1213872Z Updating files:  48% (34587/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.1696004Z Updating files:  49% (35307/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.2201978Z Updating files:  50% (36028/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.2769238Z Updating files:  51% (36749/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.3297774Z Updating files:  52% (37469/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.3689364Z Updating files:  53% (38190/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.3798085Z Updating files:  53% (38739/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.4325056Z Updating files:  54% (38910/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.4815956Z Updating files:  55% (39631/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.5294044Z Updating files:  56% (40351/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.5831560Z Updating files:  57% (41072/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.6459268Z Updating files:  58% (41792/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.7023073Z Updating files:  59% (42513/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.7557462Z Updating files:  60% (43233/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.8139011Z Updating files:  61% (43954/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.8719805Z Updating files:  62% (44675/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.9304416Z Updating files:  63% (45395/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:03.9896328Z Updating files:  64% (46116/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.0452175Z Updating files:  65% (46836/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.0991225Z Updating files:  66% (47557/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.1484142Z Updating files:  67% (48277/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.1965798Z Updating files:  68% (48998/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.2441949Z Updating files:  69% (49718/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.2955828Z Updating files:  70% (50439/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.3477632Z Updating files:  71% (51160/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.3689348Z Updating files:  72% (51880/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.3957598Z Updating files:  72% (52190/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.4428600Z Updating files:  73% (52601/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.4823794Z Updating files:  74% (53321/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.5282795Z Updating files:  75% (54042/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.5780451Z Updating files:  76% (54762/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.6243940Z Updating files:  77% (55483/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.6691992Z Updating files:  78% (56203/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.7100756Z Updating files:  79% (56924/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.7595372Z Updating files:  80% (57644/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.8094325Z Updating files:  81% (58365/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.8557220Z Updating files:  82% (59086/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.9123014Z Updating files:  83% (59806/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:04.9861521Z Updating files:  84% (60527/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.0550105Z Updating files:  85% (61247/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.1234457Z Updating files:  86% (61968/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.1663088Z Updating files:  87% (62688/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.2141068Z Updating files:  88% (63409/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.2649499Z Updating files:  89% (64129/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.3134300Z Updating files:  90% (64850/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.3689348Z Updating files:  91% (65571/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.3717924Z Updating files:  91% (66254/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.6317538Z Updating files:  92% (66291/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.6726551Z Updating files:  93% (67012/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.7216530Z Updating files:  94% (67732/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.7807659Z Updating files:  95% (68453/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.8323783Z Updating files:  96% (69173/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.8830304Z Updating files:  97% (69894/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.9341032Z Updating files:  98% (70614/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.9811478Z Updating files:  99% (71335/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.9812343Z Updating files: 100% (72055/72055)
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:05.9812691Z Updating files: 100% (72055/72055), done.
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0471495Z Note: switching to '54f68ce1608afe71fbef32964486ed5d59a1a431'.
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0471927Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0472202Z You are in 'detached HEAD' state. You can look around, make experimental
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0472840Z changes and commit them, and you can discard any commits you make in this
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0473462Z state without impacting any branches by switching back to a branch.
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0473835Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0474071Z If you want to create a new branch to retain commits you create, you may
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0474674Z do so (now or later) by using -c with the switch command. Example:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0475025Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0475159Z   git switch -c <new-branch-name>
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0475415Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0475546Z Or undo this operation with:
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0476057Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0476171Z   git switch -
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0476326Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0476609Z Turn off this advice by setting config variable advice.detachedHead to false
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0477036Z 
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0477400Z HEAD is now at 54f68ce16 fix(cli): reject malformed channels.logout replies before reporting logout
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0583288Z ##[endgroup]
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0642478Z [command]/usr/bin/git log -1 --format=%H
+dist-head	Checkout HEAD exact commit	2027-01-02T15:12:06.0680564Z 54f68ce1608afe71fbef32964486ed5d59a1a431
+dist-head	Setup Node 24.24.0	﻿2027-01-02T15:12:06.0965320Z ##[group]Run actions/setup-node@v4
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.0965628Z with:
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.0965833Z   node-version: 24.24.0
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.0966054Z   always-auth: false
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.0966271Z   check-latest: false
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.0969185Z   token: ***
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.0969394Z ##[endgroup]
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.2450511Z Attempting to download 24.24.0...
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.2611426Z (node:2428) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.2612350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:06.9006504Z Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:07.3994058Z Extracting ...
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:07.4140557Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2fc4450c-4320-4a40-90a9-baba436534b2 -f /home/runner/work/_temp/6aaefc7f-19d1-4b8f-90f8-8164de24f995
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:08.6479291Z Adding to the cache ...
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:10.4356168Z ##[group]Environment details
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:10.6947049Z node: v24.24.0
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:10.6947506Z npm: 11.21.3
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:10.6947870Z yarn: 1.22.22
+dist-head	Setup Node 24.24.0	2027-01-02T15:12:10.6948623Z ##[endgroup]
+dist-head	Enable corepack and install dependencies	﻿2027-01-02T15:12:10.7143339Z ##[group]Run set -euo pipefail
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7143938Z [36;1mset -euo pipefail[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7144185Z [36;1mcd src[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7144434Z [36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7144753Z [36;1mcorepack enable[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7145023Z [36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7145321Z [36;1mnode -v[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7145525Z [36;1mpnpm -v[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7146114Z [36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7195961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.7196339Z ##[endgroup]
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:10.8491343Z Preparing pnpm@12.15.0 for immediate activation...
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:11.2926439Z v24.24.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:11.3543561Z Downloading the pnpm 12.15.0 binary for linux-x64...
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.0544193Z 12.15.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.1662738Z Scope: all 215 workspace projects
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.2001156Z . pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.2304436Z . pnpm:devPreinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.2314519Z . preinstall$ node scripts/preinstall-package-manager-warning.mjs
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.2679158Z . preinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.3314726Z ? Verifying lockfile against supply-chain policies (1685 entries)...
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.5529762Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 0.00 B/99.91 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.7827287Z Packages are copied from the content-addressable store to the virtual store.
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.7828030Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.7828530Z   Virtual store is at:             node_modules/.pnpm
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.9096120Z Downloading @oxlint/binding-linux-x64-gnu@1.89.0: 0.00 B/6.38 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.9135157Z Downloading @openai/codex@0.180.0-linux-x64: 0.00 B/163.48 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:12.9442558Z Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:13.0454460Z Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:13.2827601Z Downloading @oxlint-tsgolint/linux-x64@7.0.2005: 0.00 B/7.83 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:13.9206990Z Downloading jscpd-linux-x64-gnu@5.4.3: 0.00 B/10.38 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:14.5092573Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 0.00 B/132.75 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:15.5069683Z Progress: resolved 1418, reused 0, downloaded 352, added 335
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:15.6756574Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/13.83 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:16.6827931Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 1.70 MB/13.83 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:16.8091212Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 0.00 B/37.29 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:16.8704952Z ✓ Lockfile passes supply-chain policies (1685 entries in 4.5s)
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:16.8742524Z Lockfile is up to date, resolution step is skipped
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:17.6070502Z Downloading @trycua/cua-driver-linux-x64-gnu@0.37.0: 0.00 B/16.15 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:17.7052473Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:17.7132158Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 0.00 B/77.99 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:17.7616962Z Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:17.7892443Z Downloading @typescript/typescript-linux-x64@7.1.0-dev.20261028.1: 0.00 B/10.21 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:18.7904188Z Progress: resolved 1418, reused 0, downloaded 672, added 662
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:19.8370669Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 13.84 MB/37.29 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:20.8565017Z Progress: resolved 1418, reused 0, downloaded 832, added 829
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:21.8642443Z Progress: resolved 1418, reused 0, downloaded 891, added 864
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:22.8599854Z Progress: resolved 1418, reused 0, downloaded 944, added 928
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:23.8914414Z Progress: resolved 1418, reused 0, downloaded 1120, added 1106
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:25.1148058Z Progress: resolved 1418, reused 0, downloaded 1184, added 1183
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:26.1171320Z Progress: resolved 1418, reused 0, downloaded 1268, added 1248
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:27.1382461Z Progress: resolved 1418, reused 0, downloaded 1357, added 1344
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:28.1423294Z Progress: resolved 1418, reused 0, downloaded 1397, added 1376
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:29.2478184Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 16.80 MB/77.99 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:30.3084247Z Downloading @microsoft/mxc-sdk@0.9.0: 17.84 MB/37.36 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:31.3360275Z Downloading @openai/codex@0.180.0-linux-x64: 161.51 MB/163.48 MB
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:32.5308701Z Progress: resolved 1418, reused 0, downloaded 1418, added 1416
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:33.8271849Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:33.8483416Z Packages: +1418
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:33.8484143Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:35.9856713Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418, done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.0072973Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.0899054Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.1432938Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.1723030Z .../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.2520373Z .../node_modules/node-pty install: > Checking prebuilds...
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.2543178Z .../node_modules/node-pty install: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.2544191Z .../node_modules/node-pty postinstall$ node scripts/post-install.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.2734012Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-x64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-x64-gnu.node
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3042687Z .../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3342360Z .../node_modules/node-pty postinstall: > Cleaning release folder...
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3373022Z .../node_modules/node-pty postinstall: > Moving conpty.dll...
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3410174Z .../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3431769Z .../node_modules/node-pty postinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3827647Z .../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/node_modules/.pnpm/@tloncorp+tlon-skill-linux-x64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-x64/tlon
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.3857111Z .../node_modules/@tloncorp/tlon-skill postinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.4427300Z .../node_modules/baileys preinstall$ node ./engine-requirements.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.5265539Z .../node_modules/baileys preinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.5916097Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:36.5978471Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:37.4749812Z Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:37.4750783Z Run "pnpm approve" to review them.
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:37.4852684Z . postinstall$ node scripts/postinstall-bundled-plugins.mjs
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:37.5602610Z . postinstall: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:37.5603283Z . prepare$ node scripts/prepare-git-hooks.mjs
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7439690Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7464889Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7468925Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7471756Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7474506Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7476743Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7479132Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7481859Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7484845Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7487541Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7490407Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7492942Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7495559Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7498809Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7501418Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7504083Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7506576Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7509057Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7511693Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7514423Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7516720Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7519444Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7521987Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7524243Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7526582Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7528980Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7531686Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7536390Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7537518Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7539516Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7544898Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7547788Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7549913Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7552019Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7555748Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7559561Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7563912Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7566848Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7569785Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7573006Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7576924Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7580413Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7584147Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7586898Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7589589Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7592091Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7594974Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7597760Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7601867Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7604336Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7607033Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:40.7609711Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.6861582Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.6867727Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.7504100Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.7508059Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.7883917Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.7888851Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.8347426Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.8349242Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.9364481Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.9367455Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.9491364Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.9495365Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.9709728Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:41.9711604Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:42.9742512Z . prepare: [native-protocol] swift: generated
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:42.9899504Z . prepare: [native-protocol] kotlin: generated
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0059227Z . prepare: Done
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0161579Z 
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0162082Z dependencies:
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0162743Z + @agentclientprotocol/sdk 2.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0163289Z + @anthropic-ai/sdk 0.137.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0163737Z + @babel/generator 8.1.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0164150Z + @babel/parser 8.1.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0164457Z + @babel/traverse 8.1.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0164703Z + @clack/core 1.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0164934Z + @clack/prompts 1.9.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0165236Z + @earendil-works/pi-tui 1.4.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0165496Z + @google/genai 3.9.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0165781Z + @grammyjs/transformer-throttler 1.2.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0166077Z + @homebridge/ciao 1.4.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0166394Z + @lydell/node-pty 1.2.0-beta.19
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0166696Z + @modelcontextprotocol/client 2.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0167148Z + @modelcontextprotocol/core 2.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0167458Z + @modelcontextprotocol/node 2.1.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0167803Z + @modelcontextprotocol/sdk 1.32.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0168116Z + @modelcontextprotocol/server 2.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0168422Z + @mozilla/readability 0.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0168690Z + @openclaw/ai <- packages/ai
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0168955Z + @openclaw/fs-safe 0.29.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0169213Z + @openclaw/proc-safe 0.7.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0169468Z + @openclaw/proxyline 0.4.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0169725Z + @opentelemetry/api 1.9.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0170046Z + @opentelemetry/semantic-conventions 1.44.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0170353Z + @resvg/resvg-js 2.6.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0170623Z + @silvia-odwyer/photon-node 0.3.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0171117Z + @trycua/cua-driver 0.37.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0171361Z + @types/pg 8.23.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0171563Z + acorn 8.19.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0171774Z + agentprofiles 0.2.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0171993Z + chalk 6.0.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0172217Z + chrome-devtools-mcp 1.12.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0172456Z + clawpdf 0.3.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0172683Z + commander 15.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0172880Z + croner 10.0.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0173067Z + diff 9.0.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0173267Z + dotenv 18.0.10
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0173469Z + esbuild 0.28.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0173662Z + execa 10.2.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0173853Z + express 5.3.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0174047Z + fast-uri 4.2.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0174253Z + file-type 22.3.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0174453Z + grammy 1.48.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0174675Z + hosted-git-info 10.1.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0174916Z + htmlparser2 12.0.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0175135Z + iconv-lite 0.7.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0175327Z + ignore 7.0.17
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0175548Z + import-meta-resolve 4.2.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0175775Z + jiti 2.7.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0175958Z + json5 2.2.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0176148Z + jszip 3.10.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0176338Z + kysely 0.29.9
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0176541Z + linkedom 0.18.15
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0176761Z + markdown-it-emoji 3.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0176995Z + minimatch 10.2.6
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0177610Z + music-metadata 12.8.5
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0177853Z + node-edge-tts 1.2.12
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0178070Z + npm 12.2.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0178267Z + openai 7.68.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0178465Z + p-limit 7.3.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0178658Z + p-map 7.1.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0178848Z + parse5 8.1.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0179054Z + partial-json 0.1.7
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0179289Z + pg 8.23.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0179598Z + playwright-core 1.66.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0179839Z + proxy-from-env 2.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0180061Z + rastermill 0.4.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0180260Z + semver 7.8.6
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0180453Z + tslog 5.5.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0180640Z + typebox 1.4.5
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0181046Z + undici 8.14.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0181319Z + web-push 3.6.7
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0181544Z + web-tree-sitter 0.27.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0181758Z + ws 8.23.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0181938Z + yaml 2.9.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0182125Z + zod 4.6.7
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0182336Z + zod-to-json-schema 3.25.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0182506Z 
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0182627Z optionalDependencies:
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0183283Z + @openclaw/beam-clean-linux-x64 0.3.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0183810Z + sqlite-vec 0.1.9
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0184052Z 
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0184204Z devDependencies:
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0184596Z + @babel/types 8.1.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0185020Z + @copilotkit/aimock 1.48.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0185423Z + @mdx-js/mdx 3.1.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0185661Z + @mistralai/mistralai 3.5.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0185919Z + @openclaw/crabline 0.2.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0186301Z + @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0186816Z + @openclaw/session-url-contract <- packages/session-url-contract
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0187220Z + @opentelemetry/sdk-node 0.223.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0187526Z + @pnpm/parse-overrides 1001.0.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0187781Z + @shikijs/core 4.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0188045Z + @shikijs/engine-javascript 4.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0188343Z + @shikijs/engine-oniguruma 4.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0188639Z + @sindresorhus/slugify 3.0.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0188891Z + @types/express 5.0.6
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0189151Z + @types/hosted-git-info 3.0.5
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0189401Z + @types/jsdom 30.0.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0189631Z + @types/markdown-it 14.2.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0189872Z + @types/mdast 4.0.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0190091Z + @types/node 26.6.11
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0190312Z + @types/semver 7.8.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0190533Z + @types/web-push 3.6.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0190756Z + @types/ws 8.18.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0191469Z + @vitest/browser-playwright 5.1.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0191762Z + @vitest/coverage-v8 5.1.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0192009Z + @zip.js/zip.js 2.28.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0192229Z + acpx 0.28.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0192419Z + ajv 8.20.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0192626Z + apache-arrow 21.2.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0192833Z + baileys 7.0.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0193025Z + entities 9.0.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0193233Z + fast-check 5.0.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0193464Z + highlight.js 11.12.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0193694Z + ipaddr.js 2.5.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0193893Z + jscpd 5.4.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0194082Z + jsdom 30.1.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0194283Z + libdeflate 0.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0194498Z + markdown-it 15.0.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0194731Z + markdown-it-anchor 10.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0194963Z + marked 18.3.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0195163Z + minipass 7.1.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0195374Z + nostr-tools 2.26.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0195579Z + oxfmt 0.74.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0195764Z + oxlint 1.89.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0195980Z + oxlint-tsgolint 7.0.2005
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0196206Z + pako 3.0.3
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0196424Z + playwright 1.66.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0196629Z + postcss 8.5.33
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0196882Z + postcss-selector-parser 7.2.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0197127Z + qrcode 1.5.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0197316Z + shiki 4.6.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0197517Z + signal-utils 0.21.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0197725Z + sigstore 5.0.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0198180Z + string-width 8.3.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0198533Z + stylelint 18.2.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0198800Z + stylelint-config-recommended 19.1.0
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0199066Z + tar 8.1.12
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0199327Z + tinyglobby 0.2.17
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0199552Z + tree-sitter-bash 0.25.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0199776Z + tsdown 0.23.4
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0200019Z + tsrs 0.18.0-ts7.1.0-dev.20260929
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0200254Z + tsx 4.23.15
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0200490Z + typescript 7.1.0-dev.20261028.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0200725Z + unrun 0.3.1
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0201244Z + vite 8.3.7
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0201571Z + vitest 5.1.2
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0201770Z 
+dist-head	Enable corepack and install dependencies	2027-01-02T15:12:43.0534643Z Done in 30.9s using pnpm v12.15.0
+dist-head	Write proof driver outside checkout	﻿2027-01-02T15:12:43.1837742Z ##[group]Run mkdir -p /tmp/proof-driver /tmp/proof-out
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1838320Z [36;1mmkdir -p /tmp/proof-driver /tmp/proof-out[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1838702Z [36;1mcat > /tmp/proof-driver/proof.mjs <<'DRIVER_EOF'[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1839038Z [36;1m#!/usr/bin/env node[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1839347Z [36;1mimport { spawn } from "node:child_process";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1839671Z [36;1mimport fs from "node:fs";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1839942Z [36;1mimport os from "node:os";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1840226Z [36;1mimport path from "node:path";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1840550Z [36;1mimport { createRequire } from "node:module";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1841013Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1841262Z [36;1mconst [label, tree] = process.argv.slice(2);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1841722Z [36;1mconst require = createRequire(path.resolve(tree, "package.json"));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1842177Z [36;1mconst { WebSocketServer } = require("ws");[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1842698Z [36;1mconst buildInfo = JSON.parse(fs.readFileSync(path.join(tree, "dist/build-info.json"), "utf8"));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1843513Z [36;1mconsole.log(`##### ${label} commit=${buildInfo.commit} buildId=${buildInfo.buildId} node=${process.version} #####`);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1844034Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1844226Z [36;1mconst cases = [[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1844757Z [36;1m  { name: "valid-cleared", kind: "payload", payload: { channel: "whatsapp", accountId: "default", cleared: true, loggedOut: true } },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1845644Z [36;1m  { name: "valid-not-cleared", kind: "payload", payload: { channel: "whatsapp", accountId: "default", cleared: false, loggedOut: false } },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1846491Z [36;1m  { name: "valid-cleared-only", kind: "payload", payload: { channel: "whatsapp", accountId: "default", cleared: true } },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1847089Z [36;1m  { name: "empty-object", kind: "payload", payload: {} },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1847484Z [36;1m  { name: "null-reply", kind: "payload", payload: null },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1847846Z [36;1m  { name: "omitted-payload", kind: "omit" },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1848203Z [36;1m  { name: "empty-array", kind: "payload", payload: [] },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1848594Z [36;1m  { name: "string-reply", kind: "payload", payload: "ok" },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1849046Z [36;1m  { name: "cleared-string", kind: "payload", payload: { cleared: "yes" } },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1849610Z [36;1m  { name: "logged-out-string", kind: "payload", payload: { cleared: true, loggedOut: "no" } },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1850077Z [36;1m  { name: "rpc-error", kind: "error" },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1850349Z [36;1m];[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1850526Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1850721Z [36;1mfunction startFixture(c) {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1851115Z [36;1m  return new Promise((resolve) => {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1851494Z [36;1m    const wss = new WebSocketServer({ host: "127.0.0.1", port: 0 });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1851896Z [36;1m    wss.on("listening", () => resolve(wss));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1852203Z [36;1m    wss.on("connection", (ws) => {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1852730Z [36;1m      ws.send(JSON.stringify({ type: "event", event: "connect.challenge", payload: { nonce: "n-1", ts: Date.now() } }));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1853450Z [36;1m      ws.on("message", (raw) => {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1853761Z [36;1m        let frame;[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1854084Z [36;1m        try { frame = JSON.parse(raw.toString()); } catch { return; }[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1854463Z [36;1m        if (frame.method === "connect") {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1854757Z [36;1m          ws.send(JSON.stringify({[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1855064Z [36;1m            type: "res", id: frame.id, ok: true,[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1855358Z [36;1m            payload: {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1855624Z [36;1m              type: "hello-ok", protocol: 4,[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1856013Z [36;1m              server: { version: "fixture", connId: "conn-fixture" },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1856655Z [36;1m              features: { methods: [], events: ["connect.challenge"] },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1857010Z [36;1m              snapshot: {},[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1857328Z [36;1m              auth: { role: "operator", scopes: ["operator.admin"] },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1857843Z [36;1m              policy: { maxPayload: 1000000, maxBufferedBytes: 1000000, tickIntervalMs: 60000 },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1858273Z [36;1m            },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1858480Z [36;1m          }));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1858686Z [36;1m          return;[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1858899Z [36;1m        }[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1859145Z [36;1m        if (frame.method === "channels.logout") {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1859464Z [36;1m          if (c.kind === "error") {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1860086Z [36;1m            ws.send(JSON.stringify({ type: "res", id: frame.id, ok: false, error: { code: "INVALID_REQUEST", message: "sentinel channels.logout failure" } }));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1860730Z [36;1m          } else if (c.kind === "omit") {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1861255Z [36;1m            ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true }));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1861629Z [36;1m          } else {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1862019Z [36;1m            ws.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: c.payload }));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1862451Z [36;1m          }[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1862647Z [36;1m        }[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1862832Z [36;1m      });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1863019Z [36;1m    });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1863205Z [36;1m  });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1863385Z [36;1m}[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1863558Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1863751Z [36;1mfunction runProc(args, env) {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1864032Z [36;1m  return new Promise((resolve) => {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1864479Z [36;1m    const child = spawn(process.execPath, args, { env, stdio: ["pipe", "pipe", "pipe"] });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1864924Z [36;1m    let stdout = "";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1865156Z [36;1m    let stderr = "";[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1865426Z [36;1m    child.stdout.on("data", (d) => (stdout += d));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1865780Z [36;1m    child.stderr.on("data", (d) => (stderr += d));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1866173Z [36;1m    const timer = setTimeout(() => child.kill("SIGKILL"), 45000);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1866525Z [36;1m    child.stdin.end();[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1866931Z [36;1m    child.on("close", (code) => { clearTimeout(timer); resolve({ code, stdout, stderr }); });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1867347Z [36;1m  });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1867526Z [36;1m}[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1867701Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1868361Z [36;1mconst clean = (s) => s.replace(/^openclaw: SECURITY WARNING:.*\n/gm, "").replace(/\[openclaw\] log directory unavailable[^\n]*/g, "").replace(/^openclaw: Retrying with[^\n]*\n/gm, "").trim();[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1869075Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1869263Z [36;1masync function runCase(c) {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1869548Z [36;1m  const wss = await startFixture(c);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1869847Z [36;1m  const port = wss.address().port;[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1870235Z [36;1m  const home = fs.mkdtempSync(path.join(os.tmpdir(), "logout-home-"));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1870803Z [36;1m  const stateDir = path.join(home, ".openclaw");[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1871304Z [36;1m  fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1871654Z [36;1m  fs.chmodSync(stateDir, 0o700);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1871919Z [36;1m  const config = {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1872142Z [36;1m    gateway: {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1872361Z [36;1m      mode: "remote",[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1872690Z [36;1m      remote: { url: `ws://127.0.0.1:${port}`, token: "fixture" },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1873078Z [36;1m      auth: { mode: "token", token: "fixture" },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1873360Z [36;1m    },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1873597Z [36;1m    channels: { whatsapp: { enabled: true } },[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1874029Z [36;1m  };[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1874380Z [36;1m  fs.writeFileSync(path.join(stateDir, "openclaw.json"), JSON.stringify(config));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1875172Z [36;1m  const env = { ...process.env, HOME: home, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: path.join(stateDir, "openclaw.json"), NO_COLOR: "1" };[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1876350Z [36;1m  for (const k of ["OPENCLAW_PROFILE","OPENCLAW_GATEWAY_TOKEN","OPENCLAW_GATEWAY_PASSWORD","OPENCLAW_GATEWAY_URL","HTTP_PROXY","HTTPS_PROXY","http_proxy","https_proxy","all_proxy","ALL_PROXY"]) delete env[k];[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1877410Z [36;1m  const args = [path.join(tree, "dist/entry.js"), "channels", "logout", "--channel", "whatsapp", "--account", "default"];[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1877963Z [36;1m  const res = await runProc(args, env);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1878282Z [36;1m  await new Promise((r) => wss.close(r));[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1878620Z [36;1m  fs.rmSync(home, { recursive: true, force: true });[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1879020Z [36;1m  console.log("================================================================");[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1879389Z [36;1m  console.log(`CASE ${c.name}`);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1879675Z [36;1m  console.log(`exit: ${res.code}`);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1880042Z [36;1m  console.log(`stdout: ${JSON.stringify(clean(res.stdout))}`);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1880527Z [36;1m  if (res.stderr) console.log(`stderr: ${JSON.stringify(clean(res.stderr))}`);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1881025Z [36;1m}[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1881196Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1881382Z [36;1mfor (const c of cases) {[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1881637Z [36;1m  await runCase(c);[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1881853Z [36;1m}[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1882018Z [36;1m[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1882190Z [36;1mDRIVER_EOF[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1882436Z [36;1mnode --check /tmp/proof-driver/proof.mjs[0m
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1926325Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+dist-head	Write proof driver outside checkout	2027-01-02T15:12:43.1926692Z ##[endgroup]
+dist-head	Build HEAD dist at exact 54f68ce1608a	﻿2027-01-02T15:12:43.2443048Z ##[group]Run set -euo pipefail
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2443405Z [36;1mset -euo pipefail[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2443650Z [36;1mcd src[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2443856Z [36;1mrm -rf dist[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2444236Z [36;1mtest "$(git rev-parse HEAD)" = "54f68ce1608afe71fbef32964486ed5d59a1a431"[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2444716Z [36;1mexport OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2445079Z [36;1mexport OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2445443Z [36;1mexport OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB=5120[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2445755Z [36;1munset GIT_COMMIT[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2446114Z [36;1mnode --import ./scripts/tsx.mjs scripts/build-all.mts cliStartup[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2446582Z [36;1mnode scripts/copy-bundled-plugin-metadata.mjs[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2446923Z [36;1mcat dist/build-info.json[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2447688Z [36;1mnode -e 'const b=require("./dist/build-info.json"); if(b.commit!=="54f68ce1608afe71fbef32964486ed5d59a1a431") throw new Error("build-info commit mismatch: "+b.commit)'[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2492338Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:43.2492701Z ##[endgroup]
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:51.2378175Z [build-all] runtime:scripts:check
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:55.6464666Z [build-all] runtime:scripts:check done in 4.41s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:55.6465252Z [build-all] protocol-validators
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:55.7087695Z [build-all] protocol-validators done in 62ms
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:12:55.7088160Z [build-all] tsdown
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:03.2646240Z [tsdown-build] invocation 1/2 finished in 1.1s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:33.2731568Z [tsdown-build] still running pid=2941; no output for 30s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0262232Z extensions/browser/src/browser/page-function-runtime.ts (12:31) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0265390Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m extensions/browser/src/browser/page-function-runtime.ts:12:32 [38;5;246m][0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0266601Z     [38;5;246m│[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0274437Z  [38;5;246m12 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mk[0m[38;5;249mn[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m"[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m;[0m[38;5;249m\[0m[38;5;249mn[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mn[0m[38;5;249mS[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0280390Z  [38;5;240m   │[0m                                ──┬─  
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0281814Z  [38;5;240m   │[0m                                  ╰─── Use of direct `eval` here.
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0282618Z  [38;5;240m   │[0m 
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0284387Z  [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0285944Z [38;5;246m────╯[0m
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:13:37.0286266Z 
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:01.8207480Z [tsdown-build] invocation 2/2 finished in 58.6s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:01.9819042Z [build-all] tsdown done in 1m 6.3s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:01.9819568Z [build-all] external-plugins:local-dist
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:04.3974204Z [plugin-npm-runtime-build] build assets diffs: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts curated
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:05.1525901Z [plugin-npm-runtime-build] build assets diffs-language-pack: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts full
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:06.1358329Z [plugin-npm-runtime-build] build assets discord: node --import ../../scripts/tsx.mjs ../../scripts/build-discord-activity-sdk.mts
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:08.3227303Z [plugin-npm-runtime-build] build assets nostr: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:11.6107465Z [plugin-npm-runtime-build] build assets whatsapp: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:13.4761251Z [external-plugin-local-dist] built 105 plugins in 11035ms
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:13.5604863Z [build-all] external-plugins:local-dist done in 11.6s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:13.5605458Z [build-all] check-cli-bootstrap-imports
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:14.1615160Z agents/identity-file.worker.js: 218 evaluated modules (budget 220)
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:14.2853428Z extensions/codex/catalog-page.worker.js: 74 evaluated modules (budget 100)
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:14.2868531Z CLI bootstrap import guard passed.
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:14.3258922Z [build-all] check-cli-bootstrap-imports done in 765ms
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:14.3259445Z [build-all] runtime-postbuild
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.1928925Z [plugin-control-plane-loads] verified 59 built modules with native require and checked doctor closures
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.3832002Z runtime-postbuild: 15 phases completed in 6226ms (slowest: built plugin control-plane loads 3378ms)
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.4567882Z [build-all] runtime-postbuild done in 8.13s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.4568722Z [build-all] build-stamp
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.6084302Z [build-all] build-stamp done in 152ms
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.6084935Z [build-all] runtime-postbuild-stamp
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.7198125Z [build-all] runtime-postbuild-stamp done in 111ms
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:22.7292082Z [build-all] write-cli-startup-metadata
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:30.4967682Z [build-all] write-cli-startup-metadata done in 7.77s
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:30.4971528Z [build-all] phase timings: total 1m 39.3s; slowest tsdown 1m 6.3s; external-plugins:local-dist 11.6s; runtime-postbuild 8.13s; write-cli-startup-metadata 7.77s; runtime:scripts:check 4.41s; check-cli-bootstrap-imports 765ms; build-stamp 152ms; runtime-postbuild-stamp 111ms; protocol-validators 62ms
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1873119Z {
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1873554Z   "version": "2026.12.27",
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1874197Z   "commit": "54f68ce1608afe71fbef32964486ed5d59a1a431",
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1874836Z   "builtAt": "2027-01-02T15:12:44.208Z",
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1875689Z   "modelCatalogUpdatedAt": "2027-01-02T14:24:59.000Z",
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1876437Z   "buildId": "2026.12.27-54f68ce1608a-2027-01-02T15-12-44.208Z"
+dist-head	Build HEAD dist at exact 54f68ce1608a	2027-01-02T15:14:32.1876785Z }
+dist-head	Run proof matrix on HEAD dist	﻿2027-01-02T15:14:32.2182075Z ##[group]Run set -euo pipefail
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:32.2182419Z [36;1mset -euo pipefail[0m
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:32.2182653Z [36;1mcd src[0m
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:32.2183000Z [36;1mnode /tmp/proof-driver/proof.mjs HEAD . | tee /tmp/proof-out/head.log[0m
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:32.2226183Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:32.2226545Z ##[endgroup]
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:32.2758683Z ##### HEAD commit=54f68ce1608afe71fbef32964486ed5d59a1a431 buildId=2026.12.27-54f68ce1608a-2027-01-02T15-12-44.208Z node=v24.24.0 #####
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:37.7946611Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:37.7947367Z CASE valid-cleared
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:37.7947771Z exit: 0
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:37.7948312Z stdout: "Cleared saved auth for whatsapp/default."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:43.4826452Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:43.4826935Z CASE valid-not-cleared
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:43.4842565Z exit: 0
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:43.4843400Z stdout: "No saved auth was cleared for whatsapp/default. Other credentials may still be active."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:49.1433552Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:49.1434019Z CASE valid-cleared-only
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:49.1434259Z exit: 0
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:49.1434598Z stdout: "Cleared saved auth for whatsapp/default."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:54.8715937Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:54.8716588Z CASE empty-object
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:54.8716817Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:54.8717000Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:14:54.8717705Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:00.3604184Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:00.3604846Z CASE null-reply
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:00.3605194Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:00.3605504Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:00.3606728Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:05.7967094Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2330447Z CASE omitted-payload
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2331385Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2331586Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2332329Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2333052Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2333361Z CASE empty-array
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2333564Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2333746Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:11.2334676Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:16.6454220Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:16.6454895Z CASE string-reply
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:16.6455171Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:16.6455385Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:16.6456183Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:22.0753208Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:22.0754008Z CASE cleared-string
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:22.0755053Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:22.0755457Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:22.0756210Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:27.5096963Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:27.5097714Z CASE logged-out-string
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:27.5098115Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:27.5098426Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:27.5099658Z stderr: "Gateway channels.logout reply did not include a cleared boolean. Try again, or contact the Gateway admin if the problem persists."
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:32.8878167Z ================================================================
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:32.8878854Z CASE rpc-error
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:32.8879180Z exit: 1
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:32.8879481Z stdout: ""
+dist-head	Run proof matrix on HEAD dist	2027-01-02T15:15:32.8880100Z stderr: "Channel logout failed: sentinel channels.logout failure"
+dist-head	Upload HEAD proof outputs	﻿2027-01-02T15:15:32.8994163Z ##[group]Run actions/upload-artifact@v4
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8994492Z with:
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8994749Z   name: proof-head-channels-logout-malformed-reply
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8995070Z   path: /tmp/proof-out
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8995284Z   retention-days: 30
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8995497Z   if-no-files-found: warn
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8995720Z   compression-level: 6
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8995923Z   overwrite: false
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8996129Z   include-hidden-files: false
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:32.8996357Z ##[endgroup]
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.0731475Z (node:3751) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.0732367Z (Use `node --trace-deprecation ...` to show where the warning was created)
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.0807351Z With the provided path, there will be 1 file uploaded
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.0809165Z Artifact name is valid!
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.0809970Z Root directory input is valid!
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.4431728Z Beginning upload of artifact content to blob storage
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.4628478Z (node:3751) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.7433536Z Uploaded bytes 558
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.8238783Z Finished uploading artifact content to blob storage!
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.8239842Z SHA256 digest of uploaded artifact zip is b630bcb9f34a44997353c7b69b271bc0d11030225245e31d91d4b97d545cf50f
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:33.8241279Z Finalizing artifact upload
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:34.2141680Z Artifact proof-head-channels-logout-malformed-reply.zip successfully finalized. Artifact ID 18473351963
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:34.2143725Z Artifact proof-head-channels-logout-malformed-reply has been successfully uploaded! Final size is 558 bytes. Artifact ID is 18473351963
+dist-head	Upload HEAD proof outputs	2027-01-02T15:15:34.2149716Z Artifact download URL: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53315576800/artifacts/18473351963
+dist-head	Post Setup Node 24.24.0	﻿2027-01-02T15:15:34.2352652Z Post job cleanup.
+dist-head	Post Setup Node 24.24.0	2027-01-02T15:15:34.3618789Z (node:3765) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+dist-head	Post Setup Node 24.24.0	2027-01-02T15:15:34.3619833Z (Use `node --trace-deprecation ...` to show where the warning was created)
+dist-head	Post Checkout HEAD exact commit	﻿2027-01-02T15:15:34.3784533Z Post job cleanup.
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.4830633Z [command]/usr/bin/git version
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.4883249Z git version 2.56.1
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.4937285Z Temporarily overriding HOME='/home/runner/work/_temp/3849e126-40b6-43b7-b626-9aefcc3921fe' before making global git config changes
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.4941607Z Adding repository directory to the temporary git global config as a safe directory
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.4945687Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.5005778Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.5057401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.5464073Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.5503858Z http.https://github.com/.extraheader
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.5519166Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.5573398Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.6000956Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+dist-head	Post Checkout HEAD exact commit	2027-01-02T15:15:34.6057517Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+dist-head	Complete job	﻿2027-01-02T15:15:34.6605081Z Cleaning up orphan processes
+dist-head	Complete job	2027-01-02T15:15:34.7031260Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

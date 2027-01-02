@@ -1,0 +1,877 @@
+vitest-red-green	Set up job	﻿2027-01-02T15:11:22.4468409Z Current runner version: '2.338.2'
+vitest-red-green	Set up job	2027-01-02T15:11:22.4506312Z ##[group]Runner Image Provisioner
+vitest-red-green	Set up job	2027-01-02T15:11:22.4507804Z Hosted Compute Agent
+vitest-red-green	Set up job	2027-01-02T15:11:22.4508808Z Version: 20261111.635
+vitest-red-green	Set up job	2027-01-02T15:11:22.4510164Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+vitest-red-green	Set up job	2027-01-02T15:11:22.4511573Z Build Date: 2026-11-11T01:49:01Z
+vitest-red-green	Set up job	2027-01-02T15:11:22.4512868Z Worker ID: {94c62b7f-af1c-4b38-8ebf-4f9e27cf1d52}
+vitest-red-green	Set up job	2027-01-02T15:11:22.4514372Z Region: eastus
+vitest-red-green	Set up job	2027-01-02T15:11:22.4515463Z Cloud: Azure
+vitest-red-green	Set up job	2027-01-02T15:11:22.4516630Z ##[endgroup]
+vitest-red-green	Set up job	2027-01-02T15:11:22.4519871Z ##[group]Operating System
+vitest-red-green	Set up job	2027-01-02T15:11:22.4521614Z Ubuntu
+vitest-red-green	Set up job	2027-01-02T15:11:22.4522702Z 24.04.5
+vitest-red-green	Set up job	2027-01-02T15:11:22.4523632Z LTS
+vitest-red-green	Set up job	2027-01-02T15:11:22.4524826Z ##[endgroup]
+vitest-red-green	Set up job	2027-01-02T15:11:22.4525786Z ##[group]Runner Image
+vitest-red-green	Set up job	2027-01-02T15:11:22.4526916Z Image: ubuntu-24.04
+vitest-red-green	Set up job	2027-01-02T15:11:22.4527977Z Version: 20261129.29.1
+vitest-red-green	Set up job	2027-01-02T15:11:22.4530203Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+vitest-red-green	Set up job	2027-01-02T15:11:22.4533471Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+vitest-red-green	Set up job	2027-01-02T15:11:22.4535396Z ##[endgroup]
+vitest-red-green	Set up job	2027-01-02T15:11:22.4537249Z ##[group]GITHUB_TOKEN Permissions
+vitest-red-green	Set up job	2027-01-02T15:11:22.4540725Z Contents: read
+vitest-red-green	Set up job	2027-01-02T15:11:22.4541782Z Metadata: read
+vitest-red-green	Set up job	2027-01-02T15:11:22.4542833Z ##[endgroup]
+vitest-red-green	Set up job	2027-01-02T15:11:22.4546055Z Secret source: Actions
+vitest-red-green	Set up job	2027-01-02T15:11:22.4547775Z Cache mode: write
+vitest-red-green	Set up job	2027-01-02T15:11:22.4549047Z Prepare workflow directory
+vitest-red-green	Set up job	2027-01-02T15:11:22.5042995Z Prepare all required actions
+vitest-red-green	Set up job	2027-01-02T15:11:22.5148049Z Getting action download info
+vitest-red-green	Set up job	2027-01-02T15:11:22.8111254Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+vitest-red-green	Set up job	2027-01-02T15:11:22.9876510Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+vitest-red-green	Set up job	2027-01-02T15:11:23.0792890Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+vitest-red-green	Set up job	2027-01-02T15:11:23.3756976Z Complete job name: vitest-red-green
+vitest-red-green	Checkout HEAD exact commit from fork	﻿2027-01-02T15:11:23.4847026Z ##[group]Run actions/checkout@v4
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4848477Z with:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4849541Z   repository: wangmiao0668000666/openclaw
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4850773Z   ref: 54f68ce1608afe71fbef32964486ed5d59a1a431
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4851949Z   fetch-depth: 1
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4852814Z   path: src
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4861137Z   token: ***
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4862001Z   ssh-strict: true
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4862875Z   ssh-user: git
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4863758Z   persist-credentials: true
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4864740Z   clean: true
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4865630Z   sparse-checkout-cone-mode: true
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4866695Z   fetch-tags: false
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4867581Z   show-progress: true
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4868469Z   lfs: false
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4869445Z   submodules: false
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4870356Z   set-safe-directory: true
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4871379Z   allow-unsafe-pr-checkout: false
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.4872749Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9788430Z Syncing repository: wangmiao0668000666/openclaw
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9793055Z ##[group]Getting Git version info
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9795593Z Working directory is '/home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src'
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9799296Z [command]/usr/bin/git version
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9896339Z git version 2.56.1
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9920793Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9935659Z Temporarily overriding HOME='/home/runner/work/_temp/cfbf672e-c54f-4591-bad4-253ab098f91c' before making global git config changes
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9940155Z Adding repository directory to the temporary git global config as a safe directory
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:23.9944000Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0213926Z ##[group]Initializing the repository
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0230476Z [command]/usr/bin/git init /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0427794Z hint: Using 'master' as the name for the initial branch. This default branch name
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0430090Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0431868Z hint: to use in all of your new repositories, which will suppress this warning,
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0433248Z hint: call:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0434045Z hint:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0435099Z hint: 	git config --global init.defaultBranch <name>
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0436248Z hint:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0438003Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0441200Z hint: 'development'. The just-created branch can be renamed via this command:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0443760Z hint:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0445639Z hint: 	git branch -m <name>
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0447189Z hint:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0449711Z hint: Disable this message with "git config set advice.defaultBranchName false"
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0453409Z Initialized empty Git repository in /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/.git/
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0458353Z [command]/usr/bin/git remote add origin https://github.com/wangmiao0668000666/openclaw
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0531408Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0534658Z ##[group]Disabling automatic garbage collection
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0537800Z [command]/usr/bin/git config --local gc.auto 0
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0578394Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0580320Z ##[group]Setting up auth
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0586784Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.0633949Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1135323Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1186798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1439299Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1488351Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1741099Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1794893Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1797240Z ##[group]Fetching the repository
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:24.1809603Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 54f68ce1608afe71fbef32964486ed5d59a1a431
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2700796Z From https://github.com/wangmiao0668000666/openclaw
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2703853Z  * branch                54f68ce1608afe71fbef32964486ed5d59a1a431 -> FETCH_HEAD
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2707123Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2708298Z ##[group]Determining the checkout info
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2711356Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2719849Z [command]/usr/bin/git sparse-checkout disable
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2809097Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2851064Z ##[group]Checking out the ref
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:58.2858765Z [command]/usr/bin/git checkout --progress --force 54f68ce1608afe71fbef32964486ed5d59a1a431
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.3737417Z Updating files:  14% (10331/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.4184946Z Updating files:  15% (10809/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.4640203Z Updating files:  16% (11529/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.5064529Z Updating files:  17% (12250/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.5628673Z Updating files:  18% (12970/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.6075104Z Updating files:  19% (13691/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.6531215Z Updating files:  20% (14411/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.6987056Z Updating files:  21% (15132/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.7416215Z Updating files:  22% (15853/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.7882930Z Updating files:  23% (16573/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.8369462Z Updating files:  24% (17294/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.8795793Z Updating files:  25% (18014/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.9282052Z Updating files:  26% (18735/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:11:59.9709444Z Updating files:  27% (19455/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.0177026Z Updating files:  28% (20176/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.0598572Z Updating files:  29% (20896/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.1039452Z Updating files:  30% (21617/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.1432157Z Updating files:  31% (22338/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.1830278Z Updating files:  32% (23058/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.2440066Z Updating files:  33% (23779/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.3008647Z Updating files:  34% (24499/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.3409912Z Updating files:  35% (25220/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.3537507Z Updating files:  35% (25787/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.4118936Z Updating files:  36% (25940/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.4750313Z Updating files:  37% (26661/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.5235567Z Updating files:  38% (27381/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.5795413Z Updating files:  39% (28102/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.6346080Z Updating files:  40% (28822/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.6880000Z Updating files:  41% (29543/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.7366258Z Updating files:  42% (30264/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.7879940Z Updating files:  43% (30984/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.8420702Z Updating files:  44% (31705/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.8925346Z Updating files:  45% (32425/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:00.9459063Z Updating files:  46% (33146/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.0017115Z Updating files:  47% (33866/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.0463457Z Updating files:  48% (34587/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.0932375Z Updating files:  49% (35307/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.1430171Z Updating files:  50% (36028/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.1988630Z Updating files:  51% (36749/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.2519471Z Updating files:  52% (37469/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.3012304Z Updating files:  53% (38190/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.3409975Z Updating files:  54% (38910/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.3532877Z Updating files:  54% (39483/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.4015031Z Updating files:  55% (39631/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.4463403Z Updating files:  56% (40351/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.4981821Z Updating files:  57% (41072/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.5613140Z Updating files:  58% (41792/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.6167810Z Updating files:  59% (42513/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.6695914Z Updating files:  60% (43233/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.7272033Z Updating files:  61% (43954/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.7842961Z Updating files:  62% (44675/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.8423642Z Updating files:  63% (45395/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.9009631Z Updating files:  64% (46116/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:01.9561137Z Updating files:  65% (46836/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.0092431Z Updating files:  66% (47557/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.0578820Z Updating files:  67% (48277/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.1051054Z Updating files:  68% (48998/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.1519969Z Updating files:  69% (49718/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.2031008Z Updating files:  70% (50439/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.2543862Z Updating files:  71% (51160/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.3012844Z Updating files:  72% (51880/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.3409520Z Updating files:  73% (52601/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.3476860Z Updating files:  73% (53199/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.3866395Z Updating files:  74% (53321/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.4317512Z Updating files:  75% (54042/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.4810608Z Updating files:  76% (54762/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.5268488Z Updating files:  77% (55483/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.5707986Z Updating files:  78% (56203/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.6107033Z Updating files:  79% (56924/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.6595436Z Updating files:  80% (57644/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.7091595Z Updating files:  81% (58365/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.7543874Z Updating files:  82% (59086/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.8102128Z Updating files:  83% (59806/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.8847266Z Updating files:  84% (60527/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:02.9525791Z Updating files:  85% (61247/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.0204978Z Updating files:  86% (61968/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.0629928Z Updating files:  87% (62688/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.1105110Z Updating files:  88% (63409/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.1606306Z Updating files:  89% (64129/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.2087903Z Updating files:  90% (64850/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.2665761Z Updating files:  91% (65571/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.3426812Z Updating files:  92% (66291/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.5296386Z Updating files:  92% (66831/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.5697542Z Updating files:  93% (67012/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.6177902Z Updating files:  94% (67732/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.6734127Z Updating files:  95% (68453/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.7249990Z Updating files:  96% (69173/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.7746951Z Updating files:  97% (69894/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.8249343Z Updating files:  98% (70614/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.8710983Z Updating files:  99% (71335/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.8711778Z Updating files: 100% (72055/72055)
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.8712222Z Updating files: 100% (72055/72055), done.
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9362116Z Note: switching to '54f68ce1608afe71fbef32964486ed5d59a1a431'.
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9362904Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9439091Z You are in 'detached HEAD' state. You can look around, make experimental
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9450451Z changes and commit them, and you can discard any commits you make in this
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9451636Z state without impacting any branches by switching back to a branch.
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9452436Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9452968Z If you want to create a new branch to retain commits you create, you may
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9454013Z do so (now or later) by using -c with the switch command. Example:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9454780Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9455192Z   git switch -c <new-branch-name>
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9455727Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9456067Z Or undo this operation with:
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9456960Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9457314Z   git switch -
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9457717Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9458250Z Turn off this advice by setting config variable advice.detachedHead to false
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9459017Z 
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9459938Z HEAD is now at 54f68ce16 fix(cli): reject malformed channels.logout replies before reporting logout
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9490441Z ##[endgroup]
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9569904Z [command]/usr/bin/git log -1 --format=%H
+vitest-red-green	Checkout HEAD exact commit from fork	2027-01-02T15:12:03.9604559Z 54f68ce1608afe71fbef32964486ed5d59a1a431
+vitest-red-green	Setup Node 24.24.0	﻿2027-01-02T15:12:03.9876374Z ##[group]Run actions/setup-node@v4
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:03.9876685Z with:
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:03.9876895Z   node-version: 24.24.0
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:03.9877127Z   always-auth: false
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:03.9877351Z   check-latest: false
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:03.9879927Z   token: ***
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:03.9880140Z ##[endgroup]
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:04.1400900Z Attempting to download 24.24.0...
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:04.1568029Z (node:2283) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:04.1569909Z (Use `node --trace-deprecation ...` to show where the warning was created)
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:04.6624842Z Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:05.0402849Z Extracting ...
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:05.0546400Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/c00b39ca-ad5d-47ec-bcb7-36e799bcb637 -f /home/runner/work/_temp/6a1e5173-936b-431a-8f70-6934fdcbbb27
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:06.2944587Z Adding to the cache ...
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:08.1381667Z ##[group]Environment details
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:08.3782953Z node: v24.24.0
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:08.3783386Z npm: 11.21.3
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:08.3783707Z yarn: 1.22.22
+vitest-red-green	Setup Node 24.24.0	2027-01-02T15:12:08.3784510Z ##[endgroup]
+vitest-red-green	Enable corepack and install dependencies	﻿2027-01-02T15:12:08.3995673Z ##[group]Run set -euo pipefail
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3996238Z [36;1mset -euo pipefail[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3996483Z [36;1mcd src[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3996741Z [36;1mexport COREPACK_ENABLE_DOWNLOAD_PROMPT=0[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3997066Z [36;1mcorepack enable[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3997341Z [36;1mcorepack prepare pnpm@12.15.0 --activate[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3997636Z [36;1mnode -v[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3997842Z [36;1mpnpm -v[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.3998420Z [36;1mpnpm install --config.ignore-scripts=false --config.engine-strict=false --config.enable-pre-post-scripts=true --frozen-lockfile[0m
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.4050816Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.4051184Z ##[endgroup]
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.5298420Z Preparing pnpm@12.15.0 for immediate activation...
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:08.9831919Z v24.24.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:09.0473704Z Downloading the pnpm 12.15.0 binary for linux-x64...
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:09.8065814Z 12.15.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:09.9151101Z Scope: all 215 workspace projects
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:09.9499050Z . pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:09.9791185Z . pnpm:devPreinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:09.9802946Z . preinstall$ node scripts/preinstall-package-manager-warning.mjs
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:10.0193990Z . preinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:10.0844681Z ? Verifying lockfile against supply-chain policies (1685 entries)...
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:10.4088072Z Packages are copied from the content-addressable store to the virtual store.
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:10.4131258Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:10.4132283Z   Virtual store is at:             node_modules/.pnpm
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:10.8583579Z Downloading @oxlint/binding-linux-x64-gnu@1.89.0: 0.00 B/6.38 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:11.1613060Z Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:11.5707563Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 0.00 B/132.75 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:12.5832930Z Progress: resolved 1418, reused 0, downloaded 288, added 284
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:12.8614591Z Downloading @tloncorp/tlon-skill-linux-x64@0.9.2: 0.00 B/37.29 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:13.8620975Z Progress: resolved 1418, reused 0, downloaded 448, added 439
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:14.3880683Z Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:15.4089774Z Progress: resolved 1418, reused 0, downloaded 576, added 576
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:15.4108246Z Downloading @tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/13.83 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:15.4414050Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:15.6520763Z ✓ Lockfile passes supply-chain policies (1685 entries in 5.6s)
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:15.6605478Z Lockfile is up to date, resolution step is skipped
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:15.9677008Z Downloading @oxlint-tsgolint/linux-x64@7.0.2005: 0.00 B/7.83 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.0090583Z Downloading @openai/codex@0.180.0-linux-x64: 0.00 B/163.48 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.0291051Z Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.0350303Z Downloading @typescript/typescript-linux-x64@7.1.0-dev.20261028.1: 0.00 B/10.21 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.2271544Z Downloading jscpd-linux-x64-gnu@5.4.3: 0.00 B/10.38 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.3156393Z Downloading @trycua/cua-driver-linux-x64-gnu@0.37.0: 0.00 B/16.15 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.3157902Z Downloading @lancedb/lancedb-linux-x64-gnu@0.41.0: 0.00 B/77.99 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:16.4652299Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 0.00 B/99.91 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:17.4687081Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 7.40 MB/99.91 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:18.4698837Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 12.02 MB/99.91 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:19.4810233Z Progress: resolved 1418, reused 0, downloaded 1044, added 1024
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:20.5623996Z Progress: resolved 1418, reused 0, downloaded 1145, added 1120
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:21.5630343Z Progress: resolved 1418, reused 0, downloaded 1312, added 1309
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:22.6384143Z Downloading @microsoft/copilot-sdk-linux-x64@2.0.10: 48.20 MB/99.91 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:23.6430484Z Downloading @anthropic-ai/claude-agent-sdk-linux-x64@0.3.312: 82.66 MB/132.75 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:24.8704072Z Progress: resolved 1418, reused 0, downloaded 1408, added 1405
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:25.8725531Z Downloading onnxruntime-node@1.31.1: 53.75 MB/115.39 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:26.8730618Z Downloading @openai/codex@0.180.0-linux-x64: 94.80 MB/163.48 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:27.8734209Z Downloading @openai/codex@0.180.0-linux-x64: 130.48 MB/163.48 MB
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:28.8780715Z Progress: resolved 1418, reused 0, downloaded 1418, added 1412
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:29.9387886Z Progress: resolved 1418, reused 0, downloaded 1418, added 1416
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:31.0050366Z Progress: resolved 1418, reused 0, downloaded 1418, added 1417
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:31.0267480Z Packages: +1418
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:31.0268220Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.1416158Z Progress: resolved 1418, reused 0, downloaded 1418, added 1418, done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.1626009Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.2041155Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.2362204Z .../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.2791161Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.3000541Z .../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.3603871Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-x64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-x64-gnu.node
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.3661223Z .../node_modules/node-pty install: > Checking prebuilds...
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.3694165Z .../node_modules/node-pty install: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.3712810Z .../node_modules/node-pty postinstall$ node scripts/post-install.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.3980618Z .../node_modules/baileys preinstall$ node ./engine-requirements.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4245527Z .../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src/node_modules/.pnpm/@tloncorp+tlon-skill-linux-x64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-x64/tlon
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4301016Z .../node_modules/@tloncorp/tlon-skill postinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4766639Z .../node_modules/node-pty postinstall: > Cleaning release folder...
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4767765Z .../node_modules/node-pty postinstall: > Moving conpty.dll...
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4768515Z .../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4773900Z .../node_modules/node-pty postinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.4910083Z .../node_modules/baileys preinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.9185233Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:33.9248836Z .../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:34.1670969Z Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:34.1672023Z Run "pnpm approve" to review them.
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:34.1800351Z . postinstall$ node scripts/postinstall-bundled-plugins.mjs
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:34.2476267Z . postinstall: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:34.2476952Z . prepare$ node scripts/prepare-git-hooks.mjs
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3770355Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3793930Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3797829Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3800806Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3803665Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3805874Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3810651Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3812551Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3815480Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3818693Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3821679Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3824162Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3826330Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3828857Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3832182Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3834132Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3836458Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3838610Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3840972Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3843497Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3845954Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3848218Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3851495Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3853575Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3856017Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3858103Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3860800Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3863146Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3865301Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3867951Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3870336Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3872927Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3875121Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3877565Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3883546Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3885338Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3890853Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3894656Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3897319Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3900065Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3903602Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3906263Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3909833Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3913140Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3915417Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3917467Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3920602Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3922947Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3926349Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3928811Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3931825Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:37.3933830Z . prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.2859403Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.2866793Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.3439852Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.3444779Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.3838076Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.3841366Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.4217368Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.4219663Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.5322004Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.5330500Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.5441534Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.5443340Z . prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.5675173Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:38.5680265Z . prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.5768103Z . prepare: [native-protocol] swift: generated
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.5960316Z . prepare: [native-protocol] kotlin: generated
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6111693Z . prepare: Done
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6234721Z 
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6235525Z dependencies:
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6236256Z + @agentclientprotocol/sdk 2.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6236943Z + @anthropic-ai/sdk 0.137.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6237516Z + @babel/generator 8.1.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6237883Z + @babel/parser 8.1.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6238228Z + @babel/traverse 8.1.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6238570Z + @clack/core 1.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6238894Z + @clack/prompts 1.9.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6239669Z + @earendil-works/pi-tui 1.4.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6240094Z + @google/genai 3.9.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6240543Z + @grammyjs/transformer-throttler 1.2.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6240976Z + @homebridge/ciao 1.4.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6241375Z + @lydell/node-pty 1.2.0-beta.19
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6241821Z + @modelcontextprotocol/client 2.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6242293Z + @modelcontextprotocol/core 2.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6242794Z + @modelcontextprotocol/node 2.1.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6243234Z + @modelcontextprotocol/sdk 1.32.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6243681Z + @modelcontextprotocol/server 2.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6244102Z + @mozilla/readability 0.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6244492Z + @openclaw/ai <- packages/ai
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6244872Z + @openclaw/fs-safe 0.29.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6245249Z + @openclaw/proc-safe 0.7.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6245625Z + @openclaw/proxyline 0.4.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6246001Z + @opentelemetry/api 1.9.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6246453Z + @opentelemetry/semantic-conventions 1.44.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6246895Z + @resvg/resvg-js 2.6.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6247300Z + @silvia-odwyer/photon-node 0.3.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6247702Z + @trycua/cua-driver 0.37.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6248061Z + @types/pg 8.23.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6248357Z + acorn 8.19.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6248673Z + agentprofiles 0.2.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6248980Z + chalk 6.0.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6249557Z + chrome-devtools-mcp 1.12.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6249937Z + clawpdf 0.3.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6250253Z + commander 15.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6250546Z + croner 10.0.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6250860Z + diff 9.0.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6251137Z + dotenv 18.0.10
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6251430Z + esbuild 0.28.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6251727Z + execa 10.2.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6252011Z + express 5.3.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6252292Z + fast-uri 4.2.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6252509Z + file-type 22.3.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6252727Z + grammy 1.48.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6252956Z + hosted-git-info 10.1.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6253209Z + htmlparser2 12.0.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6253448Z + iconv-lite 0.7.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6253653Z + ignore 7.0.17
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6253885Z + import-meta-resolve 4.2.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6254119Z + jiti 2.7.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6254319Z + json5 2.2.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6254517Z + jszip 3.10.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6254716Z + kysely 0.29.9
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6254947Z + linkedom 0.18.15
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6255183Z + markdown-it-emoji 3.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6255938Z + minimatch 10.2.6
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6256166Z + music-metadata 12.8.5
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6256409Z + node-edge-tts 1.2.12
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6256626Z + npm 12.2.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6256827Z + openai 7.68.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6257025Z + p-limit 7.3.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6257219Z + p-map 7.1.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6257484Z + parse5 8.1.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6257705Z + partial-json 0.1.7
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6257941Z + pg 8.23.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6258275Z + playwright-core 1.66.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6258526Z + proxy-from-env 2.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6258753Z + rastermill 0.4.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6258954Z + semver 7.8.6
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6259351Z + tslog 5.5.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6259562Z + typebox 1.4.5
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6259767Z + undici 8.14.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6259963Z + web-push 3.6.7
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6260187Z + web-tree-sitter 0.27.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6260407Z + ws 8.23.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6260593Z + yaml 2.9.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6260783Z + zod 4.6.7
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6261016Z + zod-to-json-schema 3.25.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6261176Z 
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6261300Z optionalDependencies:
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6261619Z + @openclaw/beam-clean-linux-x64 0.3.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6261923Z + sqlite-vec 0.1.9
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6262058Z 
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6262150Z devDependencies:
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6262388Z + @babel/types 8.1.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6262646Z + @copilotkit/aimock 1.48.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6262898Z + @mdx-js/mdx 3.1.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6263133Z + @mistralai/mistralai 3.5.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6263395Z + @openclaw/crabline 0.2.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6263785Z + @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6264319Z + @openclaw/session-url-contract <- packages/session-url-contract
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6264740Z + @opentelemetry/sdk-node 0.223.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6265047Z + @pnpm/parse-overrides 1001.0.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6265319Z + @shikijs/core 4.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6265603Z + @shikijs/engine-javascript 4.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6265937Z + @shikijs/engine-oniguruma 4.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6266220Z + @sindresorhus/slugify 3.0.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6266482Z + @types/express 5.0.6
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6266759Z + @types/hosted-git-info 3.0.5
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6267019Z + @types/jsdom 30.0.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6267265Z + @types/markdown-it 14.2.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6267516Z + @types/mdast 4.0.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6267747Z + @types/node 26.6.11
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6267971Z + @types/semver 7.8.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6268204Z + @types/web-push 3.6.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6268434Z + @types/ws 8.18.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6268694Z + @vitest/browser-playwright 5.1.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6268978Z + @vitest/coverage-v8 5.1.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6269513Z + @zip.js/zip.js 2.28.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6269764Z + acpx 0.28.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6269964Z + ajv 8.20.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6270184Z + apache-arrow 21.2.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6270404Z + baileys 7.0.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6270606Z + entities 9.0.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6270822Z + fast-check 5.0.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6271061Z + highlight.js 11.12.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6271292Z + ipaddr.js 2.5.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6271496Z + jscpd 5.4.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6271698Z + jsdom 30.1.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6271909Z + libdeflate 0.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6272131Z + markdown-it 15.0.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6272372Z + markdown-it-anchor 10.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6272606Z + marked 18.3.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6272804Z + minipass 7.1.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6273028Z + nostr-tools 2.26.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6273239Z + oxfmt 0.74.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6273434Z + oxlint 1.89.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6273661Z + oxlint-tsgolint 7.0.2005
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6273892Z + pako 3.0.3
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6274107Z + playwright 1.66.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6274322Z + postcss 8.5.33
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6274590Z + postcss-selector-parser 7.2.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6274842Z + qrcode 1.5.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6275041Z + shiki 4.6.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6275256Z + signal-utils 0.21.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6275474Z + sigstore 5.0.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6276013Z + string-width 8.3.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6276256Z + stylelint 18.2.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6276546Z + stylelint-config-recommended 19.1.0
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6276819Z + tar 8.1.12
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6277030Z + tinyglobby 0.2.17
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6277266Z + tree-sitter-bash 0.25.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6277497Z + tsdown 0.23.4
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6277746Z + tsrs 0.18.0-ts7.1.0-dev.20260929
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6277996Z + tsx 4.23.15
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6278246Z + typescript 7.1.0-dev.20261028.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6278489Z + unrun 0.3.1
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6278679Z + vite 8.3.7
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6278872Z + vitest 5.1.2
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6278991Z 
+vitest-red-green	Enable corepack and install dependencies	2027-01-02T15:12:39.6671459Z Done in 29.8s using pnpm v12.15.0
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	﻿2027-01-02T15:12:39.8707287Z ##[group]Run set -euo pipefail
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8707765Z [36;1mset -euo pipefail[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8708104Z [36;1mcd src[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8708588Z [36;1mtest "$(git rev-parse HEAD)" = "54f68ce1608afe71fbef32964486ed5d59a1a431"[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8709547Z [36;1mexport OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8710604Z [36;1mnode scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/channel-auth.test.ts --maxWorkers=1 | tee /tmp/vitest-head.log[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8753783Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:39.8754198Z ##[endgroup]
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:41.1855851Z [vitest] test runtime: Node 24.24.0
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:42.0714255Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:42.0717404Z  RUN  v5.1.2 /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:12:42.0718326Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:08.5073575Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mextensions/acpx/src/session-resource.ts is dynamically imported by extensions/acpx/src/session-owner-migration.ts but also statically imported by extensions/acpx/src/session-owner.ts, dynamic import will not move module into another chunk.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:08.5077827Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:13.8716398Z [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:13.8718589Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7943141Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js (48:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js" may not be preserved when bundling.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7949857Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/resolve-evaluate-options.js:48:1 [38;5;246m][0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7951407Z     [38;5;246m│[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7951859Z  [38;5;246m48 │[0m ''
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7952319Z  [38;5;240m   │[0m ─┬  
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7953045Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7953696Z  [38;5;240m   │[0m 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7954804Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7955804Z [38;5;246m────╯[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7956036Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7959390Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js (11:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js" may not be preserved when bundling.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7963061Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-is-declaration.js:11:1 [38;5;246m][0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7964902Z     [38;5;246m│[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7965332Z  [38;5;246m11 │[0m ''
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7965776Z  [38;5;240m   │[0m ─┬  
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7966464Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7967105Z  [38;5;240m   │[0m 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7968186Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7969348Z [38;5;246m────╯[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7969583Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7972635Z node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js (6:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js" may not be preserved when bundling.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7976460Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@mdx-js+mdx@3.1.1_supports-color@10.2.2/node_modules/@mdx-js/mdx/lib/util/estree-util-create.js:6:1 [38;5;246m][0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7977752Z    [38;5;246m│[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7978163Z  [38;5;246m6 │[0m ''
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7978590Z  [38;5;240m  │[0m ─┬  
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7979426Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7980081Z  [38;5;240m  │[0m 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7981154Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7982149Z [38;5;246m───╯[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7982366Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7985546Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js (9:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js" may not be preserved when bundling.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7989402Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/text.js:9:1 [38;5;246m][0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7990744Z    [38;5;246m│[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7991159Z  [38;5;246m9 │[0m ''
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7991599Z  [38;5;240m  │[0m ─┬  
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7992269Z  [38;5;240m  │[0m  ╰── module level directive may not be preserved
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7992907Z  [38;5;240m  │[0m 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7993988Z  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7994966Z [38;5;246m───╯[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7995195Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.7998436Z node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js (12:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "" in "node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js" may not be preserved when bundling.
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8002338Z     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/hast-util-to-estree@3.1.3_supports-color@10.2.2/node_modules/hast-util-to-estree/lib/handlers/comment.js:12:1 [38;5;246m][0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8003714Z     [38;5;246m│[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8004140Z  [38;5;246m12 │[0m ''
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8004587Z  [38;5;240m   │[0m ─┬  
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8005278Z  [38;5;240m   │[0m  ╰── module level directive may not be preserved
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8005924Z  [38;5;240m   │[0m 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8007012Z  [38;5;240m   │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8008016Z [38;5;246m────╯[0m
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:39.8008238Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:45.6021378Z [vitest-workers] prepared c8fdd2f5dfa8 in 59679ms (17126 inputs, 28158 outputs)
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9320790Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > uses source intent and the active runtime snapshot for login 51ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9323074Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > uses source intent and the active runtime snapshot for logout 5ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9325037Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > awaits account preparation for inferred local logout 5ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9327123Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > skips gateway runtime reconcile in remote mode and warns without failing login 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9329377Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > reports an unconfigured start decision after saving login 3ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9331854Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > requests a restart for a missing channel (restart fails=false) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9334230Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > requests a restart for a missing channel (restart fails=true) 3ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9336562Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > auto-picks login from the runtime view without persisting unrelated activation 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9339068Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > auto-picks logout from the runtime view without persisting unrelated activation 3ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9343466Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > ignores prototype channels when inferring login 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9345289Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > throws for unsupported channel aliases 3ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9347424Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects missing channel plugins without prompting when login runs without a terminal 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9349949Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects missing channel plugins without prompting when logout runs without a terminal 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9352073Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > installs a missing channel plugin during interactive login 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9353722Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects unsupported logout 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9355401Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > reports completed local logout with other credentials still active 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:55.9357059Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > reports a refused local logout without claiming auth will be cleared 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0290420Z stderr | unknown test
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0311527Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > does not report completion or clear local auth when remote logout fails 9ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0313827Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success (null) 3ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0316077Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success (undefined) 3ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0318261Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ({}) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0320238Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.databaseProcessRole
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0322187Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success (undefined) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0324305Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ("ok") 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0326470Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ({"cleared":"yes"}) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0328918Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ({"cleared":true,"loggedOut":"no"}) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0331970Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > keeps the logout report for a valid channels.logout reply ({"cleared":true,"loggedOut":true}) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0334251Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > keeps the logout report for a valid channels.logout reply ({"cleared":false,"loggedOut":false}) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0336714Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > keeps the logout report for a valid channels.logout reply ({"cleared":true}) 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0338606Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > does not log out when omitted channel has multiple eligible selection 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0340911Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > does not log out when omitted channel has disabled eligible selection 2ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0342292Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > retains the leaf owner through login plugin discovery 30ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0343355Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > retains the leaf owner through logout plugin discovery 4ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0344290Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > keeps an ownerless fleet from auth 4ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0345260Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > rejects invalid explicit owner 'OPS' before discovery 4ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0346286Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > rejects invalid explicit owner ' ' before discovery 4ms
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0350378Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.agentDatabaseReaders
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0351210Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.stateDatabaseLifecycle
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0352122Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0353068Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.stateSnapshotOwners
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0354006Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0355048Z [sqlite-test-lifecycle] src/cli/channel-auth.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0355577Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0547088Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0551200Z  Test Files  1 passed (1)
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0552591Z       Tests  35 passed (35)
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0553082Z    Start at  15:12:42
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0557716Z    Duration  73.91s (transform 96%, import 2%, worker 2%)
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.0573900Z 
+vitest-red-green	Run HEAD tests on HEAD sources (expect GREEN)	2027-01-02T15:13:56.1633845Z [vitest-workers] verifying completed generation before cleanup
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	﻿2027-01-02T15:13:59.3020427Z ##[group]Run set -euo pipefail
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3020786Z [36;1mset -euo pipefail[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3021050Z [36;1mcd src[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3021493Z [36;1mgit checkout dcddab069039c0a2d8b4f2d2cbf21892cb452903 -- src/cli/channel-auth.ts 2>/dev/null || {[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3022038Z [36;1m  git remote remove origin 2>/dev/null || true[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3022451Z [36;1m  git remote add origin https://github.com/openclaw/openclaw.git[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3022934Z [36;1m  git fetch --depth=1 origin dcddab069039c0a2d8b4f2d2cbf21892cb452903[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3023406Z [36;1m  git checkout FETCH_HEAD -- src/cli/channel-auth.ts[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3023742Z [36;1m}[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3023954Z [36;1mgit status --short[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3024272Z [36;1mexport OPENCLAW_VITEST_RUNTIME=node NO_COLOR=1[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3024585Z [36;1mset +e[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3025183Z [36;1mnode scripts/run-vitest.mjs run --config test/vitest/vitest.cli.config.ts src/cli/channel-auth.test.ts --maxWorkers=1 > /tmp/vitest-base.log 2>&1[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3025861Z [36;1mcode1=$?[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3026237Z [36;1mset -e[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3026450Z [36;1mtail -60 /tmp/vitest-base.log[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3026805Z [36;1mecho "BASE_OVERLAY_EXIT=$code1" | tee -a /tmp/vitest-base.log[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3027166Z [36;1mif [ "$code1" -eq 0 ]; then[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3027459Z [36;1m  echo "ERROR: expected BASE test run to fail"[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3027762Z [36;1m  exit 1[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3027955Z [36;1mfi[0m
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3070816Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:13:59.3071170Z ##[endgroup]
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:14:34.3264523Z From https://github.com/openclaw/openclaw
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:14:34.3265223Z  * branch                dcddab069039c0a2d8b4f2d2cbf21892cb452903 -> FETCH_HEAD
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:14:34.5526092Z M  src/cli/channel-auth.ts
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7568773Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > keeps the logout report for a valid channels.logout reply ({"cleared":true}) 2ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7571443Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > does not log out when omitted channel has multiple eligible selection 3ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7573536Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > does not log out when omitted channel has disabled eligible selection 2ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7575682Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > retains the leaf owner through login plugin discovery 16ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7577699Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > retains the leaf owner through logout plugin discovery 4ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7579913Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > keeps an ownerless fleet from auth 4ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7581820Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > rejects invalid explicit owner 'OPS' before discovery 4ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7583701Z  ✓ |cli| src/cli/channel-auth.test.ts > channel-auth > Commander auth owner > rejects invalid explicit owner ' ' before discovery 4ms
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7584587Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7584971Z ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7585268Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7586134Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success (null)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7587935Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success (undefined)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7589836Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ({})
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7590881Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success (undefined)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7591871Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ("ok")
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7594154Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ({"cleared":"yes"})
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7595582Z  FAIL  |cli| src/cli/channel-auth.test.ts > channel-auth > rejects a malformed channels.logout reply instead of reporting success ({"cleared":true,"loggedOut":"no"})
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7596448Z AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7596731Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7596819Z - Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597029Z Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597256Z   "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597505Z }
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597604Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597692Z + Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597885Z undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7597996Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7598220Z  ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7598729Z     432|       const run = runChannelLogout({ channel: "whatsapp", account: "ac…
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7599570Z     433|
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7599921Z     434|       await expect(run).rejects.toBeInstanceOf(ExpectedCliError);
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7600316Z        |                        ^
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7600644Z     435|       await expect(run).rejects.toMatchObject({
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7600960Z     436|         message:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7601104Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7601306Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7601457Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7601484Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7601582Z  Test Files  1 failed (1)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7601844Z       Tests  7 failed | 28 passed (35)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7602109Z    Start at  15:14:36
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7602412Z    Duration  65.74s (transform 96%, import 2%, worker 1%)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7602635Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7602641Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7622961Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7630825Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7633006Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7634172Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7635858Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7636924Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7638522Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7640010Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7641671Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7642746Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7644322Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7645389Z 
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7646979Z ##[error]AssertionError: promise resolved "undefined" instead of rejecting
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	- Expected:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	Error {
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	  "message": "rejected promise",
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	}
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	+ Received:
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	undefined
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	 ❯ src/cli/channel-auth.test.ts:434:24
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7648323Z [vitest-workers] verifying completed generation before cleanup
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7648719Z [test] FAILED (exit 1)
+vitest-red-green	Run HEAD tests against BASE production file (expect RED)	2027-01-02T15:15:45.7648969Z BASE_OVERLAY_EXIT=1
+vitest-red-green	Upload vitest logs	﻿2027-01-02T15:15:45.7725350Z ##[group]Run actions/upload-artifact@v4
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7725653Z with:
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7725898Z   name: vitest-channels-logout-malformed-reply
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7726246Z   path: /tmp/vitest-head.log
+vitest-red-green	Upload vitest logs	/tmp/vitest-base.log
+vitest-red-green	Upload vitest logs	
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7726548Z   retention-days: 30
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7726785Z   if-no-files-found: warn
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7727013Z   compression-level: 6
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7727224Z   overwrite: false
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7727442Z   include-hidden-files: false
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.7727674Z ##[endgroup]
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9528937Z (node:3039) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9530643Z (Use `node --trace-deprecation ...` to show where the warning was created)
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9586540Z Multiple search paths detected. Calculating the least common ancestor of all paths
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9596244Z The least common ancestor is /tmp. This will be the root directory of the artifact
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9597530Z With the provided path, there will be 2 files uploaded
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9598672Z Artifact name is valid!
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:45.9599434Z Root directory input is valid!
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.1593284Z Beginning upload of artifact content to blob storage
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.1827961Z (node:3039) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.2136378Z Uploaded bytes 3588
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.2305569Z Finished uploading artifact content to blob storage!
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.2307342Z SHA256 digest of uploaded artifact zip is 8f3b24d76ef81c909d944885cad08a81aec4479d91119d55948f5ba98b36b658
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.2308564Z Finalizing artifact upload
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.5178868Z Artifact vitest-channels-logout-malformed-reply.zip successfully finalized. Artifact ID 18473525544
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.5180747Z Artifact vitest-channels-logout-malformed-reply has been successfully uploaded! Final size is 3588 bytes. Artifact ID is 18473525544
+vitest-red-green	Upload vitest logs	2027-01-02T15:15:46.5185575Z Artifact download URL: https://github.com/wangmiao0668000666/openclaw-pr-proof/actions/runs/53315576800/artifacts/18473525544
+vitest-red-green	Post Setup Node 24.24.0	﻿2027-01-02T15:15:46.5403932Z Post job cleanup.
+vitest-red-green	Post Setup Node 24.24.0	2027-01-02T15:15:46.6700450Z (node:3051) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+vitest-red-green	Post Setup Node 24.24.0	2027-01-02T15:15:46.6701782Z (Use `node --trace-deprecation ...` to show where the warning was created)
+vitest-red-green	Post Checkout HEAD exact commit from fork	﻿2027-01-02T15:15:46.6896011Z Post job cleanup.
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8069786Z [command]/usr/bin/git version
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8138788Z git version 2.56.1
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8188265Z Temporarily overriding HOME='/home/runner/work/_temp/7920de1e-f279-49e9-9675-735fb867009d' before making global git config changes
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8193372Z Adding repository directory to the temporary git global config as a safe directory
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8196361Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openclaw-pr-proof/openclaw-pr-proof/src
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8258371Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8312558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8838904Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8906334Z http.https://github.com/.extraheader
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8931583Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.8984663Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.9405233Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+vitest-red-green	Post Checkout HEAD exact commit from fork	2027-01-02T15:15:46.9465193Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+vitest-red-green	Complete job	﻿2027-01-02T15:15:47.0009344Z Cleaning up orphan processes
+vitest-red-green	Complete job	2027-01-02T15:15:47.0354910Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
